@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "google-genai>=3.4.0",
     "ipykernel>=7.4.0",
+    "openai>=3.54.0",
     "pandas>=3.1.1",
     "selenium>=4.52.0",
 ]

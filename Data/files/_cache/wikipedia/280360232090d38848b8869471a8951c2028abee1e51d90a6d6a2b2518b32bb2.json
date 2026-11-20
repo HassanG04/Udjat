@@ -1,0 +1,464 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 50,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 1322
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Egyptian Museum",
+        "pageid": 187781,
+        "size": 65208,
+        "wordcount": 5543,
+        "snippet": "known as the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Arabic: المتحف المصري, romanized: al-Matḥaf al-Miṣrī) and also called the Cairo Museum or the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> in Cairo (EMC)",
+        "timestamp": "2026-11-19T17:15:28Z"
+      },
+      {
+        "ns": 0,
+        "title": "Museo Egizio",
+        "pageid": 482216,
+        "size": 11481,
+        "wordcount": 1142,
+        "snippet": "The Museo Egizio (Italian pronunciation: [muˈzɛːo eˈdʒittsjo]) or <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> is an archaeological museum in Turin, Italy, specializing in Egyptian",
+        "timestamp": "2026-08-08T08:52:54Z"
+      },
+      {
+        "ns": 0,
+        "title": "Egyptian Museum of Berlin",
+        "pageid": 926387,
+        "size": 8964,
+        "wordcount": 702,
+        "snippet": "The <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> and Papyrus Collection of Berlin (German: Ägyptisches Museum und Papyrussammlung) is home to one of the world&#039;s most important collections",
+        "timestamp": "2026-08-20T04:26:30Z"
+      },
+      {
+        "ns": 0,
+        "title": "National Archaeological Museum, Florence",
+        "pageid": 14377200,
+        "size": 10613,
+        "wordcount": 1148,
+        "snippet": "Apollino Milani The Egyptian section of the collection is known as the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span>, and is the second largest collection of Egyptian artefacts in Italy",
+        "timestamp": "2026-07-09T15:01:04Z"
+      },
+      {
+        "ns": 0,
+        "title": "Rosicrucian Egyptian Museum",
+        "pageid": 411919,
+        "size": 12374,
+        "wordcount": 1156,
+        "snippet": "The Rosicrucian <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (REM) is a museum devoted to ancient Egypt, located at Rosicrucian Park in the Rose Garden neighborhood of San Jose, California",
+        "timestamp": "2026-08-22T15:45:42Z"
+      },
+      {
+        "ns": 0,
+        "title": "Grand Egyptian Museum",
+        "pageid": 5359115,
+        "size": 58424,
+        "wordcount": 4386,
+        "snippet": "The Grand <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (GEM), is a national archaeological museum in Giza, Egypt. Dedicated to Egyptian civilization and its culture, society, and",
+        "timestamp": "2026-11-19T17:26:52Z"
+      },
+      {
+        "ns": 0,
+        "title": "Snaaib",
+        "pageid": 41672243,
+        "size": 4826,
+        "wordcount": 458,
+        "snippet": " James and Susan Allen: Seals and Kings, BASOR 315, (1999) Cairo, <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> CG 20517. Salem, Leila (30 October 2020). &quot;La estela CG 20517 del rey",
+        "timestamp": "2026-01-11T07:25:25Z"
+      },
+      {
+        "ns": 0,
+        "title": "Egyptian Museum (Milan)",
+        "pageid": 36317903,
+        "size": 6055,
+        "wordcount": 519,
+        "snippet": "The Museo Egizio (Italian pronunciation: [muˈzɛːo eˈdʒittsjo]) or <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> is a museum sited in the Sforza Castle of Milan, Italy. The Castle is",
+        "timestamp": "2026-08-19T22:07:37Z"
+      },
+      {
+        "ns": 0,
+        "title": "Mask of Tutankhamun",
+        "pageid": 48674068,
+        "size": 19190,
+        "wordcount": 1913,
+        "snippet": "Carter at the Valley of the Kings. It is on public display at the Grand <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> in Cairo. Bearing the likeness of Tutankhamun in the form of Osiris",
+        "timestamp": "2026-11-19T04:37:06Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 157",
+        "pageid": 33904830,
+        "size": 2022,
+        "wordcount": 203,
+        "snippet": "document was written in the 6th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10042) in Cairo. The document is a letter concerning a dispute between",
+        "timestamp": "2025-05-18T14:54:06Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 123",
+        "pageid": 33784973,
+        "size": 1883,
+        "wordcount": 179,
+        "snippet": "was written in the 3rd or 4th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10014) in Cairo, Egypt. The document is a letter from Ischurion, a",
+        "timestamp": "2025-05-18T15:05:15Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 146",
+        "pageid": 33885255,
+        "size": 1941,
+        "wordcount": 195,
+        "snippet": "document was written on 15 November 555. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10076) in Cairo. This and the two subsequent papyri (P. Oxy. 147 and",
+        "timestamp": "2025-07-17T16:16:59Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 141",
+        "pageid": 33878492,
+        "size": 2113,
+        "wordcount": 212,
+        "snippet": "document was written on 19 December 503. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10096) in Cairo. The document contains an order from John, a comes",
+        "timestamp": "2020-12-07T04:45:22Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 145",
+        "pageid": 33884818,
+        "size": 2301,
+        "wordcount": 228,
+        "snippet": "document was written on 15 March 552. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10066) in Cairo. The document is a receipt showing that the banker",
+        "timestamp": "2025-11-23T18:14:02Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 126",
+        "pageid": 33805628,
+        "size": 2001,
+        "wordcount": 214,
+        "snippet": "document was written on 10 May 572. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10085) in Cairo. The document contains a notification by Stephanous",
+        "timestamp": "2025-05-18T15:05:40Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 148",
+        "pageid": 33885372,
+        "size": 1954,
+        "wordcount": 200,
+        "snippet": "document was written on 12 April 556. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10075) in Cairo. This and the two previous papyri (P. Oxy. 146 and",
+        "timestamp": "2025-05-18T15:06:11Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 127",
+        "pageid": 33813059,
+        "size": 2024,
+        "wordcount": 197,
+        "snippet": "was written in the late 6th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10084) in Cairo. The recto side of the manuscript contains an account",
+        "timestamp": "2025-05-18T15:05:17Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 151",
+        "pageid": 33887720,
+        "size": 1912,
+        "wordcount": 179,
+        "snippet": "between 28 September and 27 October 612. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10094) in Cairo. The document is a receipt showing that Macarius,",
+        "timestamp": "2025-05-18T15:06:23Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 150",
+        "pageid": 33887329,
+        "size": 1872,
+        "wordcount": 177,
+        "snippet": "document was written on 7 October 590. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10051) in Cairo. The document is a receipt showing that Phoebammon",
+        "timestamp": "2025-05-18T15:05:27Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 147",
+        "pageid": 33885323,
+        "size": 2053,
+        "wordcount": 218,
+        "snippet": "document was written on 7 April 556. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10074) in Cairo. This and the two surrounding papyri (P. Oxy. 146",
+        "timestamp": "2025-10-22T12:29:07Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 152",
+        "pageid": 33887791,
+        "size": 2184,
+        "wordcount": 214,
+        "snippet": "document was written on 1 March 618. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10048) in Cairo. The document is a receipt showing that Georgius,",
+        "timestamp": "2025-08-04T17:20:07Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 132",
+        "pageid": 33823612,
+        "size": 2057,
+        "wordcount": 207,
+        "snippet": "in the late 6th or early 7th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10133) in Cairo. The document contains a memorandum on the division",
+        "timestamp": "2025-07-14T15:48:19Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 149",
+        "pageid": 33887269,
+        "size": 1744,
+        "wordcount": 158,
+        "snippet": "document was written on 22 September 572. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10045) in Cairo. The document consists of a receipt for 48 solidi",
+        "timestamp": "2025-05-18T15:06:27Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 153",
+        "pageid": 33889322,
+        "size": 1826,
+        "wordcount": 176,
+        "snippet": "document was written on 20 May 618. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10044) in Cairo. The document is a receipt showing that Menas, a banker",
+        "timestamp": "2022-06-29T11:56:34Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 140",
+        "pageid": 33878344,
+        "size": 2608,
+        "wordcount": 291,
+        "snippet": "document was written on 26 April 550. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10057) in Cairo. The document is a contract in which Aurelius Serenus",
+        "timestamp": "2023-10-18T20:53:35Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 125",
+        "pageid": 33805561,
+        "size": 2031,
+        "wordcount": 210,
+        "snippet": "document was written on 13 December 560. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10062) in Cairo. The document contains a declaration on oath, made",
+        "timestamp": "2022-06-29T11:53:41Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 107",
+        "pageid": 33750540,
+        "size": 1936,
+        "wordcount": 191,
+        "snippet": "document was written on 27 February 123. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Cat. Gen. 10006) in Cairo. The document consists of an acknowledgement",
+        "timestamp": "2025-05-18T15:06:15Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 144",
+        "pageid": 33884477,
+        "size": 3526,
+        "wordcount": 436,
+        "snippet": "document was written on 22 November 580. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10017) in Cairo. The document is an acknowledgement of the receipt",
+        "timestamp": "2025-09-22T19:55:43Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 134",
+        "pageid": 33854849,
+        "size": 2226,
+        "wordcount": 235,
+        "snippet": "document was written on 9 June 569. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10053) in Cairo. The document consists of an acknowledgement given",
+        "timestamp": "2025-09-22T19:55:03Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 128",
+        "pageid": 33813160,
+        "size": 2982,
+        "wordcount": 370,
+        "snippet": "was written in the 6th or 7th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10121) in Cairo. The recto side of the document contains a letter",
+        "timestamp": "2025-08-01T09:19:07Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 139",
+        "pageid": 33874077,
+        "size": 2875,
+        "wordcount": 348,
+        "snippet": "document was written on 26 October 612. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10049) in Cairo. The document contains a contract between Aurelius",
+        "timestamp": "2025-09-22T19:51:44Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 38",
+        "pageid": 33086242,
+        "size": 1823,
+        "wordcount": 162,
+        "snippet": "The document was written after 29 March 49 CE. It is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Cat. Gen. 10002) in Cairo. The text was published by Grenfell and",
+        "timestamp": "2026-10-02T21:52:36Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 41",
+        "pageid": 33098454,
+        "size": 1824,
+        "wordcount": 168,
+        "snippet": "document is dated to the early fourth century. It is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Cat. Gen. 10073) in Cairo. The text was published by Grenfell and",
+        "timestamp": "2025-08-02T05:56:55Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 39",
+        "pageid": 33097496,
+        "size": 1783,
+        "wordcount": 159,
+        "snippet": "Oxyrhynchus. The document was written on 24 April 52 CE. It is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Cat. Gen. 10001) in Cairo. The text was published by Grenfell and",
+        "timestamp": "2025-08-02T05:55:18Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 89",
+        "pageid": 33688605,
+        "size": 3040,
+        "wordcount": 269,
+        "snippet": "document was written on 29 July 140. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Cat. Gen. 10008) in Cairo. The fragment was written by an unknown",
+        "timestamp": "2025-08-02T06:20:14Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 138",
+        "pageid": 33873901,
+        "size": 2320,
+        "wordcount": 251,
+        "snippet": "document was written between 610 and 611. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10100) in Cairo. The document contains a contract between Flavius",
+        "timestamp": "2024-03-07T04:15:56Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 155",
+        "pageid": 33898276,
+        "size": 2610,
+        "wordcount": 300,
+        "snippet": "document was written in the 6th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10020) in Cairo. The recto side of the document is a letter from Theophilus",
+        "timestamp": "2025-05-18T15:04:43Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 158",
+        "pageid": 33904921,
+        "size": 2516,
+        "wordcount": 282,
+        "snippet": "was written in the 6th or 7th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10043) in Cairo. The document is a letter from Victor to Cosmas, a",
+        "timestamp": "2025-05-18T15:05:41Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 129",
+        "pageid": 33813369,
+        "size": 3530,
+        "wordcount": 452,
+        "snippet": "document was written in the 6th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10082) in Cairo. The document is a formal notice, written by John",
+        "timestamp": "2025-10-17T17:56:09Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 63",
+        "pageid": 33432132,
+        "size": 1844,
+        "wordcount": 184,
+        "snippet": "in the second or the third century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Cat. Gen. 10007) in Cairo. The text was published by Grenfell and",
+        "timestamp": "2026-02-21T17:16:37Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 136",
+        "pageid": 33857331,
+        "size": 2912,
+        "wordcount": 342,
+        "snippet": "document was written on 24 May 583. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10103) in Cairo. The document contains a contract between the heirs",
+        "timestamp": "2025-11-07T03:28:28Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 131",
+        "pageid": 33816944,
+        "size": 3647,
+        "wordcount": 503,
+        "snippet": "was written in the 6th or 7th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10063) in Cairo. The document contains a petition by Sousneus to an",
+        "timestamp": "2025-10-04T18:06:12Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 130",
+        "pageid": 33816240,
+        "size": 3527,
+        "wordcount": 474,
+        "snippet": "document was written in the 6th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10072) in Cairo. The document contains a letter from Anoup to Apion",
+        "timestamp": "2025-03-13T16:19:30Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 113",
+        "pageid": 33758131,
+        "size": 3473,
+        "wordcount": 441,
+        "snippet": "document was written in the 2nd century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Cat. Gen. 10011) in Cairo, Egypt. The document is a letter from Corbolon",
+        "timestamp": "2025-10-04T18:05:37Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 137",
+        "pageid": 33873589,
+        "size": 3167,
+        "wordcount": 382,
+        "snippet": "document was written on 11 January 584. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10034) in Cairo. The document consists of an acknowledgement given",
+        "timestamp": "2025-09-22T20:01:28Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 154",
+        "pageid": 33894227,
+        "size": 4038,
+        "wordcount": 480,
+        "snippet": "was written in the late 6th century. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10102) in Cairo. The recto side of this papyrus contains a list of",
+        "timestamp": "2025-10-28T19:30:26Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 135",
+        "pageid": 33855030,
+        "size": 4191,
+        "wordcount": 559,
+        "snippet": "document was written on 21 March 579. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10018) in Cairo. The document contains a binding agreement by a worker",
+        "timestamp": "2024-03-23T06:55:59Z"
+      },
+      {
+        "ns": 0,
+        "title": "Vatican Museums",
+        "pageid": 229765,
+        "size": 31800,
+        "wordcount": 2448,
+        "snippet": "&quot;Gregorian <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span>&quot;. Vatican Museums. Archived from the original on 2014-10-27. Retrieved 2014-08-21. &quot;Monuments exhibited in Room II of the <span class=\"searchmatch\">Egyptian</span> Museum&quot;",
+        "timestamp": "2026-09-29T20:03:13Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 133",
+        "pageid": 33823897,
+        "size": 4488,
+        "wordcount": 610,
+        "snippet": "sheet. The document was written in 550. Currently it is housed in the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (10056) in Cairo. The measurements of the fragment are 325 by 307 mm",
+        "timestamp": "2025-09-22T19:54:01Z"
+      },
+      {
+        "ns": 0,
+        "title": "Papyrus 92",
+        "pageid": 18869727,
+        "size": 3677,
+        "wordcount": 221,
+        "snippet": "𝔓46, Codex Sinaiticus, and Vaticanus. It is currently housed at the <span class=\"searchmatch\">Egyptian</span> <span class=\"searchmatch\">Museum</span> (Inv. 69,39a + 69,229a) in Cairo. 2 Thessalonians 1 Ephesians 1 List",
+        "timestamp": "2026-10-02T21:52:20Z"
+      }
+    ]
+  }
+}

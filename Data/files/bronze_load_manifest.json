@@ -1,0 +1,35 @@
+{
+  "database": "Udjat",
+  "schema": "bronze",
+  "table": "raw_documents",
+  "documents": [
+    {
+      "document_id": 3,
+      "file": "egyptian_museum_raw.csv",
+      "bytes": 238285,
+      "sha256": "2e5c0ba8e66d2039f5f18984cfa77210cfaa241cfcaaf7603db3311393b4c826",
+      "verified": true
+    },
+    {
+      "document_id": 2,
+      "file": "graeco_roman_museum_raw.csv",
+      "bytes": 84561,
+      "sha256": "300b64571140c602f3fefe5a106d8c0baece61dffdce3c54dc234bbe7679d72c",
+      "verified": true
+    },
+    {
+      "document_id": 1,
+      "file": "grand_egyptian_museum_raw.csv",
+      "bytes": 958082,
+      "sha256": "23ad71f0bca785e938570f169b5681f96cdfb1fd59767586f20a82bcf47bb67a",
+      "verified": true
+    },
+    {
+      "document_id": 4,
+      "file": "national_museum_of_egyptian_civilization_raw.csv",
+      "bytes": 407734,
+      "sha256": "d95f0d16eba406a3cc0511d78d29772e077d63b65d8d8b9dc68265ad1bb7e774",
+      "verified": true
+    }
+  ]
+}

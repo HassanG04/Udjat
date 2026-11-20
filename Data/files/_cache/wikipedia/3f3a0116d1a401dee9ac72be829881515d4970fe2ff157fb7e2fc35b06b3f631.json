@@ -1,0 +1,17 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "pageid": 33098454,
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 41",
+        "extract": "Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek. It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus. The document is dated to the early fourth century. It is housed in the Egyptian Museum (Cat. Gen. 10073) in Cairo. The text was published by Grenfell and Hunt in 1898.\nThe manuscript was written on papyrus in the form of a sheet. The measurements of the fragment are 313 by 263 mm. The fragment includes a number of strange words and expressions.\n\n\n== See also ==\nOxyrhynchus Papyri\nPapyrus Oxyrhynchus 40\nPapyrus Oxyrhynchus 42\n\n\n== References ==\n\n This article incorporates text from a publication now in the public domain: B. P. Grenfell; A. S. Hunt (1898). Oxyrhynchus Papyri I. London: Egypt Exploration Fund.",
+        "pageprops": {
+          "wikibase-shortdesc": "Greek papyrus fragment",
+          "wikibase_item": "Q611710"
+        }
+      }
+    ]
+  }
+}

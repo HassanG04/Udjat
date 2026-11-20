@@ -1,0 +1,166 @@
+{
+  "fingerprint": "f8de7a7631a33ef7e33d260b80be9052cae6ac125f4c24adf129588b1b566b3c",
+  "model": "gemini-4-hydrogen",
+  "retrieved_at": "2026-11-20T02:30:26.957335+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Naos of the Decades",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "naos",
+        "creator": null,
+        "creation_date_text": "reign of Nectanebo I",
+        "material": "black granite",
+        "findspot": "Abu Qir Bay",
+        "about_override": "A black granite naos dedicated to the god Shu-Sopdu, dating to the reign of Nectanebo I, engraved with an astrological calendar depicting 36 decans.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.",
+            "source_url": "https://en.wikipedia.org/wiki/Naos_of_the_Decades"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.",
+            "source_url": "https://en.wikipedia.org/wiki/Naos_of_the_Decades"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The naos is dedicated to the god Shu-Sopdu and dates to the reign of Nectanebo I.",
+            "source_url": "https://en.wikipedia.org/wiki/Naos_of_the_Decades"
+          },
+          {
+            "field": "material",
+            "quote": "Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.",
+            "source_url": "https://en.wikipedia.org/wiki/Naos_of_the_Decades"
+          },
+          {
+            "field": "findspot",
+            "quote": "All of these pieces were found in the Abu Qir Bay.",
+            "source_url": "https://en.wikipedia.org/wiki/Naos_of_the_Decades"
+          },
+          {
+            "field": "about_override",
+            "quote": "Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.",
+            "source_url": "https://en.wikipedia.org/wiki/Naos_of_the_Decades"
+          },
+          {
+            "field": "about_override",
+            "quote": "The naos is dedicated to the god Shu-Sopdu and dates to the reign of Nectanebo I. An astrological calendar is engraved on its sides depicting 36 decans, or 10-day periods marked by small constellations of stars called decans.",
+            "source_url": "https://en.wikipedia.org/wiki/Naos_of_the_Decades"
+          }
+        ]
+      },
+      {
+        "Subject": "Alexander the Great",
+        "type": 1,
+        "date_of_birth": "20/21 July 356 BC",
+        "date_of_death": "10/11 June 323 BC",
+        "role": "king of the ancient Greek kingdom of Macedon",
+        "dynasty": "Argead dynasty",
+        "reign_text": "336 BC until his death",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "King of the ancient Greek kingdom of Macedon from 336 BC until his death, who conducted military campaigns throughout Asia and Egypt and created one of the largest empires in history.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.",
+            "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+          },
+          {
+            "field": "date_of_birth",
+            "quote": "Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.",
+            "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.",
+            "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+          },
+          {
+            "field": "role",
+            "quote": "most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.",
+            "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+          },
+          {
+            "field": "dynasty",
+            "quote": "He was the son of Philip II, a king from the Argead dynasty, and his fourth wife, Olympias, daughter of King Neoptolemus I of Epirus.",
+            "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+          },
+          {
+            "field": "reign_text",
+            "quote": "most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.",
+            "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+          },
+          {
+            "field": "about_override",
+            "quote": "most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.",
+            "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+          },
+          {
+            "field": "about_override",
+            "quote": "He spent most of his reign conducting a lengthy military campaign throughout Asia and Egypt, and by the age of 30, he had created one of the largest empires in history, stretching from Greece to Egypt and northwestern India.",
+            "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-20T02:30:27Z",
+    "id": "",
+    "model": "gemini-4-hydrogen",
+    "output_text": "{\"facts\":[{\"Subject\":\"Naos of the Decades\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"naos\",\"creator\":null,\"creation_date_text\":\"reign of Nectanebo I\",\"material\":\"black granite\",\"findspot\":\"Abu Qir Bay\",\"about_override\":\"A black granite naos dedicated to the god Shu-Sopdu, dating to the reign of Nectanebo I, engraved with an astrological calendar depicting 36 decans.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"artifact_type\",\"quote\":\"Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"creation_date_text\",\"quote\":\"The naos is dedicated to the god Shu-Sopdu and dates to the reign of Nectanebo I.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"material\",\"quote\":\"Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"findspot\",\"quote\":\"All of these pieces were found in the Abu Qir Bay.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"about_override\",\"quote\":\"Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"about_override\",\"quote\":\"The naos is dedicated to the god Shu-Sopdu and dates to the reign of Nectanebo I. An astrological calendar is engraved on its sides depicting 36 decans, or 10-day periods marked by small constellations of stars called decans.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"}]},{\"Subject\":\"Alexander the Great\",\"type\":1,\"date_of_birth\":\"20/21 July 356 BC\",\"date_of_death\":\"10/11 June 323 BC\",\"role\":\"king of the ancient Greek kingdom of Macedon\",\"dynasty\":\"Argead dynasty\",\"reign_text\":\"336 BC until his death\",\"artifact_type\":null,\"creator\":null,\"creation_date_text\":null,\"material\":null,\"findspot\":null,\"about_override\":\"King of the ancient Greek kingdom of Macedon from 336 BC until his death, who conducted military campaigns throughout Asia and Egypt and created one of the largest empires in history.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"date_of_birth\",\"quote\":\"Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"date_of_death\",\"quote\":\"Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"role\",\"quote\":\"most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"dynasty\",\"quote\":\"He was the son of Philip II, a king from the Argead dynasty, and his fourth wife, Olympias, daughter of King Neoptolemus I of Epirus.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"reign_text\",\"quote\":\"most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"about_override\",\"quote\":\"most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"about_override\",\"quote\":\"He spent most of his reign conducting a lengthy military campaign throughout Asia and Egypt, and by the age of 30, he had created one of the largest empires in history, stretching from Greece to Egypt and northwestern India.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"}]}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\":[{\"Subject\":\"Naos of the Decades\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"naos\",\"creator\":null,\"creation_date_text\":\"reign of Nectanebo I\",\"material\":\"black granite\",\"findspot\":\"Abu Qir Bay\",\"about_override\":\"A black granite naos dedicated to the god Shu-Sopdu, dating to the reign of Nectanebo I, engraved with an astrological calendar depicting 36 decans.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"artifact_type\",\"quote\":\"Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"creation_date_text\",\"quote\":\"The naos is dedicated to the god Shu-Sopdu and dates to the reign of Nectanebo I.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"material\",\"quote\":\"Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"findspot\",\"quote\":\"All of these pieces were found in the Abu Qir Bay.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"about_override\",\"quote\":\"Naos of the Decades, also known as the Saft el-Hinna Naos, is a black granite naos preserved in several parts that have been discovered almost two centuries apart.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"},{\"field\":\"about_override\",\"quote\":\"The naos is dedicated to the god Shu-Sopdu and dates to the reign of Nectanebo I. An astrological calendar is engraved on its sides depicting 36 decans, or 10-day periods marked by small constellations of stars called decans.\",\"source_url\":\"https://en.wikipedia.org/wiki/Naos_of_the_Decades\"}]},{\"Subject\":\"Alexander the Great\",\"type\":1,\"date_of_birth\":\"20/21 July 356 BC\",\"date_of_death\":\"10/11 June 323 BC\",\"role\":\"king of the ancient Greek kingdom of Macedon\",\"dynasty\":\"Argead dynasty\",\"reign_text\":\"336 BC until his death\",\"artifact_type\":null,\"creator\":null,\"creation_date_text\":null,\"material\":null,\"findspot\":null,\"about_override\":\"King of the ancient Greek kingdom of Macedon from 336 BC until his death, who conducted military campaigns throughout Asia and Egypt and created one of the largest empires in history.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"date_of_birth\",\"quote\":\"Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"date_of_death\",\"quote\":\"Alexander III of Macedon (Ancient Greek: Ἀλέξανδρος, romanized: Aléxandros; 20/21 July 356 BC – 10/11 June 323 BC), most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"role\",\"quote\":\"most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"dynasty\",\"quote\":\"He was the son of Philip II, a king from the Argead dynasty, and his fourth wife, Olympias, daughter of King Neoptolemus I of Epirus.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"reign_text\",\"quote\":\"most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"about_override\",\"quote\":\"most commonly known as Alexander the Great, was king of the ancient Greek kingdom of Macedon from 336 BC until his death.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"},{\"field\":\"about_override\",\"quote\":\"He spent most of his reign conducting a lengthy military campaign throughout Asia and Egypt, and by the age of 30, he had created one of the largest empires in history, stretching from Greece to Egypt and northwestern India.\",\"source_url\":\"https://en.wikipedia.org/wiki/Alexander_the_Great\"}]}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-20T02:30:27Z",
+    "usage": {
+      "initial_input_tokens": 19896,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 19896
+        }
+      ],
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1399
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 19896,
+      "total_output_tokens": 1399,
+      "total_thought_tokens": 2411,
+      "total_tokens": 23706,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "museums": [
+    {
+      "museum": "Egyptian Museum",
+      "raw_rows": 30,
+      "facts_rows": null,
+      "parameters_rows": null,
+      "status": "raw_saved_parameterization_pending"
+    },
+    {
+      "museum": "National Museum of Egyptian Civilization",
+      "raw_rows": 25,
+      "facts_rows": null,
+      "parameters_rows": null,
+      "status": "raw_saved_parameterization_pending"
+    },
+    {
+      "museum": "Graeco-Roman Museum",
+      "raw_rows": 2,
+      "facts_rows": 2,
+      "parameters_rows": 2,
+      "status": "complete"
+    },
+    {
+      "museum": "Nubia Museum",
+      "raw_rows": null,
+      "facts_rows": null,
+      "parameters_rows": null,
+      "status": "discovery_pending"
+    },
+    {
+      "museum": "Museum of Islamic Art",
+      "raw_rows": null,
+      "facts_rows": null,
+      "parameters_rows": null,
+      "status": "discovery_pending"
+    },
+    {
+      "museum": "Coptic Museum",
+      "raw_rows": null,
+      "facts_rows": null,
+      "parameters_rows": null,
+      "status": "discovery_pending"
+    },
+    {
+      "museum": "Grand Egyptian Museum",
+      "raw_rows": 61,
+      "facts_rows": 61,
+      "parameters_rows": 61,
+      "status": "preserved_legacy"
+    }
+  ],
+  "blocker": "Original Gemini key reached daily model quota; replacement key rejected because billing is required. Original key restored for the next run.",
+  "resume_command": "uv run python -m udjat.ingestion --workers 2"
+}

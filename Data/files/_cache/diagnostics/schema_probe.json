@@ -1,0 +1,63 @@
+{
+  "fingerprint": "32a00bee51ab10d368eb3959b7cd9a67e1dd84efc3fc43d299d9e2e7d3bbcff0",
+  "model": "gemini-4-hydrogen",
+  "retrieved_at": "2026-11-20T02:29:21.451294+00:00",
+  "parsed": {
+    "subjects": [
+      {
+        "title": "Djoser",
+        "association": "limestone statue",
+        "source_url": "https://en.wikipedia.org/wiki/Djoser",
+        "evidence_quote": "limestone statue"
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-20T02:29:22Z",
+    "id": "",
+    "model": "gemini-4-hydrogen",
+    "output_text": "{\"subjects\":[{\"title\":\"Djoser\",\"association\":\"limestone statue\",\"source_url\":\"https://en.wikipedia.org/wiki/Djoser\",\"evidence_quote\":\"limestone statue\"}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"subjects\":[{\"title\":\"Djoser\",\"association\":\"limestone statue\",\"source_url\":\"https://en.wikipedia.org/wiki/Djoser\",\"evidence_quote\":\"limestone statue\"}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-20T02:29:22Z",
+    "usage": {
+      "initial_input_tokens": 355,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 355
+        }
+      ],
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 57
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 355,
+      "total_output_tokens": 57,
+      "total_thought_tokens": 423,
+      "total_tokens": 835,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "pageid": 33086242,
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 38",
+        "extract": "Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek. It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus. The document was written after 29 March 49 CE. It is housed in the Egyptian Museum (Cat. Gen. 10002) in Cairo. The text was published by Grenfell and Hunt in 1898.\nThe manuscript was written on papyrus in the form of a sheet. The measurements of the fragment are 360 by 132 mm. The text is written in cursive letters.\n\n\n== See also ==\nOxyrhynchus Papyri\nPapyrus Oxyrhynchus 267\nPapyrus Oxyrhynchus 282\n\n\n== References ==\n\n This article incorporates text from a publication now in the public domain: B. P. Grenfell; A. S. Hunt (1898). Oxyrhynchus Papyri I. London: Egypt Exploration Fund.",
+        "pageprops": {
+          "wikibase-shortdesc": "Greek papyrus fragment",
+          "wikibase_item": "Q7133475"
+        }
+      }
+    ]
+  }
+}

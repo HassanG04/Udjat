@@ -1,0 +1,10 @@
+{
+  "museum": "Graeco-Roman Museum",
+  "status": "complete",
+  "search_provider": "wikipedia",
+  "rows": 2,
+  "web_enriched_fields": 0,
+  "remaining_applicable_nulls": 1,
+  "errors": [],
+  "finished_at": "2026-11-20T02:30:35.366768+00:00"
+}

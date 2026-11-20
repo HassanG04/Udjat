@@ -1,0 +1,73 @@
+{
+  "fingerprint": "351e4f6c8822bd6e876d2c7cfadbfa210c1bf830e8ef8e189137a47325f34acb",
+  "model": "gemini-4-hydrogen",
+  "retrieved_at": "2026-11-20T02:30:35.362625+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Naos of the Decades",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-20T02:30:36Z",
+    "id": "",
+    "model": "gemini-4-hydrogen",
+    "output_text": "{\"facts\":[{\"Subject\":\"Naos of the Decades\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":null,\"creator\":null,\"creation_date_text\":null,\"material\":null,\"findspot\":null,\"about_override\":null,\"evidence\":[]}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EuMOCuAOAWkUfRMhKCKmrZ6KhCh2ROD/Q/IgrcvFYv42IaTy/61SfqXm0cCn4mVoEp/cZ/oAN6svlOmg9yao0ubLtyrB0jsOvkxwu8nKGSaRzypx4e6/CTxaNyXNnnscQSyCy+9vue+zdar2YcKLAaKN//kTx6WwjW10FdtoRz3O5WSfj6cutFERg6gLP0HAgZdFSBL9x5VTCVXtUN37vseAF9B108TMg15k1/Pq3XGE7y5CcLYil45dvVKNgLpKBrRv65g2ppFm6yqVjDe4kWrjk2oILYT8+xn6FugObptXWEzuotKOiWAlr2rTL8Zsd3v4+Et4AH0k2IkOXtxNs6vCSZ+gNUz26lmY0q4GXrZGW0Ozwwp0OhivX3DM//hg8CM5+tKpqF3hOa42Moh5ypoEtyDZ3XpgyN2fymetTs7lcMtkFrRnMjPnOzdifYjOjsYFmjAHLjEiFBS57VeW+yBMg9exxGHauoqL3VLK88ksPyWBj4l71kLfvyRrPLugQBSn3FGUBc1dU4XyxnpzCUx6yovzlg96GOq9jmGMAI+ZvHO1DZTEWRIeNqF1vol5qGdOt3kg6rTOxgLvF80/zLrhxd6pjSdkzs3MGHTrkMapTltF6RoiWYVdwPdxxIxb3QB6sOKmKyhYypXGJxsrHh4aQbOTaFB+R5Aj8Q30Q9RmIOGkt2G25ZPkxHe/SEaBn1Ya9J4XIqGZ9X0aJUXWykyePoayVvOLvMNAXBFsXBs01EAOhgEkXRbPLp6nOomalDaGjsEn5SaIFI/Tm1FpG7XGR55PPmq186lu+b3lugV7yoBPKtsd4kH7qpP4itLxozHaHhRIk2pAsWnj3tRZERqMP0hpm5Y4HanKpm7+rtrxiflTm7PrjNIvUBRVVoqYuHNRLI3fdGZmeLOggvqVScJEKAPkligqZK0bob8PmHEcxb5hYBCDoBTUWajyIrV9v60hPCMuFXmfMuLusOLwCLOL1X2iq3f3Tn23ZkxRx5GZACTR5gbylB6uEkZndg24YzOxrzjRoQFLwW48ZWKDWigyBnRiwHPkRJ6BpogwXsb+/bdW8VNyAJ6oZKaHGKjBlEuAneBT4YL5GUR5BK5pZkWTU6GXmSuz1NX3qIcXz0G4MaTZwZnWaJ+WGOtkOWQD/Ashk06E5ZLeNBXG1k+wXnqodxjn9mE/vBCsUiQvsvy2m/hcQwqt4lP+rm7471v0Wys5BtVhWoiakYccRqORbx5BTBbmO28aAusoCGQ9kntbDA9OY96V8a1YQx5veVgoD6ZiVp0Yr4fvunrZQa3Bpm7AWtoTvGnHkDAcWfhSdWoOHlGqPKHOga+Bmeocik9ea8mMZgGIA4oxq2KYSFVpqsvTzWNx/fOeueI7aY4pFQyavs7D5RZlkCmrN13q5z5Dr6BvfD8CyFt7l0iByYBHZF+vC+O3vgWrAwLX0Uo69KHKAceqLYWsFvtNKa43Z+42pshJU/XKm2Y+lUet0V6VEf+SbpGDLabyPde2KLAGutlJwtf3IT9yYXiRVWMSEBWGMPAHFkxp06SmumQxDWiBO1LG3Ss1aQNkQ1DAIMtZx3Sv61JGb1TBcgqukuwxBdXE7lMgNg4ag9nEOlehUfB9nJVM3cUCz9ba7qsuNypR0QobaSC6S9fmBueErOJ76X3IHO2BH9J/PuoSoqMsgc+Hc6nlvUsyFlVA0dOc89odkkfqktuqTQUq3T8bSsdgsBUePVWuwuv5rW6QVf50YNM83ZsdA1E7M6brAJT2JGq7obRyabbCt9Mualp0FHGcUDq0s2+EeiJA0gHwSEZTvKqPJ287iO/3O7dpig6p6BGIGXTeVvbrDwAl/IRKrFVYHA9WahtI+qkTd356+L6zkTffX0sDvvVhtNXHYXgGoOJUEP4BhjDWx6smaSmpgM5rfgBtz+39P2LqsaZliqreMgEN+CmAaFLoNria0RGeuvYMCc53CGSzH+0IiXRcW7+cqJntfqRbLDNUDk2Ka1KqqbmyUMAWojp5YLDbbVtZ6Hxp1gbRX9WitiB4fChjt3kfTH8+IL45Trw0KYgcuARdUeqGQYgIkxlW7qLV1R8AwD67t79Q06YVxWPPeYS/FGDA3teMMtCtZ54bvFQ/hdCQaHhSJILa6SuSomV6Oyb75tCIgqQy0uH2Ffc1nr8hoAc7D+66z2fwSqEsJC0hpkCDOmP9dqT7Oc+cjP+Jk7lEecYZNDL0kdlgLskMbSjBy6FJj+FEV2rkGSyqB1X5suif9oynVp9+BhARn2nYbZ0zfn779cqOQS6OKOaFlFMUDsEx+WAdNi7p35m87+jxbdH5tsPSc5O7XZh7qK0LfYt6lEUtBdRhLQLPqpxzLrCI1i08AfYjtO1tggSjWex5qk7R9c8FDhs0RSdLUPuUB5rc5O3iM9z0uHTHpMA/1/CCeq247ksxsNtP1vyyh3drYPALQmGV1tLIgZn+EVYqQRxVhzG9Th1qw9zl4p0pX11T6gw0xh1fKEQJmDH4RUa6eCx/FCgNUv2yY0wDXw==",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\":[{\"Subject\":\"Naos of the Decades\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":null,\"creator\":null,\"creation_date_text\":null,\"material\":null,\"findspot\":null,\"about_override\":null,\"evidence\":[]}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-20T02:30:36Z",
+    "usage": {
+      "initial_input_tokens": 1468,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1468
+        }
+      ],
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 101
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1468,
+      "total_output_tokens": 101,
+      "total_thought_tokens": 456,
+      "total_tokens": 2025,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

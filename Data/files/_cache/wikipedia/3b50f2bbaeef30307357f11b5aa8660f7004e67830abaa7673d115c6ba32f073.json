@@ -1,0 +1,17 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "pageid": 33432132,
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 63",
+        "extract": "Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter concerning the lading and inspection of wheat, written in Greek. The manuscript was written on papyrus in the form of a sheet. It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus. The document was written in the second or the third century. Currently it is housed in the Egyptian Museum (Cat. Gen. 10007) in Cairo. The text was published by Grenfell and Hunt in 1898.\nThe letter was addressed to Archelaus, a minor official, giving him instructions about carrying out the inspection and directing him to obtain a donkey from the chiefs of police for that purpose. It was written by Paësius. The measurements of the fragment are 205 by 121 mm.\n\n\n== See also ==\nOxyrhynchus Papyri\nPapyrus Oxyrhynchus 62\nPapyrus Oxyrhynchus 64\n\n\n== References ==\n\n This article incorporates text from a publication now in the public domain: B. P. Grenfell; A. S. Hunt (1898). Oxyrhynchus Papyri I. London: Egypt Exploration Fund.",
+        "pageprops": {
+          "wikibase-shortdesc": "Greek papyrus fragment",
+          "wikibase_item": "Q7133506"
+        }
+      }
+    ]
+  }
+}

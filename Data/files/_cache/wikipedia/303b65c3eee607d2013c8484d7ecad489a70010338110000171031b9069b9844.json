@@ -1,0 +1,18 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "pageid": 33688605,
+        "ns": 0,
+        "title": "Papyrus Oxyrhynchus 89",
+        "extract": "Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat, written in Greek. The manuscript was written on papyrus in the form of a sheet. It was discovered in Oxyrhynchus. The document was written on 29 July 140. Currently it is housed in the Egyptian Museum (Cat. Gen. 10008) in Cairo.\n\n\n== Description ==\nThe fragment was written by an unknown author. According to Grenfell and Hunt it is a \"receipt showing that Horion, son of Sarapion, had paid into the public granary 115 1/4 artabae of wheat from the harvest of the third year of Antoninus\". The measurements of the fragment are 200 by 120 mm.\nThe fragment was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus. The text was published by Grenfell and Hunt in 1898.\n\n\n== Text ==\nμεμέ(τρηκεν)(*) εἰς τὸ δημόσιο(ν) (πυροῦ) γενήμ(ατος)\nγ (ἔτους) Ἀντωνίνου Καίσαρος τοῦ\nκυρίου μέτρῳ δημοσίῳ με-\nτρήσει τῇ κελευσθείσῃ (διὰ) σι(τολόγων)(*)\nΜ̣ο̣νί̣μ̣ου(*) τόπων ἐπὶ τῆς ε\nτοῦ Μεσορὴ Ὡρίων Σαραπίων-\nος ἀρτάβ(ας) ἑκατὸν δέκα πέντε\nτέταρτον . Θεόξενο(ς) σεση(μείωμαι) (ἀρτάβας) ἑκα-\nτὸν δέκα πέντε τέταρτ(ον), (γίνονται) ριε δ´.\n\n\n== See also ==\nOxyrhynchus Papyri\nPapyrus Oxyrhynchus 88\nPapyrus Oxyrhynchus 90\n\n\n== References ==\n\n\n== External links ==\nPage P. Oxy.1.89 = HGV P.Oxy. 1 89 = Trismegistos 20748 = oxford-ipap.apis.1693\n\n This article incorporates text from a publication now in the public domain: B. P. Grenfell; A. S. Hunt (1898). Oxyrhynchus Papyri I. London: Egypt Exploration Fund.",
+        "pageprops": {
+          "page_image_free": "P._Oxy._89.jpg",
+          "wikibase-shortdesc": "Greek papyrus fragment",
+          "wikibase_item": "Q7133537"
+        }
+      }
+    ]
+  }
+}

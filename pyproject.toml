@@ -8,11 +8,20 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "google>=3.0.0",
     "google-genai>=3.4.0",
     "ipykernel>=7.4.0",
+    "nbclient>=0.11.0",
+    "nbformat>=5.11.1",
     "openai>=3.54.0",
     "pandas>=3.1.1",
+    "pyhon>=0.17.5",
+    "pyodbc>=5.5.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
     "selenium>=4.52.0",
+    "sqlalchemy>=2.1.9",
 ]
 
 [project.scripts]

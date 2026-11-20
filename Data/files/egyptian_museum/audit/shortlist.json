@@ -1,0 +1,297 @@
+{
+  "fingerprint": "50653ef35f873fd695906e7e200871034ef685d98f04a960635c552609980993",
+  "model": "gemini-4-hydrogen",
+  "retrieved_at": "2026-11-20T02:31:02.954857+00:00",
+  "parsed": {
+    "subjects": [
+      {
+        "title": "Israel Stele",
+        "association": "Merneptah Stele housed in the museum's New Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Ushabtis of Yuya",
+        "association": "Funerary ushabti figurines of Yuya in the museum collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Snaaib",
+        "association": "King named and depicted on stela CG 20517 in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Djoser",
+        "association": "Depicted by a statue in the museum's Old Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Khafre",
+        "association": "Depicted by the Khafre Enthroned statue in the Old Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Hetepheres I",
+        "association": "Funerary collection of Queen Hetepheres I in the Old Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Montuhotep II",
+        "association": "Depicted by a statue of King Montuhotep II in the Middle Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Amenemhat III",
+        "association": "Statues and pyramidion from his pyramid at Dahshur in the museum collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Mereret (12th Dynasty)",
+        "association": "Treasures and jewelry of Princess Mereret in the Middle Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Sithathoriunet",
+        "association": "Treasures and jewelry of Princess Sithathoriunet in the Middle Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Khenmet",
+        "association": "Treasures and jewelry of Princess Khenmet in the Middle Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Hatshepsut",
+        "association": "Statues of Hatshepsut and items from her tomb in the museum collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Thutmose III",
+        "association": "Statues of Thutmose III and items from his tomb in the museum collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Thutmosis IV",
+        "association": "Artifacts from the tomb of Pharaoh Thutmosis IV on the museum's first floor.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Amenophis II",
+        "association": "Artifacts from the tomb of Pharaoh Amenophis II on the museum's first floor.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Amenhotep III",
+        "association": "Colossal statue of Amenhotep III and Tiye in the museum collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Akhenaten",
+        "association": "Bust and statue of King Akhenaten in the museum collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Ramesses II",
+        "association": "Statues of Ramesses II in the museum's New Kingdom collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Maiherpri",
+        "association": "Artifacts from the tomb of courtier Maiherpri on the museum's first floor.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Psusennes I",
+        "association": "Funerary mask and tomb treasures of Psusennes I from Tanis.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Amenemope (pharaoh)",
+        "association": "Funerary mask of King Amenemope in the museum's Late Period collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Shoshenq II",
+        "association": "Funerary mask of Shoshenq II in the museum's Late Period collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus 92",
+        "association": "Manuscript fragment (Inv. 69,39a + 69,229a) housed at the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 38",
+        "association": "Papyrus document (Cat. Gen. 10002) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 39",
+        "association": "Papyrus document (Cat. Gen. 10001) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 41",
+        "association": "Papyrus document (Cat. Gen. 10073) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 63",
+        "association": "Papyrus document (Cat. Gen. 10007) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 89",
+        "association": "Papyrus document (Cat. Gen. 10008) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 107",
+        "association": "Papyrus document (Cat. Gen. 10006) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 113",
+        "association": "Papyrus document (Cat. Gen. 10011) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 123",
+        "association": "Papyrus document (10014) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 125",
+        "association": "Papyrus document (10062) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 126",
+        "association": "Papyrus document (10085) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 127",
+        "association": "Papyrus document (10084) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 128",
+        "association": "Papyrus document (10121) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 129",
+        "association": "Papyrus document (10082) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 130",
+        "association": "Papyrus document (10072) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 131",
+        "association": "Papyrus document (10063) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 132",
+        "association": "Papyrus document (10133) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Papyrus Oxyrhynchus 133",
+        "association": "Papyrus document (10056) housed in the Egyptian Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+        "evidence_quote": ""
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-20T02:31:03Z",
+    "id": "",
+    "model": "gemini-4-hydrogen",
+    "output_text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Israel Stele\",\n      \"association\": \"Merneptah Stele housed in the museum's New Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Ushabtis of Yuya\",\n      \"association\": \"Funerary ushabti figurines of Yuya in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Snaaib\",\n      \"association\": \"King named and depicted on stela CG 20517 in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Djoser\",\n      \"association\": \"Depicted by a statue in the museum's Old Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Khafre\",\n      \"association\": \"Depicted by the Khafre Enthroned statue in the Old Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Hetepheres I\",\n      \"association\": \"Funerary collection of Queen Hetepheres I in the Old Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Montuhotep II\",\n      \"association\": \"Depicted by a statue of King Montuhotep II in the Middle Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Amenemhat III\",\n      \"association\": \"Statues and pyramidion from his pyramid at Dahshur in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Mereret (12th Dynasty)\",\n      \"association\": \"Treasures and jewelry of Princess Mereret in the Middle Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Sithathoriunet\",\n      \"association\": \"Treasures and jewelry of Princess Sithathoriunet in the Middle Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Khenmet\",\n      \"association\": \"Treasures and jewelry of Princess Khenmet in the Middle Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Hatshepsut\",\n      \"association\": \"Statues of Hatshepsut and items from her tomb in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Thutmose III\",\n      \"association\": \"Statues of Thutmose III and items from his tomb in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Thutmosis IV\",\n      \"association\": \"Artifacts from the tomb of Pharaoh Thutmosis IV on the museum's first floor.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Amenophis II\",\n      \"association\": \"Artifacts from the tomb of Pharaoh Amenophis II on the museum's first floor.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Amenhotep III\",\n      \"association\": \"Colossal statue of Amenhotep III and Tiye in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Akhenaten\",\n      \"association\": \"Bust and statue of King Akhenaten in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Ramesses II\",\n      \"association\": \"Statues of Ramesses II in the museum's New Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Maiherpri\",\n      \"association\": \"Artifacts from the tomb of courtier Maiherpri on the museum's first floor.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Psusennes I\",\n      \"association\": \"Funerary mask and tomb treasures of Psusennes I from Tanis.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Amenemope (pharaoh)\",\n      \"association\": \"Funerary mask of King Amenemope in the museum's Late Period collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Shoshenq II\",\n      \"association\": \"Funerary mask of Shoshenq II in the museum's Late Period collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus 92\",\n      \"association\": \"Manuscript fragment (Inv. 69,39a + 69,229a) housed at the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 38\",\n      \"association\": \"Papyrus document (Cat. Gen. 10002) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 39\",\n      \"association\": \"Papyrus document (Cat. Gen. 10001) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 41\",\n      \"association\": \"Papyrus document (Cat. Gen. 10073) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 63\",\n      \"association\": \"Papyrus document (Cat. Gen. 10007) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 89\",\n      \"association\": \"Papyrus document (Cat. Gen. 10008) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 107\",\n      \"association\": \"Papyrus document (Cat. Gen. 10006) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 113\",\n      \"association\": \"Papyrus document (Cat. Gen. 10011) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 123\",\n      \"association\": \"Papyrus document (10014) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 125\",\n      \"association\": \"Papyrus document (10062) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 126\",\n      \"association\": \"Papyrus document (10085) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 127\",\n      \"association\": \"Papyrus document (10084) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 128\",\n      \"association\": \"Papyrus document (10121) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 129\",\n      \"association\": \"Papyrus document (10082) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 130\",\n      \"association\": \"Papyrus document (10072) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 131\",\n      \"association\": \"Papyrus document (10063) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 132\",\n      \"association\": \"Papyrus document (10133) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 133\",\n      \"association\": \"Papyrus document (10056) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Israel Stele\",\n      \"association\": \"Merneptah Stele housed in the museum's New Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Ushabtis of Yuya\",\n      \"association\": \"Funerary ushabti figurines of Yuya in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Snaaib\",\n      \"association\": \"King named and depicted on stela CG 20517 in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Djoser\",\n      \"association\": \"Depicted by a statue in the museum's Old Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Khafre\",\n      \"association\": \"Depicted by the Khafre Enthroned statue in the Old Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Hetepheres I\",\n      \"association\": \"Funerary collection of Queen Hetepheres I in the Old Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Montuhotep II\",\n      \"association\": \"Depicted by a statue of King Montuhotep II in the Middle Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Amenemhat III\",\n      \"association\": \"Statues and pyramidion from his pyramid at Dahshur in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Mereret (12th Dynasty)\",\n      \"association\": \"Treasures and jewelry of Princess Mereret in the Middle Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Sithathoriunet\",\n      \"association\": \"Treasures and jewelry of Princess Sithathoriunet in the Middle Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Khenmet\",\n      \"association\": \"Treasures and jewelry of Princess Khenmet in the Middle Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Hatshepsut\",\n      \"association\": \"Statues of Hatshepsut and items from her tomb in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Thutmose III\",\n      \"association\": \"Statues of Thutmose III and items from his tomb in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Thutmosis IV\",\n      \"association\": \"Artifacts from the tomb of Pharaoh Thutmosis IV on the museum's first floor.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Amenophis II\",\n      \"association\": \"Artifacts from the tomb of Pharaoh Amenophis II on the museum's first floor.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Amenhotep III\",\n      \"association\": \"Colossal statue of Amenhotep III and Tiye in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Akhenaten\",\n      \"association\": \"Bust and statue of King Akhenaten in the museum collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Ramesses II\",\n      \"association\": \"Statues of Ramesses II in the museum's New Kingdom collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Maiherpri\",\n      \"association\": \"Artifacts from the tomb of courtier Maiherpri on the museum's first floor.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Psusennes I\",\n      \"association\": \"Funerary mask and tomb treasures of Psusennes I from Tanis.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Amenemope (pharaoh)\",\n      \"association\": \"Funerary mask of King Amenemope in the museum's Late Period collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Shoshenq II\",\n      \"association\": \"Funerary mask of Shoshenq II in the museum's Late Period collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus 92\",\n      \"association\": \"Manuscript fragment (Inv. 69,39a + 69,229a) housed at the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 38\",\n      \"association\": \"Papyrus document (Cat. Gen. 10002) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 39\",\n      \"association\": \"Papyrus document (Cat. Gen. 10001) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 41\",\n      \"association\": \"Papyrus document (Cat. Gen. 10073) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 63\",\n      \"association\": \"Papyrus document (Cat. Gen. 10007) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 89\",\n      \"association\": \"Papyrus document (Cat. Gen. 10008) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 107\",\n      \"association\": \"Papyrus document (Cat. Gen. 10006) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 113\",\n      \"association\": \"Papyrus document (Cat. Gen. 10011) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 123\",\n      \"association\": \"Papyrus document (10014) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 125\",\n      \"association\": \"Papyrus document (10062) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 126\",\n      \"association\": \"Papyrus document (10085) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 127\",\n      \"association\": \"Papyrus document (10084) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 128\",\n      \"association\": \"Papyrus document (10121) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 129\",\n      \"association\": \"Papyrus document (10082) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 130\",\n      \"association\": \"Papyrus document (10072) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 131\",\n      \"association\": \"Papyrus document (10063) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 132\",\n      \"association\": \"Papyrus document (10133) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Papyrus Oxyrhynchus 133\",\n      \"association\": \"Papyrus document (10056) housed in the Egyptian Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Egyptian_Museum\",\n      \"evidence_quote\": \"\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-20T02:31:03Z",
+    "usage": {
+      "initial_input_tokens": 18737,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 18737
+        }
+      ],
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2928
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 18737,
+      "total_output_tokens": 2928,
+      "total_thought_tokens": 5704,
+      "total_tokens": 27369,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

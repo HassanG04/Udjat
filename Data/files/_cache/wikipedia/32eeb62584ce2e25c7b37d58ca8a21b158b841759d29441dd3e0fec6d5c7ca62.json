@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 31
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Ahmose-Meritamun",
+        "pageid": 4209128,
+        "size": 6561,
+        "wordcount": 614,
+        "snippet": "Eighteenth Dynasty. She was both the older sister and the wife of Pharaoh <span class=\"searchmatch\">Amenhotep</span> <span class=\"searchmatch\">I</span>. She died fairly young and was buried in tomb TT358 in Deir el-Bahari",
+        "timestamp": "2026-10-23T12:57:30Z"
+      },
+      {
+        "ns": 0,
+        "title": "Amenhotep I",
+        "pageid": 545982,
+        "size": 40662,
+        "wordcount": 4464,
+        "snippet": "<span class=\"searchmatch\">Amenhotep</span> <span class=\"searchmatch\">I</span> (/ˌæmɛnˈhoʊtɛp/) (lit. &#039;&quot;Amun is satisfied&quot;&#039;), also known as Amenophis I (/əˈmɛnoʊfɪs/ from Ancient Greek Ἀμένωφις), was the second Pharaoh",
+        "timestamp": "2026-11-19T05:39:47Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ahmose, son of Ebana",
+        "pageid": 574660,
+        "size": 6780,
+        "wordcount": 606,
+        "snippet": "born&quot;) served in the Egyptian military under the pharaohs Ahmose I, <span class=\"searchmatch\">Amenhotep</span> <span class=\"searchmatch\">I</span>, and Thutmose I. His autobiography, which is inscribed on the wall of",
+        "timestamp": "2026-09-07T08:56:47Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "fingerprint": "76b01a6c706a0a68f9cde450483d0d7f689f3ae21e3e58621b8e1de8e03f9c71",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:37.467863+00:00",
+  "parsed": {
+    "subjects": [
+      {
+        "title": "Nag Hammadi Codex XIII",
+        "association": "Received by the museum in 1952 and housed in its collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Nag Hammadi Codex II",
+        "association": "Housed in the Department of Manuscripts of the Coptic Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Ahrakas and Augani",
+        "association": "Depicted in an 18th-century icon held in the museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Ahrakas_and_Augani",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Uncial 0300",
+        "association": "Manuscript currently housed at the Coptic Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Uncial_0300",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Uncial 0274",
+        "association": "Codex housed at the Coptic Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Uncial_0274",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Mudil Psalter",
+        "association": "Manuscript housed in the Coptic Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Pope Cyril V of Alexandria",
+        "association": "The crown of the patriarch is held in the museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Behnam, Sarah, and the Forty Martyrs",
+        "association": "An icon of these figures is in the Coptic Museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Behnam,_Sarah,_and_the_Forty_Martyrs",
+        "evidence_quote": ""
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:38Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Nag Hammadi Codex XIII\",\n      \"association\": \"Received by the museum in 1952 and housed in its collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Nag Hammadi Codex II\",\n      \"association\": \"Housed in the Department of Manuscripts of the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Ahrakas and Augani\",\n      \"association\": \"Depicted in an 18th-century icon held in the museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Uncial 0300\",\n      \"association\": \"Manuscript currently housed at the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0300\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Uncial 0274\",\n      \"association\": \"Codex housed at the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0274\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Mudil Psalter\",\n      \"association\": \"Manuscript housed in the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Pope Cyril V of Alexandria\",\n      \"association\": \"The crown of the patriarch is held in the museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Behnam, Sarah, and the Forty Martyrs\",\n      \"association\": \"An icon of these figures is in the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Behnam,_Sarah,_and_the_Forty_Martyrs\",\n      \"evidence_quote\": \"\"\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfROa7ltM00xQkVyM4lc2ud8sHHvtt6/vm22VO13VvLoVGUoQngvevAsQCmUQZn3mCWj5hS4J6z2tYXueGuQjDeauECLtOKjHvSYBmCtCjHaDLlLqodf3iPykPna8O5x6NEa8R65E5SGzmoQmAc6lHs++T2yDw1IoJgGPl2VqHI52RhQHoS3xFN6iZ8h30rdTqvfIf2V8rgGoMVY=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Nag Hammadi Codex XIII\",\n      \"association\": \"Received by the museum in 1952 and housed in its collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Nag Hammadi Codex II\",\n      \"association\": \"Housed in the Department of Manuscripts of the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Ahrakas and Augani\",\n      \"association\": \"Depicted in an 18th-century icon held in the museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Uncial 0300\",\n      \"association\": \"Manuscript currently housed at the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0300\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Uncial 0274\",\n      \"association\": \"Codex housed at the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0274\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Mudil Psalter\",\n      \"association\": \"Manuscript housed in the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Pope Cyril V of Alexandria\",\n      \"association\": \"The crown of the patriarch is held in the museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\",\n      \"evidence_quote\": \"\"\n    },\n    {\n      \"title\": \"Behnam, Sarah, and the Forty Martyrs\",\n      \"association\": \"An icon of these figures is in the Coptic Museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Behnam,_Sarah,_and_the_Forty_Martyrs\",\n      \"evidence_quote\": \"\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:38Z",
+    "usage": {
+      "initial_input_tokens": 8733,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 8733
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 8733,
+      "total_output_tokens": 596,
+      "total_thought_tokens": 0,
+      "total_tokens": 9329,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

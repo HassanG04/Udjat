@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 65
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Giovanni Belzoni",
+        "pageid": 1114317,
+        "size": 30371,
+        "wordcount": 3466,
+        "snippet": "and documentation of the tomb of <span class=\"searchmatch\">Seti</span> <span class=\"searchmatch\">I</span> (still sometimes known as &quot;Belzoni&#039;s Tomb&quot;), including the sarcophagus of <span class=\"searchmatch\">Seti</span> <span class=\"searchmatch\">I</span>. Belzoni was the first to penetrate",
+        "timestamp": "2026-10-17T06:09:55Z"
+      },
+      {
+        "ns": 0,
+        "title": "Sitre",
+        "pageid": 1203266,
+        "size": 5263,
+        "wordcount": 574,
+        "snippet": " was the Great Royal Wife of Pharaoh Ramesses I of Egypt and mother of <span class=\"searchmatch\">Seti</span> <span class=\"searchmatch\">I</span>. There is some debate around the identity of Ramesses&#039; wife and Seti&#039;s mother",
+        "timestamp": "2026-09-27T13:28:32Z"
+      },
+      {
+        "ns": 0,
+        "title": "Yuny",
+        "pageid": 1610859,
+        "size": 2347,
+        "wordcount": 268,
+        "snippet": "of a viceroy of Kush. Yuny or Iuny was an official through the reign of <span class=\"searchmatch\">Seti</span> <span class=\"searchmatch\">I</span>, in the 19th Dynasty, serving as chief scribe of the court, the overseer",
+        "timestamp": "2026-04-14T13:21:44Z"
+      }
+    ]
+  }
+}

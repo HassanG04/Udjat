@@ -1,0 +1,19 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "searchinfo": {
+      "totalhits": 1
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Gospel of Thomas",
+        "pageid": 143245,
+        "size": 88460,
+        "wordcount": 10808,
+        "snippet": "the second of seven contained in what scholars have designated as <span class=\"searchmatch\">Nag</span> <span class=\"searchmatch\">Hammadi</span> <span class=\"searchmatch\">Codex</span> <span class=\"searchmatch\">II</span>. It comprises 114 sayings attributed to Jesus. Roughly half of these",
+        "timestamp": "2026-11-17T12:31:17Z"
+      }
+    ]
+  }
+}

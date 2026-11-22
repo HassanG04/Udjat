@@ -1,0 +1,271 @@
+{
+  "fingerprint": "4f056023230a0b3c5f6db3acb774c054163bca224c655930bbf9799fc4734e5a",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:09.926142+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Sithathoriunet",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "king's daughter",
+        "dynasty": "Twelfth Dynasty",
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "An ancient Egyptian princess of the Twelfth Dynasty, known for her rich burial treasure found at El Lahun.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter",
+            "source_url": "https://en.wikipedia.org/wiki/Sithathoriunet"
+          },
+          {
+            "field": "role",
+            "quote": "Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Sithathoriunet"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Sithathoriunet"
+          },
+          {
+            "field": "about_override",
+            "quote": "Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty, during the Middle Kingdom period. She is mainly known from her burial at El Lahun in which a treasure trove of jewellery was found.",
+            "source_url": "https://en.wikipedia.org/wiki/Sithathoriunet"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus 92",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "New Testament papyrus",
+        "creator": null,
+        "creation_date_text": null,
+        "material": "papyrus",
+        "findspot": null,
+        "about_override": "An early New Testament papyrus codex containing fragments of the Epistles of Paul.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_92"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_92"
+          },
+          {
+            "field": "material",
+            "quote": "Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_92"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_92"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 38",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "petition",
+        "creator": null,
+        "creation_date_text": "after 29 March 49 CE",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A Greek petition to the prefect of Tryphon written on papyrus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written after 29 March 49 CE.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 39",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "release from military service",
+        "creator": "Vergillus Capito",
+        "creation_date_text": "24 April 52 CE",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A document regarding release from military service issued by the praefect Vergillus Capito.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39"
+          },
+          {
+            "field": "creator",
+            "quote": "Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written on 24 April 52 CE.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 41",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "report",
+        "creator": null,
+        "creation_date_text": "early fourth century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A document containing a report of a public meeting, written in Greek.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document is dated to the early fourth century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:10Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Sithathoriunet\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"king's daughter\",\n      \"dynasty\": \"Twelfth Dynasty\",\n      \"reign_text\": null,\n      \"about_override\": \"An ancient Egyptian princess of the Twelfth Dynasty, known for her rich burial treasure found at El Lahun.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Sithathoriunet\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Sithathoriunet\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Sithathoriunet\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty, during the Middle Kingdom period. She is mainly known from her burial at El Lahun in which a treasure trove of jewellery was found.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Sithathoriunet\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus 92\",\n      \"type\": 0,\n      \"artifact_type\": \"New Testament papyrus\",\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": \"papyrus\",\n      \"findspot\": null,\n      \"about_override\": \"An early New Testament papyrus codex containing fragments of the Epistles of Paul.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_92\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_92\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_92\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_92\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 38\",\n      \"type\": 0,\n      \"artifact_type\": \"petition\",\n      \"creator\": null,\n      \"creation_date_text\": \"after 29 March 49 CE\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A Greek petition to the prefect of Tryphon written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written after 29 March 49 CE.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 39\",\n      \"type\": 0,\n      \"artifact_type\": \"release from military service\",\n      \"creator\": \"Vergillus Capito\",\n      \"creation_date_text\": \"24 April 52 CE\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A document regarding release from military service issued by the praefect Vergillus Capito.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"creator\",\n          \"quote\": \"Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written on 24 April 52 CE.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 41\",\n      \"type\": 0,\n      \"artifact_type\": \"report\",\n      \"creator\": null,\n      \"creation_date_text\": \"early fourth century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A document containing a report of a public meeting, written in Greek.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document is dated to the early fourth century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRNa2vka9xPWVO4pYWKQeBJXrGwWV2LFYikr/17O3b0B4DNZQ09tcLoUrK5IlUjiFwc85tiS/JqMqBj3wvYgg5yjIGjfRZaEScwANtbJu4FMGLy5RLSPWfPGIiVIZiGzhQXoFhF9hlq/M2YbedvA+T9e7jVblSNAoKLAaP7/0o6iElKcUybV6CwL++Flyh9XbozbXU/olv9NmiU=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Sithathoriunet\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"king's daughter\",\n      \"dynasty\": \"Twelfth Dynasty\",\n      \"reign_text\": null,\n      \"about_override\": \"An ancient Egyptian princess of the Twelfth Dynasty, known for her rich burial treasure found at El Lahun.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Sithathoriunet\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Sithathoriunet\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Sithathoriunet\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Sithathoriunet (Egyptian: Sꜣt-Ḥwt-Ḥr-Jwnt, lit. 'daughter of Hathor of Dendera') was an ancient Egyptian king's daughter (sꜣt-nsw) of the Twelfth Dynasty, during the Middle Kingdom period. She is mainly known from her burial at El Lahun in which a treasure trove of jewellery was found.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Sithathoriunet\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus 92\",\n      \"type\": 0,\n      \"artifact_type\": \"New Testament papyrus\",\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": \"papyrus\",\n      \"findspot\": null,\n      \"about_override\": \"An early New Testament papyrus codex containing fragments of the Epistles of Paul.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_92\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_92\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_92\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus 92 (in the Gregory-Aland numbering), designated by 𝔓92, (PNarmuthis 69.39a/229a) is an early New Testament papyrus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_92\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 38\",\n      \"type\": 0,\n      \"artifact_type\": \"petition\",\n      \"creator\": null,\n      \"creation_date_text\": \"after 29 March 49 CE\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A Greek petition to the prefect of Tryphon written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written after 29 March 49 CE.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 38 (P. Oxy. 38) is a petition to the prefect of Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_38\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 39\",\n      \"type\": 0,\n      \"artifact_type\": \"release from military service\",\n      \"creator\": \"Vergillus Capito\",\n      \"creation_date_text\": \"24 April 52 CE\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A document regarding release from military service issued by the praefect Vergillus Capito.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"creator\",\n          \"quote\": \"Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written on 24 April 52 CE.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 39 (P. Oxy. 39) is a release from military service of the praefect Vergillus Capito to Tryphon, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_39\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 41\",\n      \"type\": 0,\n      \"artifact_type\": \"report\",\n      \"creator\": null,\n      \"creation_date_text\": \"early fourth century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A document containing a report of a public meeting, written in Greek.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document is dated to the early fourth century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 41 (P. Oxy. 41) is a report of a public meeting by an unknown author, written in Greek.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:10Z",
+    "usage": {
+      "initial_input_tokens": 2830,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2830
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 2830,
+      "total_output_tokens": 2851,
+      "total_thought_tokens": 0,
+      "total_tokens": 5681,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

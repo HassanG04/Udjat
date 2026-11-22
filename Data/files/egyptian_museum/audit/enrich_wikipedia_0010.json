@@ -1,0 +1,166 @@
+{
+  "fingerprint": "670252f902edc834bbf4c852d3395a417b6b30473ed7506b37e12bbacf64fbdf",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:13.455817+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Papyrus Oxyrhynchus 63",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "Paësius",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "It was written by Paësius.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 89",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": "Oxyrhynchus",
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The fragment was written by an unknown author.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89"
+          },
+          {
+            "field": "findspot",
+            "quote": "The fragment was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 107",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "This article about an Oxyrhynchus papyrus written in Greek is a stub . You can help Wikipedia by adding missing information .",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 113",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "Corbolon",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The document is a letter from Corbolon to Heraclides.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 123",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "Ischurion",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The document is a letter from Ischurion, a tabularius , to his son Dionysotheon",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:14Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 63\",\n      \"type\": 0,\n      \"creator\": \"Paësius\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"It was written by Paësius.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 89\",\n      \"type\": 0,\n      \"creator\": null,\n      \"findspot\": \"Oxyrhynchus\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The fragment was written by an unknown author.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"The fragment was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 107\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"This article about an Oxyrhynchus papyrus written in Greek is a stub . You can help Wikipedia by adding missing information .\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 113\",\n      \"type\": 0,\n      \"creator\": \"Corbolon\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The document is a letter from Corbolon to Heraclides.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 123\",\n      \"type\": 0,\n      \"creator\": \"Ischurion\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The document is a letter from Ischurion, a tabularius , to his son Dionysotheon\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRM6zh3d1txXuEA8KnetFJgS73V4ohrrgyAu+ozEyl5dOh7e1SjOeER91QhLxCc8pU034Q90fnT76N7Urnkm5/PkS7FOBqgxnV9/ceTcS0VwANKFo2rYGZuSeSMAd9lRyu7GCl/Ms0m4q0ZVsSdueXH1awFiUinNUFHrmLEPhOnq3ZhEz4oPyuubFoz358AS5LyBuIjuhSc9fBo=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 63\",\n      \"type\": 0,\n      \"creator\": \"Paësius\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"It was written by Paësius.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 89\",\n      \"type\": 0,\n      \"creator\": null,\n      \"findspot\": \"Oxyrhynchus\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The fragment was written by an unknown author.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"The fragment was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 107\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"This article about an Oxyrhynchus papyrus written in Greek is a stub . You can help Wikipedia by adding missing information .\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 113\",\n      \"type\": 0,\n      \"creator\": \"Corbolon\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The document is a letter from Corbolon to Heraclides.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 123\",\n      \"type\": 0,\n      \"creator\": \"Ischurion\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The document is a letter from Ischurion, a tabularius , to his son Dionysotheon\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:14Z",
+    "usage": {
+      "initial_input_tokens": 2848,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2848
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 2848,
+      "total_output_tokens": 660,
+      "total_thought_tokens": 0,
+      "total_tokens": 3508,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

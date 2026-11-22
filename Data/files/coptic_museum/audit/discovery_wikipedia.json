@@ -1,0 +1,93 @@
+{
+  "fingerprint": "cf0e4280cdc3eab3e49ab6f89a6898a0b556cf7f515bc6c63cee47d881cf6a8f",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:00.786378+00:00",
+  "parsed": {
+    "subjects": [
+      {
+        "title": "Nag Hammadi Codex XIII",
+        "association": "Department of manuscripts of the Coptic Museum (Inv. 10545)",
+        "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII",
+        "evidence_quote": "Currently the manuscript is housed at the Department of manuscripts of the Coptic Museum (Inv. 10545) in Cairo."
+      },
+      {
+        "title": "Nag Hammadi Codex II",
+        "association": "Department of manuscripts of the Coptic Museum (Inv. 10544)",
+        "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II",
+        "evidence_quote": "Currently the manuscript is housed at the Department of manuscripts of the Coptic Museum (Inv. 10544) in Cairo."
+      },
+      {
+        "title": "Ahrakas and Augani",
+        "association": "18th-century icon in the Coptic Museum",
+        "source_url": "https://en.wikipedia.org/wiki/Ahrakas_and_Augani",
+        "evidence_quote": "They are known from an 18th-century icon in the Coptic Museum, Cairo, attributed to Ibrahim Al-Nassikh."
+      },
+      {
+        "title": "Uncial 0300",
+        "association": "Coptic Museum (3525)",
+        "source_url": "https://en.wikipedia.org/wiki/Uncial_0300",
+        "evidence_quote": "It is currently housed at the Coptic Museum (3525) in Cairo."
+      },
+      {
+        "title": "Uncial 0274",
+        "association": "Coptic Museum (6569/6571)",
+        "source_url": "https://en.wikipedia.org/wiki/Uncial_0274",
+        "evidence_quote": "Currently the codex is housed at the Coptic Museum (6569/6571) in Cairo."
+      },
+      {
+        "title": "Mudil Psalter",
+        "association": "Coptic Museum (inventory number 12488)",
+        "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter",
+        "evidence_quote": "The manuscript is now housed in the Coptic Museum in Cairo under the inventory number 12488 (inventory number 6614 of the Manuscripts Department)."
+      },
+      {
+        "title": "Pope Cyril V of Alexandria",
+        "association": "The crown of Anba Cyril V",
+        "source_url": "https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria",
+        "evidence_quote": "The crown of Anba Cyril V, 112th Patriarch (Coptic Museum in Cairo)"
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:01Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Nag Hammadi Codex XIII\",\n      \"association\": \"Department of manuscripts of the Coptic Museum (Inv. 10545)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\",\n      \"evidence_quote\": \"Currently the manuscript is housed at the Department of manuscripts of the Coptic Museum (Inv. 10545) in Cairo.\"\n    },\n    {\n      \"title\": \"Nag Hammadi Codex II\",\n      \"association\": \"Department of manuscripts of the Coptic Museum (Inv. 10544)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\",\n      \"evidence_quote\": \"Currently the manuscript is housed at the Department of manuscripts of the Coptic Museum (Inv. 10544) in Cairo.\"\n    },\n    {\n      \"title\": \"Ahrakas and Augani\",\n      \"association\": \"18th-century icon in the Coptic Museum\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\",\n      \"evidence_quote\": \"They are known from an 18th-century icon in the Coptic Museum, Cairo, attributed to Ibrahim Al-Nassikh.\"\n    },\n    {\n      \"title\": \"Uncial 0300\",\n      \"association\": \"Coptic Museum (3525)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0300\",\n      \"evidence_quote\": \"It is currently housed at the Coptic Museum (3525) in Cairo.\"\n    },\n    {\n      \"title\": \"Uncial 0274\",\n      \"association\": \"Coptic Museum (6569/6571)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0274\",\n      \"evidence_quote\": \"Currently the codex is housed at the Coptic Museum (6569/6571) in Cairo.\"\n    },\n    {\n      \"title\": \"Mudil Psalter\",\n      \"association\": \"Coptic Museum (inventory number 12488)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\",\n      \"evidence_quote\": \"The manuscript is now housed in the Coptic Museum in Cairo under the inventory number 12488 (inventory number 6614 of the Manuscripts Department).\"\n    },\n    {\n      \"title\": \"Pope Cyril V of Alexandria\",\n      \"association\": \"The crown of Anba Cyril V\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\",\n      \"evidence_quote\": \"The crown of Anba Cyril V, 112th Patriarch (Coptic Museum in Cairo)\"\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRPgX/XmsAklKq/Y14LCnotKgEZ38pYrp4BQOvBhEzgFy1vuy26AwQsZF6PN4IDhSJTwSsmzMhYPgJz8s4MtNS3x6/1FmuJ3SGv+/tPj/ErCmhlGFeAUbppEsKyxjIQBs4kUcqY/TVkIAg/SvZaJ/VZzezcuVI9woeR7CkrCyktUC+KZK5GxeS5EaSJBU9SkHu1jE8vVaEgAJ6k=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Nag Hammadi Codex XIII\",\n      \"association\": \"Department of manuscripts of the Coptic Museum (Inv. 10545)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\",\n      \"evidence_quote\": \"Currently the manuscript is housed at the Department of manuscripts of the Coptic Museum (Inv. 10545) in Cairo.\"\n    },\n    {\n      \"title\": \"Nag Hammadi Codex II\",\n      \"association\": \"Department of manuscripts of the Coptic Museum (Inv. 10544)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\",\n      \"evidence_quote\": \"Currently the manuscript is housed at the Department of manuscripts of the Coptic Museum (Inv. 10544) in Cairo.\"\n    },\n    {\n      \"title\": \"Ahrakas and Augani\",\n      \"association\": \"18th-century icon in the Coptic Museum\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\",\n      \"evidence_quote\": \"They are known from an 18th-century icon in the Coptic Museum, Cairo, attributed to Ibrahim Al-Nassikh.\"\n    },\n    {\n      \"title\": \"Uncial 0300\",\n      \"association\": \"Coptic Museum (3525)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0300\",\n      \"evidence_quote\": \"It is currently housed at the Coptic Museum (3525) in Cairo.\"\n    },\n    {\n      \"title\": \"Uncial 0274\",\n      \"association\": \"Coptic Museum (6569/6571)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0274\",\n      \"evidence_quote\": \"Currently the codex is housed at the Coptic Museum (6569/6571) in Cairo.\"\n    },\n    {\n      \"title\": \"Mudil Psalter\",\n      \"association\": \"Coptic Museum (inventory number 12488)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\",\n      \"evidence_quote\": \"The manuscript is now housed in the Coptic Museum in Cairo under the inventory number 12488 (inventory number 6614 of the Manuscripts Department).\"\n    },\n    {\n      \"title\": \"Pope Cyril V of Alexandria\",\n      \"association\": \"The crown of Anba Cyril V\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\",\n      \"evidence_quote\": \"The crown of Anba Cyril V, 112th Patriarch (Coptic Museum in Cairo)\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:01Z",
+    "usage": {
+      "initial_input_tokens": 6510,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 6510
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 6510,
+      "total_output_tokens": 706,
+      "total_thought_tokens": 0,
+      "total_tokens": 7216,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

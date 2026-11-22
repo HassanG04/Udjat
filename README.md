@@ -97,22 +97,31 @@ The preserved legacy GEM raw file is included; `_legacy/` exploration files are 
 
 ## Current run checkpoint
 
-The first key reached its 20-request daily model limit. The replacement key was rejected because
-its project requires billing. At the user's request, fetching and parameterization stopped until
-quota is available. The original key is restored in the ignored `.env` for the next run.
+Resumed on 22 November 2026. All six pipeline museums now have raw, facts, parameter,
+evidence and completion-manifest files. Grand Egyptian Museum's 61 legacy records remain preserved.
+Hydrogen and 3.8 Flash returned service-unavailable errors; the resumed extraction used
+`gemini-3.1-flash-lite`, now selected in the local `.env`. Google Search remains disabled;
+Wikipedia search and HTML supply enrichment sources.
 
-| Museum | Raw subjects | Facts/parameters |
+| Museum | Raw/facts/parameter rows | Status |
 | --- | ---: | --- |
-| Egyptian Museum | 30 | Pending |
-| National Museum of Egyptian Civilization | 25 | Pending |
-| Graeco-Roman Museum | 2 | Complete |
-| Nubia Museum | Pending | Pending |
-| Museum of Islamic Art | Pending | Pending |
-| Coptic Museum | Pending | Pending |
-| Grand Egyptian Museum | 61 | Original files preserved |
+| Egyptian Museum | 24 | Complete |
+| National Museum of Egyptian Civilization | 20 | Complete |
+| Graeco-Roman Museum | 2 | Complete, existing outputs |
+| Nubia Museum | 5 | Complete |
+| Museum of Islamic Art | 1 | Complete |
+| Coptic Museum | 7 | Complete |
+| Grand Egyptian Museum | 61 | Preserved legacy |
 
-All four available raw CSVs are stored and byte-verified in `Udjat.bronze.raw_documents`.
-Resume with `uv run python -m udjat.ingestion --workers 2`, or run the extraction notebook.
-Successful discovery/page/model checkpoints are reused; incomplete model batches are rejected and
-retried rather than treated as completed facts. After the run, rerun the database connector notebook
-to ingest newly available raw files. No unattended schedule has been created.
+These counts cover accepted subjects with retrieved Wikipedia articles and collection evidence,
+not exhaustive museum inventories. Rejected candidate titles are recorded in each resumed museum's
+`audit/rejected_subjects.json`. Cached source pages are retained even if a candidate was not accepted.
+Unknown and inapplicable fields remain blank; a complete run does not mean every fact is known.
+
+Invalid classification quotations are rejected before caching and retried. Short minute-rate limits
+are retried within the existing attempt limit. When a generated description has no valid quotation,
+the source article's lead paragraph is used verbatim. Reviewed field corrections live in
+`audit/review_overrides.json` and are applied after extraction/enrichment so reruns preserve them.
+
+Use `uv run python -m udjat.ingestion --workers 1` to reuse checkpoints. The database was not
+reloaded during this parameter-extraction run; its previous raw-document snapshots remain unchanged.

@@ -1,0 +1,78 @@
+{
+  "fingerprint": "29a32a8e4e1c7b54959858e15271ac17b4f90d38447e86a1672133ef6995c1c5",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:02.482522+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Tiye",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": "18th Dynasty of Egypt",
+        "reign_text": "c. 1390 - c. 1353 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "dynasty",
+            "quote": "Dynasty 18th Dynasty of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Tiye"
+          },
+          {
+            "field": "reign_text",
+            "quote": "Tenure c. 1390 - c. 1353 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Tiye"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:03Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\"facts\": [{\"Subject\": \"Tiye\", \"type\": 1, \"dynasty\": \"18th Dynasty of Egypt\", \"reign_text\": \"c. 1390 - c. 1353 BC\", \"evidence\": [{\"field\": \"dynasty\", \"quote\": \"Dynasty 18th Dynasty of Egypt\", \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"}, {\"field\": \"reign_text\", \"quote\": \"Tenure c. 1390 - c. 1353 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"}]}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRNBraQoEo0mGFj0cLm1Qhh2nv1GBfh/VeUpoMYOVwfGQitItgKwkcvkVGrer0/oyYuIWWz1KSu6wD1f1T0v075zx4MW+R8Hq0INogkKs4mHMprFiVkuGVwOQCsrhkYASrs9VF3elEqy6Egu/Sj2RlE6lnpG8Y4lNepBGY8sAIQeeiKMpVjB9EZjf4wCtrFRT/xfv27GyaFxBnM=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\": [{\"Subject\": \"Tiye\", \"type\": 1, \"dynasty\": \"18th Dynasty of Egypt\", \"reign_text\": \"c. 1390 - c. 1353 BC\", \"evidence\": [{\"field\": \"dynasty\", \"quote\": \"Dynasty 18th Dynasty of Egypt\", \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"}, {\"field\": \"reign_text\", \"quote\": \"Tenure c. 1390 - c. 1353 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"}]}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:03Z",
+    "usage": {
+      "initial_input_tokens": 5933,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 5933
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 5933,
+      "total_output_tokens": 148,
+      "total_thought_tokens": 0,
+      "total_tokens": 6081,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

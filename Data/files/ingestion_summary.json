@@ -2,17 +2,17 @@
   "museums": [
     {
       "museum": "Egyptian Museum",
-      "raw_rows": 30,
-      "facts_rows": null,
-      "parameters_rows": null,
-      "status": "raw_saved_parameterization_pending"
+      "raw_rows": 24,
+      "facts_rows": 24,
+      "parameters_rows": 24,
+      "status": "complete"
     },
     {
       "museum": "National Museum of Egyptian Civilization",
-      "raw_rows": 25,
-      "facts_rows": null,
-      "parameters_rows": null,
-      "status": "raw_saved_parameterization_pending"
+      "raw_rows": 20,
+      "facts_rows": 20,
+      "parameters_rows": 20,
+      "status": "complete"
     },
     {
       "museum": "Graeco-Roman Museum",
@@ -23,24 +23,24 @@
     },
     {
       "museum": "Nubia Museum",
-      "raw_rows": null,
-      "facts_rows": null,
-      "parameters_rows": null,
-      "status": "discovery_pending"
+      "raw_rows": 5,
+      "facts_rows": 5,
+      "parameters_rows": 5,
+      "status": "complete"
     },
     {
       "museum": "Museum of Islamic Art",
-      "raw_rows": null,
-      "facts_rows": null,
-      "parameters_rows": null,
-      "status": "discovery_pending"
+      "raw_rows": 1,
+      "facts_rows": 1,
+      "parameters_rows": 1,
+      "status": "complete"
     },
     {
       "museum": "Coptic Museum",
-      "raw_rows": null,
-      "facts_rows": null,
-      "parameters_rows": null,
-      "status": "discovery_pending"
+      "raw_rows": 7,
+      "facts_rows": 7,
+      "parameters_rows": 7,
+      "status": "complete"
     },
     {
       "museum": "Grand Egyptian Museum",
@@ -50,6 +50,10 @@
       "status": "preserved_legacy"
     }
   ],
-  "blocker": "Original Gemini key reached daily model quota; replacement key rejected because billing is required. Original key restored for the next run.",
-  "resume_command": "uv run python -m udjat.ingestion --workers 2"
+  "blocker": null,
+  "finished_at": "2026-11-22T09:33:20.044801+00:00",
+  "model_for_resumed_extraction": "gemini-3.1-flash-lite",
+  "scope": "Complete processing of accepted Wikipedia-supported subjects, not exhaustive museum catalogues. Grand Egyptian Museum legacy files preserved.",
+  "validation": "Matching raw/facts/parameters identities, exact schemas, distinct names, and evidence for each populated field in the six processed museums.",
+  "resume_command": "uv run python -m udjat.ingestion --workers 1"
 }

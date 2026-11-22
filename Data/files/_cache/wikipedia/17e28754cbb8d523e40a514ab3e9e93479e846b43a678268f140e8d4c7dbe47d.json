@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 57
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Shabaka",
+        "pageid": 1126143,
+        "size": 23164,
+        "wordcount": 2859,
+        "snippet": "between the reign of <span class=\"searchmatch\">Taharqa</span> and Shabaka would be excessively long. He notes that Papyrus Louvre E 3328c from Year 2 or Year 6 of <span class=\"searchmatch\">Taharqa</span> mentions the sale",
+        "timestamp": "2026-11-19T05:41:45Z"
+      },
+      {
+        "ns": 0,
+        "title": "TaharQa and Tunde Ra Aleem",
+        "pageid": 59213536,
+        "size": 24330,
+        "wordcount": 2664,
+        "snippet": "<span class=\"searchmatch\">TaharQa</span> Z. Aleem (born February 14, 1946) and Tunde Ra Aleem (February 14, 1946 – August 14, 2014) were twins formerly known as Albert Allen and Arthur",
+        "timestamp": "2026-05-17T02:10:25Z"
+      },
+      {
+        "ns": 0,
+        "title": "Shepenupet II",
+        "pageid": 5491346,
+        "size": 4298,
+        "wordcount": 323,
+        "snippet": "first Kushite pharaoh Piye and sister of Piye&#039;s successors, Shabaka and <span class=\"searchmatch\">Taharqa</span>. Shepenupet II was adopted by her predecessor in office, Amenirdis I, a",
+        "timestamp": "2026-07-21T04:52:24Z"
+      }
+    ]
+  }
+}

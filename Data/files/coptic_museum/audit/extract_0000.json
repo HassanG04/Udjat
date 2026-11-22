@@ -1,0 +1,261 @@
+{
+  "fingerprint": "727ef17ee7ded3922708b2024a854f669ebb7009dd80220699fa47c68ee19236",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:30:44.439376+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Nag Hammadi Codex XIII",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "papyrus codex",
+        "creator": null,
+        "creation_date_text": "4th century",
+        "material": "papyrus",
+        "findspot": "Nag Hammadi",
+        "about_override": "A collection of early Christian Gnostic texts found in Nag Hammadi, Egypt.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "papyrus codex",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "papyrus codex",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "4th century",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII"
+          },
+          {
+            "field": "material",
+            "quote": "papyrus",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII"
+          },
+          {
+            "field": "findspot",
+            "quote": "Nag Hammadi",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII"
+          },
+          {
+            "field": "about_override",
+            "quote": "collection of early Christian Gnostic texts",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII"
+          }
+        ]
+      },
+      {
+        "Subject": "Nag Hammadi Codex II",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "papyrus codex",
+        "creator": null,
+        "creation_date_text": "4th century",
+        "material": "papyrus",
+        "findspot": "Nag Hammadi",
+        "about_override": "A collection of early Christian Gnostic texts including the Gospel of Thomas.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "papyrus codex",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "papyrus codex",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "4th century",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II"
+          },
+          {
+            "field": "material",
+            "quote": "papyrus",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II"
+          },
+          {
+            "field": "findspot",
+            "quote": "Nag Hammadi",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II"
+          },
+          {
+            "field": "about_override",
+            "quote": "collection of early Christian Gnostic texts",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II"
+          }
+        ]
+      },
+      {
+        "Subject": "Ahrakas and Augani",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "saints",
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Saints in the Egyptian Coptic Christian tradition portrayed as dog-headed.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "saints",
+            "source_url": "https://en.wikipedia.org/wiki/Ahrakas_and_Augani"
+          },
+          {
+            "field": "role",
+            "quote": "saints",
+            "source_url": "https://en.wikipedia.org/wiki/Ahrakas_and_Augani"
+          },
+          {
+            "field": "about_override",
+            "quote": "saints in the Egyptian Coptic Christian tradition",
+            "source_url": "https://en.wikipedia.org/wiki/Ahrakas_and_Augani"
+          }
+        ]
+      },
+      {
+        "Subject": "Uncial 0300",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "Greek uncial manuscript",
+        "creator": null,
+        "creation_date_text": "6th or 7th century",
+        "material": "parchment",
+        "findspot": null,
+        "about_override": "A Greek uncial manuscript of the New Testament.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Greek uncial manuscript",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0300"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Greek uncial manuscript",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0300"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "6th or 7th century",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0300"
+          },
+          {
+            "field": "material",
+            "quote": "parchment",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0300"
+          },
+          {
+            "field": "about_override",
+            "quote": "Greek uncial manuscript of the New Testament",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0300"
+          }
+        ]
+      },
+      {
+        "Subject": "Uncial 0274",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "Greek uncial manuscript",
+        "creator": null,
+        "creation_date_text": "5th century",
+        "material": "parchment",
+        "findspot": null,
+        "about_override": "A Greek uncial manuscript containing parts of the Gospel of Mark.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Greek uncial manuscript",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0274"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Greek uncial manuscript",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0274"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "5th century",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0274"
+          },
+          {
+            "field": "material",
+            "quote": "parchment",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0274"
+          },
+          {
+            "field": "about_override",
+            "quote": "Greek uncial manuscript of the New Testament",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0274"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:30:45Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\"facts\":[{\"Subject\":\"Nag Hammadi Codex XIII\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"papyrus codex\",\"creator\":null,\"creation_date_text\":\"4th century\",\"material\":\"papyrus\",\"findspot\":\"Nag Hammadi\",\"about_override\":\"A collection of early Christian Gnostic texts found in Nag Hammadi, Egypt.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"papyrus codex\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"artifact_type\",\"quote\":\"papyrus codex\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"creation_date_text\",\"quote\":\"4th century\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"material\",\"quote\":\"papyrus\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"findspot\",\"quote\":\"Nag Hammadi\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"about_override\",\"quote\":\"collection of early Christian Gnostic texts\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"}]},{\"Subject\":\"Nag Hammadi Codex II\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"papyrus codex\",\"creator\":null,\"creation_date_text\":\"4th century\",\"material\":\"papyrus\",\"findspot\":\"Nag Hammadi\",\"about_override\":\"A collection of early Christian Gnostic texts including the Gospel of Thomas.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"papyrus codex\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"artifact_type\",\"quote\":\"papyrus codex\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"creation_date_text\",\"quote\":\"4th century\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"material\",\"quote\":\"papyrus\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"findspot\",\"quote\":\"Nag Hammadi\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"about_override\",\"quote\":\"collection of early Christian Gnostic texts\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"}]},{\"Subject\":\"Ahrakas and Augani\",\"type\":1,\"date_of_birth\":null,\"date_of_death\":null,\"role\":\"saints\",\"dynasty\":null,\"reign_text\":null,\"artifact_type\":null,\"creator\":null,\"creation_date_text\":null,\"material\":null,\"findspot\":null,\"about_override\":\"Saints in the Egyptian Coptic Christian tradition portrayed as dog-headed.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"saints\",\"source_url\":\"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\"},{\"field\":\"role\",\"quote\":\"saints\",\"source_url\":\"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\"},{\"field\":\"about_override\",\"quote\":\"saints in the Egyptian Coptic Christian tradition\",\"source_url\":\"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\"}]},{\"Subject\":\"Uncial 0300\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"Greek uncial manuscript\",\"creator\":null,\"creation_date_text\":\"6th or 7th century\",\"material\":\"parchment\",\"findspot\":null,\"about_override\":\"A Greek uncial manuscript of the New Testament.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"Greek uncial manuscript\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"},{\"field\":\"artifact_type\",\"quote\":\"Greek uncial manuscript\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"},{\"field\":\"creation_date_text\",\"quote\":\"6th or 7th century\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"},{\"field\":\"material\",\"quote\":\"parchment\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"},{\"field\":\"about_override\",\"quote\":\"Greek uncial manuscript of the New Testament\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"}]},{\"Subject\":\"Uncial 0274\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"Greek uncial manuscript\",\"creator\":null,\"creation_date_text\":\"5th century\",\"material\":\"parchment\",\"findspot\":null,\"about_override\":\"A Greek uncial manuscript containing parts of the Gospel of Mark.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"Greek uncial manuscript\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"},{\"field\":\"artifact_type\",\"quote\":\"Greek uncial manuscript\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"},{\"field\":\"creation_date_text\",\"quote\":\"5th century\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"},{\"field\":\"material\",\"quote\":\"parchment\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"},{\"field\":\"about_override\",\"quote\":\"Greek uncial manuscript of the New Testament\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"}]}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRO/ku78Bdu+dkYRoeq8glXrAOSDJOS7SXcYUlyCSf8lMduYI/K8B68WQVsWCiYZJMgVQi06Sp0ENNb4ybID+pMr+rJAqEAa2kaZc0GW1XDynem64mWJ+Ec1wGlxYfB9XSZH7vfbl6xDxV0kzfNWzTpeynQM/WXDtW+SM4AQ1O9id1cHnfWTrj7lhguw1TOuLRprowZ1ZOMLjkw=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\":[{\"Subject\":\"Nag Hammadi Codex XIII\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"papyrus codex\",\"creator\":null,\"creation_date_text\":\"4th century\",\"material\":\"papyrus\",\"findspot\":\"Nag Hammadi\",\"about_override\":\"A collection of early Christian Gnostic texts found in Nag Hammadi, Egypt.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"papyrus codex\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"artifact_type\",\"quote\":\"papyrus codex\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"creation_date_text\",\"quote\":\"4th century\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"material\",\"quote\":\"papyrus\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"findspot\",\"quote\":\"Nag Hammadi\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"},{\"field\":\"about_override\",\"quote\":\"collection of early Christian Gnostic texts\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"}]},{\"Subject\":\"Nag Hammadi Codex II\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"papyrus codex\",\"creator\":null,\"creation_date_text\":\"4th century\",\"material\":\"papyrus\",\"findspot\":\"Nag Hammadi\",\"about_override\":\"A collection of early Christian Gnostic texts including the Gospel of Thomas.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"papyrus codex\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"artifact_type\",\"quote\":\"papyrus codex\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"creation_date_text\",\"quote\":\"4th century\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"material\",\"quote\":\"papyrus\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"findspot\",\"quote\":\"Nag Hammadi\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"},{\"field\":\"about_override\",\"quote\":\"collection of early Christian Gnostic texts\",\"source_url\":\"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"}]},{\"Subject\":\"Ahrakas and Augani\",\"type\":1,\"date_of_birth\":null,\"date_of_death\":null,\"role\":\"saints\",\"dynasty\":null,\"reign_text\":null,\"artifact_type\":null,\"creator\":null,\"creation_date_text\":null,\"material\":null,\"findspot\":null,\"about_override\":\"Saints in the Egyptian Coptic Christian tradition portrayed as dog-headed.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"saints\",\"source_url\":\"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\"},{\"field\":\"role\",\"quote\":\"saints\",\"source_url\":\"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\"},{\"field\":\"about_override\",\"quote\":\"saints in the Egyptian Coptic Christian tradition\",\"source_url\":\"https://en.wikipedia.org/wiki/Ahrakas_and_Augani\"}]},{\"Subject\":\"Uncial 0300\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"Greek uncial manuscript\",\"creator\":null,\"creation_date_text\":\"6th or 7th century\",\"material\":\"parchment\",\"findspot\":null,\"about_override\":\"A Greek uncial manuscript of the New Testament.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"Greek uncial manuscript\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"},{\"field\":\"artifact_type\",\"quote\":\"Greek uncial manuscript\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"},{\"field\":\"creation_date_text\",\"quote\":\"6th or 7th century\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"},{\"field\":\"material\",\"quote\":\"parchment\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"},{\"field\":\"about_override\",\"quote\":\"Greek uncial manuscript of the New Testament\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0300\"}]},{\"Subject\":\"Uncial 0274\",\"type\":0,\"date_of_birth\":null,\"date_of_death\":null,\"role\":null,\"dynasty\":null,\"reign_text\":null,\"artifact_type\":\"Greek uncial manuscript\",\"creator\":null,\"creation_date_text\":\"5th century\",\"material\":\"parchment\",\"findspot\":null,\"about_override\":\"A Greek uncial manuscript containing parts of the Gospel of Mark.\",\"evidence\":[{\"field\":\"type\",\"quote\":\"Greek uncial manuscript\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"},{\"field\":\"artifact_type\",\"quote\":\"Greek uncial manuscript\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"},{\"field\":\"creation_date_text\",\"quote\":\"5th century\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"},{\"field\":\"material\",\"quote\":\"parchment\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"},{\"field\":\"about_override\",\"quote\":\"Greek uncial manuscript of the New Testament\",\"source_url\":\"https://en.wikipedia.org/wiki/Uncial_0274\"}]}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:30:45Z",
+    "usage": {
+      "initial_input_tokens": 4102,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 4102
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 4102,
+      "total_output_tokens": 1406,
+      "total_thought_tokens": 0,
+      "total_tokens": 5508,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

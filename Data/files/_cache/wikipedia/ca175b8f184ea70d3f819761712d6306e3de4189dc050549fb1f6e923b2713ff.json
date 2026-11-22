@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 8
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Amenirdis I",
+        "pageid": 2075229,
+        "size": 15701,
+        "wordcount": 1564,
+        "snippet": "<span class=\"searchmatch\">Amenirdis</span> <span class=\"searchmatch\">I</span> also spelled Amnéritis, Amenaedais (throne name: Hatneferumut) was a God&#039;s Wife of Amun during the 25th Dynasty of ancient Egypt. Originating",
+        "timestamp": "2026-11-07T01:03:15Z"
+      },
+      {
+        "ns": 0,
+        "title": "Rudamun",
+        "pageid": 3250959,
+        "size": 5881,
+        "wordcount": 693,
+        "snippet": "to <span class=\"searchmatch\">Amenirdis</span> <span class=\"searchmatch\">I</span> and Shepenupet II based on paleographic and other evidence at Karnak rather than the Libyan Shepenupet I and the Nubian <span class=\"searchmatch\">Amenirdis</span> <span class=\"searchmatch\">I</span>. Jurman",
+        "timestamp": "2026-11-19T05:48:25Z"
+      },
+      {
+        "ns": 0,
+        "title": "Shepenupet II",
+        "pageid": 5491346,
+        "size": 4298,
+        "wordcount": 323,
+        "snippet": "and Taharqa. Shepenupet II was adopted by her predecessor in office, <span class=\"searchmatch\">Amenirdis</span> <span class=\"searchmatch\">I</span>, a sister of Piye. Shepenupet was God&#039;s Wife of Amun from the beginning",
+        "timestamp": "2026-07-21T04:52:24Z"
+      }
+    ]
+  }
+}

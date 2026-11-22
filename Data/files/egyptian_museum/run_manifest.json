@@ -1,5 +1,10 @@
 {
   "museum": "Egyptian Museum",
-  "status": "failed",
-  "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-4-hydrogen (limit: 20 requests per day on Free Tier). Please retry in 5h24m38s or upgrade your tier at https://ai.dev/rate-limit.', 'code': 'too_many_requests'}}"
+  "status": "complete",
+  "search_provider": "wikipedia",
+  "rows": 24,
+  "web_enriched_fields": 7,
+  "remaining_applicable_nulls": 25,
+  "errors": [],
+  "finished_at": "2026-11-22T09:32:26.169071+00:00"
 }

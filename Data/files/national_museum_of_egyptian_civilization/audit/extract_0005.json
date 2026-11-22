@@ -1,0 +1,306 @@
+{
+  "fingerprint": "72ea19c3dd58720d7f0c493cfdeceb39f5d67ed6704e586043b98a4b615cc356",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:54.166989+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Thutmose III",
+        "type": 1,
+        "date_of_birth": "c. 1485 BC",
+        "date_of_death": "11 March 1425 BC",
+        "role": "pharaoh",
+        "dynasty": "18th Dynasty",
+        "reign_text": "1479 BC to 1425 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Fifth pharaoh of the 18th Dynasty, widely considered one of Egypt's greatest military commanders and warrior pharaohs.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "was the fifth pharaoh of the 18th Dynasty of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+          },
+          {
+            "field": "date_of_birth",
+            "quote": "c. 1485 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "11 March 1425 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+          },
+          {
+            "field": "dynasty",
+            "quote": "18th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+          },
+          {
+            "field": "reign_text",
+            "quote": "1479 BC to 1425 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+          },
+          {
+            "field": "about_override",
+            "quote": "he is regarded as one of the greatest warriors, military commanders, and military strategists of his time; as Egypt's preeminent warrior pharaoh and conqueror",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+          }
+        ]
+      },
+      {
+        "Subject": "Amenhotep II",
+        "type": 1,
+        "date_of_birth": "c. 1443 BC",
+        "date_of_death": "c. 1401 BC",
+        "role": "pharaoh",
+        "dynasty": "18th Dynasty",
+        "reign_text": "1427 to 1401 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Seventh pharaoh of the 18th Dynasty of Egypt, known for his athleticism and military campaigns in Syria.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "was the seventh pharaoh of the 18th Dynasty of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+          },
+          {
+            "field": "date_of_birth",
+            "quote": "c. 1443 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "c. 1401 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+          },
+          {
+            "field": "dynasty",
+            "quote": "18th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+          },
+          {
+            "field": "reign_text",
+            "quote": "1427 to 1401 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+          },
+          {
+            "field": "about_override",
+            "quote": "His reign is usually dated from 1425 to 1401 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+          }
+        ]
+      },
+      {
+        "Subject": "Thutmose IV",
+        "type": 1,
+        "date_of_birth": "c. 1420 BC",
+        "date_of_death": "c. 1391 BC",
+        "role": "pharaoh",
+        "dynasty": "18th Dynasty",
+        "reign_text": "1401 to 1391 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Eighth pharaoh of the 18th Dynasty, famous for restoring the Great Sphinx of Giza.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "was the eighth Pharaoh of the 18th Dynasty of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+          },
+          {
+            "field": "date_of_birth",
+            "quote": "c. 1420 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "c. 1391 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+          },
+          {
+            "field": "role",
+            "quote": "Pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+          },
+          {
+            "field": "dynasty",
+            "quote": "18th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+          },
+          {
+            "field": "reign_text",
+            "quote": "1401 to 1391 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+          },
+          {
+            "field": "about_override",
+            "quote": "Thutmose IV's most celebrated accomplishment was the restoration of the Great Sphinx of Giza",
+            "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+          }
+        ]
+      },
+      {
+        "Subject": "Amenhotep III",
+        "type": 1,
+        "date_of_birth": "c. 1401 BC",
+        "date_of_death": "c. 1353 BC",
+        "role": "pharaoh",
+        "dynasty": "18th Dynasty",
+        "reign_text": "1386 to 1349 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Ninth pharaoh of the 18th Dynasty, presiding over a period of peak artistic and international influence.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "was the ninth pharaoh of the 18th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+          },
+          {
+            "field": "date_of_birth",
+            "quote": "c. 1401 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "c. 1353 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+          },
+          {
+            "field": "dynasty",
+            "quote": "18th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+          },
+          {
+            "field": "reign_text",
+            "quote": "June 1386 to 1349 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+          },
+          {
+            "field": "about_override",
+            "quote": "His reign marked a time of exceptional prosperity and grandeur, during which Egypt reached the height of its artistic and international influence",
+            "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+          }
+        ]
+      },
+      {
+        "Subject": "Tiye",
+        "type": 1,
+        "date_of_birth": "c. 1398 BC",
+        "date_of_death": "c. 1338 BC",
+        "role": "Great Royal Wife",
+        "dynasty": "18th Dynasty",
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Great Royal Wife of Amenhotep III, mother of Akhenaten, known for her strong political influence at court.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "was the Great Royal Wife of the Egyptian pharaoh Amenhotep III",
+            "source_url": "https://en.wikipedia.org/wiki/Tiye"
+          },
+          {
+            "field": "date_of_birth",
+            "quote": "c. 1398 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Tiye"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "c. 1338 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Tiye"
+          },
+          {
+            "field": "role",
+            "quote": "Great Royal Wife",
+            "source_url": "https://en.wikipedia.org/wiki/Tiye"
+          },
+          {
+            "field": "dynasty",
+            "quote": "18th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Tiye"
+          },
+          {
+            "field": "about_override",
+            "quote": "Tiye wielded a great deal of power during both her husband's and son's reigns.",
+            "source_url": "https://en.wikipedia.org/wiki/Tiye"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:54Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Thutmose III\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1485 BC\",\n      \"date_of_death\": \"11 March 1425 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": \"1479 BC to 1425 BC\",\n      \"about_override\": \"Fifth pharaoh of the 18th Dynasty, widely considered one of Egypt's greatest military commanders and warrior pharaohs.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the fifth pharaoh of the 18th Dynasty of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1485 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"11 March 1425 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1479 BC to 1425 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"he is regarded as one of the greatest warriors, military commanders, and military strategists of his time; as Egypt's preeminent warrior pharaoh and conqueror\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Amenhotep II\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1443 BC\",\n      \"date_of_death\": \"c. 1401 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": \"1427 to 1401 BC\",\n      \"about_override\": \"Seventh pharaoh of the 18th Dynasty of Egypt, known for his athleticism and military campaigns in Syria.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the seventh pharaoh of the 18th Dynasty of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1443 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"c. 1401 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1427 to 1401 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"His reign is usually dated from 1425 to 1401 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Thutmose IV\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1420 BC\",\n      \"date_of_death\": \"c. 1391 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": \"1401 to 1391 BC\",\n      \"about_override\": \"Eighth pharaoh of the 18th Dynasty, famous for restoring the Great Sphinx of Giza.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the eighth Pharaoh of the 18th Dynasty of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1420 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"c. 1391 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1401 to 1391 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Thutmose IV's most celebrated accomplishment was the restoration of the Great Sphinx of Giza\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Amenhotep III\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1401 BC\",\n      \"date_of_death\": \"c. 1353 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": \"1386 to 1349 BC\",\n      \"about_override\": \"Ninth pharaoh of the 18th Dynasty, presiding over a period of peak artistic and international influence.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the ninth pharaoh of the 18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1401 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"c. 1353 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"June 1386 to 1349 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"His reign marked a time of exceptional prosperity and grandeur, during which Egypt reached the height of its artistic and international influence\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Tiye\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1398 BC\",\n      \"date_of_death\": \"c. 1338 BC\",\n      \"role\": \"Great Royal Wife\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": null,\n      \"about_override\": \"Great Royal Wife of Amenhotep III, mother of Akhenaten, known for her strong political influence at court.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the Great Royal Wife of the Egyptian pharaoh Amenhotep III\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1398 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"c. 1338 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Great Royal Wife\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Tiye wielded a great deal of power during both her husband's and son's reigns.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRML0u+gJryVOb2Mrk/VG0ttx+y0Dliu/+RvMbXpyB3TvJn2CFcJc4+kPOPMB9xc/kb1IiLMreNKUpQNkqS9i/8+nJqPblOlP37/Z9TUmzzPNqjuW0QtHjHIC5o5Rityc8PJavStKV3kjCCwXJbtIF7EENGu/54VKgWQnwlkPU3Gtyl41asSrW+Luqs8DqXgREZJvkvDbLnKBGY=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Thutmose III\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1485 BC\",\n      \"date_of_death\": \"11 March 1425 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": \"1479 BC to 1425 BC\",\n      \"about_override\": \"Fifth pharaoh of the 18th Dynasty, widely considered one of Egypt's greatest military commanders and warrior pharaohs.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the fifth pharaoh of the 18th Dynasty of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1485 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"11 March 1425 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1479 BC to 1425 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"he is regarded as one of the greatest warriors, military commanders, and military strategists of his time; as Egypt's preeminent warrior pharaoh and conqueror\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_III\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Amenhotep II\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1443 BC\",\n      \"date_of_death\": \"c. 1401 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": \"1427 to 1401 BC\",\n      \"about_override\": \"Seventh pharaoh of the 18th Dynasty of Egypt, known for his athleticism and military campaigns in Syria.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the seventh pharaoh of the 18th Dynasty of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1443 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"c. 1401 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1427 to 1401 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"His reign is usually dated from 1425 to 1401 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_II\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Thutmose IV\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1420 BC\",\n      \"date_of_death\": \"c. 1391 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": \"1401 to 1391 BC\",\n      \"about_override\": \"Eighth pharaoh of the 18th Dynasty, famous for restoring the Great Sphinx of Giza.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the eighth Pharaoh of the 18th Dynasty of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1420 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"c. 1391 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1401 to 1391 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Thutmose IV's most celebrated accomplishment was the restoration of the Great Sphinx of Giza\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Thutmose_IV\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Amenhotep III\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1401 BC\",\n      \"date_of_death\": \"c. 1353 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": \"1386 to 1349 BC\",\n      \"about_override\": \"Ninth pharaoh of the 18th Dynasty, presiding over a period of peak artistic and international influence.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the ninth pharaoh of the 18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1401 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"c. 1353 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"June 1386 to 1349 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"His reign marked a time of exceptional prosperity and grandeur, during which Egypt reached the height of its artistic and international influence\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenhotep_III\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Tiye\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1398 BC\",\n      \"date_of_death\": \"c. 1338 BC\",\n      \"role\": \"Great Royal Wife\",\n      \"dynasty\": \"18th Dynasty\",\n      \"reign_text\": null,\n      \"about_override\": \"Great Royal Wife of Amenhotep III, mother of Akhenaten, known for her strong political influence at court.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"was the Great Royal Wife of the Egyptian pharaoh Amenhotep III\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"c. 1398 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"c. 1338 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Great Royal Wife\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Tiye wielded a great deal of power during both her husband's and son's reigns.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Tiye\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:54Z",
+    "usage": {
+      "initial_input_tokens": 28863,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 28863
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 28863,
+      "total_output_tokens": 2649,
+      "total_thought_tokens": 0,
+      "total_tokens": 31512,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

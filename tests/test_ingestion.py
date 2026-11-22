@@ -4,7 +4,7 @@ import unittest
 import json
 import hashlib
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -14,6 +14,50 @@ from udjat.ingestion import (Evidence, Fact, FactBatch, Pipeline, VERSION, param
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_reviewed_corrections_survive_export(self):
+        pipeline = object.__new__(Pipeline)
+        pipeline.search_enabled = False
+        row = {'Subject': 'Object', 'type': 0, 'creator': 'Owner',
+               'about_override': 'An object.'}
+        pipeline.extract = lambda *args: ([row.copy()], [
+            {'Subject': 'Object', 'field': 'creator', 'stage': 'wikipedia'}], [])
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            path_for = lambda museum, kind: directory / f'{kind}.csv'
+            write_csv(path_for('', 'raw'), [{'Subject': 'Object', 'About': 'An object.'}],
+                      ['Subject', 'About'])
+            write_json(directory / 'audit/review_overrides.json', [
+                {'Subject': 'Object', 'field': 'creator', 'value': None,
+                 'reason': 'Owner is not maker.'}])
+            with patch('udjat.ingestion.museum_dir', return_value=directory), \
+                    patch('udjat.ingestion.csv_path', side_effect=path_for):
+                pipeline.run('Test museum', existing=True)
+            self.assertEqual(read_csv(path_for('', 'parameters'))[0]['creator'], '')
+            self.assertEqual(json.loads((directory / 'audit/evidence.json').read_text()), [])
+
+    def test_cached_classification_quote_must_match_source(self):
+        pipeline = object.__new__(Pipeline)
+        pipeline.model = 'test-model'
+        prompt = 'Extract ruler'
+        page = {'Subject': 'Ruler', 'About': 'Ruler was a queen.',
+                'source_url': 'https://example.org/ruler'}
+        def payload(quote):
+            return {'facts': [{'Subject': 'Ruler', 'type': 1, 'evidence': [
+                {'field': 'type', 'quote': quote, 'source_url': page['source_url']}]}]}
+        valid = payload('was a queen.')
+        response = SimpleNamespace(output_text=json.dumps(valid), model_dump=lambda **kw: {})
+        create = Mock(return_value=response)
+        pipeline.client = SimpleNamespace(interactions=SimpleNamespace(create=create))
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory) / 'response.json'
+            write_json(cache, {
+                'fingerprint': hashlib.sha256((VERSION + pipeline.model + prompt + 'False').encode()).hexdigest(),
+                'parsed': payload('Ruler... was a queen.')})
+            parsed, _ = pipeline.ask(prompt, FactBatch, cache,
+                                     expected_subjects=['Ruler'], expected_pages=[page])
+            self.assertEqual(parsed.facts[0].evidence[0].quote, 'was a queen.')
+            self.assertEqual(create.call_count, 1)
+
     def test_unsupported_and_inapplicable_claims_are_removed(self):
         page = {'Subject': 'Example ruler', 'About': 'Example ruler was a queen. She ruled circa 1200 BCE.',
                 'source_url': 'https://en.wikipedia.org/wiki/Example_ruler'}
@@ -26,7 +70,9 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(row['role'], 'Queen')
         self.assertIsNone(row['date_of_birth'])
         self.assertIsNone(row['material'])
-        self.assertEqual(len(evidence), 2)
+        self.assertEqual(len(evidence), 3)
+        self.assertEqual(row['about_override'], page['About'])
+        self.assertEqual({e['field'] for e in evidence}, {'type', 'role', 'about_override'})
 
     def test_classification_requires_evidence(self):
         with self.assertRaises(ValueError):

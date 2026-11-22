@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 19
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Merneptah Stele",
+        "pageid": 30874238,
+        "size": 35179,
+        "wordcount": 4033,
+        "snippet": "The <span class=\"searchmatch\">Merneptah</span> <span class=\"searchmatch\">Stele</span>, also known as the Israel Stele or the Victory Stele of Merneptah, is an inscription by Merneptah, a pharaoh in ancient Egypt who",
+        "timestamp": "2026-10-02T21:44:50Z"
+      },
+      {
+        "ns": 0,
+        "title": "Flinders Petrie",
+        "pageid": 216965,
+        "size": 45715,
+        "wordcount": 4953,
+        "snippet": "famous <span class=\"searchmatch\">discovery</span> that of the <span class=\"searchmatch\">Merneptah</span> <span class=\"searchmatch\">Stele</span>, an opinion with which Petrie himself concurred. Undoubtedly at least as important is his 1905 <span class=\"searchmatch\">discovery</span> and",
+        "timestamp": "2026-11-21T17:00:09Z"
+      },
+      {
+        "ns": 0,
+        "title": "Berlin pedestal relief",
+        "pageid": 69811026,
+        "size": 5700,
+        "wordcount": 641,
+        "snippet": "oldest known references to Israel, older than the inscription in the <span class=\"searchmatch\">Merneptah</span> <span class=\"searchmatch\">Stele</span> by two centuries. The artifact is kept in the Egyptian Museum of Berlin",
+        "timestamp": "2026-09-16T18:56:26Z"
+      }
+    ]
+  }
+}

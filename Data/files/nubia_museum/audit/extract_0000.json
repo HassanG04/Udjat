@@ -1,0 +1,262 @@
+{
+  "fingerprint": "2db3d0499dab5e33d43c18de5e95dde52474ef36dd0df04b8273362952463fe6",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:09.531626+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Ankhnesneferibre",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "princess and priestess",
+        "dynasty": "26th Dynasty",
+        "reign_text": "595 and 525 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Ankhnesneferibre was an ancient Egyptian princess and priestess who served as Divine Adoratrice and God's Wife of Amun.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Ankhnesneferibre was an ancient Egyptian princess and priestess",
+            "source_url": "https://en.wikipedia.org/wiki/Ankhnesneferibre"
+          },
+          {
+            "field": "role",
+            "quote": "princess and priestess",
+            "source_url": "https://en.wikipedia.org/wiki/Ankhnesneferibre"
+          },
+          {
+            "field": "dynasty",
+            "quote": "26th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ankhnesneferibre"
+          },
+          {
+            "field": "reign_text",
+            "quote": "between 595 and 525 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ankhnesneferibre"
+          },
+          {
+            "field": "about_override",
+            "quote": "Ankhnesneferibre was an ancient Egyptian princess and priestess during the 26th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ankhnesneferibre"
+          }
+        ]
+      },
+      {
+        "Subject": "Haremakhet",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "prince and High Priest of Amun",
+        "dynasty": "25th Dynasty",
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Haremakhet was a Kushite prince and High Priest of Amun during the 25th Dynasty.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Haremakhet (also Horemakhet or, in Greek, Harmakhis) was an ancient Kushite prince and High Priest of Amun",
+            "source_url": "https://en.wikipedia.org/wiki/Haremakhet"
+          },
+          {
+            "field": "role",
+            "quote": "prince and High Priest of Amun",
+            "source_url": "https://en.wikipedia.org/wiki/Haremakhet"
+          },
+          {
+            "field": "dynasty",
+            "quote": "25th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Haremakhet"
+          },
+          {
+            "field": "about_override",
+            "quote": "Haremakhet (also Horemakhet or, in Greek, Harmakhis) was an ancient Kushite prince and High Priest of Amun during the 25th Dynasty.",
+            "source_url": "https://en.wikipedia.org/wiki/Haremakhet"
+          }
+        ]
+      },
+      {
+        "Subject": "Amenirdis I",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "God's Wife of Amun",
+        "dynasty": "25th Dynasty",
+        "reign_text": "approximately between 714 and 700 BCE",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Amenirdis I was a God's Wife of Amun and high priestess of Kushite origin.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Amenirdis I also spelled Amnéritis, Amenaedais  (throne name: Hatneferumut) was a God's Wife of Amun",
+            "source_url": "https://en.wikipedia.org/wiki/Amenirdis_I"
+          },
+          {
+            "field": "role",
+            "quote": "God's Wife of Amun",
+            "source_url": "https://en.wikipedia.org/wiki/Amenirdis_I"
+          },
+          {
+            "field": "dynasty",
+            "quote": "25th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Amenirdis_I"
+          },
+          {
+            "field": "reign_text",
+            "quote": "approximately between 714 and 700 BCE",
+            "source_url": "https://en.wikipedia.org/wiki/Amenirdis_I"
+          },
+          {
+            "field": "about_override",
+            "quote": "Amenirdis I also spelled Amnéritis, Amenaedais  (throne name: Hatneferumut) was a God's Wife of Amun during the 25th Dynasty of ancient Egypt.",
+            "source_url": "https://en.wikipedia.org/wiki/Amenirdis_I"
+          }
+        ]
+      },
+      {
+        "Subject": "Meritamen",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "Great Royal Wife",
+        "dynasty": "19th Dynasty",
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Meritamen was a daughter and Great Royal Wife of Pharaoh Ramesses the Great.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Meritamen (also spelled Meritamon, Meritamun, Merytamen, Merytamun, Meryt-Amen; ancient Egyptian: Beloved of Amun) was a daughter and later Great Royal Wife of Pharaoh Ramesses the Great",
+            "source_url": "https://en.wikipedia.org/wiki/Meritamen"
+          },
+          {
+            "field": "role",
+            "quote": "Great Royal Wife",
+            "source_url": "https://en.wikipedia.org/wiki/Meritamen"
+          },
+          {
+            "field": "dynasty",
+            "quote": "19th Dynasties",
+            "source_url": "https://en.wikipedia.org/wiki/Meritamen"
+          },
+          {
+            "field": "about_override",
+            "quote": "Meritamen (also spelled Meritamon, Meritamun, Merytamen, Merytamun, Meryt-Amen; ancient Egyptian: Beloved of Amun) was a daughter and later Great Royal Wife of Pharaoh Ramesses the Great",
+            "source_url": "https://en.wikipedia.org/wiki/Meritamen"
+          }
+        ]
+      },
+      {
+        "Subject": "Taharqa",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": "664 BC",
+        "role": "pharaoh",
+        "dynasty": "Twenty-fifth Dynasty",
+        "reign_text": "690 to 664 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "Taharqa was a pharaoh of the Twenty-fifth Dynasty of Egypt and king of the Kingdom of Kush.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Taharqa, also spelled Taharka or Taharqo (Neo-Assyrian Akkadian: 𒁹𒋻𒄣𒌑, romanized: Tarqû; Hebrew: תִּרְהָקָה, romanized: Tīrhāqā; Manetho's Τάρακος, Tárakos; Strabo's Τεαρκὼ, Tearkṑ, Septuagint's Θαρακὰ, Tharakà), was a pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Taharqa"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "Taharqa died in the city of Thebes in 664 BC.",
+            "source_url": "https://en.wikipedia.org/wiki/Taharqa"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Taharqa"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Twenty-fifth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Taharqa"
+          },
+          {
+            "field": "reign_text",
+            "quote": "from 690 to 664 BC.",
+            "source_url": "https://en.wikipedia.org/wiki/Taharqa"
+          },
+          {
+            "field": "about_override",
+            "quote": "Taharqa, also spelled Taharka or Taharqo [...] was a pharaoh of the Twenty-fifth Dynasty of Egypt and qore (king) of the Kingdom of Kush",
+            "source_url": "https://en.wikipedia.org/wiki/Taharqa"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:09Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Ankhnesneferibre\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"princess and priestess\",\n      \"dynasty\": \"26th Dynasty\",\n      \"reign_text\": \"595 and 525 BC\",\n      \"about_override\": \"Ankhnesneferibre was an ancient Egyptian princess and priestess who served as Divine Adoratrice and God's Wife of Amun.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Ankhnesneferibre was an ancient Egyptian princess and priestess\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"princess and priestess\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"26th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"between 595 and 525 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Ankhnesneferibre was an ancient Egyptian princess and priestess during the 26th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Haremakhet\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"prince and High Priest of Amun\",\n      \"dynasty\": \"25th Dynasty\",\n      \"reign_text\": null,\n      \"about_override\": \"Haremakhet was a Kushite prince and High Priest of Amun during the 25th Dynasty.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Haremakhet (also Horemakhet or, in Greek, Harmakhis) was an ancient Kushite prince and High Priest of Amun\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"prince and High Priest of Amun\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"25th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Haremakhet (also Horemakhet or, in Greek, Harmakhis) was an ancient Kushite prince and High Priest of Amun during the 25th Dynasty.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Amenirdis I\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"God's Wife of Amun\",\n      \"dynasty\": \"25th Dynasty\",\n      \"reign_text\": \"approximately between 714 and 700 BCE\",\n      \"about_override\": \"Amenirdis I was a God's Wife of Amun and high priestess of Kushite origin.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Amenirdis I also spelled Amnéritis, Amenaedais  (throne name: Hatneferumut) was a God's Wife of Amun\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"God's Wife of Amun\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"25th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"approximately between 714 and 700 BCE\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Amenirdis I also spelled Amnéritis, Amenaedais  (throne name: Hatneferumut) was a God's Wife of Amun during the 25th Dynasty of ancient Egypt.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Meritamen\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"Great Royal Wife\",\n      \"dynasty\": \"19th Dynasty\",\n      \"reign_text\": null,\n      \"about_override\": \"Meritamen was a daughter and Great Royal Wife of Pharaoh Ramesses the Great.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Meritamen (also spelled Meritamon, Meritamun, Merytamen, Merytamun, Meryt-Amen; ancient Egyptian: Beloved of Amun) was a daughter and later Great Royal Wife of Pharaoh Ramesses the Great\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Great Royal Wife\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"19th Dynasties\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Meritamen (also spelled Meritamon, Meritamun, Merytamen, Merytamun, Meryt-Amen; ancient Egyptian: Beloved of Amun) was a daughter and later Great Royal Wife of Pharaoh Ramesses the Great\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Taharqa\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"664 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Twenty-fifth Dynasty\",\n      \"reign_text\": \"690 to 664 BC\",\n      \"about_override\": \"Taharqa was a pharaoh of the Twenty-fifth Dynasty of Egypt and king of the Kingdom of Kush.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Taharqa, also spelled Taharka or Taharqo (Neo-Assyrian Akkadian: 𒁹𒋻𒄣𒌑, romanized: Tarqû; Hebrew: תִּרְהָקָה, romanized: Tīrhāqā; Manetho's Τάρακος, Tárakos; Strabo's Τεαρκὼ, Tearkṑ, Septuagint's Θαρακὰ, Tharakà), was a pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Taharqa died in the city of Thebes in 664 BC.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twenty-fifth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"from 690 to 664 BC.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Taharqa, also spelled Taharka or Taharqo [...] was a pharaoh of the Twenty-fifth Dynasty of Egypt and qore (king) of the Kingdom of Kush\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRPAx5TaiE44LQFbEfBCLP2BupZSNPLuZBfC7Si8mx94PuT1pTqBEX3Ks/3nM23ANxrSpt1M+3X+pcjgHNSFLXXQ5dd6q3Df1bpe2IEWh9wDZc2mHh88YRS3ZEqRdsQC0MNmdZBedo/v1BSkizljFOVxnNxqIvk4yZcvZCHaSqF5FRBPFCRttaRmXmjwZOSoD9zDbapVWIWoKg4=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Ankhnesneferibre\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"princess and priestess\",\n      \"dynasty\": \"26th Dynasty\",\n      \"reign_text\": \"595 and 525 BC\",\n      \"about_override\": \"Ankhnesneferibre was an ancient Egyptian princess and priestess who served as Divine Adoratrice and God's Wife of Amun.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Ankhnesneferibre was an ancient Egyptian princess and priestess\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"princess and priestess\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"26th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"between 595 and 525 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Ankhnesneferibre was an ancient Egyptian princess and priestess during the 26th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Haremakhet\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"prince and High Priest of Amun\",\n      \"dynasty\": \"25th Dynasty\",\n      \"reign_text\": null,\n      \"about_override\": \"Haremakhet was a Kushite prince and High Priest of Amun during the 25th Dynasty.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Haremakhet (also Horemakhet or, in Greek, Harmakhis) was an ancient Kushite prince and High Priest of Amun\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"prince and High Priest of Amun\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"25th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Haremakhet (also Horemakhet or, in Greek, Harmakhis) was an ancient Kushite prince and High Priest of Amun during the 25th Dynasty.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Amenirdis I\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"God's Wife of Amun\",\n      \"dynasty\": \"25th Dynasty\",\n      \"reign_text\": \"approximately between 714 and 700 BCE\",\n      \"about_override\": \"Amenirdis I was a God's Wife of Amun and high priestess of Kushite origin.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Amenirdis I also spelled Amnéritis, Amenaedais  (throne name: Hatneferumut) was a God's Wife of Amun\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"God's Wife of Amun\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"25th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"approximately between 714 and 700 BCE\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Amenirdis I also spelled Amnéritis, Amenaedais  (throne name: Hatneferumut) was a God's Wife of Amun during the 25th Dynasty of ancient Egypt.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Meritamen\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"Great Royal Wife\",\n      \"dynasty\": \"19th Dynasty\",\n      \"reign_text\": null,\n      \"about_override\": \"Meritamen was a daughter and Great Royal Wife of Pharaoh Ramesses the Great.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Meritamen (also spelled Meritamon, Meritamun, Merytamen, Merytamun, Meryt-Amen; ancient Egyptian: Beloved of Amun) was a daughter and later Great Royal Wife of Pharaoh Ramesses the Great\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Great Royal Wife\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"19th Dynasties\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Meritamen (also spelled Meritamon, Meritamun, Merytamen, Merytamun, Meryt-Amen; ancient Egyptian: Beloved of Amun) was a daughter and later Great Royal Wife of Pharaoh Ramesses the Great\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Taharqa\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"664 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Twenty-fifth Dynasty\",\n      \"reign_text\": \"690 to 664 BC\",\n      \"about_override\": \"Taharqa was a pharaoh of the Twenty-fifth Dynasty of Egypt and king of the Kingdom of Kush.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Taharqa, also spelled Taharka or Taharqo (Neo-Assyrian Akkadian: 𒁹𒋻𒄣𒌑, romanized: Tarqû; Hebrew: תִּרְהָקָה, romanized: Tīrhāqā; Manetho's Τάρακος, Tárakos; Strabo's Τεαρκὼ, Tearkṑ, Septuagint's Θαρακὰ, Tharakà), was a pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Taharqa died in the city of Thebes in 664 BC.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twenty-fifth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"from 690 to 664 BC.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Taharqa, also spelled Taharka or Taharqo [...] was a pharaoh of the Twenty-fifth Dynasty of Egypt and qore (king) of the Kingdom of Kush\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:09Z",
+    "usage": {
+      "cached_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 9473
+        }
+      ],
+      "initial_input_tokens": 11535,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 11535
+        }
+      ],
+      "total_cached_tokens": 9473,
+      "total_input_tokens": 11535,
+      "total_output_tokens": 2253,
+      "total_thought_tokens": 0,
+      "total_tokens": 13788,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

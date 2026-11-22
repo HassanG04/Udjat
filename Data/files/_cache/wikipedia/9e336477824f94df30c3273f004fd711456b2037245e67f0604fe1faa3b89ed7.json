@@ -1,0 +1,37 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "searchinfo": {
+      "totalhits": 3
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Haremakhet",
+        "pageid": 47365124,
+        "size": 3378,
+        "wordcount": 350,
+        "snippet": "<span class=\"searchmatch\">Haremakhet</span> (also Horemakhet or, in Greek, Harmakhis) was an ancient Kushite prince and High Priest of Amun during the 25th Dynasty. A son of pharaoh Shabaka",
+        "timestamp": "2026-07-21T04:54:19Z"
+      },
+      {
+        "ns": 0,
+        "title": "Shabaka",
+        "pageid": 1126143,
+        "size": 23164,
+        "wordcount": 2859,
+        "snippet": "he live for ever.&quot; However, no mention of <span class=\"searchmatch\">Haremakhet&#039;s</span> service under Shebitku is made; even if <span class=\"searchmatch\">Haremakhet</span> was only a youth under Shebitku, this king&#039;s",
+        "timestamp": "2026-11-19T05:41:45Z"
+      },
+      {
+        "ns": 0,
+        "title": "Second Prophet of Amun",
+        "pageid": 52670976,
+        "size": 11477,
+        "wordcount": 652,
+        "snippet": "positions. Shabaqo appointed Kelbasken as 4th prophet and later his son <span class=\"searchmatch\">Haremakhet</span> as High Priest of Amun. Taharqa appointed his son Nesishutefnut as Second",
+        "timestamp": "2026-01-07T23:17:08Z"
+      }
+    ]
+  }
+}

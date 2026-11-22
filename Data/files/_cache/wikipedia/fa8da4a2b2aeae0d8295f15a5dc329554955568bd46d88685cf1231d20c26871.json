@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 21
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Ahhotep I",
+        "pageid": 5505193,
+        "size": 20670,
+        "wordcount": 2270,
+        "snippet": "and was probably the sister, as well as the queen consort, of Pharaoh <span class=\"searchmatch\">Seqenenre</span> <span class=\"searchmatch\">Tao</span>. Ahhotep I had a long and influential life, and is believed to have",
+        "timestamp": "2026-09-08T12:55:43Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ahmose (princess)",
+        "pageid": 12020792,
+        "size": 2639,
+        "wordcount": 246,
+        "snippet": "the Seventeenth Dynasty of Egypt. She was the only known daughter of <span class=\"searchmatch\">Seqenenre</span> <span class=\"searchmatch\">Tao</span> (the Brave) by his sister-wife Sitdjehuti. She was the half-sister of",
+        "timestamp": "2026-09-07T08:56:47Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ahmose-Nefertari",
+        "pageid": 1185367,
+        "size": 32287,
+        "wordcount": 3881,
+        "snippet": "Royal Wife of the 18th Dynasty of Ancient Egypt. She was a daughter of <span class=\"searchmatch\">Seqenenre</span> <span class=\"searchmatch\">Tao</span> and Ahhotep I, and royal sister and wife to Ahmose I. Her son Amenhotep",
+        "timestamp": "2026-10-26T15:01:22Z"
+      }
+    ]
+  }
+}

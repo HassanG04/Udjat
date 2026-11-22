@@ -1,0 +1,149 @@
+{
+  "fingerprint": "7f40c21839cb6196de67aeea03cfd6df27fa1189d9dddf5ea96f8b3e6fb54d86",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:31:03.806356+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Nag Hammadi Codex XIII",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "The scribe is identical with the scribe A of Codex II",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The scribe is identical with the scribe A of Codex II",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII"
+          }
+        ]
+      },
+      {
+        "Subject": "Nag Hammadi Codex II",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "The manuscript was written by two scribes (A and B)",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The manuscript was written by two scribes (A and B).",
+            "source_url": "https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II"
+          }
+        ]
+      },
+      {
+        "Subject": "Ahrakas and Augani",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Uncial 0300",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Uncial 0274",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": "Nubia",
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "findspot",
+            "quote": "Found 1976, Nubia",
+            "source_url": "https://en.wikipedia.org/wiki/Uncial_0274"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:31:04Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\"facts\": [{\"Subject\": \"Nag Hammadi Codex XIII\", \"type\": 0, \"creator\": \"The scribe is identical with the scribe A of Codex II\", \"evidence\": [{\"field\": \"creator\", \"quote\": \"The scribe is identical with the scribe A of Codex II\", \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"}]}, {\"Subject\": \"Nag Hammadi Codex II\", \"type\": 0, \"creator\": \"The manuscript was written by two scribes (A and B)\", \"evidence\": [{\"field\": \"creator\", \"quote\": \"The manuscript was written by two scribes (A and B).\", \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"}]}, {\"Subject\": \"Ahrakas and Augani\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"dynasty\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Uncial 0300\", \"type\": 0, \"creator\": null, \"findspot\": null, \"evidence\": []}, {\"Subject\": \"Uncial 0274\", \"type\": 0, \"creator\": null, \"findspot\": \"Nubia\", \"evidence\": [{\"field\": \"findspot\", \"quote\": \"Found 1976, Nubia\", \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0274\"}]}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRM7yjjvaY/2Nwf7jbtyFUjlqlBU6lNVEL+my9RGkutxgmcgrPFKgnkRwdUGX1vYG8s0on4httQ9t6JP4/4BxHHZhRwSn7x+OvHfppzOwGko+M5NuZ+2D24L9ox4P8Frlkz6zOSzRdbfMrGQ8ae6Wng8WavSLLcXTIqxE+EjPlFQ6ALrqmtx+zCauHWXpOXS89/wm1HDHDtA3v0=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\": [{\"Subject\": \"Nag Hammadi Codex XIII\", \"type\": 0, \"creator\": \"The scribe is identical with the scribe A of Codex II\", \"evidence\": [{\"field\": \"creator\", \"quote\": \"The scribe is identical with the scribe A of Codex II\", \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_XIII\"}]}, {\"Subject\": \"Nag Hammadi Codex II\", \"type\": 0, \"creator\": \"The manuscript was written by two scribes (A and B)\", \"evidence\": [{\"field\": \"creator\", \"quote\": \"The manuscript was written by two scribes (A and B).\", \"source_url\": \"https://en.wikipedia.org/wiki/Nag_Hammadi_Codex_II\"}]}, {\"Subject\": \"Ahrakas and Augani\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"dynasty\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Uncial 0300\", \"type\": 0, \"creator\": null, \"findspot\": null, \"evidence\": []}, {\"Subject\": \"Uncial 0274\", \"type\": 0, \"creator\": null, \"findspot\": \"Nubia\", \"evidence\": [{\"field\": \"findspot\", \"quote\": \"Found 1976, Nubia\", \"source_url\": \"https://en.wikipedia.org/wiki/Uncial_0274\"}]}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:31:04Z",
+    "usage": {
+      "initial_input_tokens": 9361,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 9361
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 9361,
+      "total_output_tokens": 343,
+      "total_thought_tokens": 0,
+      "total_tokens": 9704,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

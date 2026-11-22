@@ -1,0 +1,81 @@
+{
+  "fingerprint": "ef134407d82d843e4c60a22057ea304644403806c3dcb025b5be3e70982e3fb1",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:27:36.880058+00:00",
+  "parsed": {
+    "subjects": [
+      {
+        "title": "Ankhnesneferibre",
+        "association": "Statue of Ankhnesneferibre (CG 42205)",
+        "source_url": "https://en.wikipedia.org/wiki/Ankhnesneferibre",
+        "evidence_quote": "For Ankhnesneferibre several attestations are known, above all a statue depicting her now exhibited at the Nubian Museum of Aswan (CG 42205)"
+      },
+      {
+        "title": "Haremakhet",
+        "association": "Statue of Haremakhet (CG 42204 / JE 38580)",
+        "source_url": "https://en.wikipedia.org/wiki/Haremakhet",
+        "evidence_quote": "Haremakhet is mainly known from a statue discovered in the Great Temple cachette at Karnak, formerly exhibited at the Cairo Egyptian Museum (CG 42204 / JE 38580) and now at the Nubian Museum of Aswan."
+      },
+      {
+        "title": "Amenirdis I",
+        "association": "Granitoid statue of Amenirdis I",
+        "source_url": "https://en.wikipedia.org/wiki/Amenirdis_I",
+        "evidence_quote": "A statue of Amenirdis I carved from granitoid and decorated in gold leaf is held by the Nubian Museum in Aswan, Upper Egypt."
+      },
+      {
+        "title": "Meritamen",
+        "association": "Bust of Meritamen",
+        "source_url": "https://en.wikipedia.org/wiki/Meritamen",
+        "evidence_quote": "The bust of the princess-queen, now housed in the Nubian Museum in Aswan, has been identified as belonging to Meritamen."
+      },
+      {
+        "title": "Taharqa",
+        "association": "Portrait of Nubian King Taharqa",
+        "source_url": "https://en.wikipedia.org/wiki/Nubian_Museum",
+        "evidence_quote": "Portrait of Nubian King Taharqa , Nubian Museum."
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:27:37Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Ankhnesneferibre\",\n      \"association\": \"Statue of Ankhnesneferibre (CG 42205)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\",\n      \"evidence_quote\": \"For Ankhnesneferibre several attestations are known, above all a statue depicting her now exhibited at the Nubian Museum of Aswan (CG 42205)\"\n    },\n    {\n      \"title\": \"Haremakhet\",\n      \"association\": \"Statue of Haremakhet (CG 42204 / JE 38580)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\",\n      \"evidence_quote\": \"Haremakhet is mainly known from a statue discovered in the Great Temple cachette at Karnak, formerly exhibited at the Cairo Egyptian Museum (CG 42204 / JE 38580) and now at the Nubian Museum of Aswan.\"\n    },\n    {\n      \"title\": \"Amenirdis I\",\n      \"association\": \"Granitoid statue of Amenirdis I\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\",\n      \"evidence_quote\": \"A statue of Amenirdis I carved from granitoid and decorated in gold leaf is held by the Nubian Museum in Aswan, Upper Egypt.\"\n    },\n    {\n      \"title\": \"Meritamen\",\n      \"association\": \"Bust of Meritamen\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\",\n      \"evidence_quote\": \"The bust of the princess-queen, now housed in the Nubian Museum in Aswan, has been identified as belonging to Meritamen.\"\n    },\n    {\n      \"title\": \"Taharqa\",\n      \"association\": \"Portrait of Nubian King Taharqa\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nubian_Museum\",\n      \"evidence_quote\": \"Portrait of Nubian King Taharqa , Nubian Museum.\"\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRNKKZqwTtu6ay4dVrsq1hEZPs2hys5oWAqr1Opckl5YXHgACSNVMOsNQv+xRrMhoosIBqZAaahbVAncWrN6oPHa+yrwW0zMFd9jw7jd/nNbR4/36iwoPXCYJpCoT8tmLO55zORZ7xPDCMsMbraNjadRFWZ6OlRAAB46otrvvX/tBPVgh/ZI9riuJyuz9l2Cv1tYakN/CTcR7OY=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Ankhnesneferibre\",\n      \"association\": \"Statue of Ankhnesneferibre (CG 42205)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\",\n      \"evidence_quote\": \"For Ankhnesneferibre several attestations are known, above all a statue depicting her now exhibited at the Nubian Museum of Aswan (CG 42205)\"\n    },\n    {\n      \"title\": \"Haremakhet\",\n      \"association\": \"Statue of Haremakhet (CG 42204 / JE 38580)\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\",\n      \"evidence_quote\": \"Haremakhet is mainly known from a statue discovered in the Great Temple cachette at Karnak, formerly exhibited at the Cairo Egyptian Museum (CG 42204 / JE 38580) and now at the Nubian Museum of Aswan.\"\n    },\n    {\n      \"title\": \"Amenirdis I\",\n      \"association\": \"Granitoid statue of Amenirdis I\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\",\n      \"evidence_quote\": \"A statue of Amenirdis I carved from granitoid and decorated in gold leaf is held by the Nubian Museum in Aswan, Upper Egypt.\"\n    },\n    {\n      \"title\": \"Meritamen\",\n      \"association\": \"Bust of Meritamen\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\",\n      \"evidence_quote\": \"The bust of the princess-queen, now housed in the Nubian Museum in Aswan, has been identified as belonging to Meritamen.\"\n    },\n    {\n      \"title\": \"Taharqa\",\n      \"association\": \"Portrait of Nubian King Taharqa\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Nubian_Museum\",\n      \"evidence_quote\": \"Portrait of Nubian King Taharqa , Nubian Museum.\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:27:37Z",
+    "usage": {
+      "initial_input_tokens": 7659,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 7659
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 7659,
+      "total_output_tokens": 512,
+      "total_thought_tokens": 0,
+      "total_tokens": 8171,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

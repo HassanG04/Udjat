@@ -1,0 +1,286 @@
+{
+  "fingerprint": "90944eb0d68293477a9e6f8f93692901f98f50b73f26edce4426d59bd18d99d6",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:41.143441+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Papyrus Oxyrhynchus 63",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "letter",
+        "creator": null,
+        "creation_date_text": "second or the third century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A letter concerning the lading and inspection of wheat.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the second or the third century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter concerning the lading and inspection of wheat, written in Greek.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 89",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "receipt",
+        "creator": null,
+        "creation_date_text": "29 July 140",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A receipt for the payment of wheat.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written on 29 July 140.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 107",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "acknowledgement of receipt of a will",
+        "creator": null,
+        "creation_date_text": "27 February 123",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "An acknowledgement of receipt of a will, sent in regard to its revocation.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 107 (P. Oxy. 107 or P. Oxy. I 107) is an acknowledgement of receipt of a will",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "an acknowledgement of receipt of a will",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written on 27 February 123.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 107 (P. Oxy. 107 or P. Oxy. I 107) is an acknowledgement of receipt of a will, sent in regard to its revocation.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 113",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "letter",
+        "creator": null,
+        "creation_date_text": "2nd century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A letter from Corbolon to Heraclides.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 113 (P. Oxy. 113 or P. Oxy. I 113) is a letter",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 113 (P. Oxy. 113 or P. Oxy. I 113) is a letter",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the 2nd century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113"
+          },
+          {
+            "field": "about_override",
+            "quote": "The document is a letter from Corbolon to Heraclides.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 123",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "letter",
+        "creator": null,
+        "creation_date_text": "3rd or 4th century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A letter from a notary to his son.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 123 (P. Oxy. 123 or P. Oxy. I 123) is a letter from a notary to his son",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "is a letter",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the 3rd or 4th century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 123 (P. Oxy. 123 or P. Oxy. I 123) is a letter from a notary to his son",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:41Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 63\",\n      \"type\": 0,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"second or the third century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter concerning the lading and inspection of wheat.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"artifact_type\", \"quote\": \"Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written in the second or the third century.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"about_override\", \"quote\": \"Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter concerning the lading and inspection of wheat, written in Greek.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"}\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 89\",\n      \"type\": 0,\n      \"artifact_type\": \"receipt\",\n      \"creator\": null,\n      \"creation_date_text\": \"29 July 140\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A receipt for the payment of wheat.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"artifact_type\", \"quote\": \"Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written on 29 July 140.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"about_override\", \"quote\": \"Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"}\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 107\",\n      \"type\": 0,\n      \"artifact_type\": \"acknowledgement of receipt of a will\",\n      \"creator\": null,\n      \"creation_date_text\": \"27 February 123\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"An acknowledgement of receipt of a will, sent in regard to its revocation.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 107 (P. Oxy. 107 or P. Oxy. I 107) is an acknowledgement of receipt of a will\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"artifact_type\", \"quote\": \"an acknowledgement of receipt of a will\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written on 27 February 123.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"about_override\", \"quote\": \"Papyrus Oxyrhynchus 107 (P. Oxy. 107 or P. Oxy. I 107) is an acknowledgement of receipt of a will, sent in regard to its revocation.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"}\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 113\",\n      \"type\": 0,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"2nd century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter from Corbolon to Heraclides.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 113 (P. Oxy. 113 or P. Oxy. I 113) is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"artifact_type\", \"quote\": \"Papyrus Oxyrhynchus 113 (P. Oxy. 113 or P. Oxy. I 113) is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written in the 2nd century.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"about_override\", \"quote\": \"The document is a letter from Corbolon to Heraclides.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"}\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 123\",\n      \"type\": 0,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"3rd or 4th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter from a notary to his son.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 123 (P. Oxy. 123 or P. Oxy. I 123) is a letter from a notary to his son\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"artifact_type\", \"quote\": \"is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written in the 3rd or 4th century.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"about_override\", \"quote\": \"Papyrus Oxyrhynchus 123 (P. Oxy. 123 or P. Oxy. I 123) is a letter from a notary to his son\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"}\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRNLfj2F0wDFTn2lv4tx6gQ3jibqEVkzPKDFi5xcR39V7+k/ZNh7OoQBngHCFw+HlKL6ZoMttFd9xNvieQWWLJTDn9IdoujhWiVaHxe9qbNEx9o8pRJLMTJeJiYNwNiw/uMDSy7psnkVKo2QOfOcyxw3UFjzIjcwctITih1nzFtWBbfzXUC6Wk4pDkRPJR8ef+8If1K8+4NkgFc=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 63\",\n      \"type\": 0,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"second or the third century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter concerning the lading and inspection of wheat.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"artifact_type\", \"quote\": \"Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written in the second or the third century.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"},\n        {\"field\": \"about_override\", \"quote\": \"Papyrus Oxyrhynchus 63 (P. Oxy. 63) is a letter concerning the lading and inspection of wheat, written in Greek.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_63\"}\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 89\",\n      \"type\": 0,\n      \"artifact_type\": \"receipt\",\n      \"creator\": null,\n      \"creation_date_text\": \"29 July 140\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A receipt for the payment of wheat.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"artifact_type\", \"quote\": \"Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written on 29 July 140.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"},\n        {\"field\": \"about_override\", \"quote\": \"Papyrus Oxyrhynchus 89 (P. Oxy. 89) is a receipt for the payment of wheat\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_89\"}\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 107\",\n      \"type\": 0,\n      \"artifact_type\": \"acknowledgement of receipt of a will\",\n      \"creator\": null,\n      \"creation_date_text\": \"27 February 123\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"An acknowledgement of receipt of a will, sent in regard to its revocation.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 107 (P. Oxy. 107 or P. Oxy. I 107) is an acknowledgement of receipt of a will\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"artifact_type\", \"quote\": \"an acknowledgement of receipt of a will\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written on 27 February 123.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"},\n        {\"field\": \"about_override\", \"quote\": \"Papyrus Oxyrhynchus 107 (P. Oxy. 107 or P. Oxy. I 107) is an acknowledgement of receipt of a will, sent in regard to its revocation.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_107\"}\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 113\",\n      \"type\": 0,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"2nd century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter from Corbolon to Heraclides.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 113 (P. Oxy. 113 or P. Oxy. I 113) is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"artifact_type\", \"quote\": \"Papyrus Oxyrhynchus 113 (P. Oxy. 113 or P. Oxy. I 113) is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written in the 2nd century.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"},\n        {\"field\": \"about_override\", \"quote\": \"The document is a letter from Corbolon to Heraclides.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_113\"}\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 123\",\n      \"type\": 0,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"3rd or 4th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter from a notary to his son.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"Papyrus Oxyrhynchus 123 (P. Oxy. 123 or P. Oxy. I 123) is a letter from a notary to his son\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"artifact_type\", \"quote\": \"is a letter\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"creation_date_text\", \"quote\": \"The document was written in the 3rd or 4th century.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"material\", \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"findspot\", \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"},\n        {\"field\": \"about_override\", \"quote\": \"Papyrus Oxyrhynchus 123 (P. Oxy. 123 or P. Oxy. I 123) is a letter from a notary to his son\", \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_123\"}\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:41Z",
+    "usage": {
+      "initial_input_tokens": 3426,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 3426
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 3426,
+      "total_output_tokens": 2447,
+      "total_thought_tokens": 0,
+      "total_tokens": 5873,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

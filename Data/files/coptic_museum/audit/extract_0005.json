@@ -1,0 +1,145 @@
+{
+  "fingerprint": "c110edeacda1a10128f77b9b8f1a4bbfd373a20c10f6913b2b9aa6e4cd7a9451",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:31:25.077870+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Mudil Psalter",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "manuscript",
+        "creator": null,
+        "creation_date_text": "late 4th or early 5th century",
+        "material": "parchment",
+        "findspot": "coptic cemetery of al-Muḍil",
+        "about_override": "A 4th or 5th century Coptic manuscript containing the Psalms, found in a burial in Egypt.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "The Mudil Psalter is a manuscript",
+            "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "The Mudil Psalter is a manuscript",
+            "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "late 4th or early 5th century",
+            "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript is written on parchment",
+            "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter"
+          },
+          {
+            "field": "findspot",
+            "quote": "coptic cemetery of al-Muḍil",
+            "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter"
+          },
+          {
+            "field": "about_override",
+            "quote": "The Mudil Psalter is a manuscript from the late 4th or early 5th century from Middle Egypt. It was discovered in 1984 in the Coptic cemetery of al-Muḍil",
+            "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter"
+          }
+        ]
+      },
+      {
+        "Subject": "Pope Cyril V of Alexandria",
+        "type": 1,
+        "date_of_birth": "1824 or 1830/1831",
+        "date_of_death": "7 August 1927",
+        "role": "112th Pope of Alexandria & Patriarch of the See of St. Mark",
+        "dynasty": null,
+        "reign_text": "52 years, 9 months and 6 days",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The longest-serving Pope in the history of the Coptic Orthodox Church, who reigned during a period of significant change in Egypt.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Pope Cyril V of Alexandria (Abba Kyrillos V) was the 112th Pope of Alexandria",
+            "source_url": "https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria"
+          },
+          {
+            "field": "date_of_birth",
+            "quote": "1824 or 1830/1831",
+            "source_url": "https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "7 August 1927",
+            "source_url": "https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria"
+          },
+          {
+            "field": "role",
+            "quote": "112th Pope of Alexandria & Patriarch of the See of St. Mark",
+            "source_url": "https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria"
+          },
+          {
+            "field": "reign_text",
+            "quote": "52 years, 9 months and 6 days",
+            "source_url": "https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria"
+          },
+          {
+            "field": "about_override",
+            "quote": "He was the longest-serving Pope in the history of the Coptic Orthodox Church.",
+            "source_url": "https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:31:25Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Mudil Psalter\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"manuscript\",\n      \"creator\": null,\n      \"creation_date_text\": \"late 4th or early 5th century\",\n      \"material\": \"parchment\",\n      \"findspot\": \"coptic cemetery of al-Muḍil\",\n      \"about_override\": \"A 4th or 5th century Coptic manuscript containing the Psalms, found in a burial in Egypt.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The Mudil Psalter is a manuscript\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"The Mudil Psalter is a manuscript\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"late 4th or early 5th century\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript is written on parchment\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"coptic cemetery of al-Muḍil\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"The Mudil Psalter is a manuscript from the late 4th or early 5th century from Middle Egypt. It was discovered in 1984 in the Coptic cemetery of al-Muḍil\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Pope Cyril V of Alexandria\",\n      \"type\": 1,\n      \"date_of_birth\": \"1824 or 1830/1831\",\n      \"date_of_death\": \"7 August 1927\",\n      \"role\": \"112th Pope of Alexandria & Patriarch of the See of St. Mark\",\n      \"dynasty\": null,\n      \"reign_text\": \"52 years, 9 months and 6 days\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The longest-serving Pope in the history of the Coptic Orthodox Church, who reigned during a period of significant change in Egypt.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Pope Cyril V of Alexandria (Abba Kyrillos V) was the 112th Pope of Alexandria\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"1824 or 1830/1831\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"7 August 1927\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"112th Pope of Alexandria & Patriarch of the See of St. Mark\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"52 years, 9 months and 6 days\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"He was the longest-serving Pope in the history of the Coptic Orthodox Church.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRNi7YuIS89zJAUuwHKbDN7qpp4JJsXZyotw0V2WLW7TXJiCrHbp1n+MD77/bngH0YWwM1BiszHIEMbz4H3OOkADp2ie2ClW5QPcoR5wTmHhyrFIhQP0Vnndl97QnvAGM2So0d/YSTpCtiPNqkZUMwhzPzWIZobMAXVxmEtk2/Eld5H719+rdOLz3TeVGntxW8BKvGnZbEsUdow=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Mudil Psalter\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"manuscript\",\n      \"creator\": null,\n      \"creation_date_text\": \"late 4th or early 5th century\",\n      \"material\": \"parchment\",\n      \"findspot\": \"coptic cemetery of al-Muḍil\",\n      \"about_override\": \"A 4th or 5th century Coptic manuscript containing the Psalms, found in a burial in Egypt.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The Mudil Psalter is a manuscript\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"The Mudil Psalter is a manuscript\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"late 4th or early 5th century\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript is written on parchment\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"coptic cemetery of al-Muḍil\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"The Mudil Psalter is a manuscript from the late 4th or early 5th century from Middle Egypt. It was discovered in 1984 in the Coptic cemetery of al-Muḍil\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Pope Cyril V of Alexandria\",\n      \"type\": 1,\n      \"date_of_birth\": \"1824 or 1830/1831\",\n      \"date_of_death\": \"7 August 1927\",\n      \"role\": \"112th Pope of Alexandria & Patriarch of the See of St. Mark\",\n      \"dynasty\": null,\n      \"reign_text\": \"52 years, 9 months and 6 days\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The longest-serving Pope in the history of the Coptic Orthodox Church, who reigned during a period of significant change in Egypt.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Pope Cyril V of Alexandria (Abba Kyrillos V) was the 112th Pope of Alexandria\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"1824 or 1830/1831\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"7 August 1927\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"112th Pope of Alexandria & Patriarch of the See of St. Mark\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"52 years, 9 months and 6 days\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"He was the longest-serving Pope in the history of the Coptic Orthodox Church.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Pope_Cyril_V_of_Alexandria\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:31:25Z",
+    "usage": {
+      "initial_input_tokens": 1925,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1925
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1925,
+      "total_output_tokens": 1174,
+      "total_thought_tokens": 0,
+      "total_tokens": 3099,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

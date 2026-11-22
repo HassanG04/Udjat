@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 67
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Ahmose-Meritamun",
+        "pageid": 4209128,
+        "size": 6561,
+        "wordcount": 614,
+        "snippet": "<span class=\"searchmatch\">Ahmose</span>-<span class=\"searchmatch\">Meritamun</span> (or Ahmose-Meritamon) was a Queen of Egypt during the early Eighteenth Dynasty. She was both the older sister and the wife of Pharaoh",
+        "timestamp": "2026-10-23T12:57:30Z"
+      },
+      {
+        "ns": 0,
+        "title": "Peksater",
+        "pageid": 27531972,
+        "size": 2396,
+        "wordcount": 205,
+        "snippet": "(1550–1070 BC) XVIII Ahmose-Nefertari Ahmose-Sitkamose Ahmose-Henuttamehu <span class=\"searchmatch\">Ahmose</span>-<span class=\"searchmatch\">Meritamun</span> Ahmose Mutnofret Hatshepsut Iset Satiah Merytre-Hatshepsut Nebtu Menhet",
+        "timestamp": "2026-07-24T17:31:37Z"
+      },
+      {
+        "ns": 0,
+        "title": "Meretseger (queen)",
+        "pageid": 9614932,
+        "size": 1715,
+        "wordcount": 189,
+        "snippet": "(1550–1070 BC) XVIII Ahmose-Nefertari Ahmose-Sitkamose Ahmose-Henuttamehu <span class=\"searchmatch\">Ahmose</span>-<span class=\"searchmatch\">Meritamun</span> Ahmose Mutnofret Hatshepsut Iset Satiah Merytre-Hatshepsut Nebtu Menhet",
+        "timestamp": "2026-05-02T08:58:23Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 93
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Ahmose-Nefertari",
+        "pageid": 1185367,
+        "size": 32287,
+        "wordcount": 3881,
+        "snippet": "<span class=\"searchmatch\">Ahmose</span>-<span class=\"searchmatch\">Nefertari</span> (Ancient Egyptian: Jꜥḥ ms Nfr trj) was the first Great Royal Wife of the 18th Dynasty of Ancient Egypt. She was a daughter of Seqenenre",
+        "timestamp": "2026-10-26T15:01:22Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ahmose-Meritamun",
+        "pageid": 4209128,
+        "size": 6561,
+        "wordcount": 614,
+        "snippet": "el-Bahari. Ahmose-Meritamun was the royal daughter of Ahmose I and <span class=\"searchmatch\">Ahmose</span> <span class=\"searchmatch\">Nefertari</span>, and became the Great Royal Wife of her younger brother Amenhotep I",
+        "timestamp": "2026-10-23T12:57:30Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ahmose-Sitkamose",
+        "pageid": 12022106,
+        "size": 3154,
+        "wordcount": 226,
+        "snippet": "the Egyptian tradition, Ahmose had other wives, including his sister <span class=\"searchmatch\">Ahmose</span>-<span class=\"searchmatch\">Nefertari</span>. Sitkamose&#039;s mummy was discovered in 1881 in the Deir el-Bahari cache;",
+        "timestamp": "2026-10-06T22:56:33Z"
+      }
+    ]
+  }
+}

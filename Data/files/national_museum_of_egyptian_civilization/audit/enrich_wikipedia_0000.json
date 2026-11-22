@@ -1,0 +1,131 @@
+{
+  "fingerprint": "7b610e31bd967ea6bffa349b367775feace65580db7c2f82e9204dd4b1c47419",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:46.913534+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Seqenenre Tao",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Ahmose-Nefertari",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Amenhotep I",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Ahmose-Meritamun",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Thutmose II",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:47Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\"facts\": [{\"Subject\": \"Seqenenre Tao\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Ahmose-Nefertari\", \"type\": 1, \"date_of_birth\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Amenhotep I\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Ahmose-Meritamun\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Thutmose II\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRMOiYw/NhIBxvWRw1bEzqKgMhXmFtYnMwS+6o6n9fqDPFahJcuWsw8WAkh2saQK/FFQrIa9tVKI9SZ7MhP1wrjeGJMz8v/3ZoSpY9OwQWhjraTwbsx2Xmb4MtWsFMKomR8NWIN/p4ty/sXPJNK31rZac+8xXo7fO5qd9ZPaeUIxu85Bfs3jJraTFRPLU+UI6AdN2le+9C7YFmQ=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\": [{\"Subject\": \"Seqenenre Tao\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Ahmose-Nefertari\", \"type\": 1, \"date_of_birth\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Amenhotep I\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Ahmose-Meritamun\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Thutmose II\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:47Z",
+    "usage": {
+      "initial_input_tokens": 28981,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 28981
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 28981,
+      "total_output_tokens": 206,
+      "total_thought_tokens": 0,
+      "total_tokens": 29187,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

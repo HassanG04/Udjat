@@ -1,0 +1,245 @@
+{
+  "fingerprint": "ea5520504b6608c6553404e9a9994d80edab328e56d2ee6ec4b0f85e8cfd2255",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:30:24.415095+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Papyrus Oxyrhynchus 130",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "letter",
+        "creator": null,
+        "creation_date_text": "6th century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A letter asking for relief from a debt written on papyrus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 130 (P. Oxy. 130 or P. Oxy. I 130) is a letter",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the 6th century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130"
+          },
+          {
+            "field": "about_override",
+            "quote": "is a letter asking for relief from a debt, written in Greek and discovered in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 131",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "letter",
+        "creator": null,
+        "creation_date_text": "6th or 7th century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A letter concerning a disputed inheritance written on papyrus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 131 (P. Oxy. 131 or P. Oxy. I 131) is a letter",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the 6th or 7th century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131"
+          },
+          {
+            "field": "about_override",
+            "quote": "is a letter concerning a disputed inheritance, written in Greek and discovered in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 132",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "memorandum",
+        "creator": null,
+        "creation_date_text": "late 6th or early 7th century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A memorandum concerning the division of a bequest written on papyrus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 132 (P. Oxy. 132 or P. Oxy. I 132) is a memorandum",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the late 6th or early 7th century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132"
+          },
+          {
+            "field": "about_override",
+            "quote": "is a memorandum concerning the division of a bequest, written in Greek and discovered in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 133",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "receipt",
+        "creator": null,
+        "creation_date_text": "550",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A receipt for 200 artabae of seed corn written on papyrus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "This one is a receipt for 200 artabae of seed corn.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in 550.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133"
+          },
+          {
+            "field": "about_override",
+            "quote": "is a receipt for 200 artabae of seed corn.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:30:25Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 130\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"6th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter asking for relief from a debt written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 130 (P. Oxy. 130 or P. Oxy. I 130) is a letter\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the 6th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"is a letter asking for relief from a debt, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 131\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"6th or 7th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter concerning a disputed inheritance written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 131 (P. Oxy. 131 or P. Oxy. I 131) is a letter\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the 6th or 7th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"is a letter concerning a disputed inheritance, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 132\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"memorandum\",\n      \"creator\": null,\n      \"creation_date_text\": \"late 6th or early 7th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A memorandum concerning the division of a bequest written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 132 (P. Oxy. 132 or P. Oxy. I 132) is a memorandum\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the late 6th or early 7th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"is a memorandum concerning the division of a bequest, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 133\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"receipt\",\n      \"creator\": null,\n      \"creation_date_text\": \"550\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A receipt for 200 artabae of seed corn written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"This one is a receipt for 200 artabae of seed corn.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in 550.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"is a receipt for 200 artabae of seed corn.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRPsz/TuwTXV7NlMwHxWVyRaq67u89v8dAu2tKHAuKI/L4uIH3UWtP6KO4YYI0qmW51TGo+uC0IoLhGjfH0w3iIIqE7GPuP81OYV5nx/pO2x87JQwc5zG/lPaov5Gt+37S9WGQUDpRV3eKqJMkEVCwEfLyamkArhrQZu3faNhBAdoE/4s2zU0VnA5bAJUY3fZEGJtErQo/t2t5I=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 130\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"6th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter asking for relief from a debt written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 130 (P. Oxy. 130 or P. Oxy. I 130) is a letter\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the 6th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"is a letter asking for relief from a debt, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 131\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"letter\",\n      \"creator\": null,\n      \"creation_date_text\": \"6th or 7th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter concerning a disputed inheritance written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 131 (P. Oxy. 131 or P. Oxy. I 131) is a letter\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the 6th or 7th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"is a letter concerning a disputed inheritance, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 132\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"memorandum\",\n      \"creator\": null,\n      \"creation_date_text\": \"late 6th or early 7th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A memorandum concerning the division of a bequest written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 132 (P. Oxy. 132 or P. Oxy. I 132) is a memorandum\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the late 6th or early 7th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"is a memorandum concerning the division of a bequest, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_132\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 133\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"receipt\",\n      \"creator\": null,\n      \"creation_date_text\": \"550\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A receipt for 200 artabae of seed corn written on papyrus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"This one is a receipt for 200 artabae of seed corn.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in 550.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"is a receipt for 200 artabae of seed corn.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:30:25Z",
+    "usage": {
+      "cached_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1640
+        }
+      ],
+      "initial_input_tokens": 3757,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 3757
+        }
+      ],
+      "total_cached_tokens": 1640,
+      "total_input_tokens": 3757,
+      "total_output_tokens": 2305,
+      "total_thought_tokens": 0,
+      "total_tokens": 6062,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "fingerprint": "e1b9226ddc7d36bca9e93665b5d412917a62533f0993486d673b5447e766f5bb",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:34.693169+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Portable mihrab from the Mashhad of Sayyida Ruqayya",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:35Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Portable mihrab from the Mashhad of Sayyida Ruqayya\",\n      \"type\": 0,\n      \"creator\": null,\n      \"findspot\": null,\n      \"evidence\": []\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRMKKWUiRjVA/rwh2RPOW1FQXDSxO8YgrfW1mfCugE/YEUG9xi6JLDarEAeFaijB0MYJlISvCggnPTOWqKfEid7xzf1dVh3+ddcq+a5VILUv6ncxX6idadOHz8MD/PLC9a+dZqNMSQmQB6+jqzwhhRjEAZwFOIHzH1hqgWvOHGyx98W+ruUn/RS6io2KmNmYK5MWlvNAX/pyESY=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Portable mihrab from the Mashhad of Sayyida Ruqayya\",\n      \"type\": 0,\n      \"creator\": null,\n      \"findspot\": null,\n      \"evidence\": []\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:35Z",
+    "usage": {
+      "initial_input_tokens": 2435,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2435
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 2435,
+      "total_output_tokens": 68,
+      "total_thought_tokens": 0,
+      "total_tokens": 2503,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

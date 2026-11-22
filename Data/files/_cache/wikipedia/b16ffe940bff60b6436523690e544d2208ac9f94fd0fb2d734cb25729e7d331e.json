@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 11
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Tawerettenru",
+        "pageid": 28065625,
+        "size": 1473,
+        "wordcount": 106,
+        "snippet": "the Royal Wife of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">V</span>. Tawerettenru&#039;s estate is mentioned in the Wilbour Papyrus, a document dated to the reign of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">V</span>. Based on this document",
+        "timestamp": "2026-10-07T00:03:58Z"
+      },
+      {
+        "ns": 0,
+        "title": "Henutwati",
+        "pageid": 28065539,
+        "size": 1473,
+        "wordcount": 111,
+        "snippet": "Great Royal Wife of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">V</span>. Henutwati&#039;s estate is mentioned in the Wilbour Papyrus, a document dated to the reign of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">V</span>. Based on this document",
+        "timestamp": "2026-06-09T17:33:12Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ramesses IV",
+        "pageid": 795108,
+        "size": 25746,
+        "wordcount": 3029,
+        "snippet": "Ramesses XI. Ramesses IV was succeeded to the throne by his 13-year-old son <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">V</span>. Ramesses IV came to the throne in difficult circumstances. Ramesses III",
+        "timestamp": "2026-11-19T05:40:32Z"
+      }
+    ]
+  }
+}

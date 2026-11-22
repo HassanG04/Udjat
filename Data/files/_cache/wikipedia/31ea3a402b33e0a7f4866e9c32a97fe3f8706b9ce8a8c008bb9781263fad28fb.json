@@ -1,0 +1,19 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "ns": 0,
+        "title": "Portable mihrab from the al-Sayyida Nafisa Mosque",
+        "missing": true,
+        "contentmodel": "wikitext",
+        "pagelanguage": "en",
+        "pagelanguagehtmlcode": "en",
+        "pagelanguagedir": "ltr",
+        "fullurl": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_al-Sayyida_Nafisa_Mosque",
+        "editurl": "https://en.wikipedia.org/w/index.php?title=Portable_mihrab_from_the_al-Sayyida_Nafisa_Mosque&action=edit",
+        "canonicalurl": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_al-Sayyida_Nafisa_Mosque"
+      }
+    ]
+  }
+}

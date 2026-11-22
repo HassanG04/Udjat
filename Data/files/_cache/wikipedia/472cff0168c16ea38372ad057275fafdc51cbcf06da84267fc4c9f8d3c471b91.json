@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 14
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Ramesses IV",
+        "pageid": 795108,
+        "size": 25746,
+        "wordcount": 3029,
+        "snippet": "Usermaatre Heqamaatre Setepenamun <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">IV</span> (also written Ramses or Rameses) was the third pharaoh of the Twentieth Dynasty of the New Kingdom of Ancient",
+        "timestamp": "2026-11-19T05:40:32Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ramessesnakht",
+        "pageid": 12936847,
+        "size": 7312,
+        "wordcount": 852,
+        "snippet": "the 20th Dynasty. He was appointed as the High Priest at Thebes under <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">IV</span>. He served in office until the reign of Ramesses IX. It was during Ramessesnakht&#039;s",
+        "timestamp": "2026-01-07T23:16:53Z"
+      },
+      {
+        "ns": 0,
+        "title": "Khaemwaset (20th dynasty)",
+        "pageid": 12305293,
+        "size": 2411,
+        "wordcount": 232,
+        "snippet": "was buried under the reign of his brother <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">IV</span>, since the text on the sarcophagus mentions <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">IV</span>. Wikimedia Commons has media related to Khaemwaset",
+        "timestamp": "2025-11-19T13:35:37Z"
+      }
+    ]
+  }
+}

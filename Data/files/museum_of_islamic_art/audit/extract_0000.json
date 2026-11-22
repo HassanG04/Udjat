@@ -1,0 +1,93 @@
+{
+  "fingerprint": "ae2b3311d262a2ea80fba3d69831ccc5c5ce17d09eaf6b41f74f0d136f6470bd",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:31.596237+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Portable mihrab from the Mashhad of Sayyida Ruqayya",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "portable mihrab",
+        "creator": null,
+        "creation_date_text": "12th century; dated by some to 1154–1160 or 1133 AD",
+        "material": "wood",
+        "findspot": null,
+        "about_override": "A freestanding, portable wooden mihrab commissioned for the mashhad of Sayyida Ruqayya during the Fatimid period.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period and is crafted entirely from wood.",
+            "source_url": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period",
+            "source_url": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "It was commissioned by al-Sayyida 'Ulam al-Amiriyya, the wife of the Fatimid caliph al-Amir, in the 12th century.",
+            "source_url": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya"
+          },
+          {
+            "field": "material",
+            "quote": "The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period and is crafted entirely from wood.",
+            "source_url": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya"
+          },
+          {
+            "field": "about_override",
+            "quote": "It is notable both because of its wooden construction and because it is not built into a larger permanent structure but is freestanding and can be moved.",
+            "source_url": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:31Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Portable mihrab from the Mashhad of Sayyida Ruqayya\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"portable mihrab\",\n      \"creator\": null,\n      \"creation_date_text\": \"12th century; dated by some to 1154–1160 or 1133 AD\",\n      \"material\": \"wood\",\n      \"findspot\": null,\n      \"about_override\": \"A freestanding, portable wooden mihrab commissioned for the mashhad of Sayyida Ruqayya during the Fatimid period.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period and is crafted entirely from wood.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"It was commissioned by al-Sayyida 'Ulam al-Amiriyya, the wife of the Fatimid caliph al-Amir, in the 12th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period and is crafted entirely from wood.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"It is notable both because of its wooden construction and because it is not built into a larger permanent structure but is freestanding and can be moved.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRO+CfwK2YpegRiZfZ9akq0/e296BUBIB8R0FMlHut7/PlLqqITyIJyFJ7GnbKpl5jTVFlIvUISSRxe/GZdYgKcCdE3iI/TIcSxeeVOonUhcm028nfMZQ4XPl7MYguJIOtJVoMagWJ0pE9K8UAC6umL2uiyQQ8j6/SSIFcJTT05QsnhUvYSj2697bWJiyB/2rrYL0/uEWUtXkI0=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Portable mihrab from the Mashhad of Sayyida Ruqayya\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"portable mihrab\",\n      \"creator\": null,\n      \"creation_date_text\": \"12th century; dated by some to 1154–1160 or 1133 AD\",\n      \"material\": \"wood\",\n      \"findspot\": null,\n      \"about_override\": \"A freestanding, portable wooden mihrab commissioned for the mashhad of Sayyida Ruqayya during the Fatimid period.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period and is crafted entirely from wood.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"It was commissioned by al-Sayyida 'Ulam al-Amiriyya, the wife of the Fatimid caliph al-Amir, in the 12th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The portable mihrab from the Mashhad of Sayyida Ruqayya dates to the Fatimid period and is crafted entirely from wood.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"It is notable both because of its wooden construction and because it is not built into a larger permanent structure but is freestanding and can be moved.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:31Z",
+    "usage": {
+      "initial_input_tokens": 1933,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1933
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 1933,
+      "total_output_tokens": 667,
+      "total_thought_tokens": 0,
+      "total_tokens": 2600,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

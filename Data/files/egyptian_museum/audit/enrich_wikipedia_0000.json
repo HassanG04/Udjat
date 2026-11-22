@@ -1,0 +1,143 @@
+{
+  "fingerprint": "8e7bf8509883ca2a3c6b742eaadff52cf8f7c33a1f1cdbaea421db9d76a86165",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:01.850721+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Merneptah Stele",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "Merneptah",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The Merneptah Stele , also known as the Israel Stele or the Victory Stele of Merneptah , is an inscription by Merneptah , a pharaoh in ancient Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+          }
+        ]
+      },
+      {
+        "Subject": "Ushabtis of Yuya",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "Yuya",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The Ushabtis of Yuya are a set of ushabtis made for Yuya",
+            "source_url": "https://en.wikipedia.org/wiki/Ushabtis_of_Yuya"
+          }
+        ]
+      },
+      {
+        "Subject": "Djoser",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Khafre",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Hetepheres I",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:02Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Merneptah Stele\",\n      \"type\": 0,\n      \"creator\": \"Merneptah\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The Merneptah Stele , also known as the Israel Stele or the Victory Stele of Merneptah , is an inscription by Merneptah , a pharaoh in ancient Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ushabtis of Yuya\",\n      \"type\": 0,\n      \"creator\": \"Yuya\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The Ushabtis of Yuya are a set of ushabtis made for Yuya\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Djoser\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"reign_text\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Khafre\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Hetepheres I\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"reign_text\": null,\n      \"evidence\": []\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRPjT9F5b9ehWeoxV+XUnHbn8NHlDhT02eGelh+piXxzwNTHNwDpocKrDk6f9I5aBcfCnzrkfHqk8b6SeHGIWvkbOPV0JuVUmV8pnpcY49AW7ncUnUZWLfTdLHoVyMjk8oFL6182gpNPwBnZKNWjgKVEiqkecLt6cwpa2V4ph36M0CRTCQmDO3PVUaDLdKq1DjEXN/1iNfQcc2Y=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Merneptah Stele\",\n      \"type\": 0,\n      \"creator\": \"Merneptah\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The Merneptah Stele , also known as the Israel Stele or the Victory Stele of Merneptah , is an inscription by Merneptah , a pharaoh in ancient Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ushabtis of Yuya\",\n      \"type\": 0,\n      \"creator\": \"Yuya\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The Ushabtis of Yuya are a set of ushabtis made for Yuya\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Djoser\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"reign_text\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Khafre\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Hetepheres I\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"reign_text\": null,\n      \"evidence\": []\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:02Z",
+    "usage": {
+      "initial_input_tokens": 29272,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 29272
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 29272,
+      "total_output_tokens": 427,
+      "total_thought_tokens": 0,
+      "total_tokens": 29699,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 74
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Hetepheres I",
+        "pageid": 6615670,
+        "size": 14114,
+        "wordcount": 1686,
+        "snippet": "<span class=\"searchmatch\">Hetepheres</span> <span class=\"searchmatch\">I</span> (fl. c. 2600 BC) was a queen of Egypt during the Fourth Dynasty of Egypt who was a wife of one king, the mother of the next king, the grandmother",
+        "timestamp": "2026-09-07T05:21:52Z"
+      },
+      {
+        "ns": 0,
+        "title": "Peksater",
+        "pageid": 27531972,
+        "size": 2396,
+        "wordcount": 205,
+        "snippet": "(2686–2181 BC) III Hetephernebti Djeseretnebti Djefatnebti Meresankh I IV <span class=\"searchmatch\">Hetepheres</span> <span class=\"searchmatch\">I</span> Meritites I Henutsen Khentetka Meresankh II Hetepheres II Meresankh III",
+        "timestamp": "2026-07-24T17:31:37Z"
+      },
+      {
+        "ns": 0,
+        "title": "Meretseger (queen)",
+        "pageid": 9614932,
+        "size": 1715,
+        "wordcount": 189,
+        "snippet": "(2686–2181 BC) III Hetephernebti Djeseretnebti Djefatnebti Meresankh I IV <span class=\"searchmatch\">Hetepheres</span> <span class=\"searchmatch\">I</span> Meritites I Henutsen Khentetka Meresankh II Hetepheres II Meresankh III",
+        "timestamp": "2026-05-02T08:58:23Z"
+      }
+    ]
+  }
+}

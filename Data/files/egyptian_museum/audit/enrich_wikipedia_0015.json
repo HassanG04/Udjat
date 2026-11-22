@@ -1,0 +1,131 @@
+{
+  "fingerprint": "fd7fbfec171fbfe937df3e6f7a9c5d007432c6265f02c642de62cddfb5d0d802",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:37.279540+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Papyrus Oxyrhynchus 125",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 126",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 127",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 128",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 129",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:37Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 125\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 126\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 127\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 128\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 129\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRN6Ie83sNfq8vKzH5CsAMzfvWq6H1FiU1VKGM56wA9bad1gY6o2qYSIRo+y5zyjYvHDS0gNC+bLx3AnfA3OjD68MmgBMeCrqjWkq8+Zb5yvG+kTQhzX4c6ONck3cUv+IdbqW8NCLX8nPG5vKQN3b3TEG+eHIiOZY8bSibw77L9NoDY9aNOH+Irgtr1TWcT4nzKw1+FN2ye2Dp4=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 125\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 126\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 127\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 128\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 129\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:37Z",
+    "usage": {
+      "initial_input_tokens": 2880,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2880
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 2880,
+      "total_output_tokens": 227,
+      "total_thought_tokens": 0,
+      "total_tokens": 3107,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

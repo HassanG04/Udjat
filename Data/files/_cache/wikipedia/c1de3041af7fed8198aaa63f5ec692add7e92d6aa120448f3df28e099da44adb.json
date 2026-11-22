@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 29
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Imhotep",
+        "pageid": 14980,
+        "size": 22256,
+        "wordcount": 2086,
+        "snippet": "27th century BC) was an Egyptian chancellor to the King <span class=\"searchmatch\">Djoser</span>, possible architect of <span class=\"searchmatch\">Djoser&#039;s</span> step pyramid, and high priest of the sun god Ra at Heliopolis",
+        "timestamp": "2026-11-20T00:16:23Z"
+      },
+      {
+        "ns": 0,
+        "title": "Saqqara",
+        "pageid": 99419,
+        "size": 52375,
+        "wordcount": 5218,
+        "snippet": " Memphis. Saqqara contains numerous pyramids, including the Pyramid of <span class=\"searchmatch\">Djoser</span>, sometimes referred to as the Step Pyramid, and a number of mastaba tombs",
+        "timestamp": "2026-11-20T20:40:11Z"
+      },
+      {
+        "ns": 0,
+        "title": "Khabawsokar",
+        "pageid": 48700547,
+        "size": 3896,
+        "wordcount": 442,
+        "snippet": "v t e Third Dynasty of Ancient Egypt Pharaohs <span class=\"searchmatch\">Djoser</span> Sekhemkhet Sanakht Khaba Huni Obscure pharaohs Qahedjet Nebka Sedjes Queen consorts Djefatnebti Djeseretnebti",
+        "timestamp": "2026-09-28T17:49:12Z"
+      }
+    ]
+  }
+}

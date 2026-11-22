@@ -1,0 +1,266 @@
+{
+  "fingerprint": "9da30eb7447e995e42d9764e91920997b3d7ca8d838bc9a315f24b82c6a47b7b",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:46.560321+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Ramesses III",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": "1155 BC",
+        "role": "Pharaoh",
+        "dynasty": "Twentieth Dynasty",
+        "reign_text": "March 1185 to April 1154 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The second Pharaoh of the Twentieth Dynasty who defended Egypt against invasions during the Late Bronze Age but died in a harem conspiracy.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "1155 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+          },
+          {
+            "field": "role",
+            "quote": "Pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+          },
+          {
+            "field": "reign_text",
+            "quote": "March 1185 to April 1154 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+          },
+          {
+            "field": "about_override",
+            "quote": "second Pharaoh of the Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses IV",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "pharaoh",
+        "dynasty": "Twentieth Dynasty",
+        "reign_text": "1155 to 1149 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The third pharaoh of the Twentieth Dynasty of the New Kingdom who succeeded his father Ramesses III after the assassination conspiracy.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+          },
+          {
+            "field": "reign_text",
+            "quote": "1155 to 1149 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+          },
+          {
+            "field": "about_override",
+            "quote": "third pharaoh of the Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses V",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "pharaoh",
+        "dynasty": "Twentieth Dynasty",
+        "reign_text": "almost four full years",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The fourth pharaoh of the Twentieth Dynasty whose reign was marked by economic difficulties and the rising power of the Amun priesthood.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+          },
+          {
+            "field": "reign_text",
+            "quote": "almost four full years",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+          },
+          {
+            "field": "about_override",
+            "quote": "fourth pharaoh of the Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses VI",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "ruler",
+        "dynasty": "Twentieth Dynasty",
+        "reign_text": "eight full years and two months",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The fifth ruler of the Twentieth Dynasty of Egypt who reigned in the mid-12th century BC and usurped his predecessor's tomb.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "ruler",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+          },
+          {
+            "field": "role",
+            "quote": "ruler",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+          },
+          {
+            "field": "reign_text",
+            "quote": "eight full years and two months",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+          },
+          {
+            "field": "about_override",
+            "quote": "fifth ruler of the Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses IX",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "pharaoh",
+        "dynasty": "Twentieth Dynasty",
+        "reign_text": "1128-1110 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The eighth pharaoh of the Twentieth Dynasty, known for the tomb robbery trials that occurred during his reign.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+          },
+          {
+            "field": "reign_text",
+            "quote": "1128-1110 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+          },
+          {
+            "field": "about_override",
+            "quote": "eighth pharaoh of the Twentieth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:47Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Ramesses III\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"1155 BC\",\n      \"role\": \"Pharaoh\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"March 1185 to April 1154 BC\",\n      \"about_override\": \"The second Pharaoh of the Twentieth Dynasty who defended Egypt against invasions during the Late Bronze Age but died in a harem conspiracy.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"1155 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"March 1185 to April 1154 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"second Pharaoh of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses IV\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"1155 to 1149 BC\",\n      \"about_override\": \"The third pharaoh of the Twentieth Dynasty of the New Kingdom who succeeded his father Ramesses III after the assassination conspiracy.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1155 to 1149 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"third pharaoh of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses V\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"almost four full years\",\n      \"about_override\": \"The fourth pharaoh of the Twentieth Dynasty whose reign was marked by economic difficulties and the rising power of the Amun priesthood.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"almost four full years\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"fourth pharaoh of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses VI\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"ruler\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"eight full years and two months\",\n      \"about_override\": \"The fifth ruler of the Twentieth Dynasty of Egypt who reigned in the mid-12th century BC and usurped his predecessor's tomb.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"ruler\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"ruler\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"eight full years and two months\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"fifth ruler of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses IX\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"1128-1110 BC\",\n      \"about_override\": \"The eighth pharaoh of the Twentieth Dynasty, known for the tomb robbery trials that occurred during his reign.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1128-1110 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"eighth pharaoh of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRMyffIwYoMRgUZijM1J4zBQgXUwKkbNzUZBZWGRpqiqVabcbFLeYS3ZmpgX/95FcOm37ea/SKyIf9BJUpJQKtqnj3Cmu0dCDJ4OpsTAjqtfk4sEkql5lEDhejHbj46STk7wYIBTUoesAg7xike/d3lGekZR+RgqA2Mjk+N+ylBSHszFi7pR8WQit4t+52Oa33JwvB8wTG0lrBs=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Ramesses III\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"1155 BC\",\n      \"role\": \"Pharaoh\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"March 1185 to April 1154 BC\",\n      \"about_override\": \"The second Pharaoh of the Twentieth Dynasty who defended Egypt against invasions during the Late Bronze Age but died in a harem conspiracy.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"1155 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"March 1185 to April 1154 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"second Pharaoh of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses IV\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"1155 to 1149 BC\",\n      \"about_override\": \"The third pharaoh of the Twentieth Dynasty of the New Kingdom who succeeded his father Ramesses III after the assassination conspiracy.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1155 to 1149 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"third pharaoh of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses V\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"almost four full years\",\n      \"about_override\": \"The fourth pharaoh of the Twentieth Dynasty whose reign was marked by economic difficulties and the rising power of the Amun priesthood.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"almost four full years\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"fourth pharaoh of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses VI\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"ruler\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"eight full years and two months\",\n      \"about_override\": \"The fifth ruler of the Twentieth Dynasty of Egypt who reigned in the mid-12th century BC and usurped his predecessor's tomb.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"ruler\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"ruler\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"eight full years and two months\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"fifth ruler of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses IX\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Twentieth Dynasty\",\n      \"reign_text\": \"1128-1110 BC\",\n      \"about_override\": \"The eighth pharaoh of the Twentieth Dynasty, known for the tomb robbery trials that occurred during his reign.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"1128-1110 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"eighth pharaoh of the Twentieth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:47Z",
+    "usage": {
+      "initial_input_tokens": 19071,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 19071
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 19071,
+      "total_output_tokens": 1946,
+      "total_thought_tokens": 0,
+      "total_tokens": 21017,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

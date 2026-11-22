@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 6
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Ushabtis of Yuya",
+        "pageid": 81400267,
+        "size": 9340,
+        "wordcount": 1140,
+        "snippet": "The <span class=\"searchmatch\">Ushabtis</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Yuya</span> are a set of ushabtis made for Yuya, the father of Tiye, wife of Amenhotep III, therefore grandfather of Akhenaten and great-grandfather",
+        "timestamp": "2026-03-26T08:49:47Z"
+      },
+      {
+        "ns": 0,
+        "title": "Statuette of the lady Tiye",
+        "pageid": 67518479,
+        "size": 7840,
+        "wordcount": 921,
+        "snippet": "Intan Jizō The Story of Troy The Triumph of Fame Treasure of El Lahun <span class=\"searchmatch\">Ushabtis</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Yuya</span> Vase with lid Woman Seen from the Back Statuette of Mercury Statuette",
+        "timestamp": "2026-10-13T11:42:11Z"
+      },
+      {
+        "ns": 0,
+        "title": "Montebello Mosaics",
+        "pageid": 80584252,
+        "size": 6748,
+        "wordcount": 623,
+        "snippet": "travelling around Rome. The mosaics were divided up in the years after the <span class=\"searchmatch\">discovery</span>, and in 1897, the Medusa Mosaic was acquired by Isabella Stewart Gardner",
+        "timestamp": "2025-07-31T15:47:14Z"
+      }
+    ]
+  }
+}

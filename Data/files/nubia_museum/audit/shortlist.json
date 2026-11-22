@@ -1,0 +1,105 @@
+{
+  "fingerprint": "1207eb68ed69e31064edc78efe4199139a0da75ae1400946c6e5361c7db5595a",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:27:06.523689+00:00",
+  "parsed": {
+    "subjects": [
+      {
+        "title": "Ankhnesneferibre",
+        "association": "Exhibits a statue (CG 42205) depicting her in the collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Ankhnesneferibre",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Haremakhet",
+        "association": "Exhibits a statue of the king's son of Shabaka.",
+        "source_url": "https://en.wikipedia.org/wiki/Haremakhet",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Khafre",
+        "association": "Features a headless statue of the pharaoh in the museum.",
+        "source_url": "https://en.wikipedia.org/wiki/Khafre",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Heqanefer",
+        "association": "Exhibits an ushabti belonging to Heqanefer.",
+        "source_url": "https://en.wikipedia.org/wiki/Heqanefer",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Djedefre",
+        "association": "Holds a stone block inscribed with his cartouche.",
+        "source_url": "https://en.wikipedia.org/wiki/Djedefre",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Shebitku",
+        "association": "Displays a statue of this pharaoh.",
+        "source_url": "https://en.wikipedia.org/wiki/Shebitku",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Amenirdis I",
+        "association": "Holds a statue of the God's Wife of Amun in its collection.",
+        "source_url": "https://en.wikipedia.org/wiki/Amenirdis_I",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Meritamen",
+        "association": "Displays a bust identified as belonging to the princess-queen.",
+        "source_url": "https://en.wikipedia.org/wiki/Meritamen",
+        "evidence_quote": ""
+      },
+      {
+        "title": "Taharqa",
+        "association": "Features a portrait of the Nubian king.",
+        "source_url": "https://en.wikipedia.org/wiki/Taharqa",
+        "evidence_quote": ""
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:27:07Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Ankhnesneferibre\",\n      \"association\": \"Exhibits a statue (CG 42205) depicting her in the collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n    },\n    {\n      \"title\": \"Haremakhet\",\n      \"association\": \"Exhibits a statue of the king's son of Shabaka.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n    },\n    {\n      \"title\": \"Khafre\",\n      \"association\": \"Features a headless statue of the pharaoh in the museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n    },\n    {\n      \"title\": \"Heqanefer\",\n      \"association\": \"Exhibits an ushabti belonging to Heqanefer.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Heqanefer\"\n    },\n    {\n      \"title\": \"Djedefre\",\n      \"association\": \"Holds a stone block inscribed with his cartouche.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Djedefre\"\n    },\n    {\n      \"title\": \"Shebitku\",\n      \"association\": \"Displays a statue of this pharaoh.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Shebitku\"\n    },\n    {\n      \"title\": \"Amenirdis I\",\n      \"association\": \"Holds a statue of the God's Wife of Amun in its collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n    },\n    {\n      \"title\": \"Meritamen\",\n      \"association\": \"Displays a bust identified as belonging to the princess-queen.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n    },\n    {\n      \"title\": \"Taharqa\",\n      \"association\": \"Features a portrait of the Nubian king.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRMnm7o3INSarR71p11H8ZSgQfJw62ZBni0bY5UUpDEt06MfGiyNAZBAdTEl+FUOg4uV7rvzyKf4XGf+zWKoGpuGE5NKI8aDDYirbDftfM8bIEw1CvvzubdSBFJpaWU51JxLtXKZO0w7wVXuN/DWQym68yxj5g8Q3F0j+BsCOsW668aEUe/06Px+3DkI2UqiY8y+KEb0Zl/gPuE=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Ankhnesneferibre\",\n      \"association\": \"Exhibits a statue (CG 42205) depicting her in the collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Ankhnesneferibre\"\n    },\n    {\n      \"title\": \"Haremakhet\",\n      \"association\": \"Exhibits a statue of the king's son of Shabaka.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Haremakhet\"\n    },\n    {\n      \"title\": \"Khafre\",\n      \"association\": \"Features a headless statue of the pharaoh in the museum.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n    },\n    {\n      \"title\": \"Heqanefer\",\n      \"association\": \"Exhibits an ushabti belonging to Heqanefer.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Heqanefer\"\n    },\n    {\n      \"title\": \"Djedefre\",\n      \"association\": \"Holds a stone block inscribed with his cartouche.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Djedefre\"\n    },\n    {\n      \"title\": \"Shebitku\",\n      \"association\": \"Displays a statue of this pharaoh.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Shebitku\"\n    },\n    {\n      \"title\": \"Amenirdis I\",\n      \"association\": \"Holds a statue of the God's Wife of Amun in its collection.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Amenirdis_I\"\n    },\n    {\n      \"title\": \"Meritamen\",\n      \"association\": \"Displays a bust identified as belonging to the princess-queen.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Meritamen\"\n    },\n    {\n      \"title\": \"Taharqa\",\n      \"association\": \"Features a portrait of the Nubian king.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Taharqa\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:27:07Z",
+    "usage": {
+      "initial_input_tokens": 6824,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 6824
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 6824,
+      "total_output_tokens": 537,
+      "total_thought_tokens": 0,
+      "total_tokens": 7361,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

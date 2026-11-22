@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 44
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Khaemwaset (20th dynasty)",
+        "pageid": 12305293,
+        "size": 2411,
+        "wordcount": 232,
+        "snippet": "Khaemwaset or Khaemwase was an ancient Egyptian prince, a son of Pharaoh <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">III</span>. His name can also be found as Ramesses Khaemwaset. Like many of his",
+        "timestamp": "2025-11-19T13:35:37Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ramesses IV",
+        "pageid": 795108,
+        "size": 25746,
+        "wordcount": 3029,
+        "snippet": "Dynasty of the New Kingdom of Ancient Egypt. He was the second son of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">III</span> and became crown prince when his elder brother Amenherkhepshef died aged",
+        "timestamp": "2026-11-19T05:40:32Z"
+      },
+      {
+        "ns": 0,
+        "title": "Medinet Habu",
+        "pageid": 2019839,
+        "size": 61869,
+        "wordcount": 7461,
+        "snippet": "synonymously with the largest and best preserved site, the Mortuary Temple of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">III</span>. It was an important New Kingdom period temple structure in the West",
+        "timestamp": "2026-11-13T16:49:41Z"
+      }
+    ]
+  }
+}

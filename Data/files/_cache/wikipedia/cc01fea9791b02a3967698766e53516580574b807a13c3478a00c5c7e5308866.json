@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 32
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Khafre",
+        "pageid": 245160,
+        "size": 14317,
+        "wordcount": 1492,
+        "snippet": "<span class=\"searchmatch\">Khafre</span> or Chephren (died c. 2532 BC) was an ancient Egyptian monarch who was the fourth king of the Fourth Dynasty, during the earlier half of the Old",
+        "timestamp": "2026-11-19T05:38:15Z"
+      },
+      {
+        "ns": 0,
+        "title": "Persenet",
+        "pageid": 28799071,
+        "size": 2967,
+        "wordcount": 315,
+        "snippet": "Dynasty. She may have been a daughter of Pharaoh Khufu and a wife of Pharaoh <span class=\"searchmatch\">Khafre</span>. She is mainly known from her tomb at Giza (G 8156). According to Grajetzki",
+        "timestamp": "2025-11-23T11:35:06Z"
+      },
+      {
+        "ns": 0,
+        "title": "Neferhetepes",
+        "pageid": 25682094,
+        "size": 4386,
+        "wordcount": 509,
+        "snippet": "of Pharaoh Djedefre who ruled between his father Khufu and his brother <span class=\"searchmatch\">Khafre</span>. Her mother was Hetepheres II. The name of Neferhetepes is known to us from",
+        "timestamp": "2026-07-21T04:33:18Z"
+      }
+    ]
+  }
+}

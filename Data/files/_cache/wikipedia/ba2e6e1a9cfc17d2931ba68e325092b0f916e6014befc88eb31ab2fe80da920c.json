@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 43
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Meryey",
+        "pageid": 27953159,
+        "size": 6522,
+        "wordcount": 729,
+        "snippet": "13th century BC, contemporary with that of the ancient Egyptian pharaoh <span class=\"searchmatch\">Merneptah</span> (1213–1203 BC). Son of a man named Ded, Meryey is mentioned as the architect",
+        "timestamp": "2026-10-28T01:23:26Z"
+      },
+      {
+        "ns": 0,
+        "title": "Moses the Lawgiver",
+        "pageid": 2406495,
+        "size": 7675,
+        "wordcount": 680,
+        "snippet": "which highlights Moses&#039; efforts to persuade first the stubborn Pharaoh <span class=\"searchmatch\">Merneptah</span>, who was his adopted cousin, to release his work force of slaves. Then",
+        "timestamp": "2026-08-10T05:22:35Z"
+      },
+      {
+        "ns": 0,
+        "title": "Moses (miniseries)",
+        "pageid": 32596064,
+        "size": 5519,
+        "wordcount": 387,
+        "snippet": "Land. Based on the biblical story. Ben Kingsley – Moses Frank Langella – <span class=\"searchmatch\">Merneptah</span> Christopher Lee – Pharaoh Anton Lesser – Eliav Philip Stone – Jethro Anna",
+        "timestamp": "2026-08-13T06:20:09Z"
+      }
+    ]
+  }
+}

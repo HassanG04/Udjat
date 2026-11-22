@@ -1,0 +1,143 @@
+{
+  "fingerprint": "7b3e5c3d26e6e0356051cb27752c8bc61f8def51534b6f7e9acce454c8182c4c",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:30:39.796233+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Papyrus Oxyrhynchus 130",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "Anoup",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The document contains a letter from Anoup to Apion",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 131",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "Sousneus",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "The document contains a petition by Sousneus to an unnamed person",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 132",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 133",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": "Aurelius Phoebammon, Aurelius Anoup, Aurelius Menas, Aurelius Koulaetb, Aurelius Anoup, Aurelius Heraclides, Aurelius Phib",
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "creator",
+            "quote": "from the council of the chief men of the village of Takona... through us, Aurelius Phoebammon, overseer, son of Pekusius, Aurelius Anoup, son of Aritsi, Aurelius Menas, his brother, Aurelius Koulaetb, son of John, Aurelius Anoup, son of Priscus, Aurelius Heraclides, son of Palmas, Aurelius Phib, son of Julius, and the other officials of this village",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [
+    "https://papyri.info/ddbdp/p.oxy;1;133"
+  ],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:30:40Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 130\",\n      \"type\": 0,\n      \"creator\": \"Anoup\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The document contains a letter from Anoup to Apion\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 131\",\n      \"type\": 0,\n      \"creator\": \"Sousneus\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The document contains a petition by Sousneus to an unnamed person\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 132\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 133\",\n      \"type\": 0,\n      \"creator\": \"Aurelius Phoebammon, Aurelius Anoup, Aurelius Menas, Aurelius Koulaetb, Aurelius Anoup, Aurelius Heraclides, Aurelius Phib\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"from the council of the chief men of the village of Takona... through us, Aurelius Phoebammon, overseer, son of Pekusius, Aurelius Anoup, son of Aritsi, Aurelius Menas, his brother, Aurelius Koulaetb, son of John, Aurelius Anoup, son of Priscus, Aurelius Heraclides, son of Palmas, Aurelius Phib, son of Julius, and the other officials of this village\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRMEcBumQ2h+U3W5NEzbxjG/ocEXGkAI2PbCh4blGnFCkpfcgYnyP8dxPUtg2MRR2zZ7cCPvxu4yNJJubakdUkBEiAhkpFytqa7aXrT+znpVO3yMX/ROHLcZFCtyYQDjaKtRVUEishb3BcUSjikmD1aK+pw11r44FGwTDbYG9pp6XD15Ea2d2tztaITZ84ecMWcx/XbDOwHT+Ho=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 130\",\n      \"type\": 0,\n      \"creator\": \"Anoup\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The document contains a letter from Anoup to Apion\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_130\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 131\",\n      \"type\": 0,\n      \"creator\": \"Sousneus\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"The document contains a petition by Sousneus to an unnamed person\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_131\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 132\",\n      \"type\": 0,\n      \"creator\": null,\n      \"evidence\": []\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 133\",\n      \"type\": 0,\n      \"creator\": \"Aurelius Phoebammon, Aurelius Anoup, Aurelius Menas, Aurelius Koulaetb, Aurelius Anoup, Aurelius Heraclides, Aurelius Phib\",\n      \"evidence\": [\n        {\n          \"field\": \"creator\",\n          \"quote\": \"from the council of the chief men of the village of Takona... through us, Aurelius Phoebammon, overseer, son of Pekusius, Aurelius Anoup, son of Aritsi, Aurelius Menas, his brother, Aurelius Koulaetb, son of John, Aurelius Anoup, son of Priscus, Aurelius Heraclides, son of Palmas, Aurelius Phib, son of Julius, and the other officials of this village\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_133\"\n        }\n      ]\n    }\n  ]\n}",
+            "annotations": [
+              {
+                "end_index": 1452,
+                "start_index": 1165,
+                "type": "url_citation",
+                "url": "https://papyri.info/ddbdp/p.oxy;1;133"
+              }
+            ],
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:30:40Z",
+    "usage": {
+      "initial_input_tokens": 3134,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 3134
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 3134,
+      "total_output_tokens": 511,
+      "total_thought_tokens": 0,
+      "total_tokens": 3645,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "fingerprint": "c01616318e91705cc8e72f7a98be580f9a88664fd9b6b1a29c2e65b1719a7919",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:40.894434+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Seti I",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": "c. 1279 BC",
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "date_of_death",
+            "quote": "Died around the age of 40 c. 1279 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+          }
+        ]
+      },
+      {
+        "Subject": "Merneptah",
+        "type": 1,
+        "date_of_birth": "c. 1263 BC",
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "date_of_birth",
+            "quote": "Born c. 1263 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+          }
+        ]
+      },
+      {
+        "Subject": "Seti II",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Siptah",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:41Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\"facts\": [{\"Subject\": \"Seti I\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": \"c. 1279 BC\", \"evidence\": [{\"field\": \"date_of_death\", \"quote\": \"Died around the age of 40 c. 1279 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"}]}, {\"Subject\": \"Merneptah\", \"type\": 1, \"date_of_birth\": \"c. 1263 BC\", \"date_of_death\": null, \"evidence\": [{\"field\": \"date_of_birth\", \"quote\": \"Born c. 1263 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"}]}, {\"Subject\": \"Seti II\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Siptah\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRMYWjPIX156cPIb1Ck9hTKM6MbBNgUFKz8qoV4UZYHPt6t18c50pXcpAcM7LE/NehOXekrfEaKaCc1AVHAksKdvHrNqumsLxqoyhIuqwbqNOxFB8jsD0usfvMLlrpuNFK4qGHjxj4RjEU+AAGjdpkfB5P4EQE9zYrdiXULLKhWHKM6a+ojvteLUL2ZiVr1LOQymjWbxm+1LwMI=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\": [{\"Subject\": \"Seti I\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": \"c. 1279 BC\", \"evidence\": [{\"field\": \"date_of_death\", \"quote\": \"Died around the age of 40 c. 1279 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"}]}, {\"Subject\": \"Merneptah\", \"type\": 1, \"date_of_birth\": \"c. 1263 BC\", \"date_of_death\": null, \"evidence\": [{\"field\": \"date_of_birth\", \"quote\": \"Born c. 1263 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"}]}, {\"Subject\": \"Seti II\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Siptah\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:41Z",
+    "usage": {
+      "initial_input_tokens": 30880,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 30880
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 30880,
+      "total_output_tokens": 264,
+      "total_thought_tokens": 0,
+      "total_tokens": 31144,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

@@ -1,0 +1,861 @@
+[
+  {
+    "Subject": "Seqenenre Tao",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "Seqenenre Tao (also Seqenera Djehuty-aa or Sekenenra Taa, called 'the Brave') was a pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Seqenenre_Tao"
+  },
+  {
+    "Subject": "Seqenenre Tao",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "was a pharaoh who ruled over the last of the local kingdoms of the Theban region",
+    "source_url": "https://en.wikipedia.org/wiki/Seqenenre_Tao"
+  },
+  {
+    "Subject": "Seqenenre Tao",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "last pharaoh of the Seventeenth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Seqenenre_Tao"
+  },
+  {
+    "Subject": "Seqenenre Tao",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "may have risen to power in the decade ending in 1560 BC or in 1558 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Seqenenre_Tao"
+  },
+  {
+    "Subject": "Seqenenre Tao",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Seqenenre Tao is credited with starting the opening moves in a war of revanchism against Hyksos incursions into Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Seqenenre_Tao"
+  },
+  {
+    "Subject": "Ahmose-Nefertari",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "Ahmose-Nefertari (Ancient Egyptian: Jꜥḥ ms Nfr trj) was the first Great Royal Wife of the 18th Dynasty of Ancient Egypt.",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Nefertari"
+  },
+  {
+    "Subject": "Ahmose-Nefertari",
+    "stage": "wikipedia",
+    "field": "date_of_death",
+    "quote": "Ahmose-Nefertari likely died in approximately the fifth or sixth year of Thutmose I.",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Nefertari"
+  },
+  {
+    "Subject": "Ahmose-Nefertari",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "the first Great Royal Wife of the 18th Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Nefertari"
+  },
+  {
+    "Subject": "Ahmose-Nefertari",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "18th Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Nefertari"
+  },
+  {
+    "Subject": "Ahmose-Nefertari",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Ahmose-Nefertari was deified after her death.",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Nefertari"
+  },
+  {
+    "Subject": "Amenhotep I",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "Amenhotep I () (lit. '\"Amun is satisfied\"'), also known as Amenophis I ( from Ancient Greek Ἀμένωφις), was the second Pharaoh of the 18th Dynasty of Egypt.",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_I"
+  },
+  {
+    "Subject": "Amenhotep I",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "was the second Pharaoh of the 18th Dynasty of Egypt.",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_I"
+  },
+  {
+    "Subject": "Amenhotep I",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "second Pharaoh of the 18th Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_I"
+  },
+  {
+    "Subject": "Amenhotep I",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "His reign is generally dated from 1526 to 1506 BC (Low Chronology).",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_I"
+  },
+  {
+    "Subject": "Amenhotep I",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "After his death, he was deified as a patron god of Deir el-Medina.",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_I"
+  },
+  {
+    "Subject": "Ahmose-Meritamun",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "Ahmose-Meritamun (or Ahmose-Meritamon) was a Queen of Egypt during the early Eighteenth Dynasty.",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Meritamun"
+  },
+  {
+    "Subject": "Ahmose-Meritamun",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "Queen of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Meritamun"
+  },
+  {
+    "Subject": "Ahmose-Meritamun",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "early Eighteenth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Meritamun"
+  },
+  {
+    "Subject": "Ahmose-Meritamun",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "She was both the older sister and the wife of Pharaoh Amenhotep I.",
+    "source_url": "https://en.wikipedia.org/wiki/Ahmose-Meritamun"
+  },
+  {
+    "Subject": "Thutmose II",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "Thutmose II (also written as Thutmosis, Tuthmosis, or Thothmes in older history works in Latinized Greek; Ancient Egyptian: ḏḥwti.ms(.w): \"Born of Thoth\") was the fourth pharaoh of the Eighteenth Dynasty of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_II"
+  },
+  {
+    "Subject": "Thutmose II",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "was the fourth pharaoh of the Eighteenth Dynasty of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_II"
+  },
+  {
+    "Subject": "Thutmose II",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "fourth pharaoh of the Eighteenth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_II"
+  },
+  {
+    "Subject": "Thutmose II",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "his reign is thought to have lasted for 14 years, from 1493 to 1479 BC (Low Chronology)",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_II"
+  },
+  {
+    "Subject": "Thutmose II",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Little is known about him, and he is overshadowed by his father Thutmose I, half-sister and wife Hatshepsut, and son Thutmose III.",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_II"
+  },
+  {
+    "Subject": "Thutmose III",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "was the fifth pharaoh of the 18th Dynasty of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+  },
+  {
+    "Subject": "Thutmose III",
+    "stage": "wikipedia",
+    "field": "date_of_birth",
+    "quote": "c. 1485 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+  },
+  {
+    "Subject": "Thutmose III",
+    "stage": "wikipedia",
+    "field": "date_of_death",
+    "quote": "11 March 1425 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+  },
+  {
+    "Subject": "Thutmose III",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+  },
+  {
+    "Subject": "Thutmose III",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "18th Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+  },
+  {
+    "Subject": "Thutmose III",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "1479 BC to 1425 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+  },
+  {
+    "Subject": "Thutmose III",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Thutmose III (also written as Thutmosis, Tuthmosis, or Thothmes in older history works in Latinized Greek; Ancient Egyptian: 𓅝𓄟𓄤𓆣 or ḏḥwti.ms(.w): \"Born of Thoth\": c. 1485 BC – 11 March 1425 BC), sometimes called Thutmose the Great, was the fifth pharaoh of the 18th Dynasty of Egypt. He is regarded as one of the greatest warriors, military commanders, and military strategists of his time; as Egypt's preeminent warrior pharaoh and conqueror; and as a dominant figure in the New Kingdom period.\nTechnically, Thutmose III ruled Egypt from 28 April 1479 BC until his death on 11 March 1425 BC. However, for the first 22 years of his reign he was coregent with his stepmother and aunt, Hatshepsut, who was named pharaoh. He became sole ruler after Hatshepsut's death around 1458 BC.\nThutmose III conducted between 17 and 20 military campaigns, all victorious, which brought ancient Egypt's empire to its zenith. They are detailed in the inscriptions known as the Annals of Thutmose III. He also created the ancient Egyptian navy, the first navy in the ancient world. Historian Richard Gabriel called him the \"Napoleon of Egypt\".\nTwo years before his own death, and after the death of his firstborn son and heir Amenemhat, Thutmose III appointed a later son, Amenhotep II, as junior co-regent and successor-in-waiting.",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_III"
+  },
+  {
+    "Subject": "Amenhotep II",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "was the seventh pharaoh of the 18th Dynasty of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+  },
+  {
+    "Subject": "Amenhotep II",
+    "stage": "wikipedia",
+    "field": "date_of_birth",
+    "quote": "c. 1443 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+  },
+  {
+    "Subject": "Amenhotep II",
+    "stage": "wikipedia",
+    "field": "date_of_death",
+    "quote": "c. 1401 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+  },
+  {
+    "Subject": "Amenhotep II",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+  },
+  {
+    "Subject": "Amenhotep II",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "18th Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+  },
+  {
+    "Subject": "Amenhotep II",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "1427 to 1401 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+  },
+  {
+    "Subject": "Amenhotep II",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "His reign is usually dated from 1425 to 1401 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_II"
+  },
+  {
+    "Subject": "Thutmose IV",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "was the eighth Pharaoh of the 18th Dynasty of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+  },
+  {
+    "Subject": "Thutmose IV",
+    "stage": "wikipedia",
+    "field": "date_of_birth",
+    "quote": "c. 1420 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+  },
+  {
+    "Subject": "Thutmose IV",
+    "stage": "wikipedia",
+    "field": "date_of_death",
+    "quote": "c. 1391 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+  },
+  {
+    "Subject": "Thutmose IV",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "Pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+  },
+  {
+    "Subject": "Thutmose IV",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "18th Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+  },
+  {
+    "Subject": "Thutmose IV",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "1401 to 1391 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+  },
+  {
+    "Subject": "Thutmose IV",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Thutmose IV's most celebrated accomplishment was the restoration of the Great Sphinx of Giza",
+    "source_url": "https://en.wikipedia.org/wiki/Thutmose_IV"
+  },
+  {
+    "Subject": "Amenhotep III",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "was the ninth pharaoh of the 18th Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+  },
+  {
+    "Subject": "Amenhotep III",
+    "stage": "wikipedia",
+    "field": "date_of_birth",
+    "quote": "c. 1401 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+  },
+  {
+    "Subject": "Amenhotep III",
+    "stage": "wikipedia",
+    "field": "date_of_death",
+    "quote": "c. 1353 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+  },
+  {
+    "Subject": "Amenhotep III",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+  },
+  {
+    "Subject": "Amenhotep III",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "18th Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+  },
+  {
+    "Subject": "Amenhotep III",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "June 1386 to 1349 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+  },
+  {
+    "Subject": "Amenhotep III",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "His reign marked a time of exceptional prosperity and grandeur, during which Egypt reached the height of its artistic and international influence",
+    "source_url": "https://en.wikipedia.org/wiki/Amenhotep_III"
+  },
+  {
+    "Subject": "Tiye",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "was the Great Royal Wife of the Egyptian pharaoh Amenhotep III",
+    "source_url": "https://en.wikipedia.org/wiki/Tiye"
+  },
+  {
+    "Subject": "Tiye",
+    "stage": "wikipedia",
+    "field": "date_of_birth",
+    "quote": "c. 1398 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Tiye"
+  },
+  {
+    "Subject": "Tiye",
+    "stage": "wikipedia",
+    "field": "date_of_death",
+    "quote": "c. 1338 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Tiye"
+  },
+  {
+    "Subject": "Tiye",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "Great Royal Wife",
+    "source_url": "https://en.wikipedia.org/wiki/Tiye"
+  },
+  {
+    "Subject": "Tiye",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Tiye wielded a great deal of power during both her husband's and son's reigns.",
+    "source_url": "https://en.wikipedia.org/wiki/Tiye"
+  },
+  {
+    "Subject": "Tiye",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "dynasty",
+    "quote": "Dynasty 18th Dynasty of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Tiye"
+  },
+  {
+    "Subject": "Tiye",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "reign_text",
+    "quote": "Tenure c. 1390 - c. 1353 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Tiye"
+  },
+  {
+    "Subject": "Seti I",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+  },
+  {
+    "Subject": "Seti I",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+  },
+  {
+    "Subject": "Seti I",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Nineteenth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+  },
+  {
+    "Subject": "Seti I",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "1290 BC to 1279 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+  },
+  {
+    "Subject": "Seti I",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Seti I was the second pharaoh of the Nineteenth Dynasty of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+  },
+  {
+    "Subject": "Ramesses II",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+  },
+  {
+    "Subject": "Ramesses II",
+    "stage": "wikipedia",
+    "field": "date_of_birth",
+    "quote": "c. 1303 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+  },
+  {
+    "Subject": "Ramesses II",
+    "stage": "wikipedia",
+    "field": "date_of_death",
+    "quote": "1213 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+  },
+  {
+    "Subject": "Ramesses II",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+  },
+  {
+    "Subject": "Ramesses II",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Nineteenth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+  },
+  {
+    "Subject": "Ramesses II",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "66-year rule",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+  },
+  {
+    "Subject": "Ramesses II",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Ramesses II (; Ancient Egyptian: rꜥ-ms-sw, Rīꜥa-masē-sə, Ancient Egyptian pronunciation: [ɾiːʕamaˈseːsə]; c. 1303 BC – 1213 BC), commonly known as Ramesses the Great, was the third pharaoh of the Nineteenth Dynasty of Egypt.",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+  },
+  {
+    "Subject": "Merneptah",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+  },
+  {
+    "Subject": "Merneptah",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+  },
+  {
+    "Subject": "Merneptah",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Nineteenth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+  },
+  {
+    "Subject": "Merneptah",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "13 August 1213–2 May 1203 BCE",
+    "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+  },
+  {
+    "Subject": "Merneptah",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Merneptah () or Merenptah (reigned 13 August 1213–2 May 1203 BCE) was the fourth pharaoh of the Nineteenth Dynasty of Ancient Egypt.",
+    "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+  },
+  {
+    "Subject": "Seti II",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+  },
+  {
+    "Subject": "Seti II",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+  },
+  {
+    "Subject": "Seti II",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Nineteenth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+  },
+  {
+    "Subject": "Seti II",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "c. 1203 BC to 1197 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+  },
+  {
+    "Subject": "Seti II",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Seti II (or Sethos II) was the fifth pharaoh of the Nineteenth Dynasty of Egypt",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+  },
+  {
+    "Subject": "Siptah",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "ruler",
+    "source_url": "https://en.wikipedia.org/wiki/Siptah"
+  },
+  {
+    "Subject": "Siptah",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "ruler",
+    "source_url": "https://en.wikipedia.org/wiki/Siptah"
+  },
+  {
+    "Subject": "Siptah",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Nineteenth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Siptah"
+  },
+  {
+    "Subject": "Siptah",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "almost six years",
+    "source_url": "https://en.wikipedia.org/wiki/Siptah"
+  },
+  {
+    "Subject": "Siptah",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "Akhenre Setepenre Siptah or Merneptah Siptah was the penultimate ruler of the Nineteenth Dynasty of Egypt.",
+    "source_url": "https://en.wikipedia.org/wiki/Siptah"
+  },
+  {
+    "Subject": "Seti I",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "date_of_death",
+    "quote": "Died around the age of 40 c. 1279 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+  },
+  {
+    "Subject": "Merneptah",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "date_of_birth",
+    "quote": "Born c. 1263 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+  },
+  {
+    "Subject": "Ramesses III",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "Pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+  },
+  {
+    "Subject": "Ramesses III",
+    "stage": "wikipedia",
+    "field": "date_of_death",
+    "quote": "1155 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+  },
+  {
+    "Subject": "Ramesses III",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "Pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+  },
+  {
+    "Subject": "Ramesses III",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+  },
+  {
+    "Subject": "Ramesses III",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "March 1185 to April 1154 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+  },
+  {
+    "Subject": "Ramesses III",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "second Pharaoh of the Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+  },
+  {
+    "Subject": "Ramesses IV",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+  },
+  {
+    "Subject": "Ramesses IV",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+  },
+  {
+    "Subject": "Ramesses IV",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+  },
+  {
+    "Subject": "Ramesses IV",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "1155 to 1149 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+  },
+  {
+    "Subject": "Ramesses IV",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "third pharaoh of the Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+  },
+  {
+    "Subject": "Ramesses V",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+  },
+  {
+    "Subject": "Ramesses V",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+  },
+  {
+    "Subject": "Ramesses V",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+  },
+  {
+    "Subject": "Ramesses V",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "almost four full years",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+  },
+  {
+    "Subject": "Ramesses V",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "fourth pharaoh of the Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+  },
+  {
+    "Subject": "Ramesses VI",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "ruler",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+  },
+  {
+    "Subject": "Ramesses VI",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "ruler",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+  },
+  {
+    "Subject": "Ramesses VI",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+  },
+  {
+    "Subject": "Ramesses VI",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "eight full years and two months",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+  },
+  {
+    "Subject": "Ramesses VI",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "fifth ruler of the Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+  },
+  {
+    "Subject": "Ramesses IX",
+    "stage": "wikipedia",
+    "field": "type",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+  },
+  {
+    "Subject": "Ramesses IX",
+    "stage": "wikipedia",
+    "field": "role",
+    "quote": "pharaoh",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+  },
+  {
+    "Subject": "Ramesses IX",
+    "stage": "wikipedia",
+    "field": "dynasty",
+    "quote": "Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+  },
+  {
+    "Subject": "Ramesses IX",
+    "stage": "wikipedia",
+    "field": "reign_text",
+    "quote": "1128-1110 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+  },
+  {
+    "Subject": "Ramesses IX",
+    "stage": "wikipedia",
+    "field": "about_override",
+    "quote": "eighth pharaoh of the Twentieth Dynasty",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+  },
+  {
+    "Subject": "Ramesses IV",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "date_of_birth",
+    "quote": "Born 1175 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+  },
+  {
+    "Subject": "Ramesses IV",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "date_of_death",
+    "quote": "Died 1148 BC (aged 27)",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+  },
+  {
+    "Subject": "Ramesses V",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "date_of_birth",
+    "quote": "Born c. 12th century BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+  },
+  {
+    "Subject": "Ramesses V",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "date_of_death",
+    "quote": "Died 1144 BC",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+  },
+  {
+    "Subject": "Ramesses VI",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "date_of_death",
+    "quote": "Died c. 1136 BC (aged in his 40s)",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+  },
+  {
+    "Subject": "Ramesses IX",
+    "stage": "web_search",
+    "provider": "wikipedia_search_and_html",
+    "field": "date_of_death",
+    "quote": "Died 1110 BC (aged c. 50)",
+    "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+  },
+  {
+    "stage": "reviewed",
+    "Subject": "Merneptah",
+    "field": "date_of_death",
+    "value": "2 May 1203 BC",
+    "reason": "Preserve the explicit BC era from the death statement in the chronology section.",
+    "quote": "until his death on 2 May 1203 BC.",
+    "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+  }
+]

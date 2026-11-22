@@ -1,0 +1,23 @@
+[
+  {
+    "Subject": "Merneptah Stele",
+    "field": "creator",
+    "value": null,
+    "reason": "The cited inscription attribution does not establish the physical maker of the reused stele.",
+    "source_url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+  },
+  {
+    "Subject": "Ushabtis of Yuya",
+    "field": "creator",
+    "value": null,
+    "reason": "The cited text says made FOR Yuya; he is the owner, not the maker.",
+    "source_url": "https://en.wikipedia.org/wiki/Ushabtis_of_Yuya"
+  },
+  {
+    "Subject": "Papyrus Oxyrhynchus 41",
+    "field": "creator",
+    "value": null,
+    "reason": "Unknown author is missing information and should remain null.",
+    "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_41"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "searchinfo": {
+      "totalhits": 1
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Saint Mercurius",
+        "pageid": 30865119,
+        "size": 15042,
+        "wordcount": 1489,
+        "snippet": "Mercurius slaying Julian the Apostate (St. George church, Struga) - icon <span class=\"searchmatch\">Ahrakas</span> <span class=\"searchmatch\">and</span> <span class=\"searchmatch\">Augani</span> &quot;الشهيد فيلوباتير مرقوريوس | أبو سيفين&quot;. Ruskin, John; Bryan, Taylor",
+        "timestamp": "2026-11-19T05:07:47Z"
+      }
+    ]
+  }
+}

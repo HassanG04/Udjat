@@ -1,0 +1,171 @@
+{
+  "fingerprint": "9fe0bfc5bce56be6f418dc0eedffa1c85d5061b6d8bbe330287ccc50e4806ec0",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:30:25.008557+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Ramesses III",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": "1154 BC",
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "date_of_death",
+            "quote": "Died 1154 BC (aged 61-62)",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_III"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses IV",
+        "type": 1,
+        "date_of_birth": "1175 BC",
+        "date_of_death": "1148 BC",
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "date_of_birth",
+            "quote": "Born 1175 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "Died 1148 BC (aged 27)",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IV"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses V",
+        "type": 1,
+        "date_of_birth": "c. 12th century BC",
+        "date_of_death": "1144 BC",
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "date_of_birth",
+            "quote": "Born c. 12th century BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "Died 1144 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_V"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses VI",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": "c. 1136 BC",
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "date_of_death",
+            "quote": "Died c. 1136 BC (aged in his 40s)",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_VI"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses IX",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": "1110 BC",
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "date_of_death",
+            "quote": "Died 1110 BC (aged c. 50)",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_IX"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:30:25Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Ramesses III\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"1154 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died 1154 BC (aged 61-62)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses IV\",\n      \"type\": 1,\n      \"date_of_birth\": \"1175 BC\",\n      \"date_of_death\": \"1148 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"Born 1175 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died 1148 BC (aged 27)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses V\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 12th century BC\",\n      \"date_of_death\": \"1144 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"Born c. 12th century BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died 1144 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses VI\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"c. 1136 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died c. 1136 BC (aged in his 40s)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses IX\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"1110 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died 1110 BC (aged c. 50)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRO8pT7IC2gDVaAtuiWMv2sRykK8KZFwqQiMqNh7Vq/4pwn5qJYzJipcv6KrLDlEiu0GoiS95jt/7fmfjz6spU10AW9vIXoy+34xNbGTOJc6tK5Drj189WC/0amkddy1yUKOYkv6bBQNtNBCcRQlF5RcQ/8qtQkNhuhuH5+5iBv0BxJ+Ll74wznF9xz+Wuz2jWxtDOKg08pLlzc=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Ramesses III\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"1154 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died 1154 BC (aged 61-62)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_III\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses IV\",\n      \"type\": 1,\n      \"date_of_birth\": \"1175 BC\",\n      \"date_of_death\": \"1148 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"Born 1175 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died 1148 BC (aged 27)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IV\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses V\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 12th century BC\",\n      \"date_of_death\": \"1144 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_birth\",\n          \"quote\": \"Born c. 12th century BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died 1144 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_V\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses VI\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"c. 1136 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died c. 1136 BC (aged in his 40s)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_VI\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses IX\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"1110 BC\",\n      \"evidence\": [\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Died 1110 BC (aged c. 50)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_IX\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:30:25Z",
+    "usage": {
+      "initial_input_tokens": 36593,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 36593
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 36593,
+      "total_output_tokens": 750,
+      "total_thought_tokens": 0,
+      "total_tokens": 37343,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

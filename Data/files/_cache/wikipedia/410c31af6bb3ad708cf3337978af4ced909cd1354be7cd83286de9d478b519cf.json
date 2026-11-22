@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 14
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Ramessesnakht",
+        "pageid": 12936847,
+        "size": 7312,
+        "wordcount": 852,
+        "snippet": "that Theban graffito 1860a actually belonged to year 8 of the reign of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">VI</span>. Although his hypothesis introduces a hitherto unknown Chief Workman",
+        "timestamp": "2026-01-07T23:16:53Z"
+      },
+      {
+        "ns": 0,
+        "title": "Amun-her-khepeshef",
+        "pageid": 3294616,
+        "size": 7784,
+        "wordcount": 881,
+        "snippet": "Amenherkhepshef B, a son of Ramesses III, Amenherkhepshef C, <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">VI</span>, and Amenherkhepshef D, a son of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">VI</span>. Aidan Dodson &amp; Dyan Hilton, The Complete Royal",
+        "timestamp": "2026-10-28T02:00:52Z"
+      },
+      {
+        "ns": 0,
+        "title": "Victor Loret",
+        "pageid": 2429536,
+        "size": 4410,
+        "wordcount": 415,
+        "snippet": "important New Kingdom Pharaohs such as Thutmose IV, Amenhotep III and <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">VI</span>. The cache of Royal Mummies had been placed in KV35 to protect them from",
+        "timestamp": "2026-08-29T20:22:56Z"
+      }
+    ]
+  }
+}

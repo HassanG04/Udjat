@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 18
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Hori II (vizier)",
+        "pageid": 28212161,
+        "size": 2719,
+        "wordcount": 201,
+        "snippet": "was a vizier of Ancient Egypt. He served during the reign of pharaohs <span class=\"searchmatch\">Seti</span> <span class=\"searchmatch\">II</span>, Siptah, Twosret, Setnakhte and Ramesses III. Hori was the son of the High",
+        "timestamp": "2026-01-15T16:14:27Z"
+      },
+      {
+        "ns": 0,
+        "title": "Great Royal Wife",
+        "pageid": 3701059,
+        "size": 17265,
+        "wordcount": 1111,
+        "snippet": "1558-1085 B.C., Boston 1982, S. 302f. O&#039;Conner and Cline, Thutmose III: A new <span class=\"searchmatch\">biography</span>, 2006 Joann Fletcher: Egypt&#039;s Sun King – Amenhotep III (Duncan Baird Publishers",
+        "timestamp": "2026-11-20T07:13:24Z"
+      },
+      {
+        "ns": 0,
+        "title": "Amasis II",
+        "pageid": 1685,
+        "size": 24821,
+        "wordcount": 2763,
+        "snippet": "&quot;Amasis (II)&quot;. In William Smith (ed.). Dictionary of Greek and Roman <span class=\"searchmatch\">Biography</span> and Mythology. Vol. 1. Boston: Little, Brown and Company. pp. 136–137",
+        "timestamp": "2026-11-20T12:27:01Z"
+      }
+    ]
+  }
+}

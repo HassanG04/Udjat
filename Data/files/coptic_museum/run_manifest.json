@@ -1,5 +1,10 @@
 {
   "museum": "Coptic Museum",
-  "status": "failed",
-  "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-4-hydrogen (limit: 20 requests per day on Free Tier). Please retry in 5h24m41s or upgrade your tier at https://ai.dev/rate-limit.', 'code': 'too_many_requests'}}"
+  "status": "complete",
+  "search_provider": "wikipedia",
+  "rows": 7,
+  "web_enriched_fields": 4,
+  "remaining_applicable_nulls": 9,
+  "errors": [],
+  "finished_at": "2026-11-22T09:32:26.443845+00:00"
 }

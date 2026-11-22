@@ -1,0 +1,271 @@
+{
+  "fingerprint": "5be80eea5d1650068927e17bb0e2a8b78e89ef76d13e74c5cc7ea2da1e068010",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:26:59.648964+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Merneptah Stele",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "stele",
+        "creator": null,
+        "creation_date_text": "5th year of Merneptah",
+        "material": "black granite",
+        "findspot": "Thebes",
+        "about_override": "A stone slab inscribed with an account of Merneptah's victories, containing the earliest known reference to Israel.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "The Merneptah Stele, also known as the Israel Stele or the Victory Stele of Merneptah, is an inscription",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "the stele is a black granite slab",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "the inscription says it was carved in the 5th year of Merneptah of the 19th dynasty.",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+          },
+          {
+            "field": "material",
+            "quote": "the stele is a black granite slab",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+          },
+          {
+            "field": "findspot",
+            "quote": "Discovered by Flinders Petrie at Thebes in 1896",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+          },
+          {
+            "field": "about_override",
+            "quote": "The stele represents the earliest textual reference to Israel and the only reference from ancient Egypt.",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+          }
+        ]
+      },
+      {
+        "Subject": "Ushabtis of Yuya",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "ushabtis",
+        "creator": null,
+        "creation_date_text": "18th Dynasty",
+        "material": "cedar, ebony, alabaster, and copper",
+        "findspot": "KV46, Valley of the Kings",
+        "about_override": "A collection of funerary figurines made for Yuya, found in his tomb (KV46).",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "The Ushabtis of Yuya are a set of ushabtis made for Yuya",
+            "source_url": "https://en.wikipedia.org/wiki/Ushabtis_of_Yuya"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "The Ushabtis of Yuya are a set of ushabtis",
+            "source_url": "https://en.wikipedia.org/wiki/Ushabtis_of_Yuya"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "This is considered unusual for individuals in the 18th Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ushabtis_of_Yuya"
+          },
+          {
+            "field": "material",
+            "quote": "a diverse array of mediums including cedar, ebony, alabaster, and copper.",
+            "source_url": "https://en.wikipedia.org/wiki/Ushabtis_of_Yuya"
+          },
+          {
+            "field": "findspot",
+            "quote": "during his excavation of Tomb of Yuya and Thuya (also known as KV46), in the Valley of the Kings",
+            "source_url": "https://en.wikipedia.org/wiki/Ushabtis_of_Yuya"
+          },
+          {
+            "field": "about_override",
+            "quote": "The Ushabtis of Yuya are a set of ushabtis made for Yuya... discovered by Theodore M. Davis in February 1905, during his excavation of Tomb of Yuya and Thuya",
+            "source_url": "https://en.wikipedia.org/wiki/Ushabtis_of_Yuya"
+          }
+        ]
+      },
+      {
+        "Subject": "Djoser",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "pharaoh",
+        "dynasty": "3rd Dynasty",
+        "reign_text": "c. 2686 BC to 2648 BC; c. 2667 BC to 2648 BC; c. 2668 BC to 2649 BC; c. 2687 BC to 2668 BC; c. 2630 BC to 2611 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "An ancient Egyptian pharaoh of the 3rd Dynasty, famous for commissioning the Step Pyramid at Saqqara.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Djoser (also read as Zoser) was an ancient Egyptian pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Djoser"
+          },
+          {
+            "field": "role",
+            "quote": "Djoser (also read as Zoser) was an ancient Egyptian pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Djoser"
+          },
+          {
+            "field": "dynasty",
+            "quote": "pharaoh of the 3rd Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Djoser"
+          },
+          {
+            "field": "reign_text",
+            "quote": "Professor of Ancient Near East history Marc van de Mieroop dates Djoser's reign to somewhere between 2686 BC to 2648 BC. Authors Joann Fletcher and Michael Rice date his reign from 2667 BC to 2648 BC... Writer Farid Atiya provides a similar regnal period... 2668 BC to 2649 BC. ... Egyptologist Abeer el-Shahawy in association with the Egyptian Museum in Cairo places Djoser's reign to the period of 2687 BC to 2668 BC... Author Margaret Bunson... places his reign to the period of 2630 BC to 2611 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Djoser"
+          },
+          {
+            "field": "about_override",
+            "quote": "Djoser is known for his step pyramid, which is the earliest colossal stone building in ancient Egypt.",
+            "source_url": "https://en.wikipedia.org/wiki/Djoser"
+          }
+        ]
+      },
+      {
+        "Subject": "Khafre",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": "c. 2532 BC",
+        "role": "monarch",
+        "dynasty": "Fourth Dynasty",
+        "reign_text": "24–26 years",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "An Egyptian king of the Fourth Dynasty who built the second-largest pyramid at Giza.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Khafre or Chephren (died c. 2532 BC) was an ancient Egyptian monarch",
+            "source_url": "https://en.wikipedia.org/wiki/Khafre"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "Khafre or Chephren (died c. 2532 BC)",
+            "source_url": "https://en.wikipedia.org/wiki/Khafre"
+          },
+          {
+            "field": "role",
+            "quote": "was an ancient Egyptian monarch who was the fourth king of the Fourth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Khafre"
+          },
+          {
+            "field": "dynasty",
+            "quote": "fourth king of the Fourth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Khafre"
+          },
+          {
+            "field": "reign_text",
+            "quote": "most scholars believe it was between 24 and 26 years",
+            "source_url": "https://en.wikipedia.org/wiki/Khafre"
+          },
+          {
+            "field": "about_override",
+            "quote": "Khafre's enormous pyramid at Giza, the Pyramid of Khafre, is surpassed only by his father's (the Great Pyramid).",
+            "source_url": "https://en.wikipedia.org/wiki/Khafre"
+          }
+        ]
+      },
+      {
+        "Subject": "Hetepheres I",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "queen",
+        "dynasty": "Fourth Dynasty",
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "A queen of the Fourth Dynasty of Egypt, wife of Sneferu and mother of Khufu.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Hetepheres I (fl. c. 2600 BC) was a queen of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Hetepheres_I"
+          },
+          {
+            "field": "role",
+            "quote": "was a queen of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Hetepheres_I"
+          },
+          {
+            "field": "dynasty",
+            "quote": "queen of Egypt during the Fourth Dynasty of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Hetepheres_I"
+          },
+          {
+            "field": "about_override",
+            "quote": "Hetepheres I (fl. c. 2600 BC) was a queen of Egypt during the Fourth Dynasty of Egypt who was a wife of one king, the mother of the next king",
+            "source_url": "https://en.wikipedia.org/wiki/Hetepheres_I"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:27:00Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Merneptah Stele\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"stele\",\n      \"creator\": null,\n      \"creation_date_text\": \"5th year of Merneptah\",\n      \"material\": \"black granite\",\n      \"findspot\": \"Thebes\",\n      \"about_override\": \"A stone slab inscribed with an account of Merneptah's victories, containing the earliest known reference to Israel.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The Merneptah Stele, also known as the Israel Stele or the Victory Stele of Merneptah, is an inscription\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"the stele is a black granite slab\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"the inscription says it was carved in the 5th year of Merneptah of the 19th dynasty.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"the stele is a black granite slab\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"Discovered by Flinders Petrie at Thebes in 1896\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"The stele represents the earliest textual reference to Israel and the only reference from ancient Egypt.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ushabtis of Yuya\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"ushabtis\",\n      \"creator\": null,\n      \"creation_date_text\": \"18th Dynasty\",\n      \"material\": \"cedar, ebony, alabaster, and copper\",\n      \"findspot\": \"KV46, Valley of the Kings\",\n      \"about_override\": \"A collection of funerary figurines made for Yuya, found in his tomb (KV46).\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The Ushabtis of Yuya are a set of ushabtis made for Yuya\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"The Ushabtis of Yuya are a set of ushabtis\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"This is considered unusual for individuals in the 18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"a diverse array of mediums including cedar, ebony, alabaster, and copper.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"during his excavation of Tomb of Yuya and Thuya (also known as KV46), in the Valley of the Kings\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"The Ushabtis of Yuya are a set of ushabtis made for Yuya... discovered by Theodore M. Davis in February 1905, during his excavation of Tomb of Yuya and Thuya\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Djoser\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"3rd Dynasty\",\n      \"reign_text\": \"c. 2686 BC to 2648 BC; c. 2667 BC to 2648 BC; c. 2668 BC to 2649 BC; c. 2687 BC to 2668 BC; c. 2630 BC to 2611 BC\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"An ancient Egyptian pharaoh of the 3rd Dynasty, famous for commissioning the Step Pyramid at Saqqara.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Djoser (also read as Zoser) was an ancient Egyptian pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Djoser (also read as Zoser) was an ancient Egyptian pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"pharaoh of the 3rd Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"Professor of Ancient Near East history Marc van de Mieroop dates Djoser's reign to somewhere between 2686 BC to 2648 BC. Authors Joann Fletcher and Michael Rice date his reign from 2667 BC to 2648 BC... Writer Farid Atiya provides a similar regnal period... 2668 BC to 2649 BC. ... Egyptologist Abeer el-Shahawy in association with the Egyptian Museum in Cairo places Djoser's reign to the period of 2687 BC to 2668 BC... Author Margaret Bunson... places his reign to the period of 2630 BC to 2611 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Djoser is known for his step pyramid, which is the earliest colossal stone building in ancient Egypt.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Khafre\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"c. 2532 BC\",\n      \"role\": \"monarch\",\n      \"dynasty\": \"Fourth Dynasty\",\n      \"reign_text\": \"24–26 years\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"An Egyptian king of the Fourth Dynasty who built the second-largest pyramid at Giza.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Khafre or Chephren (died c. 2532 BC) was an ancient Egyptian monarch\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Khafre or Chephren (died c. 2532 BC)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"was an ancient Egyptian monarch who was the fourth king of the Fourth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"fourth king of the Fourth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"most scholars believe it was between 24 and 26 years\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Khafre's enormous pyramid at Giza, the Pyramid of Khafre, is surpassed only by his father's (the Great Pyramid).\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Hetepheres I\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"queen\",\n      \"dynasty\": \"Fourth Dynasty\",\n      \"reign_text\": null,\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"A queen of the Fourth Dynasty of Egypt, wife of Sneferu and mother of Khufu.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Hetepheres I (fl.\\u2009c. 2600 BC) was a queen of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Hetepheres_I\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"was a queen of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Hetepheres_I\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"queen of Egypt during the Fourth Dynasty of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Hetepheres_I\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Hetepheres I (fl.\\u2009c. 2600 BC) was a queen of Egypt during the Fourth Dynasty of Egypt who was a wife of one king, the mother of the next king\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Hetepheres_I\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRM3fYSgoISVFT8kMro3w2e0HoDsWWvYOUooahFizkQUMY36xwHlGCwRtXJ0iLmdfUCNHk0yL7ziLWYhspes97hBhuCDyFg8DH36zREQHiizmgVxAZdGiT0Cup1c0o5MLNcTExQjv0r15mRob+ZTl/P+o/UQX/2u8pPId5HP6A4PcIjdgZOJvnTb8+xLLM8CScJ1bSnC2jysSUY=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Merneptah Stele\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"stele\",\n      \"creator\": null,\n      \"creation_date_text\": \"5th year of Merneptah\",\n      \"material\": \"black granite\",\n      \"findspot\": \"Thebes\",\n      \"about_override\": \"A stone slab inscribed with an account of Merneptah's victories, containing the earliest known reference to Israel.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The Merneptah Stele, also known as the Israel Stele or the Victory Stele of Merneptah, is an inscription\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"the stele is a black granite slab\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"the inscription says it was carved in the 5th year of Merneptah of the 19th dynasty.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"the stele is a black granite slab\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"Discovered by Flinders Petrie at Thebes in 1896\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"The stele represents the earliest textual reference to Israel and the only reference from ancient Egypt.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah_Stele\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Ushabtis of Yuya\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"ushabtis\",\n      \"creator\": null,\n      \"creation_date_text\": \"18th Dynasty\",\n      \"material\": \"cedar, ebony, alabaster, and copper\",\n      \"findspot\": \"KV46, Valley of the Kings\",\n      \"about_override\": \"A collection of funerary figurines made for Yuya, found in his tomb (KV46).\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"The Ushabtis of Yuya are a set of ushabtis made for Yuya\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"The Ushabtis of Yuya are a set of ushabtis\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"This is considered unusual for individuals in the 18th Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"a diverse array of mediums including cedar, ebony, alabaster, and copper.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"during his excavation of Tomb of Yuya and Thuya (also known as KV46), in the Valley of the Kings\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"The Ushabtis of Yuya are a set of ushabtis made for Yuya... discovered by Theodore M. Davis in February 1905, during his excavation of Tomb of Yuya and Thuya\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Ushabtis_of_Yuya\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Djoser\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"3rd Dynasty\",\n      \"reign_text\": \"c. 2686 BC to 2648 BC; c. 2667 BC to 2648 BC; c. 2668 BC to 2649 BC; c. 2687 BC to 2668 BC; c. 2630 BC to 2611 BC\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"An ancient Egyptian pharaoh of the 3rd Dynasty, famous for commissioning the Step Pyramid at Saqqara.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Djoser (also read as Zoser) was an ancient Egyptian pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"Djoser (also read as Zoser) was an ancient Egyptian pharaoh\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"pharaoh of the 3rd Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"Professor of Ancient Near East history Marc van de Mieroop dates Djoser's reign to somewhere between 2686 BC to 2648 BC. Authors Joann Fletcher and Michael Rice date his reign from 2667 BC to 2648 BC... Writer Farid Atiya provides a similar regnal period... 2668 BC to 2649 BC. ... Egyptologist Abeer el-Shahawy in association with the Egyptian Museum in Cairo places Djoser's reign to the period of 2687 BC to 2668 BC... Author Margaret Bunson... places his reign to the period of 2630 BC to 2611 BC\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Djoser is known for his step pyramid, which is the earliest colossal stone building in ancient Egypt.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Djoser\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Khafre\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"c. 2532 BC\",\n      \"role\": \"monarch\",\n      \"dynasty\": \"Fourth Dynasty\",\n      \"reign_text\": \"24–26 years\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"An Egyptian king of the Fourth Dynasty who built the second-largest pyramid at Giza.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Khafre or Chephren (died c. 2532 BC) was an ancient Egyptian monarch\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"date_of_death\",\n          \"quote\": \"Khafre or Chephren (died c. 2532 BC)\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"was an ancient Egyptian monarch who was the fourth king of the Fourth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"fourth king of the Fourth Dynasty\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"reign_text\",\n          \"quote\": \"most scholars believe it was between 24 and 26 years\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Khafre's enormous pyramid at Giza, the Pyramid of Khafre, is surpassed only by his father's (the Great Pyramid).\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Khafre\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Hetepheres I\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"queen\",\n      \"dynasty\": \"Fourth Dynasty\",\n      \"reign_text\": null,\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"A queen of the Fourth Dynasty of Egypt, wife of Sneferu and mother of Khufu.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Hetepheres I (fl.\\u2009c. 2600 BC) was a queen of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Hetepheres_I\"\n        },\n        {\n          \"field\": \"role\",\n          \"quote\": \"was a queen of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Hetepheres_I\"\n        },\n        {\n          \"field\": \"dynasty\",\n          \"quote\": \"queen of Egypt during the Fourth Dynasty of Egypt\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Hetepheres_I\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Hetepheres I (fl.\\u2009c. 2600 BC) was a queen of Egypt during the Fourth Dynasty of Egypt who was a wife of one king, the mother of the next king\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Hetepheres_I\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:27:00Z",
+    "usage": {
+      "initial_input_tokens": 13753,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 13753
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 13753,
+      "total_output_tokens": 2828,
+      "total_thought_tokens": 0,
+      "total_tokens": 16581,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

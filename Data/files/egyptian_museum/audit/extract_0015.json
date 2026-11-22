@@ -1,0 +1,286 @@
+{
+  "fingerprint": "23368aa77174555a97847f4ec5b2547ec07c8cfa4e33a67538a90ed545c581e6",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:21.369119+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Papyrus Oxyrhynchus 125",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "declaration on oath",
+        "creator": null,
+        "creation_date_text": "13 December 560",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A declaration on oath written in Greek in 560 CE, discovered at Oxyrhynchus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 125 (P. Oxy. 125 or P. Oxy. I 125) is a declaration on oath",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "The document contains a declaration on oath",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written on 13 December 560.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 125 (P. Oxy. 125 or P. Oxy. I 125) is a declaration on oath, written in Greek and discovered in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 126",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "notice to a revenue officer",
+        "creator": null,
+        "creation_date_text": "10 May 572",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A notice to a revenue officer written in Greek in 572 CE, discovered at Oxyrhynchus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written on 10 May 572.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer, written in Greek and discovered in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 127",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "account of contributions of wheat",
+        "creator": null,
+        "creation_date_text": "late 6th century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "An account of contributions of wheat sent to Alexandria and Constantinople, discovered at Oxyrhynchus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 127 (P. Oxy. 127 or P. Oxy. I 127) is an account of contributions of wheat",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "an account of contributions of wheat sent annually to Alexandria and Constantinople",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the late 6th century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 127 (P. Oxy. 127 or P. Oxy. I 127) is an account of contributions of wheat sent annually to Alexandria and Constantinople, written in Greek and discovered in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 128",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "letter containing the resignation of a secretary",
+        "creator": null,
+        "creation_date_text": "6th or 7th century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A letter written in Greek containing the resignation of a secretary named Pamouthius, discovered at Oxyrhynchus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 128 (P. Oxy. 128 or P. Oxy. I 128) is a letter containing the resignation of a secretary",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "a letter containing the resignation of a secretary",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the 6th or 7th century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 128 (P. Oxy. 128 or P. Oxy. I 128) is a letter containing the resignation of a secretary, written in Greek and discovered in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128"
+          }
+        ]
+      },
+      {
+        "Subject": "Papyrus Oxyrhynchus 129",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": "formal repudiation of a betrothal",
+        "creator": null,
+        "creation_date_text": "6th century",
+        "material": "papyrus",
+        "findspot": "Oxyrhynchus",
+        "about_override": "A formal repudiation of a betrothal, written in Greek, discovered at Oxyrhynchus.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "Papyrus Oxyrhynchus 129 (P. Oxy. 129 or P. Oxy. I 129) is a formal repudiation of a betrothal",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129"
+          },
+          {
+            "field": "artifact_type",
+            "quote": "a formal repudiation of a betrothal",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129"
+          },
+          {
+            "field": "creation_date_text",
+            "quote": "The document was written in the 6th century.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129"
+          },
+          {
+            "field": "material",
+            "quote": "The manuscript was written on papyrus in the form of a sheet.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129"
+          },
+          {
+            "field": "findspot",
+            "quote": "It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129"
+          },
+          {
+            "field": "about_override",
+            "quote": "Papyrus Oxyrhynchus 129 (P. Oxy. 129 or P. Oxy. I 129) is a formal repudiation of a betrothal, written in Greek and discovered in Oxyrhynchus.",
+            "source_url": "https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:21Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 125\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"declaration on oath\",\n      \"creator\": null,\n      \"creation_date_text\": \"13 December 560\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A declaration on oath written in Greek in 560 CE, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 125 (P. Oxy. 125 or P. Oxy. I 125) is a declaration on oath\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"The document contains a declaration on oath\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written on 13 December 560.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 125 (P. Oxy. 125 or P. Oxy. I 125) is a declaration on oath, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 126\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"notice to a revenue officer\",\n      \"creator\": null,\n      \"creation_date_text\": \"10 May 572\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A notice to a revenue officer written in Greek in 572 CE, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written on 10 May 572.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 127\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"account of contributions of wheat\",\n      \"creator\": null,\n      \"creation_date_text\": \"late 6th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"An account of contributions of wheat sent to Alexandria and Constantinople, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 127 (P. Oxy. 127 or P. Oxy. I 127) is an account of contributions of wheat\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"an account of contributions of wheat sent annually to Alexandria and Constantinople\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the late 6th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 127 (P. Oxy. 127 or P. Oxy. I 127) is an account of contributions of wheat sent annually to Alexandria and Constantinople, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 128\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"letter containing the resignation of a secretary\",\n      \"creator\": null,\n      \"creation_date_text\": \"6th or 7th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter written in Greek containing the resignation of a secretary named Pamouthius, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 128 (P. Oxy. 128 or P. Oxy. I 128) is a letter containing the resignation of a secretary\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"a letter containing the resignation of a secretary\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the 6th or 7th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 128 (P. Oxy. 128 or P. Oxy. I 128) is a letter containing the resignation of a secretary, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 129\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"formal repudiation of a betrothal\",\n      \"creator\": null,\n      \"creation_date_text\": \"6th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A formal repudiation of a betrothal, written in Greek, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 129 (P. Oxy. 129 or P. Oxy. I 129) is a formal repudiation of a betrothal\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"a formal repudiation of a betrothal\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the 6th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 129 (P. Oxy. 129 or P. Oxy. I 129) is a formal repudiation of a betrothal, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        }\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfROzeTko6H+hl7k+H69Sm3C8Vprkjch7JFFgd+cFy/qDQeJgB+NQOKpGOEdMGf0ShH/rySotgubU6VCm4leSKNbqzJrTSjXgVbKK2qrTv9hW3XdVBRCWaA2hA5aKFK20PAQQTSjRXzA46ooRw53HfeaE8bvqs5KUau9lwg0mPQHJHaFFFUyniFvIiMsvOoXNhufNuajEUd6Y5Qo=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 125\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"declaration on oath\",\n      \"creator\": null,\n      \"creation_date_text\": \"13 December 560\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A declaration on oath written in Greek in 560 CE, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 125 (P. Oxy. 125 or P. Oxy. I 125) is a declaration on oath\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"The document contains a declaration on oath\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written on 13 December 560.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 125 (P. Oxy. 125 or P. Oxy. I 125) is a declaration on oath, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_125\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 126\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"notice to a revenue officer\",\n      \"creator\": null,\n      \"creation_date_text\": \"10 May 572\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A notice to a revenue officer written in Greek in 572 CE, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written on 10 May 572.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 126 (P. Oxy. 126 or P. Oxy. I 126) is a notice to a revenue officer, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_126\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 127\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"account of contributions of wheat\",\n      \"creator\": null,\n      \"creation_date_text\": \"late 6th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"An account of contributions of wheat sent to Alexandria and Constantinople, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 127 (P. Oxy. 127 or P. Oxy. I 127) is an account of contributions of wheat\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"an account of contributions of wheat sent annually to Alexandria and Constantinople\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the late 6th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 127 (P. Oxy. 127 or P. Oxy. I 127) is an account of contributions of wheat sent annually to Alexandria and Constantinople, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_127\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 128\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"letter containing the resignation of a secretary\",\n      \"creator\": null,\n      \"creation_date_text\": \"6th or 7th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A letter written in Greek containing the resignation of a secretary named Pamouthius, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 128 (P. Oxy. 128 or P. Oxy. I 128) is a letter containing the resignation of a secretary\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"a letter containing the resignation of a secretary\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the 6th or 7th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 128 (P. Oxy. 128 or P. Oxy. I 128) is a letter containing the resignation of a secretary, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_128\"\n        }\n      ]\n    },\n    {\n      \"Subject\": \"Papyrus Oxyrhynchus 129\",\n      \"type\": 0,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": null,\n      \"dynasty\": null,\n      \"reign_text\": null,\n      \"artifact_type\": \"formal repudiation of a betrothal\",\n      \"creator\": null,\n      \"creation_date_text\": \"6th century\",\n      \"material\": \"papyrus\",\n      \"findspot\": \"Oxyrhynchus\",\n      \"about_override\": \"A formal repudiation of a betrothal, written in Greek, discovered at Oxyrhynchus.\",\n      \"evidence\": [\n        {\n          \"field\": \"type\",\n          \"quote\": \"Papyrus Oxyrhynchus 129 (P. Oxy. 129 or P. Oxy. I 129) is a formal repudiation of a betrothal\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"artifact_type\",\n          \"quote\": \"a formal repudiation of a betrothal\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"creation_date_text\",\n          \"quote\": \"The document was written in the 6th century.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"material\",\n          \"quote\": \"The manuscript was written on papyrus in the form of a sheet.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"findspot\",\n          \"quote\": \"It was discovered by Grenfell and Hunt in 1897 in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        },\n        {\n          \"field\": \"about_override\",\n          \"quote\": \"Papyrus Oxyrhynchus 129 (P. Oxy. 129 or P. Oxy. I 129) is a formal repudiation of a betrothal, written in Greek and discovered in Oxyrhynchus.\",\n          \"source_url\": \"https://en.wikipedia.org/wiki/Papyrus_Oxyrhynchus_129\"\n        }\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:21Z",
+    "usage": {
+      "initial_input_tokens": 3480,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 3480
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 3480,
+      "total_output_tokens": 3166,
+      "total_thought_tokens": 0,
+      "total_tokens": 6646,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

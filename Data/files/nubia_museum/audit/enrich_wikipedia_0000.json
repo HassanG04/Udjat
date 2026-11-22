@@ -1,0 +1,131 @@
+{
+  "fingerprint": "a625eb538fb8a1ef29016c4d4fed137760eef7ada04ba6cc85050e8bce188548",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:57.835765+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Ankhnesneferibre",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Haremakhet",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Amenirdis I",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Meritamen",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      },
+      {
+        "Subject": "Taharqa",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:58Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\"facts\": [{\"Subject\": \"Ankhnesneferibre\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Haremakhet\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Amenirdis I\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Meritamen\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Taharqa\", \"type\": 1, \"date_of_birth\": null, \"evidence\": []}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRNSaI7VOz6+vOIYfrsNEXg/bHQEsrMhf9pTziA6OwVZvbyWvIeWPUKtUJU5R0Xm3djHRTml2msV/8oqDHSuLxI9YhNw15EWcDGia0zEDuoP1EEiRdqyXslsyNTjrJK9H05Eu2cthvnBhaB4mMii2q63aaHIg1tB675MvJg75/jeHWYMIsZ0s3ANgWdGHua5u/Ku+Wh4l4Q3Kp8=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\": [{\"Subject\": \"Ankhnesneferibre\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Haremakhet\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Amenirdis I\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"evidence\": []}, {\"Subject\": \"Meritamen\", \"type\": 1, \"date_of_birth\": null, \"date_of_death\": null, \"reign_text\": null, \"evidence\": []}, {\"Subject\": \"Taharqa\", \"type\": 1, \"date_of_birth\": null, \"evidence\": []}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:58Z",
+    "usage": {
+      "initial_input_tokens": 28610,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 28610
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 28610,
+      "total_output_tokens": 199,
+      "total_thought_tokens": 0,
+      "total_tokens": 28809,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

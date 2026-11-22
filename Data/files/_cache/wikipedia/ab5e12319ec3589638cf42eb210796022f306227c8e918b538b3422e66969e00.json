@@ -1,0 +1,23 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "pageid": 20681466,
+        "ns": 0,
+        "title": "Uncial 0300",
+        "extract": "Uncial 0300 (in the Gregory-Aland numbering), is a Greek uncial manuscript of the New Testament. Palaeographically it has been assigned to the 6th or 7th century.\n\n\nDescription\nThe codex contains the text of the Gospel of Matthew 20:2-17, on fragment of 1 parchment leaf (30.2 cm by 23.4 cm). The text is written in two columns per page, 25 lines per page, in uncial letters.\nCurrently it is dated by the INTF to the 6th or 7th century.\nIt is currently housed at the Coptic Museum (3525) in Cairo.\n\n\nSee also\nList of New Testament uncials\nBiblical manuscripts\nTextual criticism\n\n\nReferences",
+        "contentmodel": "wikitext",
+        "pagelanguage": "en",
+        "pagelanguagehtmlcode": "en",
+        "pagelanguagedir": "ltr",
+        "touched": "2026-11-17T19:40:47Z",
+        "lastrevid": 972894882,
+        "length": 1741,
+        "fullurl": "https://en.wikipedia.org/wiki/Uncial_0300",
+        "editurl": "https://en.wikipedia.org/w/index.php?title=Uncial_0300&action=edit",
+        "canonicalurl": "https://en.wikipedia.org/wiki/Uncial_0300"
+      }
+    ]
+  }
+}

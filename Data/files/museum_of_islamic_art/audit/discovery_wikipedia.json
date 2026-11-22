@@ -1,0 +1,63 @@
+{
+  "fingerprint": "55ee43af6aab9f7882fa48f57c1011c00fcf4e238aaa2ef89513fea6c6b0a2a3",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:28:18.175809+00:00",
+  "parsed": {
+    "subjects": [
+      {
+        "title": "Portable mihrab from the Mashhad of Sayyida Ruqayya",
+        "association": "The mihrab currently resides in the Museum of Islamic Art in Cairo, Egypt.",
+        "source_url": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya",
+        "evidence_quote": "The mihrab currently resides in the Museum of Islamic Art in Cairo, Egypt."
+      },
+      {
+        "title": "Portable mihrab from the al-Sayyida Nafisa Mosque",
+        "association": "The portable mihrab from the al-Sayyida Nafisa Mosque is also currently housed in the Museum of Islamic Art in Cairo.",
+        "source_url": "https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya",
+        "evidence_quote": "The portable mihrab from the al-Sayyida Nafisa Mosque is also currently housed in the Museum of Islamic Art in Cairo."
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:28:18Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Portable mihrab from the Mashhad of Sayyida Ruqayya\",\n      \"association\": \"The mihrab currently resides in the Museum of Islamic Art in Cairo, Egypt.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\",\n      \"evidence_quote\": \"The mihrab currently resides in the Museum of Islamic Art in Cairo, Egypt.\"\n    },\n    {\n      \"title\": \"Portable mihrab from the al-Sayyida Nafisa Mosque\",\n      \"association\": \"The portable mihrab from the al-Sayyida Nafisa Mosque is also currently housed in the Museum of Islamic Art in Cairo.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\",\n      \"evidence_quote\": \"The portable mihrab from the al-Sayyida Nafisa Mosque is also currently housed in the Museum of Islamic Art in Cairo.\"\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRNJmpOs+IoXErOB5pQTwxDRmUV4jv3PneOaS8swZMghcohMTv9XSjoN9IWBTd2xyFQALN41Kds0i1mzIRXRui2yJObNs4jDr5dKicDdR5TeKZZRWIpu65AATxpXd/mmI3RPORn7xWS+AUVxudIDGXt7j6Ur5D3AQRrdez3pfN+TeN9CHajK2bcqZnGwbipEq8rtIK+6EYrSxdU=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"subjects\": [\n    {\n      \"title\": \"Portable mihrab from the Mashhad of Sayyida Ruqayya\",\n      \"association\": \"The mihrab currently resides in the Museum of Islamic Art in Cairo, Egypt.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\",\n      \"evidence_quote\": \"The mihrab currently resides in the Museum of Islamic Art in Cairo, Egypt.\"\n    },\n    {\n      \"title\": \"Portable mihrab from the al-Sayyida Nafisa Mosque\",\n      \"association\": \"The portable mihrab from the al-Sayyida Nafisa Mosque is also currently housed in the Museum of Islamic Art in Cairo.\",\n      \"source_url\": \"https://en.wikipedia.org/wiki/Portable_mihrab_from_the_Mashhad_of_Sayyida_Ruqayya\",\n      \"evidence_quote\": \"The portable mihrab from the al-Sayyida Nafisa Mosque is also currently housed in the Museum of Islamic Art in Cairo.\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:28:18Z",
+    "usage": {
+      "initial_input_tokens": 2845,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2845
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 2845,
+      "total_output_tokens": 261,
+      "total_thought_tokens": 0,
+      "total_tokens": 3106,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

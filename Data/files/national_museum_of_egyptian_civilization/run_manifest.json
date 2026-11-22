@@ -1,5 +1,10 @@
 {
   "museum": "National Museum of Egyptian Civilization",
-  "status": "failed",
-  "error": "Model output does not match the input subjects"
+  "status": "complete",
+  "search_provider": "wikipedia",
+  "rows": 20,
+  "web_enriched_fields": 10,
+  "remaining_applicable_nulls": 19,
+  "errors": [],
+  "finished_at": "2026-11-22T09:32:26.265047+00:00"
 }

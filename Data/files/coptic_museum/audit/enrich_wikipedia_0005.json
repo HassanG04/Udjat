@@ -1,0 +1,89 @@
+{
+  "fingerprint": "f780b5c6de96e03a633f18197c70bad3773811241cb8c56c7eb92f75e4f63f62",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:31:42.465325+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Mudil Psalter",
+        "type": 0,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": "the Coptic cemetery of al-Muḍil",
+        "about_override": null,
+        "evidence": [
+          {
+            "field": "findspot",
+            "quote": "It was discovered in 1984 in the Coptic cemetery of al-Muḍil (Arabic: المضل), a deserted place some 5 km northeast of the city of al-Fashn",
+            "source_url": "https://en.wikipedia.org/wiki/Mudil_Psalter"
+          }
+        ]
+      },
+      {
+        "Subject": "Pope Cyril V of Alexandria",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": null,
+        "dynasty": null,
+        "reign_text": null,
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": null,
+        "evidence": []
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:31:43Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\"facts\": [{\"Subject\": \"Mudil Psalter\", \"type\": 0, \"creator\": null, \"findspot\": \"the Coptic cemetery of al-Muḍil\", \"evidence\": [{\"field\": \"findspot\", \"quote\": \"It was discovered in 1984 in the Coptic cemetery of al-Muḍil (Arabic: المضل), a deserted place some 5 km northeast of the city of al-Fashn\", \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"}]}, {\"Subject\": \"Pope Cyril V of Alexandria\", \"type\": 1, \"dynasty\": null, \"evidence\": []}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfROmEnrJfXsjdhOmvy6KwUCIKVv8jaIH3HCq51g9m7/omD7kott/QiPhR8xhKQTp8HBjht15k0A5iepHDKSzO3KMeftTWEH+6pxo538wRMp0gSGc71KCFLiFiQU35UcjnBcrEYY7TCdYO2PQArX+K1qNWU6WEGfP8XponI+i3Y32AKrTSifa58mHZeeqMF/wTbDj2yyJOlUWRdQ=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"facts\": [{\"Subject\": \"Mudil Psalter\", \"type\": 0, \"creator\": null, \"findspot\": \"the Coptic cemetery of al-Muḍil\", \"evidence\": [{\"field\": \"findspot\", \"quote\": \"It was discovered in 1984 in the Coptic cemetery of al-Muḍil (Arabic: المضل), a deserted place some 5 km northeast of the city of al-Fashn\", \"source_url\": \"https://en.wikipedia.org/wiki/Mudil_Psalter\"}]}, {\"Subject\": \"Pope Cyril V of Alexandria\", \"type\": 1, \"dynasty\": null, \"evidence\": []}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:31:43Z",
+    "usage": {
+      "initial_input_tokens": 6852,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 6852
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 6852,
+      "total_output_tokens": 147,
+      "total_thought_tokens": 0,
+      "total_tokens": 6999,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

@@ -1,0 +1,25 @@
+type,name,date_of_birth,date_of_death,role,dynasty,reign_text,about,artifact_type,creator,creation_date_text,material,findspot
+0,Merneptah Stele,,,,,,"A stone slab inscribed with an account of Merneptah's victories, containing the earliest known reference to Israel.",stele,,5th year of Merneptah,black granite,Thebes
+0,Ushabtis of Yuya,,,,,,"The Ushabtis of Yuya are a set of ushabtis made for Yuya, the father of Tiye, wife of Amenhotep III, therefore grandfather of Akhenaten and great-grandfather of Tutankhamun. Discovered by Theodore M. Davis in February 1905, during his excavation of Tomb of Yuya and Thuya (also known as KV46), in the Valley of the Kings, it was among the several graves goods that was recovered from the tomb, and is considered to be among the richest and best preserved tomb before the discovery of the tomb of Tutankhamun in 1922. Yuya's ushabti was split up with 3 of them now at the Metropolitan Museum of Art and the 12 at the Egyptian Museum in Cairo.",ushabtis,,18th Dynasty,"cedar, ebony, alabaster, and copper","KV46, Valley of the Kings"
+1,Djoser,,,pharaoh,3rd Dynasty,,"An ancient Egyptian pharaoh of the 3rd Dynasty, famous for commissioning the Step Pyramid at Saqqara.",,,,,
+1,Khafre,,c. 2532 BC,monarch,Fourth Dynasty,24–26 years,An Egyptian king of the Fourth Dynasty who built the second-largest pyramid at Giza.,,,,,
+1,Hetepheres I,,,queen,Fourth Dynasty,,"A queen of the Fourth Dynasty of Egypt, wife of Sneferu and mother of Khufu.",,,,,
+1,Sithathoriunet,,,king's daughter,Twelfth Dynasty,,"An ancient Egyptian princess of the Twelfth Dynasty, known for her rich burial treasure found at El Lahun.",,,,,
+0,Papyrus 92,,,,,,An early New Testament papyrus codex containing fragments of the Epistles of Paul.,New Testament papyrus,,c. 300,papyrus,
+0,Papyrus Oxyrhynchus 38,,,,,,A Greek petition to the prefect of Tryphon written on papyrus.,petition,,after 29 March 49 CE,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 39,,,,,,A document regarding release from military service issued by the praefect Vergillus Capito.,release from military service,Vergillus Capito,24 April 52 CE,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 41,,,,,,"A document containing a report of a public meeting, written in Greek.",report,,early fourth century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 63,,,,,,A letter concerning the lading and inspection of wheat.,letter,Paësius,second or the third century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 89,,,,,,A receipt for the payment of wheat.,receipt,,29 July 140,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 107,,,,,,"An acknowledgement of receipt of a will, sent in regard to its revocation.",acknowledgement of receipt of a will,,27 February 123,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 113,,,,,,A letter from Corbolon to Heraclides.,letter,Corbolon,2nd century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 123,,,,,,A letter from a notary to his son.,letter,Ischurion,3rd or 4th century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 125,,,,,,"A declaration on oath written in Greek in 560 CE, discovered at Oxyrhynchus.",declaration on oath,,13 December 560,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 126,,,,,,"A notice to a revenue officer written in Greek in 572 CE, discovered at Oxyrhynchus.",notice to a revenue officer,,10 May 572,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 127,,,,,,"An account of contributions of wheat sent to Alexandria and Constantinople, discovered at Oxyrhynchus.",account of contributions of wheat,,late 6th century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 128,,,,,,"A letter written in Greek containing the resignation of a secretary named Pamouthius, discovered at Oxyrhynchus.",letter containing the resignation of a secretary,,6th or 7th century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 129,,,,,,"A formal repudiation of a betrothal, written in Greek, discovered at Oxyrhynchus.",formal repudiation of a betrothal,,6th century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 130,,,,,,A letter asking for relief from a debt written on papyrus.,letter,Anoup,6th century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 131,,,,,,A letter concerning a disputed inheritance written on papyrus.,letter,Sousneus,6th or 7th century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 132,,,,,,A memorandum concerning the division of a bequest written on papyrus.,memorandum,,late 6th or early 7th century,papyrus,Oxyrhynchus
+0,Papyrus Oxyrhynchus 133,,,,,,A receipt for 200 artabae of seed corn written on papyrus.,receipt,,550,papyrus,Oxyrhynchus

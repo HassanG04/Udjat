@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 6
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Abuna Petros VII",
+        "pageid": 82415773,
+        "size": 7274,
+        "wordcount": 450,
+        "snippet": "dispatched a delegation of ecclesiastical leaders to the Coptic <span class=\"searchmatch\">Pope</span> <span class=\"searchmatch\">Cyril</span> <span class=\"searchmatch\">V</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Alexandria</span>, together with a substantial payment (12,000 Maria Theresa thalers)",
+        "timestamp": "2026-06-01T21:50:22Z"
+      },
+      {
+        "ns": 0,
+        "title": "Abd al-Masih Salib al-Masudi",
+        "pageid": 11700006,
+        "size": 2993,
+        "wordcount": 195,
+        "snippet": "the Paromeos Monastery at Wadi El Natrun and was summoned by <span class=\"searchmatch\">Pope</span> <span class=\"searchmatch\">Cyril</span> <span class=\"searchmatch\">V</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Alexandria</span> to assist in the administration of the church in Cairo. He learned",
+        "timestamp": "2026-06-02T21:11:59Z"
+      },
+      {
+        "ns": 0,
+        "title": "Abraam, Bishop of Faiyum",
+        "pageid": 2398554,
+        "size": 5638,
+        "wordcount": 643,
+        "snippet": "was arch-priest Youhanna (John) the Scribe, who later became <span class=\"searchmatch\">Pope</span> <span class=\"searchmatch\">Cyril</span> <span class=\"searchmatch\">V</span> <span class=\"searchmatch\">of</span> <span class=\"searchmatch\">Alexandria</span>. In 1597 A.M. (1881 A.D.), Pope Cyril V appointed Paul to be the",
+        "timestamp": "2026-11-19T02:28:07Z"
+      }
+    ]
+  }
+}

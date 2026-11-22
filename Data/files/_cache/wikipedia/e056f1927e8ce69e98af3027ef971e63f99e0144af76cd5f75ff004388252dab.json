@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 18
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Khaemwaset (vizier)",
+        "pageid": 43240552,
+        "size": 3019,
+        "wordcount": 245,
+        "snippet": " and possibly also High Priest of Ptah during the reign of pharaohs <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">IX</span> of the 20th Dynasty. He is mainly known for being the vizier who ordered",
+        "timestamp": "2026-01-15T15:55:22Z"
+      },
+      {
+        "ns": 0,
+        "title": "Ramessesnakht",
+        "pageid": 12936847,
+        "size": 7312,
+        "wordcount": 852,
+        "snippet": "at Thebes under Ramesses IV. He served in office until the reign of <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">IX</span>. It was during Ramessesnakht&#039;s tenure that the power and importance of",
+        "timestamp": "2026-01-07T23:16:53Z"
+      },
+      {
+        "ns": 0,
+        "title": "Sobekemsaf II",
+        "pageid": 3251071,
+        "size": 16846,
+        "wordcount": 2234,
+        "snippet": "kings, Sobekemsaf I or Sobekemsaf II. A series of attestations date to <span class=\"searchmatch\">Ramesses</span> <span class=\"searchmatch\">IX</span> at the end of the 20th Dynasty, BM EA 10221 &quot;Pap. Abbott&quot; | At Thebes",
+        "timestamp": "2026-11-19T05:48:29Z"
+      }
+    ]
+  }
+}

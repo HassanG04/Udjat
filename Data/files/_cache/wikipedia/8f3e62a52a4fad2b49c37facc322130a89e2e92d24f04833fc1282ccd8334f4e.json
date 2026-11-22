@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 72
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Ahmose-Meritamun",
+        "pageid": 4209128,
+        "size": 6561,
+        "wordcount": 614,
+        "snippet": "Sitre Tuya Tanedjemet Nefertari Isetnofret Henutmire Maathorneferure <span class=\"searchmatch\">Meritamen</span> Bintanath Nebettawy Merytre Isetnofret II Takhat Tausret Tiaa Anuketemheb",
+        "timestamp": "2026-10-23T12:57:30Z"
+      },
+      {
+        "ns": 0,
+        "title": "Meritamen C and D (daughters of Thutmose III)",
+        "pageid": 12117425,
+        "size": 1900,
+        "wordcount": 212,
+        "snippet": "<span class=\"searchmatch\">Meritamen</span> (“Beloved of Amun”) was the name of two princesses during the Eighteenth Dynasty of Egypt, referred to as <span class=\"searchmatch\">Meritamen</span> C and <span class=\"searchmatch\">Meritamen</span> D by modern",
+        "timestamp": "2021-09-24T16:01:34Z"
+      },
+      {
+        "ns": 0,
+        "title": "Merytre-Hatshepsut",
+        "pageid": 30855944,
+        "size": 6953,
+        "wordcount": 555,
+        "snippet": "as well as the prince Menkheperre and the princesses Nebetiunet, <span class=\"searchmatch\">Meritamen</span> C, <span class=\"searchmatch\">Meritamen</span> D, and Iset. Merytre-Hatshepsut is known to have held the titles",
+        "timestamp": "2026-09-17T01:20:30Z"
+      }
+    ]
+  }
+}

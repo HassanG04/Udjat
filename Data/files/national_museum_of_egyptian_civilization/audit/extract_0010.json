@@ -1,0 +1,276 @@
+{
+  "fingerprint": "15f3d6c2e8c5cf00bd36157bff74ca9c6e5946a71ca9ff58918cbcbef95d53ee",
+  "model": "gemini-3.1-flash-lite",
+  "retrieved_at": "2026-11-22T09:29:08.414834+00:00",
+  "parsed": {
+    "facts": [
+      {
+        "Subject": "Seti I",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "pharaoh",
+        "dynasty": "Nineteenth Dynasty",
+        "reign_text": "1290 BC to 1279 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The second pharaoh of the Nineteenth Dynasty of Egypt who ruled during the New Kingdom.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Nineteenth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+          },
+          {
+            "field": "reign_text",
+            "quote": "1290 BC to 1279 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+          },
+          {
+            "field": "about_override",
+            "quote": "Seti I was the second pharaoh of the Nineteenth Dynasty of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_I"
+          }
+        ]
+      },
+      {
+        "Subject": "Ramesses II",
+        "type": 1,
+        "date_of_birth": "c. 1303 BC",
+        "date_of_death": "1213 BC",
+        "role": "pharaoh",
+        "dynasty": "Nineteenth Dynasty",
+        "reign_text": "66-year rule",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The third pharaoh of the Nineteenth Dynasty of Egypt who had a 66-year reign.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+          },
+          {
+            "field": "date_of_birth",
+            "quote": "c. 1303 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "1213 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Nineteenth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+          },
+          {
+            "field": "reign_text",
+            "quote": "66-year rule",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+          },
+          {
+            "field": "about_override",
+            "quote": "Ramesses II (; Ancient Egyptian: rꜥ-ms-sw, Rīꜥa-masē-sə, Ancient Egyptian pronunciation: [ɾiːʕamaˈseːsə]; c. 1303 BC – 1213 BC), commonly known as Ramesses the Great, was the third pharaoh of the Nineteenth Dynasty of Egypt.",
+            "source_url": "https://en.wikipedia.org/wiki/Ramesses_II"
+          }
+        ]
+      },
+      {
+        "Subject": "Merneptah",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": "2 May 1203",
+        "role": "pharaoh",
+        "dynasty": "Nineteenth Dynasty",
+        "reign_text": "13 August 1213–2 May 1203 BCE",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The fourth pharaoh of the Nineteenth Dynasty of Ancient Egypt.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+          },
+          {
+            "field": "date_of_death",
+            "quote": "2 May 1203",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Nineteenth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+          },
+          {
+            "field": "reign_text",
+            "quote": "13 August 1213–2 May 1203 BCE",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+          },
+          {
+            "field": "about_override",
+            "quote": "Merneptah () or Merenptah (reigned 13 August 1213–2 May 1203 BCE) was the fourth pharaoh of the Nineteenth Dynasty of Ancient Egypt.",
+            "source_url": "https://en.wikipedia.org/wiki/Merneptah"
+          }
+        ]
+      },
+      {
+        "Subject": "Seti II",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "pharaoh",
+        "dynasty": "Nineteenth Dynasty",
+        "reign_text": "c. 1203 BC to 1197 BC",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The fifth pharaoh of the Nineteenth Dynasty of Egypt.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+          },
+          {
+            "field": "role",
+            "quote": "pharaoh",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Nineteenth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+          },
+          {
+            "field": "reign_text",
+            "quote": "c. 1203 BC to 1197 BC",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+          },
+          {
+            "field": "about_override",
+            "quote": "Seti II (or Sethos II) was the fifth pharaoh of the Nineteenth Dynasty of Egypt",
+            "source_url": "https://en.wikipedia.org/wiki/Seti_II"
+          }
+        ]
+      },
+      {
+        "Subject": "Siptah",
+        "type": 1,
+        "date_of_birth": null,
+        "date_of_death": null,
+        "role": "ruler",
+        "dynasty": "Nineteenth Dynasty",
+        "reign_text": "almost six years",
+        "artifact_type": null,
+        "creator": null,
+        "creation_date_text": null,
+        "material": null,
+        "findspot": null,
+        "about_override": "The penultimate ruler of the Nineteenth Dynasty of Egypt.",
+        "evidence": [
+          {
+            "field": "type",
+            "quote": "ruler",
+            "source_url": "https://en.wikipedia.org/wiki/Siptah"
+          },
+          {
+            "field": "role",
+            "quote": "ruler",
+            "source_url": "https://en.wikipedia.org/wiki/Siptah"
+          },
+          {
+            "field": "dynasty",
+            "quote": "Nineteenth Dynasty",
+            "source_url": "https://en.wikipedia.org/wiki/Siptah"
+          },
+          {
+            "field": "reign_text",
+            "quote": "almost six years",
+            "source_url": "https://en.wikipedia.org/wiki/Siptah"
+          },
+          {
+            "field": "about_override",
+            "quote": "Akhenre Setepenre Siptah or Merneptah Siptah was the penultimate ruler of the Nineteenth Dynasty of Egypt.",
+            "source_url": "https://en.wikipedia.org/wiki/Siptah"
+          }
+        ]
+      }
+    ]
+  },
+  "citations": [],
+  "response": {
+    "status": "completed",
+    "continuation_ids": [],
+    "created": "2026-11-22T09:29:09Z",
+    "id": "",
+    "model": "gemini-3.1-flash-lite",
+    "output_text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Seti I\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"1290 BC to 1279 BC\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The second pharaoh of the Nineteenth Dynasty of Egypt who ruled during the New Kingdom.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"},\n        {\"field\": \"role\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"},\n        {\"field\": \"reign_text\", \"quote\": \"1290 BC to 1279 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"},\n        {\"field\": \"about_override\", \"quote\": \"Seti I was the second pharaoh of the Nineteenth Dynasty of Egypt\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"}\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses II\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1303 BC\",\n      \"date_of_death\": \"1213 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"66-year rule\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The third pharaoh of the Nineteenth Dynasty of Egypt who had a 66-year reign.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"date_of_birth\", \"quote\": \"c. 1303 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"date_of_death\", \"quote\": \"1213 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"role\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"reign_text\", \"quote\": \"66-year rule\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"about_override\", \"quote\": \"Ramesses II (; Ancient Egyptian: rꜥ-ms-sw, Rīꜥa-masē-sə, Ancient Egyptian pronunciation: [ɾiːʕamaˈseːsə]; c. 1303 BC – 1213 BC), commonly known as Ramesses the Great, was the third pharaoh of the Nineteenth Dynasty of Egypt.\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"}\n      ]\n    },\n    {\n      \"Subject\": \"Merneptah\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"2 May 1203\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"13 August 1213–2 May 1203 BCE\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The fourth pharaoh of the Nineteenth Dynasty of Ancient Egypt.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"date_of_death\", \"quote\": \"2 May 1203\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"role\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"reign_text\", \"quote\": \"13 August 1213–2 May 1203 BCE\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"about_override\", \"quote\": \"Merneptah () or Merenptah (reigned 13 August 1213–2 May 1203 BCE) was the fourth pharaoh of the Nineteenth Dynasty of Ancient Egypt.\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"}\n      ]\n    },\n    {\n      \"Subject\": \"Seti II\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"c. 1203 BC to 1197 BC\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The fifth pharaoh of the Nineteenth Dynasty of Egypt.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"},\n        {\"field\": \"role\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"},\n        {\"field\": \"reign_text\", \"quote\": \"c. 1203 BC to 1197 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"},\n        {\"field\": \"about_override\", \"quote\": \"Seti II (or Sethos II) was the fifth pharaoh of the Nineteenth Dynasty of Egypt\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"}\n      ]\n    },\n    {\n      \"Subject\": \"Siptah\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"ruler\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"almost six years\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The penultimate ruler of the Nineteenth Dynasty of Egypt.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"ruler\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"},\n        {\"field\": \"role\", \"quote\": \"ruler\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"},\n        {\"field\": \"reign_text\", \"quote\": \"almost six years\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"},\n        {\"field\": \"about_override\", \"quote\": \"Akhenre Setepenre Siptah or Merneptah Siptah was the penultimate ruler of the Nineteenth Dynasty of Egypt.\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"}\n      ]\n    }\n  ]\n}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EqEBCp4BAWkUfRNkSDskcUQxlNNNM+lkC2kecxtwRhwzG3ovWQVBHBReo+uuctAcWR8PwZxXF3rkvSHweer00tOvBIkXBUGIa80y7wGPTforDhX2GLryB8qBa8aEmTu6YlTq+Za5OKHNRki+yt7IyktTH44kWzsjUCkD3YO3Bgrt6SmqMPc/z+jvWROQgEYeB2AQ3h1wTZIXaJ16M4DExydz1XE=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"facts\": [\n    {\n      \"Subject\": \"Seti I\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"1290 BC to 1279 BC\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The second pharaoh of the Nineteenth Dynasty of Egypt who ruled during the New Kingdom.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"},\n        {\"field\": \"role\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"},\n        {\"field\": \"reign_text\", \"quote\": \"1290 BC to 1279 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"},\n        {\"field\": \"about_override\", \"quote\": \"Seti I was the second pharaoh of the Nineteenth Dynasty of Egypt\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_I\"}\n      ]\n    },\n    {\n      \"Subject\": \"Ramesses II\",\n      \"type\": 1,\n      \"date_of_birth\": \"c. 1303 BC\",\n      \"date_of_death\": \"1213 BC\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"66-year rule\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The third pharaoh of the Nineteenth Dynasty of Egypt who had a 66-year reign.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"date_of_birth\", \"quote\": \"c. 1303 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"date_of_death\", \"quote\": \"1213 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"role\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"reign_text\", \"quote\": \"66-year rule\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"},\n        {\"field\": \"about_override\", \"quote\": \"Ramesses II (; Ancient Egyptian: rꜥ-ms-sw, Rīꜥa-masē-sə, Ancient Egyptian pronunciation: [ɾiːʕamaˈseːsə]; c. 1303 BC – 1213 BC), commonly known as Ramesses the Great, was the third pharaoh of the Nineteenth Dynasty of Egypt.\", \"source_url\": \"https://en.wikipedia.org/wiki/Ramesses_II\"}\n      ]\n    },\n    {\n      \"Subject\": \"Merneptah\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": \"2 May 1203\",\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"13 August 1213–2 May 1203 BCE\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The fourth pharaoh of the Nineteenth Dynasty of Ancient Egypt.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"date_of_death\", \"quote\": \"2 May 1203\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"role\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"reign_text\", \"quote\": \"13 August 1213–2 May 1203 BCE\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"},\n        {\"field\": \"about_override\", \"quote\": \"Merneptah () or Merenptah (reigned 13 August 1213–2 May 1203 BCE) was the fourth pharaoh of the Nineteenth Dynasty of Ancient Egypt.\", \"source_url\": \"https://en.wikipedia.org/wiki/Merneptah\"}\n      ]\n    },\n    {\n      \"Subject\": \"Seti II\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"pharaoh\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"c. 1203 BC to 1197 BC\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The fifth pharaoh of the Nineteenth Dynasty of Egypt.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"},\n        {\"field\": \"role\", \"quote\": \"pharaoh\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"},\n        {\"field\": \"reign_text\", \"quote\": \"c. 1203 BC to 1197 BC\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"},\n        {\"field\": \"about_override\", \"quote\": \"Seti II (or Sethos II) was the fifth pharaoh of the Nineteenth Dynasty of Egypt\", \"source_url\": \"https://en.wikipedia.org/wiki/Seti_II\"}\n      ]\n    },\n    {\n      \"Subject\": \"Siptah\",\n      \"type\": 1,\n      \"date_of_birth\": null,\n      \"date_of_death\": null,\n      \"role\": \"ruler\",\n      \"dynasty\": \"Nineteenth Dynasty\",\n      \"reign_text\": \"almost six years\",\n      \"artifact_type\": null,\n      \"creator\": null,\n      \"creation_date_text\": null,\n      \"material\": null,\n      \"findspot\": null,\n      \"about_override\": \"The penultimate ruler of the Nineteenth Dynasty of Egypt.\",\n      \"evidence\": [\n        {\"field\": \"type\", \"quote\": \"ruler\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"},\n        {\"field\": \"role\", \"quote\": \"ruler\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"},\n        {\"field\": \"dynasty\", \"quote\": \"Nineteenth Dynasty\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"},\n        {\"field\": \"reign_text\", \"quote\": \"almost six years\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"},\n        {\"field\": \"about_override\", \"quote\": \"Akhenre Setepenre Siptah or Merneptah Siptah was the penultimate ruler of the Nineteenth Dynasty of Egypt.\", \"source_url\": \"https://en.wikipedia.org/wiki/Siptah\"}\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-11-22T09:29:09Z",
+    "usage": {
+      "initial_input_tokens": 23571,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 23571
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 23571,
+      "total_output_tokens": 2111,
+      "total_thought_tokens": 0,
+      "total_tokens": 25682,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

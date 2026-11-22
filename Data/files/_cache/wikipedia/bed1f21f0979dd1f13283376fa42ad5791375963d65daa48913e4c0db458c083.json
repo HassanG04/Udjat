@@ -1,0 +1,41 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "sroffset": 3,
+    "continue": "-||"
+  },
+  "query": {
+    "searchinfo": {
+      "totalhits": 25
+    },
+    "search": [
+      {
+        "ns": 0,
+        "title": "Thutmose II",
+        "pageid": 506052,
+        "size": 39482,
+        "wordcount": 4536,
+        "snippet": "<span class=\"searchmatch\">Thutmose</span> <span class=\"searchmatch\">II</span> (also written as Thutmosis, Tuthmosis, or Thothmes in older history works in Latinized Greek; Ancient Egyptian: ḏḥwti.ms(.w): &quot;Born of Thoth&quot;)",
+        "timestamp": "2026-11-22T06:49:41Z"
+      },
+      {
+        "ns": 0,
+        "title": "Iset (queen)",
+        "pageid": 12085368,
+        "size": 3476,
+        "wordcount": 412,
+        "snippet": "was a secondary wife or concubine of <span class=\"searchmatch\">Thutmose</span> <span class=\"searchmatch\">II</span>. Iset was the mother of Thutmose III, the only son of <span class=\"searchmatch\">Thutmose</span> <span class=\"searchmatch\">II</span>. Her son died on 11 March 1425 BC and",
+        "timestamp": "2026-09-08T12:57:37Z"
+      },
+      {
+        "ns": 0,
+        "title": "Neferure",
+        "pageid": 4254016,
+        "size": 11743,
+        "wordcount": 1418,
+        "snippet": "was born during the reign of <span class=\"searchmatch\">Thutmose</span> <span class=\"searchmatch\">II</span>. In Karnak, Neferure is depicted with <span class=\"searchmatch\">Thutmose</span> <span class=\"searchmatch\">II</span> and Hatshepsut. <span class=\"searchmatch\">Thutmose</span> <span class=\"searchmatch\">II</span> most likely died after just three",
+        "timestamp": "2026-11-20T14:58:23Z"
+      }
+    ]
+  }
+}

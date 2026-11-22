@@ -1,0 +1,12 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "ns": 0,
+        "title": "Marble medallion, the main logo of the MIA",
+        "missing": true
+      }
+    ]
+  }
+}

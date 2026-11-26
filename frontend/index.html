@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Udjat · Egypt's Museums</title>
+  <meta name="description" content="Explore Egypt's museums, artifacts and the people behind them, and plan your trip.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="eye">𓂀</span> Udjat</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
+    <nav class="nav">
+      <a href="#/" data-nav="home">Museums</a>
+      <a href="#/artifacts" data-nav="artifacts">Artifacts</a>
+      <a href="#/people" data-nav="people">People</a>
+      <a href="#/hotels" data-nav="hotels">Hotels</a>
+      <a href="#/planner" data-nav="planner" class="nav-cta">Trip Planner</a>
+    </nav>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <footer class="footer">
+    <span class="eye">𓂀</span> Udjat · Data from Egypt's museums
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

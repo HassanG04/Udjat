@@ -1,0 +1,8 @@
+﻿museum_id,museum_name,city,governorate,country,address,latitude,longitude,person_count,artifact_count,last_loaded_at
+coptic,Coptic Museum,Cairo,Cairo,Egypt,"Mar Girgis Street, Old Cairo (Coptic Cairo)",30.0061,31.2302,2,5,2026-11-24 15:24:02.841471
+egyptian_museum,Egyptian Museum,Cairo,Cairo,Egypt,"Tahrir Square, Qasr El Nil, Downtown Cairo",30.0478,31.2336,4,20,2026-11-24 15:25:44.456238
+gem,Grand Egyptian Museum,Giza,Giza,Egypt,"Cairo–Alexandria Desert Road, near the Giza Pyramids",29.9946,31.119,49,12,2026-11-24 15:27:13.552521
+graeco_roman,Graeco-Roman Museum,Alexandria,Alexandria,Egypt,"Al Mathaf Street, near Gamal Abdel Nasser Road, Alexandria",31.1985,29.9083,1,1,2026-11-24 15:28:44.551961
+islamic_art,Museum of Islamic Art,Cairo,Cairo,Egypt,"Bab El-Khalq Square, Port Said Street, Cairo (next to the National Library)",30.0444,31.2525,0,1,2026-11-24 15:30:17.661100
+nmec,National Museum of Egyptian Civilization,Cairo,Cairo,Egypt,"Ain El-Sira, Fustat, Old Cairo",30.0081,31.2479,20,0,2026-11-24 15:31:36.050360
+nubia,Nubia Museum,Aswan,Aswan,Egypt,"Sheyakhah Oula, Aswan",24.0808,32.8886,5,0,2026-11-24 15:32:57.210396

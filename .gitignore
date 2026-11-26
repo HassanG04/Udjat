@@ -2,3 +2,6 @@
 .env
 __pycache__/
 .ipynb_checkpoints/
+/temp/
+/Data/hotels/
+/Data/hotels.csv

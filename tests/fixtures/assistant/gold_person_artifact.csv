@@ -1,0 +1,35 @@
+﻿person_id,artifact_id,museum_id,relationship_type,confidence,note,updated_at
+24,6,gem,named_after,high,The artifact is named after Ramesses II,2026-11-24 15:27:47.027853
+12,8,gem,named_after,high,The artifact is named after Tutankhamun,2026-11-24 15:27:47.027853
+12,10,gem,named_after,high,The artifact is named after Tutankhamun,2026-11-24 15:27:47.027853
+12,1,gem,named_after,high,The artifact is named after Tutankhamun,2026-11-24 15:27:47.027853
+22,12,gem,named_after,high,The artifact is named after Khufu,2026-11-24 15:27:47.027853
+12,11,gem,found_in_tomb_of,high,"Found in: Tomb of Tutankhamun (KV62), Valley of the Kings (reported)",2026-11-24 15:27:47.027853
+12,7,gem,found_in_tomb_of,high,"Found in: Treasury, Tomb of Tutankhamun (KV62), Valley of the Kings",2026-11-24 15:27:47.027853
+12,4,gem,found_in_tomb_of,high,"Found in: Antechamber, Tomb of Tutankhamun (KV62), Valley of the Kings",2026-11-24 15:27:47.027853
+12,2,gem,made_during_reign_of,high,Dated: Reign of Tutankhamun (c. 1332–1323 BC),2026-11-24 15:27:47.027853
+24,5,gem,made_during_reign_of,high,Dated: Reign of Ramesses II (c. 1279–1213 BC),2026-11-24 15:27:47.027853
+22,3,gem,not_sure,low,Khufu is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+44,5,gem,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+7,1,gem,not_sure,low,Amenhotep III is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+11,7,gem,not_sure,low,Thutmose IV is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+21,5,gem,not_sure,low,Khafre is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+2,2,gem,not_sure,low,Horemheb is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+44,7,gem,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+40,5,gem,not_sure,low,Mentuhotep II is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+2,7,gem,not_sure,low,Horemheb is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+44,11,gem,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+8,10,gem,not_sure,low,Nefertiti is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+8,11,gem,not_sure,low,Nefertiti is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+44,2,gem,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+1,2,gem,not_sure,low,Ankhesenamun is only mentioned in the artifacts description,2026-11-24 15:27:47.027853
+23,21,egyptian_museum,named_after,high,The artifact is named after Merneptah,2026-11-24 15:26:19.727422
+7,37,egyptian_museum,not_sure,low,Amenhotep III is only mentioned in the artifacts description,2026-11-24 15:26:19.727422
+44,37,egyptian_museum,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-24 15:26:19.727422
+7,21,egyptian_museum,not_sure,low,Amenhotep III is only mentioned in the artifacts description,2026-11-24 15:26:19.727422
+12,37,egyptian_museum,not_sure,low,Tutankhamun is only mentioned in the artifacts description,2026-11-24 15:26:19.727422
+35,21,egyptian_museum,not_sure,low,Ramesses III is only mentioned in the artifacts description,2026-11-24 15:26:19.727422
+56,37,egyptian_museum,not_sure,low,Tiye is only mentioned in the artifacts description,2026-11-24 15:26:19.727422
+24,21,egyptian_museum,not_sure,low,Ramesses II is only mentioned in the artifacts description,2026-11-24 15:26:19.727422
+59,21,egyptian_museum,not_sure,low,Ramesses VI is only mentioned in the artifacts description,2026-11-24 15:26:19.727422
+3,38,graeco_roman,made_during_reign_of,high,Dated: reign of Nectanebo I,2026-11-24 15:29:17.406333

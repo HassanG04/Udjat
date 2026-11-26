@@ -1,0 +1,8 @@
+﻿museum_id,currency,egyptian_adult,egyptian_student,foreign_adult,foreign_student,price_note,price_source_url,last_checked
+coptic,EGP,20,10,280,140,,https://egymonuments.gov.eg/en/museums/the-coptic-museum,2026-11-23
+egyptian_museum,EGP,30,10,550,275,,https://egymonuments.gov.eg/museums/egyptian-museum,2026-11-23
+gem,EGP,220,110,1830,920,"Prices from 1 Nov 2026. Foreign residents of Egypt: adult 920, student 460. Egyptian children and seniors 60+: 110",https://www.egypttoday.com/Article/4/150275/Grand-Egyptian-Museum-Announces-New-Ticket-Prices-Starting-November-1,2026-11-23
+graeco_roman,EGP,40,20,400,200,Free for Egyptian seniors 60+ and children under 6,https://egymonuments.gov.eg/museums/graeco-roman-museum/,2026-11-23
+islamic_art,EGP,20,10,340,170,,https://egymonuments.gov.eg/en/museums/museum-of-islamic-art,2026-11-23
+nmec,EGP,90,45,550,300,Children under 6 free. A price increase is planned from 1 Apr 2027 (amounts not yet announced),https://www.egyptindependent.com/?p=2835018,2026-11-23
+nubia,EGP,30,10,400,200,Free for Egyptian seniors 60+ and children under 6,https://egymonuments.gov.eg/museums/nubia-museum/,2026-11-23

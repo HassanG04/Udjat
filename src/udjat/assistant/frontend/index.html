@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Udjat Museum Demo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Udjat <span> Museum</span></a>
+      <nav aria-label="Demo sections">
+        <button class="nav-button active" data-panel="guide" aria-pressed="true">History guide</button>
+        <button class="nav-button" data-panel="hotels" aria-pressed="false">Hotel datasets</button>
+        <button class="nav-button" data-panel="regressor" aria-pressed="false">Regressor</button>
+      </nav>
+      <span class="connection" id="connection"><span class="dot" aria-hidden="true"></span><span>Connecting</span></span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="workspace" id="guide-panel" aria-labelledby="guide-title">
+      <div class="heading">
+        <h1 id="guide-title">Explore the collection</h1>
+        <p>Ask a history question and hear the answer.</p>
+      </div>
+      <div class="grid">
+        <section class="card chat-card" aria-label="Museum guide chat">
+          <div class="chat-top">
+            <div><span class="presence" aria-hidden="true"></span><h2>Museum guide</h2></div>
+            <button class="text-button" id="clear-chat" type="button">Clear chat</button>
+          </div>
+          <div class="transcript" id="transcript" role="log" aria-live="polite">
+            <div class="welcome" id="welcome">
+              <h3>What would you like to discover?</h3>
+              <p>Start with an artifact, a museum, or a person from the collection.</p>
+              <div class="suggestions" aria-label="Example questions">
+                <button type="button" data-question="What is the Dendera Zodiac, and where is the original now?">The Dendera Zodiac <span aria-hidden="true">↗</span></button>
+                <button type="button" data-question="What is Tutankhamun's dagger made of?">Tutankhamun’s dagger <span aria-hidden="true">↗</span></button>
+                <button type="button" data-question="What's the color of the sky?">Try an off-topic question <span aria-hidden="true">↗</span></button>
+                <button type="button" data-question="When did Napoleon build the Great Pyramid of Khufu?">Try a false premise <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </div>
+          <form class="composer" id="ask-form">
+            <label for="question">Your question</label>
+            <div class="compose-row">
+              <input id="question" name="question" autocomplete="off" maxlength="1200" placeholder="Ask about the Udjat collection…" required>
+              <button class="primary" id="send" type="submit" disabled>Ask <span aria-hidden="true">↑</span></button>
+            </div>
+          </form>
+        </section>
+        <aside class="side">
+          <section class="card side-card">
+            <h2>Collection</h2>
+            <label for="artifact">Focus on an artifact</label>
+            <select id="artifact"><option value="">Entire collection</option></select>
+            <dl class="metrics" id="metrics" aria-label="Collection counts">
+              <div><dt>Artifacts</dt><dd id="artifact-count">–</dd></div>
+              <div><dt>People</dt><dd id="person-count">–</dd></div>
+              <div><dt>Sites</dt><dd id="museum-count">–</dd></div>
+            </dl>
+          </section>
+          <section class="card side-card">
+            <h2>Connection</h2>
+            <dl class="connections">
+              <div><dt>History data</dt><dd id="data-status">Checking</dd></div>
+              <div><dt>Answer engine</dt><dd id="engine-status">Checking</dd></div>
+              <div><dt>Text to speech</dt><dd id="voice-status">Checking</dd></div>
+              <div><dt>Azure Databricks</dt><dd id="azure-status">Checking</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="workspace" id="hotels-panel" aria-labelledby="hotels-title" hidden>
+      <div class="heading"><h1 id="hotels-title">Hotel datasets</h1><p>Inspect the source data before deciding how to use it.</p></div>
+      <section class="card standalone-card" aria-label="Hotel data preview">
+        <div class="preview-heading">
+          <h2 id="hotel-heading">Hotel data preview</h2>
+          <button class="text-button" id="refresh-hotels" type="button">Refresh preview</button>
+        </div>
+        <p id="hotel-description" role="status">Checking for hotel data…</p>
+        <div id="hotel-picker" hidden>
+          <label for="hotel-dataset">Dataset</label>
+          <select id="hotel-dataset"></select>
+        </div>
+        <div class="table-wrap" id="hotel-table" hidden></div>
+      </section>
+    </section>
+
+    <section class="workspace" id="regressor-panel" aria-labelledby="regressor-title" hidden>
+      <div class="heading"><h1 id="regressor-title">Regression test</h1><p>Submit a test image to the connected model to see its numeric prediction.</p></div>
+      <section class="card standalone-card regression-card">
+        <h2>Test image</h2>
+        <form id="regressor-form">
+          <label for="image">Choose a PNG, JPEG, or WebP up to 3 MiB.</label>
+          <input type="file" id="image" accept="image/png,image/jpeg,image/webp">
+          <img class="preview" id="preview" alt="Selected artifact photo" hidden>
+          <button class="primary" type="submit" id="predict" disabled>Run prediction</button>
+        </form>
+        <p id="regression-status" role="status">Waiting for the regression endpoint.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

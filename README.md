@@ -95,6 +95,74 @@ parameters are loaded. Original raw bytes are read back and verified after inser
 loads of the same filename/checksum do not duplicate documents; changed files retain version history.
 The preserved legacy GEM raw file is included; `_legacy/` exploration files are excluded.
 
+## Museum assistant demo
+
+The assistant reads the five Udjat Gold museum tables. The ingestion pipeline and
+SQL Server Bronze loader continue to produce and store their original data. With no
+cloud configuration, the assistant uses the bundled Gold export of 108 artifacts,
+81 people, and 14 museums or sites.
+
+```powershell
+uv run python -m udjat.assistant.demo_server
+```
+
+Open [the local demo](http://127.0.0.1:8787). The default engine answers from cited
+fields in the museum records. Try the Dendera Zodiac, the sky question, and the false
+premise example. The assistant checks input and output for profanity in English and
+Arabic, declines questions outside its scope or without evidence, and enables speech
+for accepted answers. The default demo uses Windows or browser voices. For
+model-generated answers and Arabic translation, install the dependencies in
+`Data/notebooks/assistant/requirements.txt` into a compatible environment and run
+with `--engine hf`. Set `MUSEUM_SPEECH_ENGINE=hf` to use the English and Arabic MMS
+voices. The MMS checkpoints are licensed for noncommercial use.
+
+The default demo also runs directly from the checkout with stock Python on Windows.
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path src).Path
+python -m udjat.assistant.demo_server
+```
+
+### Azure Databricks
+
+Set the following environment variables for the demo process and run
+`python -m udjat.assistant.demo_server --check-data` to verify the connection and
+read counts. Azure mode loads the configured tables at startup.
+
+| Variable | Value |
+| --- | --- |
+| `MUSEUM_DATA_SOURCE` | `azure-databricks` |
+| `DATABRICKS_HOST` | `https://<workspace>.azuredatabricks.net` |
+| `DATABRICKS_WAREHOUSE_ID` | SQL warehouse ID |
+| `DATABRICKS_GOLD_SCHEMA` | Target catalog and schema, defaults to `udjat.gold` |
+| `DATABRICKS_CLIENT_ID`, `DATABRICKS_CLIENT_SECRET` | Workspace service principal for OAuth. A server-side `DATABRICKS_TOKEN` is an alternative. |
+| `MUSEUM_REGRESSOR_ENDPOINT` | Optional serving endpoint name. Expects `image_base64` and `mime_type` and returns a single finite number. |
+
+The app identity needs access to the warehouse, the catalog and schema, and read
+access to the five Gold tables. To populate an existing empty Azure schema from
+the bundled snapshot, use `Data/notebooks/assistant/import_azure_snapshot.py`.
+For the standalone Databricks notebooks, see the
+[first-run guide](Data/notebooks/assistant/START_HERE.md). Regenerate them with
+`python Data/notebooks/assistant/build_notebooks.py` after editing the assistant core.
+
+### Hotel data preview
+
+The Hotels tab previews CSV files from `Data/hotels/` or `Data/hotels.csv`. It also
+supports `MUSEUM_HOTELS_CSV` for an explicit CSV path and `MUSEUM_HOTELS_TABLE` for
+a comma-separated list of three-part Databricks table names. Refresh the preview
+after adding a CSV. Hotel data stays outside the museum retrieval index.
+
+The downloaded hotel notebooks define these fields. They are Databricks source
+files, so coverage and null rates require the exported table rows.
+
+| Requested field | Notebook output |
+| --- | --- |
+| Latitude and longitude | `latitude` and `longitude` in `udjat.gold.hotel` |
+| Number of beds | No dedicated bed-count column in the hotel tables |
+| Stars | `hotel_class` in `udjat.gold.hotel`. `overall_rating` holds guest ratings. |
+| Food availability | Food services can appear as text in `udjat.silver.hotel_amenity.amenity`. No dedicated availability or meal-inclusion field. |
+| Price | `rate_per_night` and `total_rate` in `udjat.silver.hotel_price_snapshot`, with currency, stay dates and fetch time. Join to hotels on `property_token`. |
+
 ## Current run checkpoint
 
 Resumed on 22 November 2026. All six pipeline museums now have raw, facts, parameter,

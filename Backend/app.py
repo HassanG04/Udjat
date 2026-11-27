@@ -1,309 +1,202 @@
-"""
-Udjat Museum API
-Serves the Gold tables from Databricks (udjat.gold) to the website,
-and runs the trip planner (your team's AI, or a built-in fallback).
-"""
+"""Udjat API for the Databricks catalog, trip planner and museum assistant."""
+
+from dataclasses import asdict
+from functools import lru_cache
 import json
-import math
+import logging
 import os
-import re
-import urllib.request
+from pathlib import Path
+import sys
+import time
+from typing import Literal
+from urllib.request import urlopen
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from databricks import sql
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from catalog import CACHE_SECONDS, Catalog, DatabaseUnavailable
+from trip_planner import HotelRegressor, build_trip, number
+from udjat.assistant.demo_records import RecordChat
+from udjat.assistant.museum_chat import FILES, build_knowledge
 
 load_dotenv()
-
-# ---------------------------------------------------------------- settings
-SCHEMA = os.getenv("UDJAT_SCHEMA", "udjat.gold")
-T_MUSEUM = f"{SCHEMA}.museum"
-T_ARTIFACT = f"{SCHEMA}.artifact"
-T_PERSON = f"{SCHEMA}.person"
-T_PERSON_ARTIFACT = f"{SCHEMA}.person_artifact"
-T_HOTEL = os.getenv("HOTEL_TABLE", f"{SCHEMA}.hotel")   # change if your hotel table has another name
-
-# Your team's planner AI. Leave empty to use the built-in planner.
-PLANNER_URL = os.getenv("PLANNER_URL", "").strip()
-
-# Comma-separated list of websites allowed to call this API ("*" = everyone, fine while testing)
-ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
-
+LOG = logging.getLogger(__name__)
+catalog = Catalog(ROOT)
+origins = os.getenv("ALLOWED_ORIGINS", "https://udjatweb.z1.web.core.windows.net")
 app = FastAPI(title="Udjat Museum API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
+    allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
     allow_methods=["GET", "POST"],
-    allow_headers=["*"],
+    allow_headers=["Content-Type"],
 )
 
 
-# ---------------------------------------------------------------- database
-def query(q, params=None):
-    try:
-        with sql.connect(
-            server_hostname=os.environ["DATABRICKS_SERVER_HOSTNAME"],
-            http_path=os.environ["DATABRICKS_HTTP_PATH"],
-            access_token=os.environ["DATABRICKS_TOKEN"],
-        ) as conn:
-            with conn.cursor() as cur:
-                cur.execute(q, params or {})
-                cols = [c[0] for c in cur.description]
-                return [dict(zip(cols, row)) for row in cur.fetchall()]
-    except Exception as e:  # show the reason instead of a blank 500
-        raise HTTPException(502, f"{type(e).__name__}: {e}")
+@app.exception_handler(DatabaseUnavailable)
+async def unavailable(request: Request, exc: DatabaseUnavailable):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
 
 
-# ---------------------------------------------------------------- museums
+def find(rows, field, value, message):
+    record = next((row for row in rows if str(row[field]) == str(value)), None)
+    if record is None:
+        raise HTTPException(404, message)
+    return record
+
+
 @app.get("/")
 def home():
-    return {"status": "API is running", "planner": "team AI" if PLANNER_URL else "built-in"}
+    version_file = ROOT / "release.txt"
+    return {
+        "status": "API is running",
+        "planner": "hotel-regression",
+        "assistant": "museum-records",
+        "release": version_file.read_text(encoding="ascii").strip() if version_file.exists() else "development",
+    }
 
 
 @app.get("/museums")
 def museums():
-    return query(f"SELECT * FROM {T_MUSEUM} ORDER BY museum_name")
+    return sorted(catalog.read("museum"), key=lambda row: row["museum_name"])
 
 
 @app.get("/museums/{museum_id}")
 def museum(museum_id: str):
-    rows = query(f"SELECT * FROM {T_MUSEUM} WHERE museum_id = :id", {"id": museum_id})
-    if not rows:
-        raise HTTPException(404, "Museum not found")
-    return rows[0]
+    return find(museums(), "museum_id", museum_id, "Museum not found")
 
 
 @app.get("/museums/{museum_id}/artifacts")
 def museum_artifacts(museum_id: str):
-    return query(f"SELECT * FROM {T_ARTIFACT} WHERE museum_id = :id ORDER BY artifact_name", {"id": museum_id})
+    return [row for row in artifacts() if row["museum_id"] == museum_id]
 
 
 @app.get("/museums/{museum_id}/people")
 def museum_people(museum_id: str):
-    return query(f"SELECT * FROM {T_PERSON} WHERE museum_id = :id", {"id": museum_id})
+    return [row for row in people() if museum_id in row["museum_ids"]]
 
 
 @app.get("/museums/{museum_id}/hotels")
 def museum_hotels(museum_id: str):
-    return query(f"SELECT * FROM {T_HOTEL} WHERE museum_id = :id", {"id": museum_id})
+    return sorted(catalog.hotels(museum_id), key=lambda row: number(row.get("distance_km")) or 0)
 
 
-# ---------------------------------------------------------------- artifacts
 @app.get("/artifacts")
 def artifacts():
-    return query(f"SELECT * FROM {T_ARTIFACT} ORDER BY artifact_name")
+    return sorted(catalog.read("artifact"), key=lambda row: row["artifact_name"])
 
 
 @app.get("/artifacts/{artifact_id}")
 def artifact(artifact_id: int):
-    rows = query(f"SELECT * FROM {T_ARTIFACT} WHERE artifact_id = :id", {"id": artifact_id})
-    if not rows:
-        raise HTTPException(404, "Artifact not found")
-    return rows[0]
+    return find(artifacts(), "artifact_id", artifact_id, "Artifact not found")
+
+
+def related(id_field, row_id, rows, other_field):
+    related_ids = {str(row[other_field]) for row in catalog.read("person_artifact")
+                   if str(row[id_field]) == str(row_id)}
+    return [row for row in rows if str(row[other_field]) in related_ids]
 
 
 @app.get("/artifacts/{artifact_id}/people")
 def artifact_people(artifact_id: int):
-    return query(
-        f"""SELECT p.* FROM {T_PERSON} p
-            JOIN {T_PERSON_ARTIFACT} pa ON p.person_id = pa.person_id
-            WHERE pa.artifact_id = :id""",
-        {"id": artifact_id},
-    )
+    return related("artifact_id", artifact_id, people(), "person_id")
 
 
-# ---------------------------------------------------------------- people
 @app.get("/people")
 def people():
-    return query(f"SELECT * FROM {T_PERSON}")
+    return sorted(catalog.people(), key=lambda row: row["person_name"])
 
 
 @app.get("/people/{person_id}")
 def person(person_id: int):
-    rows = query(f"SELECT * FROM {T_PERSON} WHERE person_id = :id", {"id": person_id})
-    if not rows:
-        raise HTTPException(404, "Person not found")
-    return rows[0]
+    return find(people(), "person_id", person_id, "Person not found")
 
 
 @app.get("/people/{person_id}/artifacts")
 def person_artifacts(person_id: int):
-    return query(
-        f"""SELECT a.* FROM {T_ARTIFACT} a
-            JOIN {T_PERSON_ARTIFACT} pa ON a.artifact_id = pa.artifact_id
-            WHERE pa.person_id = :id""",
-        {"id": person_id},
-    )
+    return related("person_id", person_id, artifacts(), "artifact_id")
 
 
-# ---------------------------------------------------------------- hotels
 @app.get("/hotels")
 def hotels():
-    return query(f"SELECT * FROM {T_HOTEL}")
+    return catalog.hotels()
 
 
-# ---------------------------------------------------------------- planner
 class PlanRequest(BaseModel):
-    budget: float = Field(gt=0, description="Total budget for the whole trip")
-    currency: str = "USD"
+    budget: float = Field(gt=0, allow_inf_nan=False, description="Total budget for the group")
+    currency: Literal["USD", "EGP", "EUR"] = "USD"
     days: int = Field(ge=1, le=30)
     travelers: int = Field(default=1, ge=1, le=20)
-    museum_ids: list[str] = []      # museums the user wants to visit (empty = let the planner choose)
-    cities: list[str] = []          # or whole cities
-    notes: str = ""                 # free text: "I love Tutankhamun", "travelling with kids", ...
+    museum_ids: list[str] = Field(default_factory=list, max_length=50)
+    cities: list[str] = Field(default_factory=list, max_length=30)
+    notes: str = Field(default="", max_length=1200)
+
+
+@lru_cache(maxsize=2)
+def hotel_model(bucket):
+    return HotelRegressor(catalog.read("hotel"))
+
+
+@lru_cache(maxsize=2)
+def currency_rates(day):
+    try:
+        with urlopen("https://open.er-api.com/v6/latest/EGP", timeout=4) as response:
+            data = json.load(response)
+        return data["rates"]
+    except (OSError, ValueError, KeyError):
+        LOG.warning("Currency conversion rates are temporarily unavailable")
+        return {}
 
 
 @app.post("/planner")
 def planner(req: PlanRequest):
-    if PLANNER_URL:
-        return call_team_planner(req)
-    return builtin_plan(req)
+    tickets = {row["museum_id"]: row for row in catalog.read("museum_ticket")}
+    rate = 1 if req.currency == "EGP" else None
+    if rate is None and not catalog.snapshot:
+        rate = number(currency_rates(int(time.time() // 86400)).get(req.currency))
+    return build_trip(req, museums(), tickets, hotel_model(int(time.monotonic() // CACHE_SECONDS)),
+                      catalog.prices(), rate)
 
 
-def call_team_planner(req: PlanRequest):
-    """Forward the request to your team's planner AI and return its answer."""
-    body = json.dumps(req.model_dump()).encode()
-    r = urllib.request.Request(PLANNER_URL, data=body, headers={"Content-Type": "application/json"}, method="POST")
-    try:
-        with urllib.request.urlopen(r, timeout=120) as resp:
-            text = resp.read().decode("utf-8", "replace")
-    except Exception as e:
-        raise HTTPException(502, f"Planner AI did not answer: {e}")
-    try:
-        data = json.loads(text)
-    except ValueError:
-        data = {"text": text}
-    if isinstance(data, dict):
-        data.setdefault("source", "team-ai")
-    return data
+class AssistantRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=1200)
+    artifact_id: str | None = Field(default=None, max_length=80)
+    museum_id: str | None = Field(default=None, max_length=80)
+    previous_artifact: str | None = Field(default=None, max_length=80)
+    language: Literal["auto", "en", "ar"] = "auto"
 
 
-# helpers to read hotel rows whatever their exact column names are
-def _first(row, keys):
-    for k in keys:
-        if row.get(k) not in (None, ""):
-            return row[k]
-    return None
-
-
-def _number(v):
-    if v is None:
-        return None
-    if isinstance(v, (int, float)):
-        return float(v)
-    m = re.search(r"[\d,]+(\.\d+)?", str(v))
-    return float(m.group(0).replace(",", "")) if m else None
-
-
-def hotel_price(h):
-    v = _first(h, ["price_per_night", "rate_per_night", "extracted_price", "lowest_price",
-                   "price", "extracted_lowest", "rate"])
-    if v is None:  # any column with "price" in its name
-        v = next((h[k] for k in h if "price" in k.lower() and h[k] not in (None, "")), None)
-    return _number(v)
-
-
-def hotel_rating(h):
-    return _number(_first(h, ["overall_rating", "rating", "hotel_rating", "stars", "hotel_class"])) or 0
-
-
-def hotel_name(h):
-    return _first(h, ["hotel_name", "name", "title"]) or "Hotel"
-
-
-def builtin_plan(req: PlanRequest):
-    """Simple rule-based planner used until the team AI is connected."""
-    all_museums = museums()
-    chosen = [m for m in all_museums
-              if m["museum_id"] in req.museum_ids or (m.get("city") in req.cities)]
-    if not chosen:
-        chosen = all_museums
-    notes = []
-
-    # group museums by city, north -> south (a natural route through Egypt)
-    by_city = {}
-    for m in sorted(chosen, key=lambda m: -(m.get("latitude") or 0)):
-        by_city.setdefault(m.get("city") or "Egypt", []).append(m)
-    cities = list(by_city)
-    if len(cities) > req.days:
-        dropped = cities[req.days:]
-        cities = cities[:req.days]
-        notes.append(f"Not enough days for every city, so these were left out: {', '.join(dropped)}.")
-
-    # share the days between cities by number of museums (at least 1 each)
-    weights = [len(by_city[c]) for c in cities]
-    alloc = [1] * len(cities)
-    for _ in range(req.days - len(cities)):
-        i = max(range(len(cities)), key=lambda j: weights[j] / alloc[j])
-        alloc[i] += 1
-
-    # hotels per city (hotels are linked to museums)
-    try:
-        hotel_rows = hotels()
-    except HTTPException:
-        hotel_rows = []
-        notes.append("Hotel data could not be loaded, so hotel costs are not included.")
-    city_of_museum = {m["museum_id"]: m.get("city") for m in all_museums}
-    hotels_by_city = {}
-    for h in hotel_rows:
-        c = city_of_museum.get(h.get("museum_id"))
-        if c and hotel_price(h) is not None:
-            hotels_by_city.setdefault(c, []).append(h)
-
-    rooms = math.ceil(req.travelers / 2)
-    nightly_cap = req.budget / req.days
-    total_hotel = 0.0
-    plan_days = []
-    day_no = 1
-    for city, n_days in zip(cities, alloc):
-        options = hotels_by_city.get(city, [])
-        affordable = [h for h in options if hotel_price(h) * rooms <= nightly_cap]
-        pick = None
-        if affordable:
-            pick = max(affordable, key=lambda h: (hotel_rating(h), -hotel_price(h)))
-        elif options:
-            pick = min(options, key=hotel_price)
-            notes.append(f"No hotel in {city} fits the budget; the cheapest one is shown.")
-        hotel_info = None
-        if pick:
-            price = hotel_price(pick)
-            total_hotel += price * rooms * n_days
-            hotel_info = {
-                "name": hotel_name(pick),
-                "price_per_night": price,
-                "rooms": rooms,
-                "rating": hotel_rating(pick) or None,
-                "link": _first(pick, ["link", "url", "website"]),
-            }
-
-        queue = list(by_city[city])
-        for d in range(n_days):
-            todays = queue[:2]
-            queue = queue[2:]
-            if d == n_days - 1 and queue:  # last day in the city takes whatever is left
-                todays += queue
-                queue = []
-            items = [{"type": "museum", "id": m["museum_id"], "name": m["museum_name"],
-                      "address": m.get("address")} for m in todays]
-            if not items:
-                items = [{"type": "free", "name": f"Free time in {city}: markets, Nile walk, local food"}]
-            plan_days.append({"day": day_no, "city": city, "items": items, "hotel": hotel_info})
-            day_no += 1
-
-    remaining = req.budget - total_hotel
-    if remaining < 0:
-        notes.append("Hotels alone go over the budget. Try more budget, fewer days or fewer travellers.")
-    notes.append("Hotel prices come from the hotel data; tickets, food and transport are not included.")
-
-    return {
-        "source": "built-in",
-        "summary": f"{req.days}-day trip for {req.travelers} traveller(s) through {', '.join(cities)}.",
-        "currency": req.currency,
-        "budget": req.budget,
-        "estimated_hotel_cost": round(total_hotel, 2),
-        "remaining_budget": round(remaining, 2),
-        "days": plan_days,
-        "notes": notes,
+@lru_cache(maxsize=2)
+def assistant_engine(bucket):
+    tables = {
+        table: [{key: "" if value is None else str(value) for key, value in row.items()}
+                for row in catalog.read(table)]
+        for table in FILES
     }
+    return RecordChat(build_knowledge(tables), tables)
+
+
+@app.post("/assistant")
+def assistant(req: AssistantRequest):
+    question = req.question.strip()
+    if not question:
+        raise HTTPException(422, "Enter a museum question.")
+    engine = assistant_engine(int(time.monotonic() // CACHE_SECONDS))
+    for kind, key in (("artifact", req.artifact_id), ("museum", req.museum_id),
+                      ("artifact", req.previous_artifact)):
+        if key and (kind, key) not in engine.records:
+            raise HTTPException(404, f"The selected {kind} was not found.")
+    result = asdict(engine.ask(question, req.artifact_id, req.language, req.museum_id, req.previous_artifact))
+    result.pop("diagnostic", None)
+    return result
+
+
+if (ROOT / "frontend").is_dir():
+    app.mount("/site", StaticFiles(directory=ROOT / "frontend", html=True), name="site")

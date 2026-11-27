@@ -1,5 +1,5 @@
-fastapi
+fastapi>=0.115,<1
 uvicorn
 gunicorn
-databricks-sql-connector
-python-dotenv
+databricks-sql-connector>=3,<5
+python-dotenvscikit-learn>=1.5,<2

@@ -1,50 +1,36 @@
 (() => {
   const preference = window.matchMedia("(prefers-color-scheme: dark)");
   const key = "udjat-theme";
-  let theme = "system";
-  try { theme = localStorage.getItem(key) || "system"; } catch { /* storage is optional */ }
-  if (!["system", "light", "dark"].includes(theme)) theme = "system";
+  const root = document.documentElement;
+  let theme = null;
+  let toggle;
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch { /* storage is optional */ }
 
   function applyTheme() {
-    const resolved = theme === "system" ? (preference.matches ? "dark" : "light") : theme;
-    document.documentElement.dataset.theme = resolved;
-    document.documentElement.dataset.themePreference = theme;
-    window.dispatchEvent(new CustomEvent("udjat-theme", { detail: resolved }));
+    const resolved = theme ?? (preference.matches ? "dark" : "light");
+    if (root.dataset.theme !== resolved) {
+      root.dataset.theme = resolved;
+      window.dispatchEvent(new CustomEvent("udjat-theme", { detail: resolved }));
+    }
+    if (toggle) {
+      const label = resolved === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+    }
   }
 
   applyTheme();
   preference.addEventListener("change", applyTheme);
   document.addEventListener("DOMContentLoaded", () => {
-    const menu = document.querySelector(".theme-menu");
-    const summary = menu.querySelector("summary");
-    const choices = [...menu.querySelectorAll("[data-theme-choice]")];
-
-    function showSelection() {
-      const label = `Colour theme: ${theme}`;
-      summary.setAttribute("aria-label", label);
-      summary.title = label;
-      choices.forEach((choice) => choice.setAttribute("aria-pressed", String(choice.dataset.themeChoice === theme)));
-    }
-
-    showSelection();
-    choices.forEach((choice) => {
-      choice.addEventListener("click", () => {
-        theme = choice.dataset.themeChoice;
-        try { localStorage.setItem(key, theme); } catch { /* storage is optional */ }
-        applyTheme();
-        showSelection();
-        menu.open = false;
-        summary.focus();
-      });
-    });
-    menu.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.open) {
-        menu.open = false;
-        summary.focus();
-      }
-    });
-    document.addEventListener("pointerdown", (event) => {
-      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    toggle = document.querySelector(".theme-toggle");
+    applyTheme();
+    toggle.addEventListener("click", () => {
+      theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem(key, theme); } catch { /* storage is optional */ }
+      applyTheme();
     });
   });
 })();

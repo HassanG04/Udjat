@@ -27,22 +27,15 @@
       <a href="#/guide" data-nav="guide">Ask Udjat</a>
       <a href="#/planner" data-nav="planner" class="nav-cta">Plan a trip</a>
     </nav>
-    <details class="theme-menu">
-      <summary aria-label="Colour theme: system">
-        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
-        </svg>
-        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.8 14.1A8.9 8.9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
-        </svg>
-      </summary>
-      <div class="theme-options" role="group" aria-label="Colour theme">
-        <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
-        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-      </div>
-    </details>
+    <button type="button" class="theme-toggle" aria-label="Change colour theme">
+      <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+      </svg>
+      <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.8 14.1A8.9 8.9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+      </svg>
+    </button>
   </header>
 
   <main id="app" tabindex="-1"></main>

@@ -440,21 +440,58 @@ h2.section { margin-top: 3rem; }
 body { transition: background-color .28s var(--ease), color .28s var(--ease); }
 .topbar, .brand, .menu-btn, .btn.outline, .hero, .counts dd, .pylon figcaption a,
 .journey, .stop li a, .chip.on { color: var(--on-night); }
-#theme {
-  margin-left: .4rem;
-  min-height: 36px;
-  max-width: 9rem;
-  padding: .3rem .5rem;
+.topbar { gap: .6rem; }
+.topbar .brand { margin-right: auto; }
+.theme-menu { position: relative; flex: none; }
+.theme-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  min-width: 52px;
+  min-height: 38px;
+  padding: .25rem .45rem;
   color: var(--on-night);
-  background: var(--night);
-  border-color: #53617d;
-  font-size: .82rem;
+  border: 1px solid #53617d;
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
 }
+.theme-menu summary::-webkit-details-marker { display: none; }
+.theme-menu summary:hover, .theme-menu[open] summary { border-color: var(--ochre); }
+.theme-menu svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.75; }
+.theme-sun { color: #edc574; }
+.theme-moon { color: var(--moon); }
+:root[data-theme-preference="light"] .theme-moon,
+:root[data-theme-preference="dark"] .theme-sun { display: none; }
+.theme-options {
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 0;
+  z-index: 1;
+  min-width: 8rem;
+  padding: .25rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+}
+.theme-options button {
+  display: block;
+  width: 100%;
+  padding: .35rem .65rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.theme-options button:hover,
+.theme-options [aria-pressed="true"] { background: var(--stone); color: var(--lapis); }
 @media (min-width: 801px) and (max-width: 940px) {
   .nav a { padding-inline: .45rem; }
-}
-@media (max-width: 800px) {
-  #theme { max-width: none; margin: .4rem 0 0; }
 }
 input:not([type="range"]):not([type="checkbox"]), select, textarea,
 .tag, .budget-bar, .stepper, .checklist, .btn.ghost:hover { background: var(--field); }

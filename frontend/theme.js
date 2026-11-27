@@ -15,12 +15,36 @@
   applyTheme();
   preference.addEventListener("change", applyTheme);
   document.addEventListener("DOMContentLoaded", () => {
-    const control = document.getElementById("theme");
-    control.value = theme;
-    control.addEventListener("change", () => {
-      theme = control.value;
-      try { localStorage.setItem(key, theme); } catch { /* storage is optional */ }
-      applyTheme();
+    const menu = document.querySelector(".theme-menu");
+    const summary = menu.querySelector("summary");
+    const choices = [...menu.querySelectorAll("[data-theme-choice]")];
+
+    function showSelection() {
+      const label = `Colour theme: ${theme}`;
+      summary.setAttribute("aria-label", label);
+      summary.title = label;
+      choices.forEach((choice) => choice.setAttribute("aria-pressed", String(choice.dataset.themeChoice === theme)));
+    }
+
+    showSelection();
+    choices.forEach((choice) => {
+      choice.addEventListener("click", () => {
+        theme = choice.dataset.themeChoice;
+        try { localStorage.setItem(key, theme); } catch { /* storage is optional */ }
+        applyTheme();
+        showSelection();
+        menu.open = false;
+        summary.focus();
+      });
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
     });
   });
 })();

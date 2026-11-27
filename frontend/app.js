@@ -1,29 +1,43 @@
 /* Udjat website. Talks to the backend API set in config.js */
 const API = window.API_BASE;
 const $app = document.getElementById("app");
-const cache = {};
-const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cache = new Map();
+let activePage = null;
 
 /* ================================================================ helpers */
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const first = (row, keys) => { for (const k of keys) if (row && row[k] != null && row[k] !== "") return row[k]; return null; };
 const pretty = (k) => k.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 const fmt = (n) => (n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 }));
-const HIDDEN = /(^|_)(id|key)$|loaded_at|updated_at|created_at|^sources?$|latitude|longitude/i;
+const HIDDEN = /(^|_)(ids?|key)$|loaded_at|updated_at|created_at|^sources?$|source_museums|latitude|longitude/i;
 const uniq = (arr) => [...new Set(arr.filter(Boolean))];
+const safeUrl = (value) => typeof value === "string" && /^https?:\/\//i.test(value) ? value : null;
+const museumIds = (row) => row.museum_ids || (row.museum_id ? [row.museum_id] : []);
 
-async function api(path, opts) {
-  if (!opts && cache[path]) return cache[path];
-  const res = await fetch(API + path, opts);
-  let data;
-  try { data = await res.json(); } catch { data = null; }
-  if (!res.ok) throw new Error((data && data.detail) || `The server answered with error ${res.status}. Try again in a moment.`);
-  if (!opts) cache[path] = data;
-  return data;
+function api(path, opts) {
+  if (!opts && cache.has(path)) return cache.get(path);
+  const pending = fetch(API + path, opts).then(async (res) => {
+    const data = await res.json().catch(() => null);
+    if (!res.ok || data == null) {
+      const detail = data?.detail;
+      throw new Error(typeof detail === "string" ? detail : Array.isArray(detail) ?
+        "Please check the values you entered and try again." : `The server returned error ${res.status}. Try again in a moment.`);
+    }
+    return data;
+  });
+  if (!opts) {
+    cache.set(path, pending);
+    pending.catch(() => cache.delete(path));
+  }
+  return pending;
 }
 
-const loading = (msg = "Loading") =>
-  `<div class="loading"><span class="eye" aria-hidden="true">𓂀</span>${esc(msg)}<small>The first visit can take a few seconds while the data wakes up.</small></div>`;
+const loading = (msg = "Loading", size = 3) =>
+  `<div class="loading" role="status">
+    <span class="sr-only">${esc(msg)}</span>
+    <div class="skeleton-grid" aria-hidden="true">${Array.from({ length: size }, () =>
+      '<div class="skeleton"><div class="skeleton-photo"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>').join("")}</div>
+  </div>`;
 const errorBox = (e) => `<div class="error"><b>We couldn't load this.</b> ${esc(e.message || e)}</div>`;
 
 /* field readers that work whatever the exact column names are */
@@ -39,7 +53,7 @@ const hotelPrice = (h) => {
   return m ? Number(m[0]) : null;
 };
 const hotelRating = (h) => first(h, ["overall_rating", "rating", "hotel_rating"]);
-const hotelLink = (h) => { const v = first(h, ["link", "url", "website"]); return v && /^https?:/.test(v) ? v : null; };
+const hotelLink = (h) => safeUrl(first(h, ["link", "url", "website"]));
 const initials = (s) => String(s || "?").replace(/\(.*?\)/g, "").split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("") || "𓂀";
 
 function extraFacts(row, skip = []) {
@@ -49,57 +63,77 @@ function extraFacts(row, skip = []) {
 }
 
 /* ================================================================ images from Wikipedia */
-const IMG_KEY = "udjat-img-v1";
+const IMG_KEY = "udjat-img-v2";
+const photos = window.UDJAT_PHOTOS || {};
 let imgCache = {};
 try { imgCache = JSON.parse(localStorage.getItem(IMG_KEY) || "{}"); } catch { imgCache = {}; }
-const imgPending = {};
+const imgPending = new Map();
 
-function titlesFor(name) {
+function titlesFor(name, sources = "") {
   const n = String(name || "").trim();
   const paren = n.match(/\((.*?)\)/);
-  return uniq([n, n.replace(/\s*\(.*?\)\s*/g, " ").trim(), paren && paren[1], n.replace(/ Complex$/i, " complex")]);
+  const titles = [...String(sources || "").matchAll(/https?:\/\/en\.wikipedia\.org\/wiki\/([^<>\s,;\])'"]+)/g)].map((m) => {
+    try { return decodeURIComponent(m[1]).replaceAll("_", " "); } catch { return m[1]; }
+  });
+  return uniq([n, n.replace(/\s*\(.*?\)\s*/g, " ").trim(), paren && paren[1], ...titles]);
 }
 
-async function wikiImage(name) {
+async function wikiImage(name, sources) {
   if (!name) return null;
-  if (name in imgCache) return imgCache[name];
-  if (imgPending[name]) return imgPending[name];
-  imgPending[name] = (async () => {
-    let src = null;
-    for (const t of titlesFor(name)) {
-      try {
-        const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, "_"))}`);
-        if (!r.ok) continue;
-        const d = await r.json();
-        src = (d.thumbnail && d.thumbnail.source) || (d.originalimage && d.originalimage.source) || null;
-        if (src) break;
-      } catch { /* try the next title */ }
-    }
-    imgCache[name] = src;
-    try { localStorage.setItem(IMG_KEY, JSON.stringify(imgCache)); } catch { /* storage full or blocked */ }
-    return src;
-  })();
-  return imgPending[name];
+  if (Object.hasOwn(imgCache, name)) return imgCache[name];
+  if (imgPending.has(name)) return imgPending.get(name);
+  const pending = (async () => {
+    const params = new URLSearchParams({
+      action: "query", format: "json", formatversion: "2", origin: "*", redirects: "1",
+      prop: "pageimages", pithumbsize: "960", pilicense: "free", titles: titlesFor(name, sources).join("|"),
+    });
+    try {
+      const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`, { signal: AbortSignal.timeout(7000) });
+      if (!response.ok) return null;
+      const data = await response.json();
+      const src = data.query?.pages?.find((p) => p.thumbnail && p.pageimage)?.thumbnail.source;
+      if (safeUrl(src)) {
+        imgCache[name] = src;
+        try { localStorage.setItem(IMG_KEY, JSON.stringify(imgCache)); } catch { /* storage is optional */ }
+        return src;
+      }
+    } catch { /* the card continues to display its monogram */ }
+    return null;
+  })().finally(() => imgPending.delete(name));
+  imgPending.set(name, pending);
+  return pending;
 }
-const sized = (src, w) => (src && /\/\d+px-/.test(src) ? src.replace(/\/\d+px-/, `/${w}px-`) : src);
 
-/* <div class="media" data-img="Name" data-w="640"> gets its picture when it scrolls into view */
-const media = (name, cls = "", w = 640) =>
-  `<div class="media ${cls}" data-img="${esc(name)}" data-w="${w}"><span class="ph" aria-hidden="true">${esc(initials(name))}</span></div>`;
+const media = (name, cls = "", sources = "") =>
+  `<div class="media ${cls}" data-img="${esc(name)}" data-sources="${esc(sources)}"><span class="ph" aria-hidden="true">${esc(initials(name))}</span></div>`;
 
 const imgObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { imgObserver.unobserve(e.target); fillImage(e.target); } });
 }, { rootMargin: "200px" }) : null;
 
 async function fillImage(el) {
-  const src = sized(await wikiImage(el.dataset.img), el.dataset.w || 640);
-  if (!src) { el.classList.add("none"); return; }
+  const name = el.dataset.img;
+  const selected = Object.hasOwn(photos, name) ? photos[name] : null;
   const img = new Image();
-  img.alt = el.dataset.img;
+  img.alt = name;
   img.decoding = "async";
-  img.onload = () => { el.appendChild(img); requestAnimationFrame(() => el.classList.add("loaded")); };
-  img.onerror = () => el.classList.add("none");
-  img.src = src;
+  img.onload = () => {
+    if (!el.isConnected) return;
+    el.appendChild(img);
+    requestAnimationFrame(() => el.classList.add("loaded"));
+  };
+  const fallback = async () => {
+    const src = await wikiImage(name, el.dataset.sources);
+    if (!src || !el.isConnected) { el.classList.add("none"); return; }
+    img.onerror = () => el.classList.add("none");
+    img.src = src;
+  };
+  if (selected) {
+    img.onerror = fallback;
+    img.src = selected.thumbnail;
+  } else {
+    await fallback();
+  }
 }
 function hydrate(root = document) {
   root.querySelectorAll(".media[data-img]:not([data-seen])").forEach((el) => {
@@ -111,7 +145,7 @@ function hydrate(root = document) {
 /* ================================================================ motion helpers */
 function countUp(el) {
   const target = Number(el.dataset.count) || 0;
-  if (REDUCED || !target) { el.textContent = fmt(target); return; }
+  if (!target) { el.textContent = fmt(target); return; }
   const t0 = performance.now(), dur = 1400;
   const step = (t) => {
     const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
@@ -137,7 +171,7 @@ const museumCard = (m) => `
 
 const artifactCard = (a, museumsById = {}) => `
   <a class="card has-media" href="#/artifact/${a.artifact_id}">
-    ${media(a.artifact_name, "card-media")}
+    ${media(a.artifact_name, "card-media", a.sources)}
     <div class="card-body">
       <h3>${esc(a.artifact_name)}</h3>
       <div class="meta">${esc(a.artifact_type || "")}</div>
@@ -156,7 +190,7 @@ const personCard = (p, museumsById = {}) => `
       ${personRole(p) ? `<div class="meta">${esc(personRole(p))}</div>` : ""}
       <div class="tags">
         ${p.dynasty ? `<span class="tag accent">${esc(p.dynasty)}</span>` : ""}
-        ${museumsById[p.museum_id] ? `<span class="tag">${esc(museumsById[p.museum_id].museum_name)}</span>` : ""}
+        ${museumIds(p).filter((id) => museumsById[id]).map((id) => `<span class="tag">${esc(museumsById[id].museum_name)}</span>`).join("")}
       </div>
     </div>
   </a>`;
@@ -172,8 +206,9 @@ const hotelCard = (h, museumsById = {}) => {
     </div>
     ${addr ? `<div class="meta">${esc(addr)}</div>` : ""}
     ${museumsById[h.museum_id] ? `<div class="meta">Near ${esc(museumsById[h.museum_id].museum_name)}</div>` : ""}
+    ${h.distance_km != null ? `<div class="meta">${esc(h.distance_km)} km from the museum</div>` : ""}
     <div class="hotel-bottom">
-      ${price != null ? `<span class="price">${fmt(price)}</span><span class="meta"> a night</span>` : `<span class="meta">Price not available</span>`}
+      ${price != null ? `<span class="price">${fmt(price)}</span><span class="meta"> ${esc(h.currency || "EGP")} a night</span>` : `<span class="meta">Price not available</span>`}
       ${link ? `<a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener">View hotel</a>` : ""}
     </div>
   </div>`;
@@ -188,20 +223,26 @@ async function museumsById() {
 }
 
 /* ================================================================ maps */
-function baseMap(elId) {
-  const map = L.map(elId, { scrollWheelZoom: false });
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+function baseMap(el) {
+  const map = L.map(el, { scrollWheelZoom: false });
+  const tiles = (theme) => theme === "dark"
+    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+    : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+  const layer = L.tileLayer(tiles(document.documentElement.dataset.theme), {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO', maxZoom: 19,
   }).addTo(map);
+  const change = (event) => layer.setUrl(tiles(event.detail));
+  window.addEventListener("udjat-theme", change);
+  map.on("unload", () => window.removeEventListener("udjat-theme", change));
   return map;
 }
 const pin = (label) => L.divIcon({ className: "pin", html: `<span>${esc(label)}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] });
 
-function drawMap(elId, museums, zoom) {
-  if (!window.L) return null;
-  const pts = museums.filter((m) => m.latitude != null && m.longitude != null);
-  if (!pts.length) return null;
-  const map = baseMap(elId);
+function drawMap(el, museums, zoom) {
+  const pts = museums.filter((m) => m.latitude !== "" && m.longitude !== "" && m.latitude != null && m.longitude != null);
+  el.hidden = !window.L || !pts.length;
+  if (el.hidden) return null;
+  const map = baseMap(el);
   pts.forEach((m) =>
     L.marker([m.latitude, m.longitude], { icon: pin("") }).addTo(map)
       .bindPopup(`<b>${esc(m.museum_name)}</b><br>${esc(m.city || "")}<br><a href="#/museum/${encodeURIComponent(m.museum_id)}">Open museum</a>`));
@@ -235,9 +276,9 @@ function nileGeometry(W = 420, H = 680, PAD = 34) {
 
 function citiesOf(museums) {
   const cities = {};
-  museums.filter((m) => m.latitude != null && m.longitude != null).forEach((m) => {
+  museums.filter((m) => m.latitude != null && m.latitude !== "" && m.longitude != null && m.longitude !== "").forEach((m) => {
     const c = (cities[m.city || "Egypt"] ||= { name: m.city || "Egypt", lat: 0, lon: 0, museums: [] });
-    c.lat += m.latitude; c.lon += m.longitude; c.museums.push(m);
+    c.lat += Number(m.latitude); c.lon += Number(m.longitude); c.museums.push(m);
   });
   return Object.values(cities).map((c) => ({ ...c, lat: c.lat / c.museums.length, lon: c.lon / c.museums.length }))
     .sort((a, b) => b.lat - a.lat);
@@ -247,19 +288,21 @@ function journeySVG(cities) {
   const g = nileGeometry();
   const { W, H, X, Y } = g;
   const coast = `M0,0 H${W} V${Y(31.3).toFixed(1)} C${(W * .8).toFixed(1)},${Y(31.62).toFixed(1)} ${(W * .55).toFixed(1)},${Y(31.58).toFixed(1)} ${X(30.4).toFixed(1)},${Y(31.52).toFixed(1)} S${X(29.75).toFixed(1)},${Y(31.18).toFixed(1)} 0,${Y(31.08).toFixed(1)} Z`;
-  let lastY = -100, side = 1;
+  let lastX = -100, lastY = -100, side = 1;
   const dots = cities.map((c, i) => {
-    const x = X(c.lon), y = Y(c.lat);
+    let x = X(c.lon);
+    const y = Y(c.lat);
+    if (Math.hypot(x - lastX, y - lastY) < 14) x = lastX + (x < lastX ? -14 : 14);
     side = y - lastY < 34 ? -side : (x > W * 0.6 ? -1 : 1);
+    lastX = x;
     lastY = y;
     const tx = side > 0 ? x + 15 : x - 15;
-    return `<g class="jdot" data-i="${i}">
+    return `<g class="jdot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.name)}" aria-pressed="false">
       <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"></circle>
       <text x="${tx.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="${side > 0 ? "start" : "end"}">${esc(c.name)}</text></g>`;
   }).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the Nile with the cities that have museums">
+  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Nile with the cities that have museums">
     <defs>
-      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb8ae"/><stop offset="1" stop-color="#1f8a84"/></linearGradient>
     </defs>
     <path class="sea" d="${coast}"></path>
@@ -268,14 +311,12 @@ function journeySVG(cities) {
     <path class="river ghost thin" d="${g.path(NILE_DAMIETTA)}"></path>
     <path class="river travelled" id="travelled" d="${g.path(NILE_MAIN)}"></path>
     ${dots}
-    <g id="boat" class="boat" filter="url(#glow)"><circle r="9"></circle><circle r="3.5" class="core"></circle></g>
   </svg>`;
 }
 
 function startJourney(section, cities) {
   const svg = section.querySelector("svg");
   const river = svg.querySelector("#travelled");
-  const boat = svg.querySelector("#boat");
   const total = river.getTotalLength();
   const g = nileGeometry();
   // where along the river each city sits (closest point on the path)
@@ -285,41 +326,49 @@ function startJourney(section, cities) {
     return samples.reduce((best, s) => ((s[1] - x) ** 2 + (s[2] - y) ** 2 < best.d ? { l: s[0], d: (s[1] - x) ** 2 + (s[2] - y) ** 2 } : best), { l: 0, d: Infinity }).l;
   });
   river.style.strokeDasharray = total;
-  let current = stopsAt[0] || 0, target = current, running = false;
-  const place = (len) => {
-    const p = river.getPointAtLength(len);
-    boat.setAttribute("transform", `translate(${p.x},${p.y})`);
-    river.style.strokeDashoffset = total - len;
-  };
+  let current = stopsAt[0] || 0, target = current, frame = null;
+  const place = (len) => { river.style.strokeDashoffset = total - len; };
   const tick = () => {
     current += (target - current) * 0.08;
     if (Math.abs(target - current) < 0.5) current = target;
     place(current);
-    if (current !== target) requestAnimationFrame(tick); else running = false;
+    frame = current !== target ? requestAnimationFrame(tick) : null;
   };
   const steps = [...section.querySelectorAll(".stop")];
   const dots = [...svg.querySelectorAll(".jdot")];
   const activate = (i) => {
     steps.forEach((s, j) => s.classList.toggle("active", j === i));
-    dots.forEach((d, j) => d.classList.toggle("active", j === i));
+    dots.forEach((d, j) => {
+      d.classList.toggle("active", j === i);
+      d.setAttribute("aria-pressed", String(j === i));
+    });
     target = stopsAt[i];
-    if (REDUCED) { current = target; place(current); return; }
-    if (!running) { running = true; requestAnimationFrame(tick); }
+    if (frame === null) frame = requestAnimationFrame(tick);
   };
+  dots.forEach((dot, i) => {
+    const jump = () => {
+      activate(i);
+      steps[i].scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    dot.addEventListener("click", jump);
+    dot.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); jump(); }
+    });
+  });
   place(current);
-  activate(0);
-  if (!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((entries) => {
+  if (steps.length) activate(0);
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
-  }, { rootMargin: "-45% 0px -45% 0px" });
-  steps.forEach((s) => io.observe(s));
-  dots.forEach((d) => d.addEventListener("click", () => steps[Number(d.dataset.i)].scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" })));
+  }, { rootMargin: "-45% 0px -45% 0px" }) : null;
+  steps.forEach((step) => io?.observe(step));
+  return () => { io?.disconnect(); if (frame !== null) cancelAnimationFrame(frame); };
 }
 
 /* ================================================================ landing page */
-async function pageLanding() {
+async function pageLanding(page) {
   $app.innerHTML = `<section class="hero"><div class="hero-inner">${loading()}</div></section>`;
   const museums = await api("/museums");
+  if (page !== activePage) return;
   const cities = citiesOf(museums);
   const totalArt = museums.reduce((s, m) => s + (Number(m.artifact_count) || 0), 0);
   const totalPeople = museums.reduce((s, m) => s + (Number(m.person_count) || 0), 0);
@@ -346,7 +395,7 @@ async function pageLanding() {
         </div>
         <figure class="pylon">
           <div class="pylon-frame">
-            ${heroSites.slice(0, 5).map((m, i) => `<a class="slide ${i === 0 ? "on" : ""}" href="#/museum/${encodeURIComponent(m.museum_id)}" tabindex="${i === 0 ? 0 : -1}">${media(m.museum_name, "", 960)}</a>`).join("")}
+        ${heroSites.slice(0, 5).map((m, i) => `<a class="slide ${i === 0 ? "on" : ""}" href="#/museum/${encodeURIComponent(m.museum_id)}" tabindex="${i === 0 ? 0 : -1}" aria-label="${esc(m.museum_name)}">${media(m.museum_name)}</a>`).join("")}
           </div>
           <figcaption id="slide-cap"><a href="#/museum/${encodeURIComponent(heroSites[0].museum_id)}">${esc(heroSites[0].museum_name)}</a>, ${esc(heroSites[0].city || "")}</figcaption>
         </figure>
@@ -375,7 +424,7 @@ async function pageLanding() {
         <div class="journey-steps">
           ${cities.map((c) => `
             <article class="stop">
-              ${media(c.museums[0].museum_name, "stop-media", 960)}
+          ${media(c.museums[0].museum_name, "stop-media")}
               <div class="stop-text">
                 <h3>${esc(c.name)}</h3>
                 <p class="meta">${c.museums.length} ${c.museums.length === 1 ? "site" : "sites"} to visit</p>
@@ -405,20 +454,20 @@ async function pageLanding() {
 
   hydrate($app);
   $app.querySelectorAll("[data-count]").forEach(countUp);
-  startJourney(document.getElementById("journey"), cities);
+  page.cleanups.push(startJourney(document.getElementById("journey"), cities));
 
-  // hero slideshow: one image at a time, paused for reduced motion
+  // Only the active slide is focusable.
   const slides = [...$app.querySelectorAll(".slide")], cap = document.getElementById("slide-cap");
-  if (slides.length > 1 && !REDUCED) {
+  if (slides.length > 1) {
     let i = 0;
     const timer = setInterval(() => {
-      if (!document.body.contains(cap)) return clearInterval(timer);
       slides[i].classList.remove("on"); slides[i].tabIndex = -1;
       i = (i + 1) % slides.length;
       slides[i].classList.add("on"); slides[i].tabIndex = 0;
       const m = heroSites[i];
       cap.innerHTML = `<a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a>, ${esc(m.city || "")}`;
     }, 5500);
+    page.cleanups.push(() => clearInterval(timer));
   }
 
   document.getElementById("quick").onsubmit = (e) => {
@@ -427,17 +476,17 @@ async function pageLanding() {
     location.hash = `#/planner?budget=${v("qb")}&days=${v("qd")}&travelers=${v("qt")}&go=1`;
   };
 
+  const el = document.getElementById("spotlight");
   try {
     const arts = (await api("/artifacts")).filter((a) => a.about);
-    if (!arts.length) return;
+    if (!el.isConnected || !arts.length) return;
     const a = arts.find((x) => /mask of tutankhamun/i.test(x.artifact_name)) || arts[Math.floor(Math.random() * arts.length)];
     const m = museums.find((x) => x.museum_id === a.museum_id);
     const intro = a.about.split("\n")[0].split(/(?<=\.)\s+/).slice(0, 2).join(" ");
     const facts = [["Dynasty", a.dynasty], ["Made of", a.material], ["Found at", a.findspot], ["Where to see it", m && m.museum_name]].filter(([, v]) => v);
-    const el = document.getElementById("spotlight");
     el.innerHTML = `
       <div class="band spot-grid">
-        ${media(a.artifact_name, "spot-media", 960)}
+        ${media(a.artifact_name, "spot-media", a.sources)}
         <div>
           <p class="kicker">From the collection</p>
           <h2>${esc(a.artifact_name)}</h2>
@@ -452,9 +501,10 @@ async function pageLanding() {
 }
 
 /* ================================================================ museums */
-async function pageMuseums(params) {
+async function pageMuseums(page, params) {
   $app.innerHTML = loading("Loading museums");
   const museums = await api("/museums");
+  if (page !== activePage) return;
   const cities = uniq(museums.map((m) => m.city)).sort();
   let city = params.get("city") || "", q = "";
 
@@ -471,7 +521,9 @@ async function pageMuseums(params) {
     <div id="list"></div>`;
 
   let map = null;
-  const redraw = () => { if (map) map.remove(); map = drawMap("map", city ? museums.filter((m) => m.city === city) : museums, 12); };
+  const mapEl = document.getElementById("map");
+  const redraw = () => { map?.remove(); map = drawMap(mapEl, city ? museums.filter((m) => m.city === city) : museums, 12); };
+  page.cleanups.push(() => map?.remove());
   redraw();
   const render = () => {
     const items = museums.filter((m) => (!city || m.city === city) && (!q || `${m.museum_name} ${m.city} ${m.address}`.toLowerCase().includes(q)));
@@ -489,12 +541,13 @@ async function pageMuseums(params) {
   render();
 }
 
-async function pageMuseum(id) {
+async function pageMuseum(page, id) {
   $app.innerHTML = loading("Loading museum");
   const m = await api(`/museums/${encodeURIComponent(id)}`);
+  if (page !== activePage) return;
   $app.innerHTML = `
     <section class="banner">
-      ${media(m.museum_name, "banner-media", 1600)}
+      ${media(m.museum_name, "banner-media")}
       <div class="banner-text container">
         <a class="back light" href="#/museums">← All museums</a>
         <h1>${esc(m.museum_name)}</h1>
@@ -518,31 +571,39 @@ async function pageMuseum(id) {
         <button class="tab" data-tab="hotels" role="tab">Hotels nearby</button>
       </div>
       <div id="tabbody"></div>
+      ${guidePanel("Ask about this museum", `Tell me about ${m.museum_name}`)}
     </div>`;
   $app.className = "";
   hydrate($app);
-  drawMap("map", [m], 14);
+  const map = drawMap(document.getElementById("map"), [m], 14);
+  page.cleanups.push(() => map?.remove());
+  wireGuide(page, { museum_id: id });
 
   const body = document.getElementById("tabbody");
+  const tabs = document.getElementById("tabs");
+  let selection = 0;
   const show = async (tab) => {
-    document.querySelectorAll("#tabs .tab").forEach((t) => { t.classList.toggle("on", t.dataset.tab === tab); t.setAttribute("aria-selected", t.dataset.tab === tab); });
+    const request = ++selection;
+    tabs.querySelectorAll(".tab").forEach((t) => { t.classList.toggle("on", t.dataset.tab === tab); t.setAttribute("aria-selected", t.dataset.tab === tab); });
     body.innerHTML = loading();
     try {
       const rows = await api(`/museums/${encodeURIComponent(id)}/${tab}`);
+      if (page !== activePage || request !== selection) return;
       if (tab === "artifacts") body.innerHTML = grid(rows, (a) => artifactCard(a), "No artifacts recorded for this site yet.");
       if (tab === "people") body.innerHTML = grid(rows, (p) => personCard(p), "No people recorded for this site yet.");
-      if (tab === "hotels") body.innerHTML = grid(rows.sort((a, b) => (hotelPrice(a) ?? 1e12) - (hotelPrice(b) ?? 1e12)), (h) => hotelCard(h), "No hotels found near this site.");
+      if (tab === "hotels") body.innerHTML = grid(rows, (h) => hotelCard(h), "No hotels found near this site.");
       hydrate(body);
-    } catch (e) { body.innerHTML = errorBox(e); }
+    } catch (e) { if (page === activePage && request === selection) body.innerHTML = errorBox(e); }
   };
-  document.getElementById("tabs").onclick = (e) => e.target.dataset.tab && show(e.target.dataset.tab);
+  tabs.onclick = (e) => e.target.dataset.tab && show(e.target.dataset.tab);
   show("artifacts");
 }
 
 /* ================================================================ artifacts */
-async function pageArtifacts() {
+async function pageArtifacts(page) {
   $app.innerHTML = loading("Loading artifacts");
   const [rows, byId] = await Promise.all([api("/artifacts"), museumsById()]);
+  if (page !== activePage) return;
   const dynasties = uniq(rows.map((a) => a.dynasty)).sort();
   $app.innerHTML = `
     <header class="page-head"><h1>Artifacts</h1><p>${rows.length} artifacts across Egypt's museums and temples.</p></header>
@@ -564,14 +625,15 @@ async function pageArtifacts() {
   render();
 }
 
-async function pageArtifact(id) {
+async function pageArtifact(page, id) {
   $app.innerHTML = loading("Loading artifact");
   const [a, byId] = await Promise.all([api(`/artifacts/${id}`), museumsById()]);
+  if (page !== activePage) return;
   const m = byId[a.museum_id];
   $app.innerHTML = `
     <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/artifacts"}">← ${m ? esc(m.museum_name) : "All artifacts"}</a>
     <div class="artifact-layout">
-      ${media(a.artifact_name, "artifact-media", 960)}
+      ${media(a.artifact_name, "artifact-media", a.sources)}
       <div>
         <p class="kicker">${esc(a.artifact_type || "Artifact")}</p>
         <h1>${esc(a.artifact_name)}</h1>
@@ -581,19 +643,23 @@ async function pageArtifact(id) {
     </div>
     ${a.about ? `<div class="about prose">${esc(a.about)}</div>` : ""}
     ${a.sources && a.sources !== "unknown" ? `<p class="source">Sources: ${esc(a.sources)}</p>` : ""}
+    ${guidePanel("Ask about this artifact", `What is ${a.artifact_name} made of?`)}
     <h2 class="section">Related people</h2>
     <div id="people">${loading()}</div>`;
   hydrate($app);
+  wireGuide(page, { artifact_id: id });
+  const el = document.getElementById("people");
   try {
     const people = await api(`/artifacts/${id}/people`);
-    document.getElementById("people").innerHTML = grid(people, (p) => personCard(p, byId), "No people are linked to this artifact yet.");
-  } catch (e) { document.getElementById("people").innerHTML = errorBox(e); }
+    if (el.isConnected) el.innerHTML = grid(people, (p) => personCard(p, byId), "No people are linked to this artifact yet.");
+  } catch (e) { if (el.isConnected) el.innerHTML = errorBox(e); }
 }
 
 /* ================================================================ people */
-async function pagePeople() {
+async function pagePeople(page) {
   $app.innerHTML = loading("Loading people");
   const [rows, byId] = await Promise.all([api("/people"), museumsById()]);
+  if (page !== activePage) return;
   $app.innerHTML = `
     <header class="page-head"><h1>People</h1><p>The kings, queens, gods and discoverers connected to the collections.</p></header>
     <div class="toolbar">
@@ -603,7 +669,7 @@ async function pagePeople() {
     <div id="list"></div>`;
   const render = () => {
     const q = document.getElementById("q").value.toLowerCase(), mus = document.getElementById("mus").value;
-    const items = rows.filter((p) => (!mus || p.museum_id === mus) && (!q || Object.values(p).join(" ").toLowerCase().includes(q)))
+    const items = rows.filter((p) => (!mus || museumIds(p).includes(mus)) && (!q || Object.values(p).join(" ").toLowerCase().includes(q)))
       .sort((a, b) => personName(a).localeCompare(personName(b)));
     document.getElementById("list").innerHTML = grid(items, (p) => personCard(p, byId), "No people match. Clear the search to see everyone.");
   };
@@ -611,10 +677,12 @@ async function pagePeople() {
   render();
 }
 
-async function pagePerson(id) {
+async function pagePerson(page, id) {
   $app.innerHTML = loading();
   const [p, byId] = await Promise.all([api(`/people/${id}`), museumsById()]);
-  const m = byId[p.museum_id];
+  if (page !== activePage) return;
+  const links = museumIds(p).filter((key) => byId[key]).map((key) =>
+    `<a href="#/museum/${encodeURIComponent(key)}">${esc(byId[key].museum_name)}</a>`);
   const about = first(p, ["about", "biography", "description", "summary"]);
   $app.innerHTML = `
     <a class="back" href="#/people">← All people</a>
@@ -622,53 +690,59 @@ async function pagePerson(id) {
       <span class="monogram big" aria-hidden="true">${esc(initials(personName(p)))}</span>
       <div>
         <h1>${esc(personName(p))}</h1>
-        <p class="meta">${esc(personRole(p) || "")}${m ? `${personRole(p) ? ", " : ""}<a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a>` : ""}</p>
+        <p class="meta">${[esc(personRole(p) || ""), ...links].filter(Boolean).join(" · ")}</p>
       </div>
     </div>
     <div class="facts">${extraFacts(p, ["person_name", "name", "full_name", "about", "biography", "description", "summary", "role", "title", "occupation"])}</div>
     ${about ? `<div class="about prose">${esc(about)}</div>` : ""}
     <h2 class="section">Related artifacts</h2>
     <div id="arts">${loading()}</div>`;
+  const el = document.getElementById("arts");
   try {
     const arts = await api(`/people/${id}/artifacts`);
-    const el = document.getElementById("arts");
+    if (!el.isConnected) return;
     el.innerHTML = grid(arts, (a) => artifactCard(a, byId), "No artifacts are linked to this person yet.");
     hydrate(el);
-  } catch (e) { document.getElementById("arts").innerHTML = errorBox(e); }
+  } catch (e) { if (el.isConnected) el.innerHTML = errorBox(e); }
 }
 
 /* ================================================================ hotels */
-async function pageHotels() {
+async function pageHotels(page) {
   $app.innerHTML = loading("Loading hotels");
   const [rows, byId] = await Promise.all([api("/hotels"), museumsById()]);
+  if (page !== activePage) return;
   const prices = rows.map(hotelPrice).filter((p) => p != null);
-  const maxP = prices.length ? Math.ceil(Math.max(...prices) / 10) * 10 : 500;
+  const maxP = prices.length ? Math.ceil(Math.max(...prices) / 10) * 10 : 0;
   $app.innerHTML = `
     <header class="page-head"><h1>Hotels</h1><p>Places to stay near each museum. Or <a href="#/planner">let the planner choose for you</a>.</p></header>
     <div class="toolbar">
       <input id="q" type="search" class="search" placeholder="Search hotels" aria-label="Search hotels">
       <select id="mus" aria-label="Near museum"><option value="">Near any museum</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      <label class="range-label">Up to <b id="maxv">${fmt(maxP)}</b> a night
-        <input id="max" type="range" min="0" max="${maxP}" step="5" value="${maxP}"></label>
+      ${maxP ? `<label class="range-label">Up to <b id="maxv">${fmt(maxP)}</b> EGP a night
+        <input id="max" type="range" min="0" max="${maxP}" step="5" value="${maxP}"></label>` : ""}
       <select id="sort" aria-label="Sort"><option value="price">Cheapest first</option><option value="rating">Best rated first</option></select>
     </div>
     <div id="list"></div>`;
   const render = () => {
     const q = document.getElementById("q").value.toLowerCase(), mus = document.getElementById("mus").value;
-    const max = Number(document.getElementById("max").value), sort = document.getElementById("sort").value;
-    document.getElementById("maxv").textContent = fmt(max);
-    const items = rows.filter((h) => (!mus || h.museum_id === mus) && (hotelPrice(h) ?? 0) <= max && (!q || Object.values(h).join(" ").toLowerCase().includes(q)));
+    const max = Number(document.getElementById("max")?.value ?? Infinity), sort = document.getElementById("sort").value;
+    const label = document.getElementById("maxv");
+    if (label) label.textContent = fmt(max);
+    const items = rows.filter((h) => (!mus || h.museum_id === mus) && (hotelPrice(h) ?? 0) <= max &&
+      (!q || Object.values(h).join(" ").toLowerCase().includes(q)));
     items.sort(sort === "price" ? (a, b) => (hotelPrice(a) ?? 1e12) - (hotelPrice(b) ?? 1e12) : (a, b) => (Number(hotelRating(b)) || 0) - (Number(hotelRating(a)) || 0));
-    document.getElementById("list").innerHTML = grid(items, (h) => hotelCard(h, byId), "No hotels match. Raise the price limit or choose another museum.");
+    const distinct = [...new Map(items.map((h) => [h.hotel_id, h])).values()];
+    document.getElementById("list").innerHTML = grid(distinct, (h) => hotelCard(h, byId), "No hotels match. Raise the price limit or choose another museum.");
   };
-  ["q", "mus", "max", "sort"].forEach((id) => (document.getElementById(id).oninput = render));
+  ["q", "mus", "max", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
   render();
 }
 
 /* ================================================================ planner */
-async function pagePlanner(params) {
+async function pagePlanner(page, params) {
   $app.innerHTML = loading("Loading planner");
   const museums = await api("/museums");
+  if (page !== activePage) return;
   const pre = (params.get("museums") || params.get("museum") || "").split(",").filter(Boolean);
   const cities = citiesOf(museums);
 
@@ -683,8 +757,8 @@ async function pagePlanner(params) {
         </div>
         <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="Budget slider">
         <div class="row2">
-          <div><label>Days</label><div class="stepper" data-for="days"><button type="button" data-d="-1" aria-label="Fewer days">−</button><input id="days" type="number" min="1" max="30" value="${esc(params.get("days") || 4)}" required><button type="button" data-d="1" aria-label="More days">+</button></div></div>
-          <div><label>Travellers</label><div class="stepper" data-for="travelers"><button type="button" data-d="-1" aria-label="Fewer travellers">−</button><input id="travelers" type="number" min="1" max="20" value="${esc(params.get("travelers") || 2)}" required><button type="button" data-d="1" aria-label="More travellers">+</button></div></div>
+          <div><label for="days">Days</label><div class="stepper" data-for="days"><button type="button" data-d="-1" aria-label="Fewer days">−</button><input id="days" type="number" min="1" max="30" value="${esc(params.get("days") || 4)}" required><button type="button" data-d="1" aria-label="More days">+</button></div></div>
+          <div><label for="travelers">Travellers</label><div class="stepper" data-for="travelers"><button type="button" data-d="-1" aria-label="Fewer travellers">−</button><input id="travelers" type="number" min="1" max="20" value="${esc(params.get("travelers") || 2)}" required><button type="button" data-d="1" aria-label="More travellers">+</button></div></div>
         </div>
         <p class="hint" id="hint"></p>
         <label>Museums to visit <span class="meta">(optional)</span></label>
@@ -693,7 +767,7 @@ async function pagePlanner(params) {
             ${c.museums.map((m) => `<label><input type="checkbox" value="${esc(m.museum_id)}" ${pre.includes(m.museum_id) ? "checked" : ""}> ${esc(m.museum_name)}</label>`).join("")}`).join("")}
         </div>
         <label for="notes">Anything else? <span class="meta">(optional)</span></label>
-        <textarea id="notes" rows="3" placeholder="We love Tutankhamun, travelling with kids, prefer quiet hotels">${esc(params.get("notes") || "")}</textarea>
+        <textarea id="notes" rows="3" maxlength="1200" placeholder="We love Tutankhamun, travelling with kids, prefer quiet hotels">${esc(params.get("notes") || "")}</textarea>
         <button class="btn wide" id="go" type="submit">Plan my trip</button>
       </form>
       <section id="result" class="panel result" aria-live="polite">
@@ -721,23 +795,32 @@ async function pagePlanner(params) {
   }));
   hint();
 
+  let map = null;
+  page.cleanups.push(() => map?.remove());
   const submit = async () => {
     const btn = $("go"), out = $("result");
+    if (btn.disabled || !$("form").reportValidity()) return;
     const body = {
       budget: Number($("budget").value), currency: $("currency").value,
       days: Number($("days").value), travelers: Number($("travelers").value),
       museum_ids: [...document.querySelectorAll(".checklist input:checked")].map((i) => i.value),
       cities: [], notes: $("notes").value,
     };
+    map?.remove();
+    map = null;
     btn.disabled = true; btn.textContent = "Planning your trip…";
-    out.innerHTML = loading("Planning your journey");
+    out.innerHTML = loading("Planning your journey", 1);
     try {
-      const plan = await api("/planner", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const plan = await api("/planner", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body), signal: page.controller.signal,
+      });
+      if (page !== activePage) return;
       out.innerHTML = renderPlan(plan, body);
-      wirePlan(plan, body, museums);
-      if (window.innerWidth < 920) out.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
-    } catch (err) { out.innerHTML = errorBox(err); }
-    btn.disabled = false; btn.textContent = "Plan my trip";
+      map = wirePlan(out, plan, body, museums);
+      if (window.innerWidth < 920) out.scrollIntoView({ behavior: "smooth" });
+    } catch (err) { if (page === activePage) out.innerHTML = errorBox(err); }
+    finally { btn.disabled = false; btn.textContent = "Plan my trip"; }
   };
   $("form").onsubmit = (e) => { e.preventDefault(); submit(); };
   if (params.get("go")) submit();
@@ -745,55 +828,49 @@ async function pagePlanner(params) {
 
 function renderPlan(plan, req) {
   const cur = plan.currency || req.currency;
-  if (!Array.isArray(plan.days)) {   // the team AI may answer in plain text
-    const text = first(plan, ["text", "plan", "answer", "response", "output", "message"]);
-    return `<div class="plan-head"><h2>Your trip</h2>${planActions()}</div>
-      <div class="ai-text">${esc(text != null ? (typeof text === "string" ? text : JSON.stringify(text, null, 2)) : JSON.stringify(plan, null, 2))}</div>`;
-  }
-  const budget = plan.budget ?? req.budget, hotels = plan.estimated_hotel_cost, left = plan.remaining_budget;
-  const pct = budget && hotels != null ? Math.min(100, (hotels / budget) * 100) : null;
-  // hotel cost per city
-  const perCity = {};
-  plan.days.forEach((d) => { if (d.hotel && d.hotel.price_per_night != null) perCity[d.city] = (perCity[d.city] || 0) + d.hotel.price_per_night * (d.hotel.rooms || 1); });
-  let lastHotel = null;
+  const budget = plan.budget ?? req.budget, hotels = plan.estimated_hotel_cost;
+  const tickets = plan.estimated_ticket_cost, left = plan.remaining_budget;
+  const pct = left != null ? (hotels + tickets) / budget * 100 : null;
+  const money = (value) => value == null ? "Estimate unavailable" : `${fmt(value)} ${esc(cur)}`;
   return `
     <div class="plan-head"><h2>Your trip</h2>${planActions()}</div>
     ${plan.summary ? `<p class="plan-summary">${esc(plan.summary)}</p>` : ""}
-    ${pct != null ? `
-    <div class="budget-bar" role="img" aria-label="Hotels use ${Math.round(pct)} percent of the budget">
-      <div class="bar"><span class="hotels" style="--w:${pct}%"></span></div>
+    <div class="budget-bar">
+      ${pct != null ? `<div class="bar" role="img" aria-label="Hotels and tickets use ${Math.round(pct)} percent of the budget"><span class="hotels" style="--w:${Math.min(100, pct)}%"></span></div>` : ""}
       <div class="legend">
-        <span><i class="k hotels"></i>Hotels <b>${fmt(hotels)} ${esc(cur)}</b></span>
-        <span><i class="k left ${left < 0 ? "over" : ""}"></i>${left < 0 ? "Over budget" : "Left for tickets, food and transport"} <b>${fmt(Math.abs(left))} ${esc(cur)}</b></span>
-        <span class="total">Budget <b>${fmt(budget)} ${esc(cur)}</b></span>
+        <span>Hotels <b>${money(hotels)}</b></span>
+        <span>Tickets <b>${money(tickets)}</b></span>
+        ${left != null ? `<span>${left < 0 ? "Over budget" : "Left for food and transport"} <b>${money(Math.abs(left))}</b></span>` : ""}
+        <span class="total">Budget <b>${money(budget)}</b></span>
       </div>
-      ${Object.keys(perCity).length > 1 ? `<div class="per-city">${Object.entries(perCity).map(([c, v]) => `<span>${esc(c)}: ${fmt(v)} ${esc(cur)}</span>`).join("")}</div>` : ""}
-    </div>` : ""}
-    <div id="route-map" class="map route"></div>
+    </div>
+    <div id="route-map" class="map route" hidden></div>
     <ol class="timeline">
       ${plan.days.map((d, i) => {
-        const h = d.hotel, showHotel = h && h.name !== lastHotel;
-        if (h) lastHotel = h.name;
+        const h = d.hotel, link = h && hotelLink(h);
+        const hotel = h ? (link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(h.name)}</a>` : esc(h.name)) : "";
         return `<li style="--i:${i}">
           <div class="day">Day ${esc(d.day)}${d.city ? ` <span>in ${esc(d.city)}</span>` : ""}</div>
-          <ul>${(d.items || d.activities || []).map((it) => typeof it === "string" ? `<li>${esc(it)}</li>` :
-            `<li>${it.type === "museum" && it.id ? `<a href="#/museum/${encodeURIComponent(it.id)}">${esc(it.name)}</a>` : esc(it.name)}</li>`).join("")}</ul>
-          ${showHotel ? `<div class="hotel-line">Stay at ${esc(h.name)}${h.price_per_night != null ? `, ${fmt(h.price_per_night)} ${esc(cur)} a night${h.rooms > 1 ? ` for ${h.rooms} rooms` : ""}` : ""}${h.link ? ` (<a href="${esc(h.link)}" target="_blank" rel="noopener">view hotel</a>)` : ""}</div>` : ""}
+          ${d.items.map((it) => it.type === "museum" ?
+            `<div class="trip-pair">${hotel ? `<span>${hotel}</span><span aria-label="to">→</span>` : ""}<a href="#/museum/${encodeURIComponent(it.id)}">${esc(it.name)}</a></div>` :
+            `<div class="trip-pair">${esc(it.name)}${hotel ? ` · ${hotel}` : ""}</div>`).join("")}
+          ${h ? `<div class="hotel-line">${esc(h.distance_km)} km to the museum · ${h.price_per_night == null ? "Rate unavailable" :
+            `${money(h.price_per_night)} per room, ${h.rooms} ${h.rooms === 1 ? "room" : "rooms"}`}</div>` :
+            '<p class="meta">No nearby stay found within the planning budget.</p>'}
         </li>`;
       }).join("")}
     </ol>
-    ${plan.notes && plan.notes.length ? `<div class="notes"><ul>${plan.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}
-    <p class="source">Planned by the ${plan.source === "team-ai" ? "Udjat AI planner" : "Udjat route planner"}.</p>`;
+    ${plan.notes?.length ? `<div class="notes"><ul>${plan.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}`;
 }
 
 const planActions = () => `<div class="plan-actions">
   <button class="btn small ghost" data-act="share" type="button">Share plan</button>
   <button class="btn small ghost" data-act="print" type="button">Print plan</button></div>`;
 
-function wirePlan(plan, req, museums) {
-  const out = document.getElementById("result");
-  const link = `${location.origin}${location.pathname}#/planner?budget=${req.budget}&currency=${req.currency}&days=${req.days}&travelers=${req.travelers}` +
-    (req.museum_ids.length ? `&museums=${req.museum_ids.join(",")}` : "") + "&go=1";
+function wirePlan(out, plan, req, museums) {
+  const query = new URLSearchParams({ budget: req.budget, currency: req.currency, days: req.days, travelers: req.travelers, go: 1 });
+  if (req.museum_ids.length) query.set("museums", req.museum_ids.join(","));
+  const link = `${location.origin}${location.pathname}#/planner?${query}`;
   out.querySelector("[data-act=print]").onclick = () => window.print();
   out.querySelector("[data-act=share]").onclick = async (e) => {
     try {
@@ -801,57 +878,160 @@ function wirePlan(plan, req, museums) {
       else { await navigator.clipboard.writeText(link); e.target.textContent = "Link copied"; setTimeout(() => (e.target.textContent = "Share plan"), 2000); }
     } catch { /* user closed the share sheet */ }
   };
-  // route map: museums in visiting order
-  if (!Array.isArray(plan.days) || !window.L) return;
+  if (!window.L) return null;
   const byId = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
-  const stops = [];
-  plan.days.forEach((d) => (d.items || []).forEach((it) => { const m = it && it.id && byId[it.id]; if (m && m.latitude != null) stops.push({ m, day: d.day }); }));
-  const el = document.getElementById("route-map");
-  if (!stops.length) { el.remove(); return; }
-  const map = baseMap("route-map");
-  const line = stops.map((s) => [s.m.latitude, s.m.longitude]);
-  L.polyline(line, { color: "#1f8a84", weight: 4, opacity: .85, dashArray: "8 8" }).addTo(map);
-  stops.forEach((s, i) => L.marker([s.m.latitude, s.m.longitude], { icon: pin(i + 1) }).addTo(map).bindPopup(`<b>Day ${s.day}</b><br>${esc(s.m.museum_name)}`));
-  if (line.length === 1) map.setView(line[0], 13); else map.fitBounds(line, { padding: [30, 30] });
+  const stops = plan.days.flatMap((d) => d.items.flatMap((it) => {
+    const m = byId[it.id];
+    return m?.latitude != null && m?.longitude != null ? [{ m, day: d.day, hotel: d.hotel }] : [];
+  }));
+  if (!stops.length) return null;
+  const el = out.querySelector("#route-map");
+  el.hidden = false;
+  const map = baseMap(el);
+  const points = [];
+  for (const { m, day, hotel } of stops) {
+    const museum = [Number(m.latitude), Number(m.longitude)];
+    points.push(museum);
+    L.marker(museum, { icon: pin(day) }).addTo(map).bindPopup(`<b>Day ${day}</b><br>${esc(m.museum_name)}`);
+    if (hotel) {
+      const stay = [hotel.latitude, hotel.longitude];
+      points.push(stay);
+      L.circleMarker(stay, { radius: 6, color: "#a5761f", fillOpacity: .8 }).addTo(map).bindPopup(esc(hotel.name));
+      L.polyline([stay, museum], { color: "#1f8a84", weight: 3, dashArray: "5 5" }).addTo(map);
+    }
+  }
+  map.fitBounds(points, { padding: [30, 30], maxZoom: 13 });
+  return map;
+}
+
+/* ================================================================ museum assistant */
+function guidePanel(title, example) {
+  return `<section class="panel guide" data-guide>
+    <h2>${esc(title)}</h2>
+    <p>Ask in English or Arabic. Udjat answers from the museum catalog and shows its sources.</p>
+    <form class="guide-form">
+      <label class="sr-only" for="museum-question">Your question</label>
+      <textarea id="museum-question" rows="3" maxlength="1200" placeholder="${esc(example)}" required></textarea>
+      <div class="guide-actions">
+        <button class="btn small ghost" type="button" data-example="${esc(example)}">Use example</button>
+        <button class="btn" type="submit">Ask Udjat</button>
+      </div>
+    </form>
+    <div class="guide-answer" aria-live="polite"></div>
+  </section>`;
+}
+
+function wireGuide(page, context = {}) {
+  const panel = $app.querySelector("[data-guide]");
+  const form = panel.querySelector("form");
+  const input = form.querySelector("textarea");
+  const submit = form.querySelector('[type="submit"]');
+  const output = panel.querySelector(".guide-answer");
+  let previousArtifact = null;
+  panel.querySelector("[data-example]").onclick = (event) => {
+    input.value = event.target.dataset.example;
+    input.focus();
+  };
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || submit.disabled) return;
+    submit.disabled = true;
+    output.innerHTML = loading("Reading the museum records", 1);
+    try {
+      const reply = await api("/assistant", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, previous_artifact: previousArtifact, ...context }),
+        signal: page.controller.signal,
+      });
+      if (page !== activePage) return;
+      const citations = reply.citations || [];
+      if (reply.status === "answer") {
+        previousArtifact = citations.find((ref) => ref.doc_id.startsWith("artifact:"))?.doc_id.split(":")[1] ?? null;
+      }
+      const canSpeak = reply.status === "answer" && "speechSynthesis" in window;
+      output.innerHTML = `<p dir="auto" lang="${reply.language === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
+        ${canSpeak ? '<button class="btn small ghost" type="button" data-speak>Play answer</button>' : ""}
+        ${citations.length ? `<details><summary>Sources and evidence</summary><ul>${citations.map((ref) => {
+          const links = (ref.sources || []).map(safeUrl).filter(Boolean);
+          return `<li><b>${esc(ref.title)}</b><blockquote>${esc(ref.quote)}</blockquote>
+            ${links.map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>`).join(" · ")}</li>`;
+        }).join("")}</ul></details>` : ""}`;
+      if (canSpeak) output.querySelector("[data-speak]").onclick = () => {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(reply.text);
+        utterance.lang = reply.language === "ar" ? "ar-EG" : "en-GB";
+        window.speechSynthesis.speak(utterance);
+      };
+    } catch (error) {
+      if (page === activePage) output.innerHTML = errorBox(error);
+    } finally {
+      submit.disabled = false;
+    }
+  };
+  page.cleanups.push(() => window.speechSynthesis?.cancel());
+}
+
+function pageCredits() {
+  $app.innerHTML = `<header class="page-head"><h1>Photo credits</h1>
+    <p>Each Wikimedia Commons file page lists its photographer and licence. Some collection images are selected from the corresponding Wikipedia article.</p></header>
+    <ul class="credits-list">${Object.entries(photos).map(([name, photo]) =>
+      `<li><a href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join("")}</ul>`;
 }
 
 /* ================================================================ router */
-async function render() {
+async function router() {
+  if (activePage) {
+    activePage.controller.abort();
+    activePage.cleanups.forEach((cleanup) => cleanup());
+  }
+  const page = { controller: new AbortController(), cleanups: [] };
+  activePage = page;
   document.body.classList.remove("menu-open");
-  const [path, qs] = (location.hash.slice(1) || "/").split("?");
-  const params = new URLSearchParams(qs || "");
-  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
-  const section = parts[0] || "home";
-  document.querySelectorAll("[data-nav]").forEach((a) => {
-    const nav = a.dataset.nav;
-    const on = nav === section || (nav === "museums" && section === "museum") || (nav === "artifacts" && section === "artifact") || (nav === "people" && section === "person");
-    a.classList.toggle("active", on);
-    on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-  });
-  document.body.dataset.page = section;
-  window.scrollTo(0, 0);
-  $app.className = section === "home" ? "" : "container";
+  document.querySelector(".menu-btn").setAttribute("aria-expanded", "false");
   try {
-    if (section === "home") await pageLanding();
-    else if (section === "museums") await pageMuseums(params);
-    else if (section === "museum") await pageMuseum(parts[1]);
-    else if (section === "artifacts") await pageArtifacts();
-    else if (section === "artifact") await pageArtifact(parts[1]);
-    else if (section === "people") await pagePeople();
-    else if (section === "person") await pagePerson(parts[1]);
-    else if (section === "hotels") await pageHotels();
-    else if (section === "planner") await pagePlanner(params);
-    else $app.innerHTML = `<h1>Page not found</h1><p>This address doesn't exist on Udjat.</p><a class="btn" href="#/">Go to the home page</a>`;
-  } catch (e) {
+    const [path, qs] = (location.hash.slice(1) || "/").split("?");
+    const params = new URLSearchParams(qs || "");
+    const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+    const [section = "home", id] = parts;
+    document.querySelectorAll("[data-nav]").forEach((a) => {
+      const nav = a.dataset.nav;
+      const on = nav === section || ({ museum: "museums", artifact: "artifacts", person: "people" })[section] === nav;
+      a.classList.toggle("active", on);
+      on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    });
+    document.body.dataset.page = section;
+    window.scrollTo(0, 0);
+    $app.className = section === "home" ? "" : "container";
+    if (section === "home") await pageLanding(page);
+    else if (section === "museums") await pageMuseums(page, params);
+    else if (section === "museum" && id) await pageMuseum(page, id);
+    else if (section === "artifacts") await pageArtifacts(page);
+    else if (section === "artifact" && /^\d+$/.test(id || "")) await pageArtifact(page, id);
+    else if (section === "people") await pagePeople(page);
+    else if (section === "person" && /^\d+$/.test(id || "")) await pagePerson(page, id);
+    else if (section === "hotels") await pageHotels(page);
+    else if (section === "planner") await pagePlanner(page, params);
+    else if (section === "guide") {
+      $app.innerHTML = `<header class="page-head"><h1>Museum guide</h1></header>
+        ${guidePanel("Ask Udjat", "What is the Dendera Zodiac?")}`;
+      wireGuide(page);
+    } else if (section === "credits") pageCredits();
+    else $app.innerHTML = '<h1>Page not found</h1><a class="btn" href="#/">Go to the home page</a>';
+  } catch (error) {
+    if (page !== activePage) return;
     $app.className = "container";
-    $app.innerHTML = errorBox(e);
+    $app.innerHTML = errorBox(error);
   }
 }
-// smooth fade between pages where the browser supports it
-function router() {
-  if (document.startViewTransition && !REDUCED) document.startViewTransition(() => { render(); });
-  else render();
-}
+
+document.querySelector(".skip").addEventListener("click", (event) => {
+  event.preventDefault();
+  $app.focus();
+});
+document.querySelector(".menu-btn").addEventListener("click", (event) => {
+  event.currentTarget.setAttribute("aria-expanded", String(document.body.classList.toggle("menu-open")));
+});
 window.addEventListener("hashchange", router);
 window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", window.scrollY > 10), { passive: true });
 router();

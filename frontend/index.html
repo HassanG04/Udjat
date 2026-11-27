@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Udjat | Egypt's museums and temples</title>
   <meta name="description" content="Explore Egypt's museums and temples, the artifacts they hold and the people behind them, and plan a trip on your budget.">
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>𓂀</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +18,19 @@
   <a class="skip" href="#app">Skip to content</a>
   <header class="topbar">
     <a href="#/" class="brand"><span class="eye" aria-hidden="true">𓂀</span> Udjat</a>
-    <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" class="nav" aria-label="Main">
       <a href="#/museums" data-nav="museums">Museums</a>
       <a href="#/artifacts" data-nav="artifacts">Artifacts</a>
       <a href="#/people" data-nav="people">People</a>
       <a href="#/hotels" data-nav="hotels">Hotels</a>
+      <a href="#/guide" data-nav="guide">Ask Udjat</a>
       <a href="#/planner" data-nav="planner" class="nav-cta">Plan a trip</a>
+      <select id="theme" aria-label="Colour theme">
+        <option value="system">System theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
     </nav>
   </header>
 
@@ -36,15 +44,17 @@
         <a href="#/artifacts">Artifacts</a>
         <a href="#/people">People</a>
         <a href="#/hotels">Hotels</a>
+        <a href="#/guide">Ask Udjat</a>
         <a href="#/planner">Plan a trip</a>
       </nav>
       <p>The udjat, the Eye of Horus, was worn for protection on every journey. We built this one for yours.</p>
-      <p class="credit">Pictures come from Wikipedia and Wikimedia Commons under their own licences. Maps &copy; OpenStreetMap contributors, CARTO.</p>
+      <p class="credit"><a href="#/credits">Photo credits</a> · Maps &copy; OpenStreetMap contributors, CARTO. Currency estimates by <a href="https://www.exchangerate-api.com">ExchangeRate-API</a>.</p>
     </div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="config.js"></script>
+  <script src="photos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

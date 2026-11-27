@@ -1,0 +1,231 @@
+﻿hotel_id,property_token,name,type,hotel_class,overall_rating,reviews,latitude,longitude,link,check_in_time,check_out_time
+1,ChkIlcTHiLeRz6RIGg0vZy8xMWZwM3B0XzBrEAE,HorMoheb Hotel,hotel,3.0,3.9,509.0,30.0081031,31.198592299999998,,2:00 PM,12:00 PM
+2,ChkI9cqt_JyhuIMBGg0vZy8xMWs0OG4ybDgwEAE,Best Dreams Hotel DOKII,hotel,3.0,4.0,406.0,30.034488,31.211601599999998,https://bestdreamshoteldokii.top/,,
+3,ChoIiOG-jeapm8LeARoNL2cvMTF4NXQ0Zmt6ZhAB,Villa Giulio Luxor,hotel,3.0,4.6,14.0,25.711880299999997,32.6266141,,,12:00 PM
+4,ChgItYeUgeCCmrEwGgwvZy8xcTYyOHBoeWgQAQ,فندق دريم,hotel,,3.8,783.0,26.161238899999997,32.7259193,,,11:00 AM
+5,ChkIkoPhhpny1OzOARoML2cvMTI0c193dHBiEAE,New Palace Hotel,hotel,,3.5,485.0,26.161357,32.726960999999996,,3:00 PM,12:00 PM
+6,ChkQ0Nmv0c-t9cNSGg0vZy8xMW5odzg3d3l5EAI,New Downtown studios in cairo,vacation rental,,4.3,39.0,30.046411514282227,31.238462448120117,,12:30 PM,11:00 AM
+7,ChoIjrnW2Jfc1uuWARoNL2cvMTF0eHQ4dmt6axAB,The Muse pyramids,hotel,4.0,4.3,425.0,29.9898052,31.136078899999998,https://www.themusepyramids.com/,2:00 PM,11:00 AM
+8,ChoIh8LIqLbC6Mi9ARoNL2cvMTF5MmxyN2NqXxAB,"Narmer Pyramids View Hotel, Giza",hotel,,4.7,99.0,29.973886000000004,31.1419973,https://direct-book.com/properties/narmerpyramidsviewhotelgiza2,2:00 PM,11:00 AM
+9,ChkI6Zjo4L77w6QnGg0vZy8xMXc0bl93ZHY4EAE,Villa Khufu Pyramids Hotel,hotel,4.0,4.2,233.0,29.980518200000002,31.138537699999997,,2:00 PM,12:00 PM
+10,ChoI7Ymsk72Ss7HsARoNL2cvMTFrOWtkM2N0ZBAB,Giza Pyramids Inn,hotel,,4.6,186.0,29.974087100000002,31.1412741,,2:00 PM,11:00 AM
+11,ChkI7vvZ-fTsu7WcARoML2cvMXBwMnRfMXhjEAE,Alexander the Great Hotel-Alexotel Apartments,hotel,3.0,3.8,1277.0,31.1948731,29.8958044,https://www.paradiseinnpalacehotelwg.com/,2:00 PM,12:30 PM
+12,ChoIsKa1xJqR1Kj6ARoNL2cvMTFqMGdfcTM0dxAB,Aracan Eatabe Luxor Hotel,hotel,4.0,4.1,3012.0,25.705015399999997,32.6426258,https://aracan.ca/aracan-eatabe-luxor-hotel/,3:00 PM,12:00 PM
+13,ChoQiPr58_aal6qCARoNL2cvMTF4ZnB2OWo5ZBAC,Villa Cleopatra Luxor west bank - Two-Bedroom Villa with Private Pool,vacation rental,,4.75,109.0,25.70199966430664,32.63161087036133,,12:00 PM,12:00 PM
+14,ChkIw5CjhOvqtJ4mGg0vZy8xMWdubjQ1bWQ1EAE,Nubian House,hotel,3.0,4.5,272.0,24.086191499999998,32.8879429,https://nubianhouse.traveleto.com/,2:00 PM,11:00 AM
+15,ChgIifDw7sj61uq8ARoLL2cvMXRsNm5kbHQQAQ,Pyramisa Suites Hotel,hotel,5.0,4.2,14908.0,30.0378269,31.2180827,https://www.pyramisahotels.com/cairo-home,3:00 PM,12:00 PM
+16,ChoQ9ofprb_Rq5iDARoNL2cvMTFudnhyOHo5ZxAC,la casa americana and free airport pick up - Three-Bedroom Apartment,vacation rental,,,,29.994829177856445,31.213979721069336,https://www.bluepillow.com/search/69f97bb9a8387c9ba63cb078?dest=bkng&cat=Apartment&p_id=589dfad07c00cb10c8daaa72&language=en,,
+17,ChkI84GBp8WZ5KHrARoML2cvMTJocWN3bjZnEAE,Janat Elsahara hotel,hotel,4.0,4.4,121.0,25.748577299999997,32.6352866,,,12:00 PM
+18,ChkI5veDw4ygkZFtGg0vZy8xMXA1bGJobG1nEAE,Citadel Luxor,hotel,,4.8,42.0,25.708918999999998,32.5935706,,,
+19,ChcIsLWl4O2omtJgGgsvZy8xdGQ4MHZ4cBAB,Hathor Hotel,hotel,,4.1,1794.0,26.1478214,32.7113478,http://hathor-hotel.com/,12:00 PM,12:00 PM
+20,ChoQ2OKYosbgpbjlARoNL2cvMTF6Y2ZoeTMxMBAC,شقة النزهة,vacation rental,,,,26.157732009887695,32.71226501464844,https://www.booking.com/hotel/eg/shq-lnzh.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-16443750&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-16443750_grp-2_gendate-20261122,7:00 AM,11:00 PM
+21,ChkIk_jv-viNj7sKGg0vZy8xMWdyNnl0cmtjEAE,Tahrir Plaza Suites,hotel,3.0,4.2,535.0,30.0484304,31.2348203,http://www.tahrirplazasuites.com/,2:00 PM,12:00 PM
+22,ChoIhsvG8N3usq3gARoNL2cvMTF5N2N5dmNxNBAB,Museum and Nile View Hotel,hotel,,4.7,200.0,30.050190699999998,31.2356846,https://www.museumandnileviewhotel.com/,2:00 PM,12:00 PM
+23,ChkI-rWnuJ-Quq0oGg0vZy8xMW5wX3JwMjAxEAE,Royal Hotel,hotel,,4.8,16.0,30.048137999999998,31.237409,,,
+24,ChoI4Nf0meXV8vaAARoNL2cvMTFzYjU0dF8xYhAB,Cairo Dream Boutique Hotel,hotel,3.0,4.3,43.0,30.0482261,31.2360711,,,12:00 PM
+25,ChoI-fWDltXy9IT_ARoNL2cvMTFmMWxtXzk1NRAB,Town View Hotel,hotel,3.0,3.4,727.0,30.047504899999996,31.235435399999997,,12:00 PM,11:00 AM
+26,ChoQ-eOp48TlmZL7ARoNL2cvMTF6emxsMGNjchAC,Tahrir Residence: Luxury apt steps from Tahrir Sq & Egyptian Museum,vacation rental,,,,30.045654296875,31.236656188964844,,2:00 PM,12:00 PM
+27,ChoQisHIx9LzmdyLARoNL2cvMTF6NGNuYzBoZBAC,Pyramids View GEM view Boutique - Deluxe Double Room,vacation rental,,5.0,8.0,29.99233055114746,31.127899169921875,https://www.freecancellations.com/search/F2olE1wES3BXWVIHXFsFRloMWEtkQQYT?lat=29.99233&lng=31.1279&language=en,12:00 AM,11:00 AM
+28,ChkQqf-w0eOt_ugZGg0vZy8xMXg2MmtibTE4EAI,"5 minutes from Giza pyramids, Noni‘s Appartment",vacation rental,,,,29.991640090942383,31.126129150390625,,4:00 PM,11:00 AM
+29,ChkIwab7yPHmj5MEGg0vZy8xMXhwMmhwdDBqEAE,Pyramids Height Hotel - Retreat Corner,hotel,,4.6,17.0,29.9761576,31.140699,,,12:00 PM
+30,ChcI8__WpYLXk-8bGgsvZy8xdGhrMTY4ehAB,Paradise Inn - Le Metropole Hotel,hotel,4.0,4.3,4424.0,31.200521400000003,29.9004181,https://paradiseinnlemetropole.book-onlinenow.net/?fbclid=IwAR0AEEt4u4IdHwbiagl50sXkC-78OgCJZJanmhsFFppIK_4pjnzUtu6lLJI,2:00 PM,12:00 PM
+31,ChoIgsKt-LX8-_ujARoNL2cvMTF5cTM4MWZfcxAB,Brassbell grey apartments CornicheAlex,hotel,4.0,4.5,6.0,31.202341999999998,29.901412999999998,,,
+32,ChkQjoP5qav71N83Gg0vZy8xMXo1Y2hzbWhuEAI,Cosy stay near Life Eye & museum,vacation rental,,,,30.001869201660156,31.256420135498047,https://www.booking.com/hotel/eg/cosy-stay-near-life-eye-amp-museum.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-14829568&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-14829568_grp-0_gendate-20261122,3:00 PM,12:00 PM
+33,ChkIuO6RwvPlkJVSGg0vZy8xMWoweXhmcWpwEAE,Hllol Hotel,hotel,3.0,4.4,243.0,22.3467941,31.6164539,,12:00 AM,12:00 AM
+34,ChoIkbKP3aHqtcyVARoNL2cvMTFwcTQzMDcxehAB,Nile View Inn,hotel,,4.2,499.0,30.018156200000004,31.2231295,https://www.nileviewinn.com/,2:00 PM,11:00 AM
+35,ChoIzN3mza--k-2BARoNL2cvMTF6OTBxbXRjMhAB,Downtown Cairo Hotel,hotel,,5.0,3.0,30.046671,31.238032999999998,,,12:00 PM
+36,ChkI8u6YzKnPiuEDGg0vZy8xMW52dDU2OHhmEAE,Bafana Pyramids Hotel & Spa,hotel,,5.0,87.0,29.991411099999997,31.1277989,http://www.bafanapyramidshotel.com/,2:00 PM,11:00 AM
+37,ChkIneSmsZyt0L9nGg0vZy8xMW55bGRjMzUzEAE,Pyramids Height Hotel,hotel,3.0,4.2,214.0,29.9761973,31.1406979,,2:00 PM,12:00 PM
+38,ChoIksfzjeTap7PNARoNL2cvMTFoM3lkNHd0MhAB,Rezeiky hotel and camp Luxor,hotel,,4.2,657.0,25.7109594,32.6490268,https://rezeikyhotelluxor.com/,2:00 PM,12:00 PM
+39,ChoQ3MCf_LeFhLP-ARoNL2cvMTF6MzlydmJ3NRAC,Sunset Haven Guesthouse - Two-Bedroom House,vacation rental,,4.5,2.0,25.707630157470703,32.630550384521484,https://www.freecancellations.com/search/F2cjQQEAHnIHV1BVXlkEEggLD0o0QlYU?lat=25.70763&lng=32.63055&language=en,10:00 AM,12:00 PM
+40,ChkIxKHd1szhnI1GGg0vZy8xMXp6d2hnOG4zEAE,(UZIR STONE PALACE (Hotel and Resturant,hotel,,5.0,1.0,25.7005709,32.6313934,,,
+41,ChkQ0ayNsdjg2OxUGg0vZy8xMXg4MzY3djZwEAI,"Modern charming 2-bedroom apartment with AC, WiFi in Rehab city -new cairo",vacation rental,,,,30.00814437866211,31.24897003173828,,2:00 PM,12:00 PM
+42,ChkI-ann6rbT1sh1Gg0vZy8xMXg1bXo2d3ZyEAE,Bonita Chillhouse,hotel,,4.7,47.0,24.080606200000002,32.8859394,,,
+43,ChoIgvn3sP_b9MGrARoNL2cvMTFjMjBjOTdqcxAB,New Cataract,hotel,4.0,4.5,91.0,24.0815141,32.8867478,,3:00 PM,12:00 PM
+44,ChkIiJvCluzrwuEiGg0vZy8xMWI3dnpnd2w2EAE,Nefertari Hotel Abu Simble,hotel,5.0,3.9,146.0,22.339734999999997,31.6148319,,,11:00 AM
+45,ChkQgvDyhoikxahYGg0vZy8xMW52eHBuX2JtEAI,Old City Nile View,vacation rental,,4.1,16.0,30.005809783935547,31.226991653442383,https://www.booking.com/hotel/eg/old-city.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-13747841&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-13747841_grp-1_gendate-20261122,12:00 AM,11:00 AM
+46,ChoQ0OuHpOXSuevLARoNL2cvMTF6OGZfcng2cBAC,19 min walk Museum of Civilization,vacation rental,,5.0,5.0,30.00284767150879,31.241830825805664,https://www.booking.com/hotel/eg/3br-2bath-apart-near-to-museum-of-civilization-with-balcony-amp-baby-crib.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-14389229&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-14389229_grp-1_gendate-20261122,3:00 PM,11:00 AM
+47,ChoIuJuCnf7l_u3SARoNL2cvMTFqMXo3dDIycBAB,Regency inn,hotel,2.0,3.9,207.0,30.0465653,31.2380893,,,
+48,ChkIurrmy9n_jPwGGg0vZy8xMXgxZng2NWcwEAE,Sunrise pyramides view & jacuzzi,hotel,,3.4,14.0,29.9937973,31.1309322,,,
+49,ChkIuZDx9vG1mrQkGg0vZy8xMXZrXzYzNnByEAE,Energy of Pyramid,hotel,,4.9,288.0,29.980381599999998,31.140076899999997,,,
+50,ChoI8qWm-KyI48HfARoNL2cvMTF3dzQ4bjNmdhAB,Rehana pyramids hotel,hotel,,4.6,75.0,29.9753126,31.1415059,,2:00 PM,
+51,ChkI563nhKWswZVhGg0vZy8xMWY0d3N4MDJwEAE,New Hotel,hotel,,4.2,198.0,31.200193400000003,29.896409899999995,,,11:00 AM
+52,ChoI8oXzzenNg-KwARoNL2cvMTFtbGd4ZHRwchAB,Cairo House Hotel & Café,hotel,,5.0,6.0,30.0531051,31.246223099999995,,,
+53,ChoI6Zq4gLCztZvwARoNL2cvMTFjMXE4ZzR0ORAB,Oasis Hotel,hotel,3.0,3.9,264.0,25.6950759,32.6423747,http://oasishotelluxor.blog126.fc2.com/,3:00 PM,2:00 PM
+54,ChkI8cvl3-bfr_ZuGg0vZy8xMXhsN2JfMl94EAE,Jewel alfustat hotel,hotel,5.0,4.2,20.0,30.015248299999996,31.250539300000003,,2:00 PM,12:00 PM
+55,ChoI4KOshoii0oKqARoNL2cvMTFoZHZka195YxAB,Seko Kato Nile View Hostel,hotel,3.0,4.6,436.0,24.087040100000003,32.8848233,https://www.booking.com/hotel/eg/seko-nubian-house-qism-aswan.en-gb.html,,
+56,ChkI_MKtxta-uYF9Gg0vZy8xMXlzajBwMWQzEAE,Nuba Nest,hotel,,5.0,17.0,24.088409499999997,32.8886743,,,11:00 AM
+57,ChgImqH0z_LSmZ4lGgwvZy8xMTl2ODd6M2MQAQ,Orchida St. George Hotel,hotel,3.0,3.5,255.0,24.0876318,32.8940558,,,11:00 AM
+58,ChkIrqHB-42q2LtwGg0vZy8xMXlxcmZnN3J2EAE,Sharti hotel,hotel,,4.8,11.0,22.342478699999997,31.6145071,https://tinyurl.com/sharty-hotel-abosimble,,11:00 AM
+59,ChoIz4mb6OL_u4zFARoNL2cvMTF4bmNfNDBrZhAB,Nile Diamond Suites,hotel,,4.3,44.0,30.0130365,31.222532899999997,,3:00 PM,12:30 PM
+60,ChoQp77-i_3644O2ARoNL2cvMTF6NXFfOXY2eBAC,Old City Nile View - Three-Bedroom Apartment,vacation rental,,,,30.005809783935547,31.22698974609375,,12:00 AM,11:00 AM
+61,ChoIufX8uKqu4dGHARoNL2cvMTFmNHdzdndreRAB,PHARAOHS HOTEL,hotel,3.0,4.2,50.0,25.7217876,32.604275699999995,http://www.facebook.com/pharaohshotel@hotmail.com,3:00 PM,12:00 PM
+62,ChkI5eqD0IbN-50WGg0vZy8xMXh0d3Z4amw5EAE,Elevana Boutique hotel,hotel,,4.7,128.0,30.0469113,31.2349877,https://www.elevanaboutiquehotel.com/,2:00 PM,12:00 PM
+63,ChkI14-o1KKs0qUqGg0vZy8xMXgxZmNsNno5EAE,Tiye Pyramids Hotel,hotel,,4.9,390.0,29.989040399999997,31.134182,,2:00 PM,12:00 PM
+64,ChoQtP3H9uq0tbrvARoNL2cvMTF6a3dtNW1qNRAC,3 Pyramids Grand Egyptian Museum View,vacation rental,,,,29.99800682067871,31.122331619262695,https://www.booking.com/hotel/eg/3-pyramids-grand-egyptian-museum-view.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-15807312&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-15807312_grp-0_gendate-20261122,12:00 PM,10:00 AM
+65,ChoI9IqMqdi90abNARoNL2cvMTFxbjUxZm0zbRAB,Giza Pyramids View Inn,hotel,4.0,4.1,376.0,29.974802099999998,31.1410349,http://gizapyramidsviewinn.com/,2:00 PM,11:00 AM
+66,ChoQzrbdlsPtn-iVARoNL2cvMTF6a3dnOTMyNxAC,Spacious City View in Central Cairo - Three-Bedroom Apartment with Balcony,vacation rental,,4.6,10.0,30.005859375,31.250499725341797,,9:00 AM,6:00 PM
+67,ChoI4qiN2eyr8ZHiARoNL2cvMTFueTA4M3FjNRAB,Kafana Guest House and Resturant Nile View,hotel,,4.9,476.0,24.0890804,32.885666199999996,,,
+68,ChkIg4_r8fqs4Mc5Gg0vZy8xMXdwMWZwZnpiEAE,King Mina Nubian House,hotel,,4.9,34.0,24.087860499999998,32.885543399999996,,,11:00 AM
+69,ChkIm5Gx7IrAvN4bGg0vZy8xMXhjdDJnandwEAE,Retac Abu Simbel,hotel,,4.4,98.0,22.335067199999997,31.6199002,https://retacabusimbel.com/,3:00 PM,11:00 AM
+70,ChoQkoji4cy94LvxARoNL2cvMTF5ejk3bjJsORAC,اللبيني فيصل - Two-Bedroom Apartment,vacation rental,,,,30.012409210205078,31.225940704345703,https://www.bluepillow.com/search/695ea45fac408a6eb70d63f0?dest=bkng&cat=Apartment&p_id=589dfad07c00cb10c8daaa72&language=en,,
+71,ChoI0Pb0w4qwvKOGARoNL2cvMTF5M2NqNWZwaBAB,Farida Palace Hotel Boutique,hotel,,4.6,143.0,25.7120866,32.5978936,https://faridapalace.com/,2:00 PM,11:30 AM
+72,ChkInbT7gZiP1cEKGg0vZy8xMXR4cHNkMmIzEAE,Luxor Villa Hatshepsut,hotel,,4.8,87.0,25.711122699999997,32.6055561,,,11:00 AM
+73,ChoIwJC606X_xbq8ARoNL2cvMTF6NDcxZjB2YxAB,Habu Domes Hotel,hotel,,5.0,5.0,25.716687699999998,32.603362499999996,,,11:00 AM
+74,ChoIxMGMltqe7Zy9ARoNL2cvMTFsMzI4MnFqYhAB,Habu Palace Hotel,hotel,,4.8,31.0,25.7119662,32.5980586,,,
+75,ChkQreKek6ve2LFzGg0vZy8xMXp4dGdfcXNyEAI,Panorama house,vacation rental,,,,26.139511108398438,32.70502853393555,https://www.booking.com/hotel/eg/panorama-house-luxor.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-16939728&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-16939728_grp-0_gendate-20261122,3:00 PM,11:00 AM
+76,ChkI9dy0rqOdrKxYGg0vZy8xMXRtcDZ4bGtuEAE,Up Town Hotel,hotel,3.0,3.8,477.0,30.0449755,31.236400500000002,,2:00 PM,12:00 PM
+77,ChkI1aDr3t6Ax_0cGg0vZy8xMW01eDdnMXI0EAE,Hostalio Pyramid View Hotel,hotel,,4.7,67.0,29.998607200000002,31.1206967,https://hostaliopyramidview.com/,1:00 PM,11:00 AM
+78,ChkIjNfd4Mz38P5LGg0vZy8xMXg4d2JnYnd5EAE,فندق رفيف Rafif Hotel Pyramids View,hotel,3.0,4.4,92.0,29.9934435,31.129677899999997,https://rafifhotel.com/,1:00 PM,12:00 PM
+79,ChoImKDQ8NbExp3fARoNL2cvMTFtbDNremJueRAB,Grand Museum Pyramids Hotel,hotel,,4.0,25.0,29.9904661,31.130646199999997,,,
+80,ChoIhob4lLTuq4m6ARoNL2cvMTFycWN2eDM0ahAB,Pyramids Valley Boutique Hotel,hotel,4.0,4.1,345.0,29.975742399999998,31.140489299999995,http://pyramidsvalleyhotel.com/,2:00 PM,12:00 PM
+81,ChoI2r-hq9D_0PTnARoNL2cvMTFieXhmenNnNxAB,Best View Pyramids Hotel,hotel,3.0,4.3,2500.0,29.973594499999994,31.1419799,https://sites.google.com/view/best-view-pyramids-hotel/,11:00 AM,11:00 AM
+82,ChgIzen_gOvDj-dAGgwvZy8xMmIwMncyX2oQAQ,Paradise Inn - Windsor Palace Hotel,hotel,4.0,4.2,5543.0,31.200469499999997,29.896755,https://paradiseinnegypt.com/windsor-palace-hotel/,3:00 PM,12:00 PM
+83,ChoQ9ZiMiJK_jLzlARoNL2cvMTFwMXhuMXR3MRAC,"Charming Artistic Apartment with AC, WiFi in the heart of Alexandria Downtown",vacation rental,,3.9379313,29.0,31.196605682373047,29.904687881469727,,12:00 PM,12:00 AM
+84,ChcIqOn7idP1nM4UGgsvZy8xdGY3enl3NBAB,Amoun Hotel,hotel,3.0,3.9,4537.0,31.198473699999997,29.887939899999996,http://www.amoun-hotels.com/,2:00 PM,12:00 PM
+85,ChcIlY7ClKeJkO8vGgsvZy8xdGQ4cDFjeRAB,Ramsis Hotel,hotel,,3.7,937.0,31.205392000000003,29.9051416,,12:00 PM,12:00 PM
+86,ChoIzPi5k6fqmqb5ARoNL2cvMTF4c3BranoyMhAB,Cleopatralife hotel,hotel,,4.5,11.0,30.0524095,31.2426073,,,12:00 PM
+87,ChcIxv-P64XX49tdGgsvZy8xdGgybmJmdhAB,Atlas Hotels,hotel,3.0,4.0,1758.0,30.0485419,31.246264099999998,https://atlas-hotels.com/,2:00 PM,12:00 PM
+88,ChgIpPjx9arpg6fnARoLL2cvMXRnMTMwZHgQAQ,Iberotel Luxor By JAZ,hotel,4.0,4.3,3430.0,25.6946153,32.6350732,https://www.jazhotels.com/hoteldetail/14-egypt-luxor-iberotel-luxor?utm_source=google&utm_medium=gmb-profile&utm_campaign=profile_iberotel-luxor,2:00 PM,12:00 PM
+89,ChcI69iG8_vp04YuGgsvZy8xdmQzbTV4bhAB,Basma Hotel Aswan,hotel,4.0,3.9,2310.0,24.0779288,32.8872183,https://www.basmahotel.com/,2:00 PM,12:00 PM
+90,ChkIw4_M-YTO7uFKGg0vZy8xMXp6MmxycnM5EAE,Malee cashie,hotel,,5.0,6.0,24.0866358,32.8861316,https://www.booking.com/Share-QO5k0I,,11:00 AM
+91,ChkQvPmrz-KFl_kGGg0vZy8xMXo0Y3ExNzJjEAI,Ramses King - Two-Bedroom Apartment with River View,vacation rental,,,,22.339780807495117,31.612890243530273,https://www.freecancellations.com/search/F2gnQFZRGCJUD1EBCg1QQQteVh1kQlZD?lat=22.33978&lng=31.61289&language=en,12:00 PM,12:00 PM
+92,ChoIv569g4rOi-OtARoNL2cvMTF6aHdiMXB6ORAB,Eskaleh Nubian Ecolodge,hotel,,4.8,26.0,22.3469131,31.6185288,http://www.eskaleh.net/,2:00 PM,11:00 AM
+93,ChkIts_WqpK7hPYJGg0vZy8xMXZ0OWxnNjlkEAE,Sama Stars Hotrel,hotel,,4.4,46.0,22.3391009,31.6139282,,,
+94,ChcIj9PY35yiv-VPGgsvZy8xdGc5NmZmMRAB,Swiss Inn Nile Hotel,hotel,4.0,3.7,2755.0,29.994310700000003,31.215018099999998,https://swissinn.net/hotels/index.php?lang=Nile,2:00 PM,12:00 PM
+95,ChcIh4Lx_-HCyZUEGgsvZy8xdGdjdjB2ZBAB,Nour El Gourna Hotel,hotel,3.0,4.7,123.0,25.723367,32.605627999999996,http://nour-el-gourna.luxor-hotels.net/es/,2:00 PM,
+96,ChoQ6LL4_sqH37iQARoNL2cvMTFudnhxM3Z3ahAC,Deja house - Apartment with Mountain View,vacation rental,,,,25.718170166015625,32.59894943237305,https://www.bluepillow.com/search/69f9766ba8387c9ba63b2c20?dest=bkng&cat=House&p_id=589dfad27c00cb10c8daaa86&language=en,,
+97,ChkI2evWi_es3bJjGg0vZy8xMXNobHQwZHl2EAE,Rotana Palace Suites,hotel,2.0,3.6,128.0,30.0444238,31.237220899999997,https://www.rotanapalacesuites.com/,2:00 PM,12:00 PM
+98,ChkI3tv6ooyswNkfGg0vZy8xMXp4cnk3bndyEAE,Mashrabeya Pyramids Boutique Hotel,hotel,,5.0,29.0,29.990266199999997,31.131113000000003,https://mashrabeyapyramids.com/,2:00 PM,12:00 PM
+99,ChoIyPiV_Of3mdL1ARoNL2cvMTF2bTRucDRqNBAB,El khalil pyramids lnn,hotel,,4.8,44.0,29.980567199999996,31.140051399999997,https://elkhalilpyramidsinn.rf.gd/,,
+100,ChYI3LSDzcTvzqFvGgovbS8wZ3kwaHZyEAE,Steigenberger Cecil Alexandria,hotel,4.0,4.6,8560.0,31.200791,29.8983938,https://hrewards.com/en/steigenberger-cecil-hotel-alexandria,3:00 PM,12:00 PM
+101,ChoI-_b4wpmb94mPARoNL2cvMTF4MmRzNDF4MRAB,Royal Cairo Hotel,hotel,,4.4,156.0,30.043324499999997,31.2417004,https://cairostayfinder.com/hotels/royal-cairo-hotel,,12:00 PM
+102,ChkIv_vyioC_kaUpGg0vZy8xMXgyc3Yzc19tEAE,Del Celio Hotel,hotel,,4.0,35.0,30.0368927,31.247720200000003,,,11:00 AM
+103,ChoItrzC543DrrreARoNL2cvMTFkeGdqd25zeBAB,Grand Agor Hotel,hotel,3.0,3.9,164.0,30.047159299999993,31.2422412,https://www.facebook.com/share/1EKsuZCTLt/?mibextid=wwXIfr,2:00 PM,
+104,ChkIpOq6rJqSn4UgGg0vZy8xMXNfejR3ZGQ5EAE,Hotel,hotel,,4.4,18.0,30.052277000000004,31.2439088,,,
+105,ChkI876hvMH_suxxGg0vZy8xMXduNWNicDE0EAE,La Terrace Aswan,hotel,,4.9,99.0,24.089157399999998,32.8898267,https://laterraceaswan.homes/,,11:00 AM
+106,ChkQ5LX5g9vb7NZQGg0vZy8xMW5ibXB4NDMyEAI,ASWAN NILE PALACE (swimming pool-rooftop-Nile view) - Deluxe King Room,vacation rental,,5.0,8.0,24.072879791259766,32.88064956665039,https://www.freecancellations.com/search/F2giQ1MHFicAXFIBVVhYTQ8KVxc3RVRD?lat=24.07288&lng=32.88065&language=en,12:00 PM,11:00 AM
+107,ChgIi7-p4v2Fyoq6ARoLL2cvMXRkbHF6NTUQAQ,Philippe Luxor Hotel,hotel,3.0,3.5,366.0,25.7054555,32.643453300000004,http://www.philippeluxorhotel.com/,2:00 PM,12:00 PM
+108,ChkIxbDC8_GrmqhaGg0vZy8xMXR3aDd6Ym50EAE,Bedouin lodge luxor,hotel,5.0,4.8,151.0,25.7141776,32.6231888,https://www.bedouinlodgeluxor.com/,12:00 PM,10:00 AM
+109,ChoQjMT_wfzfytXfARoNL2cvMTFudzU0Yjl4NhAC,Freedom House - Apartment - Ground Floor,vacation rental,,5.0,1.0,25.71002960205078,32.60301971435547,https://www.bluepillow.com/search/6582e09d6c560103cb448590/1106279103?dest=bkng&cat=House&p_id=589dfacd7c00cb10c8daaa41&language=en,,
+110,ChkQxcOGzcqjzbwNGg0vZy8xMXp5bXB6MXdyEAI,الجيار - One-Bedroom Apartment,vacation rental,,,,26.182159423828125,32.746849060058594,https://www.bluepillow.com/search/69f96ecaa8387c9ba639da8a?dest=bkng&cat=House&lat=26.18216&lng=32.74685&language=en,3:00 PM,11:00 AM
+111,ChkIt8-K9vGoqagUGg0vZy8xMW5yNTAxZ3pjEAE,Horus Hotel,hotel,,,,24.977567699999998,32.8763459,,,
+112,ChoQzcLr9bXSsLfPARoNL2cvMTFuYnp5c3QzMhAC,Giza - Pyramids/Museum Apartment - Two-Bedroom Apartment,vacation rental,,5.0,2.0,29.99799919128418,31.122230529785156,,3:00 PM,11:00 AM
+113,ChoI16-DyM-F15naARoNL2cvMTF2czBfNjRkaBAB,Aziz Egypt Pyramids View,hotel,4.0,4.1,198.0,29.988671299999996,31.131997499999994,https://www.booking.com/Share-i9yy5TX,10:00 AM,11:00 AM
+114,ChoI_JugroPFgvj2ARoNL2cvMTF2dDYxZnFwdBAB,Sidi Hamad Pyramids View,hotel,,4.9,148.0,29.9783642,31.140573299999996,https://www.booking.com/Share-RQS2zq,1:00 PM,12:00 PM
+115,ChoI9Omry7yLi9zpARoNL2cvMTF3Z2ZzaDBxYxAB,Olivia Hotel,hotel,,4.5,58.0,30.0507629,31.2421503,,,12:00 PM
+116,ChcIhIOtsrTah_x7GgsvZy8xdGhwYjR3eBAB,Queens Valley Hotel,hotel,3.0,3.5,557.0,25.7028408,32.6433554,,2:00 PM,12:00 PM
+117,ChUIpfDV_cHHgt1QGgkvbS8wM3B0ZmIQAQ,Winter Palace Luxor,hotel,5.0,4.8,6163.0,25.6966811,32.637133299999995,http://mandarinoriental.com/en/,3:00 PM,12:00 PM
+118,ChkIlKXz7Nj29dcvGg0vZy8xMWNzcWRtanlyEAE,Gold Ibis Hotel,hotel,3.0,4.3,75.0,25.7022541,32.6316287,,12:00 PM,12:00 PM
+119,ChoQr8CGtOHMntSMARoNL2cvMTFudzUybTAwZxAC,Amun Ra,vacation rental,,,,25.71588706970215,32.653656005859375,https://www.booking.com/hotel/eg/mwn-r.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-16867707&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-16867707_grp-3_gendate-20261122,1:00 PM,12:00 PM
+120,ChoI5tud6auIzc7sARoNL2cvMTF3ODkwbjl0MxAB,Town Hotel Cairo,hotel,,4.2,140.0,30.0419371,31.233255200000002,,,12:00 PM
+121,ChkIq5zGgbrS-KZmGg0vZy8xMWxkazdkNjBwEAE,New Abu Simbel Hotel,hotel,3.0,4.9,277.0,22.3484898,31.6129467,,,11:00 AM
+122,ChoQw-2Hp7P8nOqCARoNL2cvMTFucGN5Z2J2dhAC,Ounaty,vacation rental,,4.6,51.0,22.343799591064453,31.619003295898438,https://www.booking.com/hotel/eg/ounaty-nubian-house.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-9651746&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-9651746_grp-2_gendate-20261122,12:00 PM,11:00 AM
+123,ChoI7MW9xuug5ZndARoNL2cvMTFuN3dyNmhocRAB,Nile Sky Suites,hotel,3.0,3.9,97.0,30.0279195,31.2245177,https://nileskysuites.traveleto.com/,3:00 PM,11:00 AM
+124,ChkI3s6MnavQ24ynARoML2cvMWhtMmtuOGZ3EAE,Elphardous Oasis Hotel,hotel,3.0,4.4,179.0,25.7488736,32.6441477,,,12:00 PM
+125,ChoIrozDpdaLmae7ARoNL2cvMTF4XzN4NXZ4ZhAB,Bab Al Shams Palace,hotel,,4.8,37.0,25.7081007,32.5925629,,,
+126,ChoI1Jyu7fi0q_vAARoNL2cvMTF5azdobG15cxAB,Luxor King House,hotel,,5.0,52.0,25.744687499999998,32.642312499999996,,,11:00 AM
+127,ChkIt67Y-4OUh4FnGg0vZy8xMXIycnBseXdkEAE,ROYAL HOTEL,hotel,2.0,3.9,214.0,26.1611896,32.706660899999996,,,12:00 PM
+128,ChoQwOmvi53SgJ_4ARoNL2cvMTFuYm1zZ19yNxAC,3 Pyramids + Grand Egyptian Museum +Roof Top | 3BR,vacation rental,,,,29.997976303100586,31.122314453125,,,10:00 AM
+129,ChoI_J29nPrwmru_ARoNL2cvMTF5MXhmd184XxAB,Saray Pyramids & Museum View Hotel,hotel,4.0,4.4,329.0,29.992873399999993,31.1290695,https://sarayhotels.com/public/,2:00 PM,12:00 PM
+130,ChkI7IaEx7LLtJ5hGg0vZy8xMXo5ZjR4cTN3EAE,Alexandria Grand,hotel,,4.0,22.0,31.1980592,29.905834399999996,,2:00 PM,11:00 AM
+131,ChcI5Kbh6sr3nsIRGgsvZy8xdGRodnN6axAB,Pyramisa Island Hotel Aswan,hotel,5.0,3.9,2752.0,24.0786882,32.879857,https://www.pyramisahotels.com/isis-island-aswan-home,3:00 PM,12:00 PM
+132,ChkI2Pjcqs2489xkGg0vZy8xMXk2d2ZrX3N5EAE,Summer Land Hotel فندق سمر لاند,hotel,,4.8,47.0,22.3463092,31.6163258,,,11:00 AM
+133,ChcIu4G1nvm_nfVCGgsvZy8xdGRoaDV2dxAB,Seti Abu Simbel Lake Resort,hotel,4.0,4.3,1138.0,22.3383676,31.614491599999997,https://www.seti-abusimbel.com/,12:00 PM,12:00 PM
+134,ChkI1dz0v9mu3r17Gg0vZy8xMXkzajUzaG01EAE,Erki Guest House,hotel,,4.9,13.0,22.339985799999997,31.6133037,,,
+135,ChkIvPfb39nV3KwYGg0vZy8xMWNtX2h2YnI4EAE,Swiss Inn Nile Hotel,hotel,4.0,3.9,157.0,30.013626499999997,31.216721099999994,https://7094-eg.all.biz/contacts,,
+136,ChkIj5aYqof7uc4DGg0vZy8xMW5wdmJ2bjhfEAE,Nile View Plaza Hotel,hotel,,4.4,39.0,30.0508276,31.236084799999997,,,12:00 PM
+137,ChoIsffClb7kqJLiARoNL2cvMTF2d3JodzEzNRAB,Arkan Egyptian Museum Hotel,hotel,4.0,4.7,28.0,29.998476600000004,31.1190771,https://www.booking.com/Share-wIGxpXb,,11:00 AM
+138,ChgIh87epZnY8tdgGgwvZy8xMm1rdzhfZ20QAQ,Sphinx Palace Pyramids View inn,hotel,3.0,4.3,158.0,29.9759395,31.141298600000002,,,
+139,ChoQttPI99TD2dmIARoNL2cvMTF5NTF0cms2ORAC,Horus pyramids view - Two-Bedroom Apartment,vacation rental,,5.0,8.0,29.979150772094727,31.141550064086914,https://www.bluepillow.com/search/65cac8f0671b07d23c700dfb?dest=bkng&cat=House&p_id=589dfad07c00cb10c8daaa72&language=en,,
+140,ChkQ9p3Tw-rGjv50Gg0vZy8xMXAyOGt5ZDliEAI,Cozy 1st line sea view for families only,vacation rental,,5.0,1.0,31.21396827697754,29.919179916381836,https://www.booking.com/hotel/eg/cozy-1st-line-sea-view-for-families-only.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-17384414&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-17384414_grp-2_gendate-20261122,3:00 PM,11:00 AM
+141,ChoIkqnA_4Pa3KaRARoNL2cvMTF5OV9wMGJzORAB,Agora House for men only 仅限男性,hotel,,4.7,92.0,31.198880700000004,29.902506300000002,https://www.booking.com/Share-93f2QS,,
+142,ChkIrfrwkfjP44piGg0vZy8xMW5xeWd6Y2Q4EAE,Via Cairo Hotel,hotel,,3.9,14.0,30.049513599999997,31.246555800000003,,,12:00 PM
+143,ChoI_pDElPrAsPiTARoNL2cvMTFmbm5fOHh2MBAB,Mövenpick MS Royal Lily Nile Cruise,hotel,,4.7,43.0,25.7196194,32.6517972,https://movenpick.accor.com/en/africa/egypt/nilecruisers/cruise-royal-lily.html?goto=fiche_hotel&code_hotel=B4M2&merchantid=seo-maps-Egypt-B4M2&sourceid=aw-cen&utm_medium=seo%20maps&utm_source=google%20Maps&utm_campaign=seo%20maps,12:00 PM,8:00 AM
+144,ChoIvqfxwtrqjumiARoNL2cvMTFjbV9xZ2NwcRAB,فندق نيو سانت كاترين,hotel,,3.3,326.0,25.701824,32.6444877,,2:00 PM,
+145,ChoIvITrvtie1NKKARoNL2cvMTF6N3M2MDhwMxAB,City Hotel Luxor,hotel,,4.8,70.0,25.693769399999997,32.6406409,,,
+146,ChkIjIa598rq6vhVGg0vZy8xMWMwcWdfM2oyEAE,Concorde Hotel- Cairo - Dokki,hotel,3.0,3.1,254.0,30.039773499999995,31.2171779,http://concordehotel-egypt.com/,12:00 PM,12:00 PM
+147,ChkI9rn17eHuv6g9Gg0vZy8xMWZycjFzNnRxEAE,Sabaha kato,hotel,,4.8,146.0,24.088304599999997,32.8865531,https://www.booking.com/Share-s81pYG,,
+148,ChoQ0rL1rvLa8paNARoNL2cvMTFudzdybnFqMRAC,Aswan,vacation rental,,,,24.074291229248047,32.887020111083984,https://www.booking.com/hotel/eg/aswan-wl-swn3.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-15048222&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-15048222_grp-2_gendate-20261122,12:00 AM,11:00 PM
+149,ChcIwsK488PF5qZFGgsvZy8xdGx3NmNiNRAB,New Garden Palace Hotel,hotel,3.0,2.6,960.0,30.034630900000003,31.2329765,https://www.thenewgardenpalacehotel.com/,12:00 PM,12:00 PM
+150,ChoI272v-M6prNndARoNL2cvMTFmcV9rdGN5ORAB,Grand Palace Hotel,hotel,4.0,3.7,357.0,30.048205000000003,31.236170999999995,,2:00 PM,
+151,ChkItbGl1cGq2-42Gg0vZy8xMW45cHo1c3ZmEAE,secrets of the pyramids hotel,hotel,,3.9,14.0,29.9774502,31.141031499999997,https://www.booking.com/hotel/eg/secrets-of-the-pyramids.html,,
+152,ChoIjpugtdPcwOr4ARoNL2cvMTF2MG41OTd2chAB,Tourist Palace Hotel,hotel,4.0,4.4,290.0,30.0474282,31.2429489,https://cairostayfinder.com/hotels/tourist-palace-hotel,2:00 PM,12:00 PM
+153,ChkIqIzAlre5zcpDGg0vZy8xMWNqazh3bnRuEAE,Jewel Luxor Hotel Nile View,hotel,4.0,4.1,768.0,25.7137514,32.648341699999996,https://www.facebook.com/%D9%86%D8%A7%D8%AF%D9%8A-%D8%B6%D8%A8%D8%A7%D8%B7-%D8%A7%D9%84%D8%A7%D9%82%D8%B5%D8%B1-%D9%84%D9%84%D9%82%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9-1840475202852048/,2:00 PM,
+154,ChkI_c241tjc6M4NGg0vZy8xMWNuOWp6OXR2EAE,Pyramids Luxor Hotel,hotel,3.0,4.6,258.0,25.703062499999998,32.633312499999995,https://pyramidsluxorhotel.com/,12:00 AM,12:00 PM
+155,ChcIp_7ivMDXzuF1GgsvZy8xdGZ3czNtYhAB,Amon Hotel,hotel,3.0,4.3,146.0,25.7063357,32.63127790000001,http://www.amonhotel.com/,2:00 PM,12:00 PM
+156,ChoIpdbN55m7vv_HARoNL2cvMTFmOXo0NDB0NxAB,Sunny Luxor,hotel,,4.8,43.0,25.6993354,32.6314603,,2:00 PM,
+157,ChoQ0vWj-tjq4YzFARoNL2cvMTF6eW1wcWw0NhAC,Diamond - Three-Bedroom Apartment with View,vacation rental,,,,25.7031307220459,32.63378143310547,https://www.bluepillow.com/search/69f97a42a8387c9ba63bb09b?dest=bkng&cat=Apartment&p_id=589dfacd7c00cb10c8daaa41&language=en,,
+158,ChoIqNy37NmTkoPhARoNL2cvMTF3cXkwNjQ0aBAB,Blue Lotus,hotel,3.0,4.3,120.0,24.073121099999998,32.8809968,https://bluelotushotels.com/,2:00 PM,12:00 PM
+159,ChkIy-Xpqbfpg-9eGg0vZy8xMXgweW12czFyEAE,Wawat Abu Simbel,hotel,,4.8,67.0,22.350575199999998,31.6089793,,,11:00 AM
+160,ChkQ666Pl_3pscEeGg0vZy8xMXpiMl9qenZ6EAI,sunset,vacation rental,,4.9,5.0,22.34136390686035,31.612876892089844,https://www.booking.com/hotel/eg/al-sharif-2.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-16239370&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-16239370_grp-2_gendate-20261122,11:00 PM,12:00 AM
+161,ChoIybXVkJKd7p7wARoNL2cvMTF5czByc2I3bBAB,St. George Hotel Cairo,hotel,,5.0,5.0,30.020421000000002,31.212872,,2:00 PM,12:00 PM
+162,ChoIoam-5NqSmLbNARoNL2cvMTF5bjEya3BwORAB,فندق تلال الفسطاط,hotel,,4.8,13.0,30.0152018,31.239930800000003,,,
+163,ChkIyuztlpfqk8lhGg0vZy8xMXYwZjNfZ3A1EAE,Garden city plaza hotel,hotel,2.0,4.7,347.0,30.038042299999994,31.232934900000004,https://flamingoeg.com/,,11:00 AM
+164,ChkI1snCtP_-7MgQGg0vZy8xMWp6a3piX3l0EAE,Royal Mountain Hotel,hotel,,4.6,79.0,25.7499275,32.6289667,,2:00 PM,12:00 PM
+165,ChkIvbW4o57q6cJOGg0vZy8xMXhrZnhydnEwEAE,فندق,hotel,,4.0,2.0,26.155061,32.7160121,,,
+166,ChoQyP3OronlpMOiARoNL2cvMTFuaHc4MjdochAC,الجيار,vacation rental,,,,26.18215560913086,32.746849060058594,https://www.booking.com/hotel/eg/ljyr.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-15121406&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-15121406_grp-2_gendate-20261122,3:00 PM,11:00 AM
+167,ChkI-_KSj52N0atCGg0vZy8xMWgyMjh4ZDFyEAE,El Massa Hotel Edfu,hotel,,3.5,41.0,24.977674,32.8757675,https://www.facebook.com/100068676100994,,
+168,ChkIjoWSvZeamO5HGg0vZy8xMXh0aDczcDcxEAE,Beit Khufu Pyramid Hotel,hotel,,4.4,94.0,29.981871299999998,31.1397891,,,
+169,ChoIiL3R7ZigssOHARoNL2cvMTF6ODI0Z3JqMxAB,7 Heaven,hotel,,4.6,27.0,31.199112200000002,29.9034898,,,12:00 PM
+170,ChoIgqjT2oWG_unOARoNL2cvMTFjczM3X2dsZxAB,Semiramis Hotel,hotel,3.0,3.1,2552.0,31.201883300000002,29.9006096,https://www.yellowpages.com.eg/en/profile/Semiramis-Hotel/42351,1:30 PM,12:00 PM
+171,ChkQvYfRmL6Tt_0yGg0vZy8xMW1kc3B2YzluEAI,grey l studio apartments Corniche Alexandria,vacation rental,,,,31.202369689941406,29.901479721069336,https://www.bluepillow.com/search/6811b2466178c7268f2c9149?dest=bkng&cat=Apartment&p_id=589dfad17c00cb10c8daaa7e&language=en,,
+172,ChkI_LPn4ufz3fcXGg0vZy8xMXo4NG15azY2EAE,Constellations Gateway Boutique Hotel,hotel,,4.8,92.0,30.050275399999997,31.243782900000003,https://constellationsgateway.com/,2:00 PM,11:00 AM
+173,ChkIla3O0O_e06lmGg0vZy8xMWZudzBrNWZ4EAE,Cairo Plaza Hotel,hotel,2.0,2.7,383.0,30.0483821,31.242427399999997,,,11:00 AM
+174,ChoI3-S557H0w4P7ARoNL2cvMTFycWc0OTliMBAB,El Otel,hotel,3.0,4.1,190.0,30.048045399999996,31.243165299999998,,2:00 PM,12:00 PM
+175,ChkI1cHfmpnGpNgmGg0vZy8xMWY0d3RiejAxEAE,cairo hotel grand,hotel,2.0,3.5,363.0,30.0473961,31.241264200000003,,2:00 PM,12:00 PM
+176,ChkI3uS_lr-9pMssGg0vZy8xMWxjbHpjdjFnEAE,Eldeak Hotel Apartments,hotel,,5.0,107.0,25.7032201,32.6322888,https://www.eldeakhotelapartments.com/,1:00 PM,11:00 AM
+177,ChkIg9ix143rkowIGg0vZy8xMWZqNDNnY3doEAE,Shady Hotel,hotel,3.0,3.4,300.0,25.6936254,32.639823,,10:00 AM,12:00 PM
+178,ChoItYnc_86vqNflARoNL2cvMTFmbDVuY3NfehAB,Arab Elite,hotel,,4.5,152.0,30.0029566,31.243262,http://www.arabelite.net/,2:00 PM,12:00 PM
+179,ChkIsNiGtc3Bh_gWGg0vZy8xMXdyMHoybHZwEAE,Osiris G,hotel,,4.9,14.0,22.3396135,31.6133894,,,
+180,ChkI9cPj9Nyv9L5EGg0vZy8xMXNzajBwNWxjEAE,Noubi ounaty,hotel,,4.6,23.0,22.3438162,31.618963799999996,,,
+181,ChkI4JmEmMmg1aFzGg0vZy8xMXJiOHc0MXIyEAE,Kabara Nubian House & Restaurant,hotel,5.0,4.8,886.0,22.346874,31.618447000000003,,,
+182,ChoIq6289qHu8qSCARoNL2cvMTF5emRnMzExYxAB,Nilotique,hotel,,4.8,95.0,30.035074200000004,31.2295819,,,12:00 PM
+183,ChkI3J2jqb_uiqMUGg0vZy8xMWM1OXhkanRzEAE,Cleopatra Hotel Luxor,hotel,3.0,4.4,386.0,25.707853999999998,32.6306868,http://www.cleopatrahotelluxor.com/,2:00 PM,12:00 PM
+184,ChoI25rQg9rX-r7YARoNL2cvMTFmcjI0NmtneRAB,فندق الإيمان,hotel,,4.0,139.0,24.9875184,32.8902807,,,11:00 AM
+185,ChkI6-y9u7ySqeIOGg0vZy8xMXdoZ3doY2RyEAE,Tahrir Square Hotel,hotel,,4.2,27.0,30.045180900000002,31.2373291,,2:00 PM,
+186,ChgI_dWeoLD59vBiGgwvZy8xMTNodnk1ZjMQAQ,New Royal Grand Hotel Cairo,hotel,3.0,3.3,702.0,30.0473079,31.238586700000003,http://www.newcairohotelgrandroyal.com/,12:30 PM,11:30 AM
+187,ChoIg_etioX8h6mgARoNL2cvMTF4X3BmOHF6YxAB,アル マディアファAl Madiafa Hotel فندق المضيفة شامبليون,hotel,,4.7,6.0,30.047266699999994,31.235291600000004,,,
+188,ChoI76irx4iA9IfRARoNL2cvMTFzdmpjNW12MBAB,THE GEM VIEW BOUTIQUE,hotel,5.0,4.7,198.0,29.9985303,31.1188961,https://www.booking.com/Share-o1uYN2,12:00 PM,12:00 PM
+189,ChkIuP_y1IKqiOM7Gg0vZy8xMXpkNGs5anlmEAE,Occidental Cairo Grand Museum,hotel,,4.7,110.0,29.9927563,31.130282599999997,https://www.barcelo.com/es-ww/occidental-cairo-grand-museum/,,12:00 PM
+190,ChkI9dSn2KevjKlAGg0vZy8xMXd0cV9oZ3I4EAE,Downtown antique hotel,hotel,,4.6,252.0,30.0496014,31.2462291,https://direct-book.com/properties/downtownantiquehotel,,11:00 AM
+191,ChgIi-LT9riw0ZT2ARoLL2cvMXRrempkM2MQAQ,فندق سوسنا الاقصر SUSANNA HOTEL LUXOR,hotel,3.0,3.6,501.0,25.7012847,32.6418622,https://www.susannahotelluxor.com/,2:00 PM,12:00 PM
+192,ChoIjrrRu8qpqcXBARoNL2cvMTFybms2cjQ5MhAB,Aswan Nile Palace,hotel,4.0,4.5,183.0,24.072848699999998,32.8806904,https://www.facebook.com/profile.php?id=100083266896172,,11:00 AM
+193,ChoI4rP1r-SskcLeARoNL2cvMTFmNXY2NmpyNBAB,Nubian paradise guest House,hotel,,4.9,36.0,24.0901332,32.8909872,https://nubianparadise1.wixsite.com/mysite,,
+194,ChoQpKPwjfL-s7ThARoNL2cvMTF6eXl6NzhuMxAC,Ramses King,vacation rental,,4.85,3.0,22.33977699279785,31.612892150878906,https://www.booking.com/hotel/eg/ramsesking.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-13458197&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-13458197_grp-1_gendate-20261122,12:00 PM,12:00 PM
+195,ChkIgLalnqqkqPkoGg0vZy8xMWg5azhkZHZfEAE,Safari Abu Simbel,hotel,,4.3,135.0,22.3468521,31.613340200000003,https://www.instagram.com/safari_abu_simbel?r=nametag,,
+196,ChkI3pr8zfja2dBHGg0vZy8xMXd2MjBmNXlqEAE,Maktub Pyramids Hotel,hotel,,4.8,13.0,29.976219300000004,31.140973000000002,,,
+197,ChoQ8fHelMzC467tARoNL2cvMTF6eGhyZ3lxehAC,Nefertiti Pyramids - Double Room,vacation rental,,,,29.974239349365234,31.14158058166504,https://www.bluepillow.com/search/69f97f95a8387c9ba63ef667?dest=bkng&cat=House&p_id=589dfad07c00cb10c8daaa72&language=en,,
+198,ChkQr7jUxfmVhtEIGg0vZy8xMXpoNHFnX2Z4EAI,Arabian Nights in the heart of historic Alexandria,vacation rental,,4.920484,124.0,31.197580337524414,29.90761947631836,,2:00 PM,11:00 AM
+199,ChoI0dnE6unE9bGdARoNL2cvMTFoZ2tocDRmZhAB,Royal Jewel Al-Raml Hotel,hotel,4.0,4.3,1158.0,31.2024532,29.9032615,https://royaljewel-elraml-alex.carrd.co/,2:00 PM,12:00 PM
+200,ChgI_4j_pdWkip_SARoLL2cvMXRjdjNudDgQAQ,Borg El Thaghr,hotel,,4.0,225.0,31.197084300000004,29.904862899999998,,2:00 PM,11:00 AM
+201,ChoI3Zf9yMCp2YDqARoNL2cvMTF2anYybHg0dhAB,Castello Hotel,hotel,,4.3,205.0,30.050493599999996,31.2437788,,,
+202,ChoIwdLDwrmiyqGrARoNL2cvMTFoODk1enZoNxAB,The Location Hotel,hotel,3.0,4.1,136.0,30.0504997,31.243257200000002,https://www.expedia.com/Cairo-Hotels-The-Location-Hotel.h44802534.Hotel-Information?chkin=12%2F31%2F2019&chkout=1%2F1%2F2020&regionId=178243&destType=MARKET&destination=Cairo+%28and+vicinity%29%2C+Egypt&swpToggleOn=true&rm1=a2&x_pwa=1&sort=recommended&top_dp=32&top_cur=USD&rfrr=HSR&pwa_ts=1577549822771&neighborhoodId=6069794&referrerUrl=aHR0cHM6Ly93d3cuZXhwZWRpYS5jb20vSG90ZWwtU2VhcmNo,2:00 PM,12:00 PM
+203,ChoItaDJ74Oo36vmARoNL2cvMTFuNWZucDQ1MRAB,Nefertiti Hotel Luxor,hotel,3.0,4.3,1470.0,25.7015514,32.6422653,http://www.nefertitihotel.com/,2:00 PM,12:00 PM
+204,ChYIovPE9_y-qUYaCy9nLzF0ZjA0eXhwEAE,Emilio Hotel,hotel,3.0,3.6,1134.0,25.7026023,32.6432427,,12:00 PM,12:00 PM
+205,ChoQppKAqMyg777PARoNL2cvMTFudzc0c196YhAC,Luxury apartment in Cairo Egypt next to the Museum of Civilization in Fustat City in a wonderful location near the Hills and Gardens in Central old Cairo,vacation rental,,4.65,3.0,30.003448486328125,31.24649429321289,https://www.booking.com/hotel/eg/golden-stay-mdyn-lfstt-ljdydh-kwm-grb-lmjwrh-lthnyh-mrh-83-ldwr-lrdy.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-15873546&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-15873546_grp-2_gendate-20261122,12:00 AM,12:00 AM
+206,ChoIuJyw0d3Mt9rKARoNL2cvMTFjbjZnMzdtdxAB,Nile Hotel,hotel,4.0,3.7,815.0,24.085846999999998,32.8920582,,12:00 PM,12:00 PM
+207,ChoIqpDxqf7wy7y8ARoNL2cvMTFoOGZfa2trMxAB,Mostafa's Blue Mountain Felucca Trips (Jamaica Family Aswan),hotel,,4.9,50.0,24.0893394,32.8908442,,,
+208,ChkIy-_i4_eGqeEJGg0vZy8xMXN4MnFxZDcwEAE,Abu Simbel Nubian Guest house,hotel,,4.8,86.0,22.3404596,31.6132252,,,11:00 AM
+209,ChkIzOL_mp-2wJpfGg0vZy8xMXgwNXpoMDI0EAE,Elegance Grand City Hotel,hotel,,4.5,234.0,30.036935,31.232502,https://www.elegancegrandcityhotel.com/,2:00 PM,11:00 AM
+210,ChkIp7z1vrWH68WwARoML2cvMTJoczUyZDg5EAE,El Fayrouz Hotel and Restaurant,hotel,,4.5,156.0,25.705387599999998,32.631766299999995,http://www.elfayrouz.org/,,
+211,ChoIjZeBs6jLhdCcARoNL2cvMTFjNnpxMTVjYxAB,فندق الياسمين,hotel,,4.0,381.0,26.1589277,32.7224134,http://elyasmenehotel.com/,,
+212,ChoI0K6pvq3D7La5ARoNL2cvMTFmcG4yZjRwbRAB,Mekkah Edfu Hotel,hotel,,3.5,112.0,24.9792405,32.874742,https://mekkahhotel.tlb.ac/,,
+213,ChoIpvPh77WcreCxARoNL2cvMTFmcXh4OXgzbBAB,Cairo Hub Hostel,hotel,2.0,4.4,243.0,30.0451664,31.236095000000002,,12:00 PM,11:00 AM
+214,ChoIxMLjwoev5P-OARoNL2cvMTF6NDg0Zzl2ahAB,Rafif Panorama Pyramids Hotel,hotel,,4.5,2.0,29.993458999999998,31.130578,,,
+215,ChoI3cf_n5T1zJ-3ARoNL2cvMTFja3JodDI3ZxAB,Great Pyramid Inn,hotel,3.0,4.3,2007.0,29.9747058,31.141031499999997,https://greatpyramidinn.com/,2:00 PM,11:00 AM
+216,ChoQjbz0zrjduJHTARoNL2cvMTF4Y19fYmY0cBAC,Sea view apartment located in the middle of the city,vacation rental,,,,31.202030181884766,29.902589797973633,,,
+217,ChoI2K62oe-18_S-ARoNL2cvMTFseV9kd3M0eBAB,Good season hotel,hotel,,3.8,33.0,30.047556800000002,31.2468217,https://retreatbayeg.cyou/good-season-hotel-wUXoA,,
+218,ChkI8PmCycnplqelARoML2cvMXB4cThfZjc1EAE,Karnak Hotel,hotel,3.0,3.9,388.0,25.7295908,32.659240499999996,https://www.facebook.com/Karnak-Hotel-Luxor-140042249341445/,9:00 AM,2:00 PM
+219,ChcI6Zi-s-KOooVgGgsvZy8xdHgxMm5nXxAB,Merryland Hotel,hotel,3.0,3.9,173.0,25.7059668,32.643415,,2:00 PM,12:00 PM
+220,ChoI8rmPisaSn4vkARoNL2cvMTF5a25rczB3YhAB,Aura garden city hotel,hotel,,4.8,376.0,30.038064,31.2330717,https://flamingoeg.com/,2:00 PM,
+221,ChkI6KD2-rrF_drNARoML2cvMTJsbDF5a3BwEAE,Amenophis Hotel,hotel,1.0,4.4,31.0,25.717550799999998,32.6025116,http://www.amenophishotel.jimdo.com/,,12:00 PM
+222,ChkIsbbw276ntI1jGg0vZy8xMWNyXzd6dHpyEAE,"Grand hotel ""Qena""",hotel,3.0,3.8,1498.0,26.1604495,32.7244478,https://m.facebook.com/DreamHotelQena/,,11:00 AM
+223,ChoI_b_O96mL1PyTARoNL2cvMTFzZ2xtY2szYhAB,فندق نزل الشباب سيدي عبد الرحيم قنا,hotel,,4.3,97.0,26.1764023,32.73237460000001,,,
+224,ChgI_saHvL3pg8mBARoLL2cvMXR3X3FkczgQAQ,Cleopatra Hotel,hotel,3.0,3.9,1956.0,30.0463945,31.2355105,https://www.cleopatra-hotel.com/,2:00 PM,12:30 PM
+225,ChkIgon5iP6wna1zGg0vZy8xMWc4Ynd0c3RrEAE,City Hotel,hotel,3.0,3.4,634.0,30.0446532,31.236998600000003,,12:00 PM,12:00 PM
+226,ChkI3OOL7KH5_8cnGg0vZy8xMXd2OGZ0c3JwEAE,"Kush Hotel, Grand Museum & Pyramids View",hotel,,4.9,28.0,29.998654499999997,31.118753400000003,https://kushhotel-eg.com/,,
+227,ChkIqYTM0re437M1Gg0vZy8xMXlmY2wza3JiEAE,Exotic Pyramids hotel,hotel,,5.0,2.0,29.981403999999998,31.140978599999997,,,
+228,ChkI9NqvnbqEpPNTGg0vZy8xMXRuOW5yN20zEAE,Crowne Plaza Alexandria Mirage by IHG,hotel,5.0,4.4,912.0,31.215072799999998,29.946792799999997,https://www.ihg.com/crowneplaza/hotels/gb/en/alexandria/alysm/hoteldetail?cm_mmc=GoogleMaps-_-CP-_-EG-_-ALYSM,2:00 PM,12:00 PM
+229,ChoI0sDB1PfQtrTQARoNL2cvMTFiNzVocGx4ehAB,Mercure Luxor Karnak,hotel,5.0,4.4,853.0,25.7411767,32.6622794,http://www.mercure.com/9805,2:00 PM,12:00 PM
+230,ChkI35jYzYKR-dYVGg0vZy8xMWRmZ2xkYmczEAE,Luxor Palace apartments,hotel,,4.8,252.0,25.701379799999998,32.6316053,https://luxorpalaceapartments.com/,1:00 PM,11:00 AM

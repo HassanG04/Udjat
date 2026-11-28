@@ -3,9 +3,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from difflib import SequenceMatcher
+import csv
+from functools import lru_cache
 import json
 import math
 import os
+from pathlib import Path
 import re
 from typing import Any
 from urllib.error import URLError
@@ -79,10 +82,12 @@ _ASSERTED_PEOPLE = (
     "howard carter", "michelangelo", "leonardo da vinci", "herodotus", "ptolemy", "djoser", "imhotep",
 )
 _OFF_TOPIC_DOMAINS_RE = re.compile(
-    r"\b(?:spaghetti|pasta|pizza|lasagna|cake\s+recipe|cook\s+|bake\s+|python\s+code|javascript|java\s+code|"
-    r"c\+\+|html\s+code|bitcoin|ethereum|stock\s+market|forex|homework|calculus|solve\s+equation|"
-    r"football\s+match|premier\s+league|champions\s+league)\b|"
-    r"(?:مكرونة|سباجيتي|بيتزا|وصفة\s+طبخ|برمجة|بايثون|بيتكوين|اسهم|مباراة\s+كرة)",
+    r"\b(?:spaghetti|pasta|pizza|lasagna|cake|cupcake|brownie|cookie|pancake|muffin|pastry|dessert\s+recipe|"
+    r"recipe(?:\s+for)?|ingredients?\s+for|bake\s+(?:a|an|some)|baking|cook(?:ing)?\s+(?:a|an|some)?|"
+    r"python\s+code|javascript|java\s+code|c\+\+|html\s+code|css\s+code|programming|coding|debug|"
+    r"bitcoin|ethereum|crypto|stock\s+market|forex|homework|calculus|algebra|solve\s+equation|"
+    r"football\s+match|premier\s+league|champions\s+league|movie\s+review|song\s+lyrics)\b|"
+    r"(?:مكرونة|سباجيتي|بيتزا|كيك(?:ة)?|تورتة|وصفة(?:\s+طبخ|\s+عمل)?|طبخ|مخبوزات|برمجة|بايثون|بيتكوين|اسهم|مباراة\s+كرة)",
     re.I,
 )
 _GREETING_RE = re.compile(
@@ -90,11 +95,24 @@ _GREETING_RE = re.compile(
     re.I,
 )
 _HOW_ARE_YOU_RE = re.compile(
-    r"^(?:how\s+are\s+you(?:\s+doing|\s+today)?|how\s+do\s+you\s+do|how(?:'s|\s+is)\s+it\s+going|how\s+have\s+you\s+been|what(?:'s|\s+is)\s+up|are\s+you\s+(?:ok|okay|well|good)|how\s+was\s+your\s+(?:day|life)|ازيك|عامل\s+ايه|عامله\s+ايه|اخبارك(?:\s+ايه)?|كيف\s+حالك)[?!.,\s]*$",
+    r"^(?:how\s+are\s+you(?:\s+doing|\s+today)?|how\s+do\s+you\s+do|how(?:'s|\s+is)\s+it\s+going|how\s+have\s+you\s+been|what(?:'s|\s+is)\s+up|are\s+you\s+(?:ok|okay|well|good|alive|dead)|how\s+was\s+your\s+(?:day|life)|ازيك|عامل\s+ايه|عامله\s+ايه|اخبارك(?:\s+ايه)?|كيف\s+حالك)[?!.,\s]*$",
+    re.I,
+)
+_JOKE_RE = re.compile(
+    r"\b(?:tell\s+(?:me\s+)?(?:a\s+)?joke|make\s+me\s+laugh|something\s+funny|got\s+any\s+jokes?)\b|"
+    r"(?:نكتة|احكي\s+نكتة|ضحكني)",
     re.I,
 )
 _THANKS_RE = re.compile(r"^(?:thanks?(?:\s+you)?(?:\s+(?:so|very)\s+much)?|thx|shukran|شكرا(?:\s+جزيلا)?|متشكر|تسلم)[!.,\s]*$", re.I)
 _BYE_RE = re.compile(r"^(?:bye|goodbye|see\s+you(?:\s+later)?|farewell|مع\s+السلامه|وداعا)[!.,\s]*$", re.I)
+
+_TOPIC_KEYWORDS = {
+    "battle": ("battle", "war", "wars", "fought", "fight", "campaign", "campaigns", "military", "army", "hyksos", "kadesh", "conquer", "victory", "treaty", "معركة", "معارك", "حرب", "حروب", "جيش", "حملة"),
+    "family": ("family", "wife", "wives", "husband", "son", "daughter", "children", "father", "mother", "brother", "sister", "parents", "married", "عائلة", "اسرة", "زوجة", "ابن", "ابنة", "اب", "ام"),
+    "tomb": ("tomb", "buried", "burial", "mummy", "sarcophagus", "coffin", "grave", "kv", "valley of the kings", "مقبرة", "دفن", "مومياء", "تابوت"),
+    "monument": ("built", "build", "temple", "temples", "pyramid", "monument", "statue", "constructed", "بنى", "معبد", "هرم", "تماثيل"),
+    "artifact": ("artifact", "artifacts", "treasure", "treasures", "relic", "relics", "object", "objects", "exhibit", "collection", "belong", "اثار", "آثار", "قطع", "مقتنيات", "كنوز"),
+}
 
 
 def _norm_tokens(text: str) -> list[str]:
@@ -228,9 +246,76 @@ class HybridRetriever:
         return scored[:top_k]
 
 
+def _chunk_words(text: str, words: int = 140, overlap: int = 25):
+    tokens = text.split()
+    for start in range(0, len(tokens), words - overlap):
+        yield " ".join(tokens[start:start + words])
+        if start + words >= len(tokens):
+            break
+
+
+@lru_cache(maxsize=1)
+def _load_wiki_articles() -> dict[str, str]:
+    """Load cached Wikipedia full extracts from Data/files when available."""
+    files_dir = Path(__file__).resolve().parents[3] / "Data" / "files"
+    if not files_dir.is_dir():
+        return {}
+    by_title: dict[str, str] = {}
+    wiki_cache = files_dir / "_cache" / "wikipedia"
+    if wiki_cache.is_dir():
+        for path in wiki_cache.glob("*.json"):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for page in (data.get("query") or {}).get("pages") or []:
+                title = normal_space(page.get("title") or "").casefold()
+                ext = normal_space(re.sub(r"={2,}[^=]*={2,}", " ", page.get("extract") or ""))
+                if title and len(ext) > len(by_title.get(title, "")):
+                    by_title[title] = ext
+    for path in files_dir.glob("*/pages/*.json"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        title = normal_space(data.get("Subject") or "").casefold()
+        ext = normal_space(re.sub(r"={2,}[^=]*={2,}", " ", data.get("About") or ""))
+        if title and len(ext) > len(by_title.get(title, "")):
+            by_title[title] = ext
+    for path in files_dir.glob("*/*_raw.csv"):
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    title = normal_space(row.get("Subject") or "").casefold()
+                    ext = normal_space(re.sub(r"={2,}[^=]*={2,}", " ", row.get("About") or ""))
+                    if title and len(ext) > len(by_title.get(title, "")):
+                        by_title[title] = ext
+        except (OSError, csv.Error):
+            continue
+    return by_title
+
+
 def _extra_documents_from_tables(tables: dict[str, list[dict[str, Any]]], museums: dict[str, dict[str, Any]]) -> list[Document]:
-    """Create retrieval Documents for cleaned hotels, restaurants, and activities."""
+    """Create retrieval Documents for cleaned hotels, restaurants, activities, and full wiki cache."""
     docs: list[Document] = []
+    wiki_articles = _load_wiki_articles()
+    for p in tables.get("person", []):
+        pid = str(p.get("person_id", ""))
+        pname = str(p.get("person_name") or "").strip()
+        short = re.sub(r"\s*\([^)]*\)", "", pname).strip().casefold()
+        full = wiki_articles.get(pname.casefold()) or wiki_articles.get(short)
+        if pid and full:
+            mids = [m for m in (p.get("museum_ids") or []) if m in museums] if isinstance(p.get("museum_ids"), list) else []
+            for idx, chunk in enumerate(_chunk_words(full)):
+                docs.append(Document(f"wiki_p:{pid}:{idx}", "wiki", pname, f"{pname}. {chunk}", source_urls(str(p.get("sources") or "")), museum_ids=mids))
+    for a in tables.get("artifact", []):
+        aid = str(a.get("artifact_id", ""))
+        aname = str(a.get("artifact_name") or "").strip()
+        full = wiki_articles.get(aname.casefold())
+        if aid and full:
+            mid = str(a.get("museum_id", ""))
+            for idx, chunk in enumerate(_chunk_words(full)):
+                docs.append(Document(f"wiki_a:{aid}:{idx}", "wiki", aname, f"{aname}. {chunk}", source_urls(str(a.get("sources") or "")), [aid], [mid] if mid in museums else []))
 
     # Map museum links
     hotel_links: dict[str, list[str]] = {}
@@ -290,14 +375,16 @@ def _extra_documents_from_tables(tables: dict[str, list[dict[str, Any]]], museum
     return docs
 
 
-def _first_person_rewrite(name: str, role: str, about: str) -> str:
+def _first_person_rewrite(name: str, role: str, about: str, *, add_intro: bool = True) -> str:
     """Convert third-person biography lead into natural first-person historical speech."""
     lead = re.split(r"(?<=[.!?])\s+(?=[A-Z])", normal_space(about), maxsplit=2)
     text = " ".join(lead[:2]).strip()
     short_name = name.split("(")[0].strip()
     patterns = [
-        (rf"^{re.escape(short_name)}(?:\s*\([^)]*\))?\s+(?:was|is)\b", "I was"),
-        (rf"^{re.escape(short_name)}(?:\s*\([^)]*\))?,\s+[^,]+,\s+(?:was|is)\b", "I was"),
+        (rf"\b{re.escape(short_name)}(?:\s*\([^)]*\))?\s+(?:was|is)\b", "I was"),
+        (rf"\b{re.escape(short_name)}(?:\s*\([^)]*\))?,\s+[^,]+,\s+(?:was|is)\b", "I was"),
+        (rf"^{re.escape(short_name)}(?:\s*\([^)]*\))?\s+([a-z]+ed)\b", r"I \1"),
+        (rf"^{re.escape(short_name)}(?:\s*\([^)]*\))?\s+([a-z]+s)\b", r"I \1"),
         (r"\b(?:He|She)\s+was\b", "I was"),
         (r"\b(?:He|She)\s+is\b", "I am"),
         (r"\b(?:He|She)\s+ruled\b", "I ruled"),
@@ -313,7 +400,7 @@ def _first_person_rewrite(name: str, role: str, about: str) -> str:
     rewritten = re.sub(r"(?:^|(?<=[.!?]\s))(?:his|her)\s+(?=[a-z])", "My ", rewritten, flags=re.I)
     rewritten = re.sub(r"\b(?:his|her)\s+(?=[a-z])", "my ", rewritten, flags=re.I)
     rewritten = re.sub(r"\b(?:himself|herself)\b", "myself", rewritten, flags=re.I)
-    if not rewritten.lower().startswith("i "):
+    if add_intro and not rewritten.lower().startswith("i "):
         intro = f"I am {short_name}" + (f", {role}" if role else "") + ". "
         rewritten = intro + rewritten
     return rewritten
@@ -340,6 +427,21 @@ class SmartMuseumAssistant:
         self.museums = {str(r["museum_id"]): r for r in tables.get("museum", [])}
         self.people = {str(r["person_id"]): r for r in tables.get("person", [])}
         self.tickets = {str(r["museum_id"]): r for r in tables.get("museum_ticket", [])}
+
+        # Map person_id -> list of (artifact_id, relationship_type)
+        self.person_artifacts_map: dict[str, list[tuple[str, str]]] = {}
+        for link in tables.get("person_artifact", []):
+            pid, aid = str(link.get("person_id", "")), str(link.get("artifact_id", ""))
+            if pid in self.people and aid in self.artifacts:
+                self.person_artifacts_map.setdefault(pid, []).append((aid, str(link.get("relationship_type") or "associated")))
+        for pid, p in self.people.items():
+            short = re.sub(r"\s*\([^)]*\)", "", str(p.get("person_name") or "")).strip().casefold()
+            if len(short) < 4:
+                continue
+            existing = {aid for aid, _ in self.person_artifacts_map.get(pid, [])}
+            for aid, art in self.artifacts.items():
+                if aid not in existing and re.search(rf"\b{re.escape(short)}\b", f"{art.get('artifact_name', '')} {art.get('creator', '')}", re.I):
+                    self.person_artifacts_map.setdefault(pid, []).append((aid, "featured_in"))
 
         # Map docs by (kind, id)
         self.docs_by_key: dict[tuple[str, str], list[Document]] = {}
@@ -426,29 +528,51 @@ class SmartMuseumAssistant:
             if persona == "person":
                 p = self.people[person_id]
                 short_name = p["person_name"].split("(")[0].strip()
-                role = p.get("role") or ""
+                role = (p.get("role") or "").lower()
+                is_ancient = any(w in role for w in ("pharaoh", "king", "queen", "princess", "ruler", "prince", "vizier", "steward", "emperor", "official", "priest")) or not role
                 if "life" in clean_q:
                     about = normal_space(p.get("about", ""))
-                    body = _first_person_rewrite(p["person_name"], role, about)
-                    text = f"أنا {short_name}. {about}" if lang == "ar" else f"Great question! {body}"
+                    body = _first_person_rewrite(p["person_name"], p.get("role", ""), about)
+                    text = f"أنا {short_name}. {about}" if lang == "ar" else body
+                elif is_ancient:
+                    text = (
+                        f"ميت، شكراً لسؤالك! لكنني ما زلت متماسكاً بعد كل هذه القرون. ماذا تود أن تعرف عن عصر {short_name}؟"
+                        if lang == "ar"
+                        else f"Dead, thanks for asking — though remarkably well-preserved for a few millennia! What would you like to know about my era?"
+                    )
                 else:
                     text = (
-                        f"أنا بخير والحمد لله، شكراً لسؤالك! أنا {short_name}" + (f"، {role}" if role else "") + ". كيف أساعدك في استكشاف عصري وآثار مصر؟"
+                        f"أنا بخير في سجلات التاريخ، شكراً لسؤالك! اسألني عن اكتشافات {short_name}."
                         if lang == "ar"
-                        else f"I am doing great, thank you for asking! I am {short_name}" + (f", {role}" if role else "") + ". What would you like to ask me about my life or Egypt's heritage?"
+                        else f"Doing quite well in the history books, thank you! Ask me about my expeditions and discoveries."
                     )
             elif artifact_id and artifact_id in self.artifacts:
                 aname = self.artifacts[artifact_id]["artifact_name"]
                 text = (
-                    f"أنا بخير، شكراً لسؤالك! بصفتي مرشدك المتحفي، يسعدني إخبارك بكل تفاصيل {aname}."
+                    f"بأفضل حال، شكراً لسؤالك! بصفتي مرشدك المتحفي، يسعدني إخبارك بكل تفاصيل {aname}."
                     if lang == "ar"
-                    else f"I'm doing great, thank you! As your museum guide, I'm ready to answer anything about {aname}."
+                    else f"Doing wonderfully — dust-free, climate-controlled, and ready to tell you all about {aname}!"
                 )
             else:
                 text = (
-                    "أنا بخير، شكراً لسؤالك! أنا مرشد أوجات المتحفي، كيف أساعدك اليوم؟"
+                    "بأفضل حال، شكراً لسؤالك! أنا مرشد أوجات المتحفي، كيف أساعدك اليوم؟"
                     if lang == "ar"
-                    else "I'm doing great, thank you for asking! As your Udjat Museum Guide, what would you like to explore today?"
+                    else "Doing great, thank you! Dust-free and ready to guide you through Egypt's museums, artifacts, dining, and stays."
+                )
+            return Reply("answer", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+        if _JOKE_RE.search(clean_q):
+            if persona == "person":
+                text = (
+                    "بعد ثلاثة آلاف عام في الحجر الجيري والذهب، تعلمت أن الصبر فعلاً محفور في الصخر! والآن، عمّ تود أن تسأل؟"
+                    if lang == "ar"
+                    else "After three thousand years in limestone and gold, I've learned that patience really is set in stone! Now, what history shall we uncover?"
+                )
+            else:
+                text = (
+                    "لماذا لا تأخذ المومياوات إجازة؟ لأنها تخشى أن تنفكّ وتسترخي أكثر من اللازم! اسألني عن أي متحف أو قطعة أثرية."
+                    if lang == "ar"
+                    else "Why don't Egyptian mummies take vacations? They're afraid they'll relax and unwind! Ask me about any museum, artifact, or pharaoh."
                 )
             return Reply("answer", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
@@ -468,8 +592,8 @@ class SmartMuseumAssistant:
             )
             return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
-        if _OFF_TOPIC_DOMAINS_RE.search(security_normalize(question)):
-            return Reply("out_of_scope", MESSAGES[lang]["out_of_scope"], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
+        if _OFF_TOPIC_DOMAINS_RE.search(security_normalize(clean_q)):
+            return self._off_topic_reply(lang, persona, persona_name, persona_gender, clean_q)
 
         # Try Hugging Face LLM generator if configured
         if self.generator is not None and getattr(self.generator, "enabled", True):
@@ -698,34 +822,7 @@ class SmartMuseumAssistant:
                 return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
         if kind == "person":
-            p = self.people[key]
-            persona, persona_name, persona_gender = "person", p["person_name"], str(p.get("persona_gender") or "neutral")
-            about = normal_space(p.get("about", ""))
-            self._cite(primary_doc, about[:220] if about else primary_doc.text[:220], citations)
-            # Check misconception against person (e.g., wrong dynasty/role)
-            correction = self._check_person_misconception(q_low, p, lang)
-            if correction:
-                return Reply("answer", correction, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(correction, lang))
-            if re.search(r"\b(?:when|born|birth|died|death|reign|dynasty|متى|ولد|وفاة|حكم|اسرة)\b", q_low):
-                bits = [b for b in (
-                    f"dynasty: {p['dynasty']}" if p.get("dynasty") else "",
-                    f"reign: {p['reign_text']}" if p.get("reign_text") else "",
-                    f"born: {p['birth_text']}" if p.get("birth_text") else "",
-                    f"died: {p['death_text']}" if p.get("death_text") else "",
-                ) if b]
-                if bits:
-                    self._cite(primary_doc, f"dynasty: {p['dynasty']}" if p.get("dynasty") else about[:180], citations)
-                    text = (
-                        f"أنا {p['person_name']}. تشير السجلات التاريخية إلى: {'، '.join(bits)}."
-                        if lang == "ar"
-                        else f"I am {p['person_name']}. According to the historical records: {'; '.join(bits)}."
-                    )
-                    return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
-            if lang == "ar":
-                text = f"أنا {p['person_name']} ({p.get('role') or 'شخصية تاريخية'}). {about}"
-            else:
-                text = _first_person_rewrite(p["person_name"], p.get("role", ""), about)
-            return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+            return self._answer_person(key, q_low, question, lang, docs, primary_doc, citations)
 
         if kind == "museum":
             m = self.museums[key]
@@ -858,6 +955,140 @@ class SmartMuseumAssistant:
                     return f"بصفتي مرشدك المتحفي، للتوضيح: عُثر على {a['artifact_name']} في الأصل بـ {a.get('findspot')}, والقطعة الأصلية موجودة حالياً في {found_orig.group(1)}."
                 return f"As your museum guide, to clarify: while {a['artifact_name']} originated at {a.get('findspot')}, the records explicitly note that the original is now in {found_orig.group(1)}."
         return None
+
+    def _off_topic_reply(self, lang: str, persona: str, persona_name: str, persona_gender: str, clean_q: str) -> Reply:
+        if persona == "person":
+            if any(w in clean_q for w in ("cake", "bake", "recipe", "cook", "spaghetti", "pizza", "كيك", "وصفة", "طبخ", "مكرونة")):
+                text = (
+                    "حكمتُ مصر القديمة ولم أخبز كعكة منذ أكثر من ثلاثة آلاف عام! اسألني عن عصري أو آثار مصر بدلاً من ذلك."
+                    if lang == "ar"
+                    else f"I'm {persona_name} — I haven't baked a cake or followed a modern recipe in over three millennia! Ask me about my era, monuments, or the museum collection instead."
+                )
+            else:
+                text = (
+                    "هذا خارج نطاق سجلات التاريخ المصري القديم. اسألني عن حياتي أو المتاحف والآثار!"
+                    if lang == "ar"
+                    else f"That falls well outside ancient Egypt's archives! Ask me about my reign, the museums, or the artifacts instead."
+                )
+        else:
+            text = (
+                "أنا مرشد متحفي مصري، ولستُ طاهياً أو محرك بحث عام! للموضوعات غير المتعلقة بالمتاحف يُرجى مراجعة موقع متخصص، أو اسألني عن المتاحف والآثار والمطاعم القريبة."
+                if lang == "ar"
+                else "I'm an Egyptian museum guide, not a pastry chef or general search engine! For unrelated topics like recipes or coding, please check a specialized site — or ask me about Egypt's museums, artifacts, restaurants, or hotels."
+            )
+        return Reply("out_of_scope", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
+
+    def _answer_person(self, key: str, q_low: str, question: str, lang: str, docs: list[Document], primary_doc: Document | None, citations: list[dict]) -> Reply:
+        p = self.people[key]
+        persona, persona_name, persona_gender = "person", p["person_name"], str(p.get("persona_gender") or "neutral")
+        short_name = p["person_name"].split("(")[0].strip()
+        about = normal_space(p.get("about", ""))
+        wiki_docs = self.docs_by_key.get(("wiki_p", key), [])
+        all_person_docs = [d for d in (docs + wiki_docs) if d]
+
+        correction = self._check_person_misconception(q_low, p, lang)
+        if correction:
+            self._cite(primary_doc, about[:200] if about else (primary_doc.text[:200] if primary_doc else ""), citations)
+            return Reply("answer", correction, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(correction, lang))
+
+        # 1. Linked artifacts / treasures / monuments question
+        if any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in _TOPIC_KEYWORDS["artifact"]):
+            linked = self.person_artifacts_map.get(key, [])
+            if linked:
+                names = []
+                for aid, rel in linked[:5]:
+                    art = self.artifacts[aid]
+                    mname = self.museums.get(str(art.get("museum_id", "")), {}).get("museum_name", "")
+                    names.append(f"{art['artifact_name']}" + (f" ({mname})" if mname else ""))
+                    adoc = (self.docs_by_key.get(("artifact", aid)) or [primary_doc])[0]
+                    self._cite(adoc, art.get("about") or art["artifact_name"], citations)
+                text = (
+                    f"القطع الأثرية المرتبطة بي في المجموعة تشمل: {'، '.join(names)}."
+                    if lang == "ar"
+                    else f"Treasures connected to me in the collection include {', '.join(names)}."
+                )
+                return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+            mids = p.get("museum_ids") or []
+            if isinstance(mids, str):
+                mids = re.findall(r"[\w]+", mids)
+            mnames = [self.museums[m]["museum_name"] for m in mids if m in self.museums]
+            self._cite(primary_doc, about[:180] if about else (primary_doc.text[:180] if primary_doc else ""), citations)
+            text = (
+                f"لا توجد قطع أثرية مسجلة باسمي مباشرة في جدول الروابط، لكن اسمي مرتبط في الكتالوج بـ: {'، '.join(mnames) or 'المتاحف المصرية'}."
+                if lang == "ar"
+                else f"No individual artifacts are linked directly under my record yet, though my catalog entries appear under {', '.join(mnames) or 'the museum collection'}."
+            )
+            return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+        # 2. Dates / reign / birth / death / dynasty
+        if re.search(r"\b(?:when|born|birth|died|death|reign|dynasty|متى|ولد|وفاة|حكم|اسرة)\b", q_low):
+            bits = [b for b in (
+                f"dynasty: {p['dynasty']}" if p.get("dynasty") else "",
+                f"reign: {p['reign_text']}" if p.get("reign_text") else "",
+                f"born: {p['birth_text']}" if p.get("birth_text") else "",
+                f"died: {p['death_text']}" if p.get("death_text") else "",
+            ) if b]
+            if bits:
+                self._cite(primary_doc, f"dynasty: {p['dynasty']}" if p.get("dynasty") else about[:180], citations)
+                text = (
+                    f"تشير السجلات التاريخية لـ {short_name} إلى: {'، '.join(bits)}."
+                    if lang == "ar"
+                    else f"According to the historical records, {'; '.join(bits)}."
+                )
+                return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+        # 3. Topic-specific search across Gold + full cached Wikipedia articles (battles, family, tomb, temples, etc.)
+        matched_topic = next((topic for topic, kws in _TOPIC_KEYWORDS.items() if any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in kws)), None)
+        query_terms = set(_norm_tokens(question))
+        if matched_topic:
+            query_terms.update(_TOPIC_KEYWORDS[matched_topic])
+        if matched_topic or (query_terms and not re.search(r"\b(?:who\s+are\s+you|tell\s+me\s+about|summary|who\s+is|life|yourself|من\s+انت|احكي\s+لي)\b", q_low)):
+            best_sents: list[tuple[int, str, Document]] = []
+            for doc in all_person_docs:
+                prose = doc.text
+                if doc.kind == "person":
+                    m_about = re.search(r"\babout:\s*(.+?)(?:\s+updated_at:.*)?$", prose)
+                    prose = m_about.group(1) if m_about else ""
+                elif doc.kind == "wiki" and prose.startswith(f"{p['person_name']}. "):
+                    prose = prose[len(p["person_name"]) + 2:].strip()
+                for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z])", prose):
+                    s_clean = normal_space(sent)
+                    if len(s_clean) < 25 or not s_clean[0].isupper() or not s_clean.endswith((".", "!", "?")):
+                        continue
+                    s_low = s_clean.casefold()
+                    score = sum(1 for tok in query_terms if re.search(rf"\b{re.escape(tok)}\b", s_low))
+                    if score > 0:
+                        best_sents.append((score, s_clean, doc))
+            if best_sents:
+                best_sents.sort(key=lambda item: (-item[0], len(item[1])))
+                picked = []
+                seen_s = set()
+                for _, s_clean, doc in best_sents[:2]:
+                    if s_clean not in seen_s:
+                        seen_s.add(s_clean)
+                        self._cite(doc, s_clean[:240], citations)
+                        picked.append(_first_person_rewrite(p["person_name"], "", s_clean, add_intro=False))
+                text = " ".join(picked)
+                if lang == "ar":
+                    text = f"بحسب السجلات المتاحة عن {short_name}: " + " ".join(s for _, s, _ in best_sents[:2])
+                return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+            if matched_topic:
+                self._cite(primary_doc, about[:180] if about else (primary_doc.text[:180] if primary_doc else ""), citations)
+                topic_label = {"battle": "battles or military campaigns", "family": "family details", "tomb": "tomb or burial details", "monument": "building projects"}.get(matched_topic, "that topic")
+                text = (
+                    f"السجلات المتاحة لي حالياً موجزة ولا تتضمن تفاصيل عن هذا الموضوع، وإنما تذكر فقط: {about}"
+                    if lang == "ar"
+                    else f"My current catalog records are brief and do not detail {topic_label} — they only note that {about[:1].lower() + about[1:] if about and not about.startswith(short_name) else about}"
+                )
+                return Reply("insufficient", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+        # 4. General identity / life summary
+        self._cite(primary_doc, about[:220] if about else (primary_doc.text[:220] if primary_doc else ""), citations)
+        if lang == "ar":
+            text = f"أنا {short_name} ({p.get('role') or 'شخصية تاريخية'}). {about}"
+        else:
+            text = _first_person_rewrite(p["person_name"], p.get("role", ""), about)
+        return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
     def _check_person_misconception(self, q_low: str, p: dict[str, Any], lang: str) -> str | None:
         combined = " ".join(str(p.get(k) or "") for k in ("person_name", "role", "dynasty", "about")).lower()

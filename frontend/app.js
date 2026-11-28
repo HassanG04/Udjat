@@ -1082,7 +1082,7 @@ function faceLandmarker() {
         modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
         delegate: "CPU",
       },
-      runningMode: "IMAGE", numFaces: 1, minFaceDetectionConfidence: 0.3,
+      runningMode: "IMAGE", numFaces: 1, minFaceDetectionConfidence: 0.25, minFacePresenceConfidence: 0.25,
     });
   })().catch(() => null);
   return landmarkerPromise;
@@ -1109,6 +1109,41 @@ function viseme(ch) {
   if (/[mbp]/i.test(ch) || /[مبپ]/.test(ch)) return { o: 0, w: 0 };
   if (/[fv]/i.test(ch) || ch === "ف") return { o: 0.15, w: 0.1 };
   return { o: 0.3, w: 0.05 };
+}
+
+/* Find the face points. Statues are often small in the photo, or the photo shows a whole body, so after the full
+   picture we also try closer crops: around the face the avatar notebook found, and the upper middle of the photo.
+   A result is only accepted if it looks like a face the right way up (eyes above nose above mouth). */
+async function findFacePoints(img, box) {
+  const landmarker = await faceLandmarker();
+  if (!landmarker) return null;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const attempt = (x, y, w, h) => {
+    x = Math.max(0, x); y = Math.max(0, y); w = Math.min(iw - x, w); h = Math.min(ih - y, h);
+    if (w < 40 || h < 40) return null;
+    const scale = Math.min(4, Math.max(1, 768 / Math.max(w, h)));
+    const c = document.createElement("canvas");
+    c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+    c.getContext("2d").drawImage(img, x, y, w, h, 0, 0, c.width, c.height);
+    const pts = landmarker.detect(c)?.faceLandmarks?.[0];
+    if (!pts || pts.length < 468) return null;
+    return pts.map((q) => ({ x: (x + q.x * w) / iw, y: (y + q.y * h) / ih, z: (q.z * w) / iw }));
+  };
+  const looksRight = (pts) => {
+    const eyes = (pts[159].y + pts[386].y) / 2, nose = pts[1].y, mouth = (pts[13].y + pts[14].y) / 2;
+    const width = Math.abs(pts[454].x - pts[234].x);
+    return eyes < nose && nose < mouth && pts[152].y > mouth && width > 0.03 && width < 1.2;
+  };
+  const regions = [[0, 0, iw, ih]];
+  if (box) {
+    const size = Math.max(box.w * iw, box.h * ih) * 2.4, cx = (box.x + box.w / 2) * iw, cy = (box.y + box.h / 2) * ih;
+    regions.push([cx - size / 2, cy - size / 2, size, size], [cx - size, cy - size, size * 2, size * 2]);
+  }
+  regions.push([iw * 0.15, 0, iw * 0.7, ih * 0.6], [iw * 0.25, ih * 0.03, iw * 0.5, ih * 0.4]);
+  for (const r of regions) {
+    try { const pts = attempt(...r); if (pts && looksRight(pts)) return pts; } catch { /* try the next crop */ }
+  }
+  return null;
 }
 
 /* Delaunay triangulation (Bowyer-Watson). points: [[x, y], ...] → [[i, j, k], ...] */
@@ -1191,7 +1226,7 @@ function makeFaceMesh(canvas, img, landmarks) {
   const dLoc = gl.getUniformLocation(prog, "d");
   const idx = new Uint16Array(triangles.flat());
   const idxBuf = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-  const pos = new Float32Array(all.length * 2);
+  const pos = new Float32Array(all.length * 2), pix = new Float32Array(468 * 2 + all.length * 2);
 
   // measurements of this face
   const dist = (a, b) => Math.hypot(P(a)[0] - P(b)[0], P(a)[1] - P(b)[1]);
@@ -1221,6 +1256,10 @@ function makeFaceMesh(canvas, img, landmarks) {
             dy += drop * across * down;
           }
           if (upper.has(i)) dy -= drop * 0.12;
+          // a small smile after speaking: the corners of the mouth go up
+          const corner = smooth(1 - Math.hypot(Math.abs(bx - mouthX) - lipHalf, (by - mouthY) * 1.5) / (lipHalf * 0.6));
+          dy -= m.smile * lipHalf * 0.14 * corner;
+          dx += Math.sign(bx - mouthX) * m.smile * lipHalf * 0.05 * corner;
           // lip shape: wider for "ee", rounder for "oo"
           const near = smooth(1 - Math.hypot(bx - mouthX, (by - mouthY) * 1.6) / (lipHalf * 1.9));
           dx += (bx - mouthX) * m.widen * 0.2 * near;
@@ -1232,8 +1271,9 @@ function makeFaceMesh(canvas, img, landmarks) {
           dy += depth[i] * m.pitch * -1 + m.pitch * faceH * 0.03;
           x = bx + dx; y = by + dy;
         }
-        pos[i * 2] = (ox + x * s) / cw * 2 - 1;
-        pos[i * 2 + 1] = 1 - (oy + y * s) / ch * 2;
+        pix[i * 2] = ox + x * s; pix[i * 2 + 1] = oy + y * s;
+        pos[i * 2] = pix[i * 2] / cw * 2 - 1;
+        pos[i * 2 + 1] = 1 - pix[i * 2 + 1] / ch * 2;
       }
       gl.viewport(0, 0, cw, ch);
       gl.clearColor(0.11, 0.05, 0.035, 1);
@@ -1244,6 +1284,7 @@ function makeFaceMesh(canvas, img, landmarks) {
       gl.drawElements(gl.TRIANGLES, faceCount, gl.UNSIGNED_SHORT, 0);
       gl.uniform1f(dLoc, Math.min(0.92, m.open * 1.8));   // the gap between the lips darkens as the mouth opens
       if (holeCount) gl.drawElements(gl.TRIANGLES, holeCount, gl.UNSIGNED_SHORT, faceCount * 2);
+      return pix;
     },
   };
 }
@@ -1257,9 +1298,11 @@ function makeTalker(el, p) {
   const box = ["face_x", "face_y", "face_w", "face_h"].map((k) => (p[k] == null || p[k] === "" ? NaN : Number(p[k])));
   const face = box.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) && box[2] > 0.03 && box[3] > 0.03
     ? { x: box[0], y: box[1], w: box[2], h: box[3] } : null;
-  let mesh = null, ready = false, speaking = false, frame = null, current = null, t = 0;
+  let mesh = null, noFace = false, ready = false, speaking = false, frame = null, current = null, t = 0;
+  const showPoints = /[?&]points=1/.test(location.hash);   // add ?points=1 to the page address to see the face points
   // animation state: current values ease towards targets
-  const m = { open: 0, widen: 0, blink: 0, brow: 0, yaw: 0, pitch: 0 };
+  const m = { open: 0, widen: 0, blink: 0, brow: 0, yaw: 0, pitch: 0, smile: 0 };
+  let smileUntil = 0;
   let pulse = 0, word = null, nextBlink = 2 + Math.random() * 3, blinkStart = -1;
 
   const img = new Image();
@@ -1270,13 +1313,13 @@ function makeTalker(el, p) {
     ready = true; el.classList.add("loaded"); render();
     if (!img.crossOrigin) return;
     try {
-      const landmarker = await faceLandmarker();
-      const pts = landmarker?.detect(img)?.faceLandmarks?.[0];
-      if (pts && pts.length >= 468) {
+      const pts = await findFacePoints(img, face);
+      if (pts) {
         mesh = makeFaceMesh(meshCanvas, img, pts);
         if (mesh) { meshCanvas.hidden = false; flat.hidden = true; el.classList.add("meshed"); animate(); }
       }
     } catch { mesh = null; }
+    if (!mesh) { noFace = true; render(); }   // no face found: the head moves, the mouth doesn't (better than the wrong place)
   };
   img.onerror = () => {
     if (img.crossOrigin) { img.removeAttribute("crossorigin"); img.crossOrigin = null; img.src = p.photo_url + ""; return; }
@@ -1299,7 +1342,18 @@ function makeTalker(el, p) {
     if (!ready) return;
     const v = view();
     if (!v.cw || !v.ch) return;
-    if (mesh) return mesh.draw(m, v);
+    if (mesh) {
+      const pix = mesh.draw(m, v);
+      if (showPoints && pix) {   // check where the face points landed
+        flat.hidden = false; flat.style.zIndex = "1";
+        if (flat.width !== v.cw || flat.height !== v.ch) { flat.width = v.cw; flat.height = v.ch; }
+        ctx.clearRect(0, 0, v.cw, v.ch); ctx.fillStyle = "#3fe0d0";
+        for (let i = 0; i < 468; i++) { ctx.beginPath(); ctx.arc(pix[i * 2], pix[i * 2 + 1], 1.6, 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillStyle = "#ff4d4d";
+        for (const i of FM.innerLips) { ctx.beginPath(); ctx.arc(pix[i * 2], pix[i * 2 + 1], 2.4, 0, Math.PI * 2); ctx.fill(); }
+      }
+      return;
+    }
     drawFlat(v);
   }
 
@@ -1314,7 +1368,7 @@ function makeTalker(el, p) {
       ctx.translate(px, py); ctx.rotate(m.yaw * 0.25); ctx.scale(1.03, 1.03); ctx.translate(-px, -py);
     }
     ctx.drawImage(img, ox, oy, iw * s, ih * s);
-    if (face && m.open > 0.02 && !REDUCED_MOTION.matches) {
+    if (face && !noFace && m.open > 0.02 && !REDUCED_MOTION.matches) {
       const left = X(face.x + face.w * 0.22), right = X(face.x + face.w * 0.78);
       const mouth = Y(face.y + face.h * 0.76), chin = Y(Math.min(1, face.y + face.h * 1.12));
       const drop = m.open * face.h * ih * s * 0.07, cx = (left + right) / 2, rx = (right - left) / 2;
@@ -1347,6 +1401,7 @@ function makeTalker(el, p) {
     }
     pulse *= 0.9;
     ease("open", target.o, 0.35); ease("widen", target.w, 0.25); ease("brow", still ? 0 : pulse * 0.8, 0.2);
+    ease("smile", !still && !speaking && t < smileUntil ? 0.7 : 0, 0.06);
     // head: a slow, small turn (a little more while speaking)
     const amp = still ? 0 : speaking ? 1 : 0.35;
     ease("yaw", amp * (0.07 * Math.sin(t * 0.9) + 0.03 * Math.sin(t * 2.3)), 0.1);
@@ -1359,13 +1414,14 @@ function makeTalker(el, p) {
       if (b >= 1) { blinkStart = -1; nextBlink = t + 2.5 + Math.random() * 4; }
     }
     render();
-    const keepGoing = (mesh && !still) || speaking || m.open > 0.01;
+    const keepGoing = (mesh && !still) || speaking || m.open > 0.01 || m.smile > 0.01;
     frame = keepGoing ? requestAnimationFrame(loop) : null;
   };
   const animate = () => { if (frame === null) frame = requestAnimationFrame(loop); };
   const done = (token) => {
     if (current !== token) return;
-    current = null; speaking = false; word = null; el.dataset.state = "idle"; status.textContent = ""; animate();
+    current = null; speaking = false; word = null; el.dataset.state = "idle"; status.textContent = "";
+    smileUntil = performance.now() / 1000 + 2.2; animate();
   };
 
   function stop() {

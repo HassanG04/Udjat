@@ -88,6 +88,26 @@ def museum_hotels(museum_id: str):
     return sorted(catalog.hotels(museum_id), key=lambda row: number(row.get("distance_km")) or 0)
 
 
+@app.get("/museums/{museum_id}/attractions")
+def museum_attractions(museum_id: str):
+    return catalog.places("attraction", museum_id)
+
+
+@app.get("/museums/{museum_id}/restaurants")
+def museum_restaurants(museum_id: str):
+    return catalog.places("restaurant", museum_id)
+
+
+@app.get("/attractions")
+def attractions():
+    return catalog.places("attraction")
+
+
+@app.get("/restaurants")
+def restaurants():
+    return catalog.places("restaurant")
+
+
 @app.get("/artifacts")
 def artifacts():
     return sorted(catalog.read("artifact"), key=lambda row: row["artifact_name"])

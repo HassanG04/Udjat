@@ -9,7 +9,7 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const first = (row, keys) => { for (const k of keys) if (row && row[k] != null && row[k] !== "") return row[k]; return null; };
 const pretty = (k) => k.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 const fmt = (n) => (n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 }));
-const HIDDEN = /(^|_)(ids?|key)$|loaded_at|updated_at|created_at|^sources?$|source_museums|latitude|longitude/i;
+const HIDDEN = /(^|_)(ids?|key)$|loaded_at|updated_at|created_at|^sources?$|source_museums|latitude|longitude|^photo_|_photo$|avatar|media_status|^face_|_rank$|rules_version/i;
 const uniq = (arr) => [...new Set(arr.filter(Boolean))];
 const safeUrl = (value) => typeof value === "string" && /^https?:\/\//i.test(value) ? value : null;
 const museumIds = (row) => row.museum_ids || (row.museum_id ? [row.museum_id] : []);
@@ -104,8 +104,12 @@ async function wikiImage(name, sources) {
   return pending;
 }
 
-const media = (name, cls = "", sources = "") =>
-  `<div class="media ${cls}" data-img="${esc(name)}" data-sources="${esc(sources)}"><span class="ph" aria-hidden="true">${esc(initials(name))}</span></div>`;
+/* media(name, class, sources, options)
+   options.src   a photo saved in the database (tried after the hand-picked photos.js)
+   options.wiki  false = never guess a photo from Wikipedia (people: a guess can show the wrong person)
+   options.empty text shown when there is no photo */
+const media = (name, cls = "", sources = "", { src = null, wiki = true, empty = "" } = {}) =>
+  `<div class="media ${cls}" data-img="${esc(name)}" data-sources="${esc(sources)}"${safeUrl(src) ? ` data-src="${esc(src)}"` : ""}${wiki ? "" : ' data-nowiki="1"'}${empty ? ` data-empty="${esc(empty)}"` : ""}><span class="ph" aria-hidden="true">${esc(initials(name))}</span></div>`;
 
 const imgObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { imgObserver.unobserve(e.target); fillImage(e.target); } });
@@ -113,27 +117,29 @@ const imgObserver = "IntersectionObserver" in window ? new IntersectionObserver(
 
 async function fillImage(el) {
   const name = el.dataset.img;
-  const selected = Object.hasOwn(photos, name) ? photos[name] : null;
   const img = new Image();
   img.alt = name;
   img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
   img.onload = () => {
     if (!el.isConnected) return;
     el.appendChild(img);
     requestAnimationFrame(() => el.classList.add("loaded"));
   };
-  const fallback = async () => {
-    const src = await wikiImage(name, el.dataset.sources);
-    if (!src || !el.isConnected) { el.classList.add("none"); return; }
-    img.onerror = () => el.classList.add("none");
-    img.src = src;
+  // Try in order: the hand-picked photo, the photo saved in the database, then Wikipedia.
+  const tries = [];
+  if (Object.hasOwn(photos, name)) tries.push(() => photos[name].thumbnail);
+  if (el.dataset.src) tries.push(() => el.dataset.src);
+  if (!el.dataset.nowiki) tries.push(() => wikiImage(name, el.dataset.sources));
+  const next = async () => {
+    while (tries.length) {
+      const src = await tries.shift()();
+      if (!el.isConnected) return;
+      if (src) { img.onerror = next; img.src = src; return; }
+    }
+    el.classList.add("none");
   };
-  if (selected) {
-    img.onerror = fallback;
-    img.src = selected.thumbnail;
-  } else {
-    await fallback();
-  }
+  await next();
 }
 function hydrate(root = document) {
   root.querySelectorAll(".media[data-img]:not([data-seen])").forEach((el) => {
@@ -158,7 +164,7 @@ function countUp(el) {
 /* ================================================================ cards */
 const museumCard = (m) => `
   <a class="card has-media" href="#/museum/${encodeURIComponent(m.museum_id)}">
-    ${media(m.museum_name, "card-media")}
+    ${media(m.museum_name, "card-media", "", { src: m.photo_url })}
     <div class="card-body">
       <p class="where">${esc(m.city || "")}</p>
       <h3>${esc(m.museum_name)}</h3>
@@ -171,7 +177,7 @@ const museumCard = (m) => `
 
 const artifactCard = (a, museumsById = {}) => `
   <a class="card has-media" href="#/artifact/${a.artifact_id}">
-    ${media(a.artifact_name, "card-media", a.sources)}
+    ${media(a.artifact_name, "card-media", a.sources, { src: a.photo_url })}
     <div class="card-body">
       <h3>${esc(a.artifact_name)}</h3>
       <div class="meta">${esc(a.artifact_type || "")}</div>
@@ -182,36 +188,94 @@ const artifactCard = (a, museumsById = {}) => `
     </div>
   </a>`;
 
+const canTalk = (p) => p.media_status === "animate" && !!safeUrl(p.photo_url);
+/* People's photos come only from the database: guessing from Wikipedia can show the wrong person. */
+const portrait = (p, cls) => media(personName(p), cls, "", { src: p.photo_url, wiki: false, empty: "Photo not found" });
+
 const personCard = (p, museumsById = {}) => `
   <a class="card person" href="#/person/${encodeURIComponent(p.person_id)}">
-    <span class="monogram" aria-hidden="true">${esc(initials(personName(p)))}</span>
+    ${portrait(p, "person-thumb")}
     <div>
       <h3>${esc(personName(p))}</h3>
       ${personRole(p) ? `<div class="meta">${esc(personRole(p))}</div>` : ""}
       <div class="tags">
+        ${canTalk(p) ? '<span class="tag talks">Speaks</span>' : ""}
         ${p.dynasty ? `<span class="tag accent">${esc(p.dynasty)}</span>` : ""}
         ${museumIds(p).filter((id) => museumsById[id]).map((id) => `<span class="tag">${esc(museumsById[id].museum_name)}</span>`).join("")}
       </div>
     </div>
   </a>`;
 
+const yes = (v) => v === true || v === "true" || v === 1 || v === "1";
+const km = (v) => (v == null || v === "" || isNaN(v) ? null : `${Number(v).toLocaleString(undefined, { maximumFractionDigits: 1 })} km`);
+
 const hotelCard = (h, museumsById = {}) => {
   const price = hotelPrice(h), rating = hotelRating(h), link = hotelLink(h);
   const addr = first(h, ["address", "location", "neighborhood"]);
+  const stars = Math.round(Number(first(h, ["hotel_class", "stars", "extracted_hotel_class"])) || 0);
+  const beds = Number(h.number_beds) || 0;
+  const tags = [
+    stars > 0 && stars <= 5 ? `<span class="tag hotel-stars" aria-label="${stars}-star hotel">${"★".repeat(stars)}</span>` : "",
+    yes(h.has_breakfast) ? '<span class="tag accent">Breakfast</span>' : "",
+    yes(h.has_restaurant) ? '<span class="tag">Restaurant</span>' : "",
+    beds ? `<span class="tag">${beds} ${beds === 1 ? "bed" : "beds"}</span>` : "",
+  ].join("");
   return `
-  <div class="card hotel">
-    <div class="hotel-top">
-      <h3>${esc(hotelName(h))}</h3>
-      ${rating ? `<span class="rating" aria-label="Rated ${esc(rating)}">★ ${esc(rating)}</span>` : ""}
-    </div>
-    ${addr ? `<div class="meta">${esc(addr)}</div>` : ""}
-    ${museumsById[h.museum_id] ? `<div class="meta">Near ${esc(museumsById[h.museum_id].museum_name)}</div>` : ""}
-    ${h.distance_km != null ? `<div class="meta">${esc(h.distance_km)} km from the museum</div>` : ""}
-    <div class="hotel-bottom">
-      ${price != null ? `<span class="price">${fmt(price)}</span><span class="meta"> ${esc(h.currency || "EGP")} a night</span>` : `<span class="meta">Price not available</span>`}
-      ${link ? `<a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener">View hotel</a>` : ""}
+  <div class="card hotel has-media">
+    ${media(hotelName(h), "card-media", "", { src: first(h, ["photo_url", "photo_thumb_url"]), wiki: false })}
+    <div class="card-body">
+      <div class="hotel-top">
+        <h3>${esc(hotelName(h))}</h3>
+        ${rating ? `<span class="rating" aria-label="Rated ${esc(rating)} out of 5">★ ${esc(rating)}</span>` : ""}
+      </div>
+      ${addr ? `<div class="meta">${esc(addr)}</div>` : ""}
+      ${museumsById[h.museum_id] ? `<div class="meta">Near ${esc(museumsById[h.museum_id].museum_name)}</div>` : ""}
+      ${km(h.distance_km) ? `<div class="meta">${km(h.distance_km)} from the museum</div>` : ""}
+      ${tags ? `<div class="tags">${tags}</div>` : ""}
+      <div class="hotel-bottom">
+        ${price != null ? `<span><span class="price">${fmt(price)}</span><span class="meta"> ${esc(h.currency || "EGP")} a night</span></span>` : `<span class="meta">Price not available</span>`}
+        ${link ? `<a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">View hotel</a>` : ""}
+      </div>
     </div>
   </div>`;
+};
+
+/* attractions and restaurants near a museum (kind = "attraction" | "restaurant") */
+const placeCard = (p, kind) => {
+  const name = first(p, [`${kind}_name`, "name"]) || "Place";
+  const rating = Number(p.rating) || null, reviews = Number(p.reviews) || 0;
+  const maps = p.latitude != null && p.longitude != null
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.latitude},${p.longitude}`)}` : null;
+  const site = safeUrl(p.website);
+  return `
+  <div class="card place has-media">
+    ${media(name, "card-media", "", { src: p.photo_url, wiki: false })}
+    <div class="card-body">
+      <div class="hotel-top">
+        <h3>${esc(name)}</h3>
+        ${rating ? `<span class="rating" aria-label="Rated ${rating} out of 5">★ ${rating}</span>` : ""}
+      </div>
+      ${p.category ? `<div class="where">${esc(p.category)}</div>` : ""}
+      ${p.address ? `<div class="meta">${esc(p.address)}</div>` : ""}
+      <div class="tags">
+        ${km(p.distance_km) ? `<span class="tag accent">${km(p.distance_km)} away</span>` : ""}
+        ${reviews ? `<span class="tag">${fmt(reviews)} reviews</span>` : ""}
+        ${p.price_level ? `<span class="tag">${esc(p.price_level)}</span>` : ""}
+      </div>
+      <div class="hotel-bottom">
+        ${maps ? `<a class="btn small ghost" href="${esc(maps)}" target="_blank" rel="noopener noreferrer">Directions</a>` : ""}
+        ${site ? `<a class="btn small ghost" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Website</a>` : ""}
+      </div>
+    </div>
+  </div>`;
+};
+
+/* "Photo: <credit>, <licence>" with a link to the file page, when the record has one */
+const photoCredit = (row, prefix = "Photo") => {
+  const credit = first(row, ["photo_credit"]), licence = first(row, ["photo_license"]), page = safeUrl(row.photo_page);
+  if (!credit && !licence) return "";
+  const text = esc([credit, licence].filter(Boolean).join(", "));
+  return `<p class="source photo-credit">${esc(prefix)}: ${page ? `<a href="${esc(page)}" target="_blank" rel="noopener noreferrer">${text}</a>` : text}</p>`;
 };
 
 const grid = (items, render, emptyMsg = "Nothing here yet.") =>
@@ -437,6 +501,8 @@ async function pageLanding(page) {
 
     <section class="spotlight" id="spotlight" hidden></section>
 
+    <section class="voices" id="voices" hidden></section>
+
     <section class="plan-teaser">
       <div class="band">
         <div>
@@ -479,14 +545,15 @@ async function pageLanding(page) {
   const el = document.getElementById("spotlight");
   try {
     const arts = (await api("/artifacts")).filter((a) => a.about);
-    if (!el.isConnected || !arts.length) return;
+    if (!el.isConnected) return;
+    if (!arts.length) throw new Error("No artifact stories yet");
     const a = arts.find((x) => /mask of tutankhamun/i.test(x.artifact_name)) || arts[Math.floor(Math.random() * arts.length)];
     const m = museums.find((x) => x.museum_id === a.museum_id);
     const intro = a.about.split("\n")[0].split(/(?<=\.)\s+/).slice(0, 2).join(" ");
     const facts = [["Dynasty", a.dynasty], ["Made of", a.material], ["Found at", a.findspot], ["Where to see it", m && m.museum_name]].filter(([, v]) => v);
     el.innerHTML = `
       <div class="band spot-grid">
-        ${media(a.artifact_name, "spot-media", a.sources)}
+        ${media(a.artifact_name, "spot-media", a.sources, { src: a.photo_url })}
         <div>
           <p class="kicker">From the collection</p>
           <h2>${esc(a.artifact_name)}</h2>
@@ -498,6 +565,28 @@ async function pageLanding(page) {
     el.hidden = false;
     hydrate(el);
   } catch { /* the landing page works without the spotlight */ }
+
+  // People whose portraits speak
+  const voices = document.getElementById("voices");
+  try {
+    const speakers = (await api("/people")).filter(canTalk);
+    if (!voices?.isConnected || !speakers.length) return;
+    const famous = /tutankhamun|ramesses ii|nefertiti|cleopatra|hatshepsut|khufu|akhenaten|howard carter/i;
+    const picks = [...speakers.filter((p) => famous.test(personName(p))), ...speakers.filter((p) => !famous.test(personName(p)))].slice(0, 6);
+    voices.innerHTML = `
+      <div class="band">
+        <h2>Ask the pharaohs yourself</h2>
+        <p>${speakers.length === 1 ? "One person" : `${speakers.length} people`} from the collections ${speakers.length === 1 ? "answers" : "answer"} your questions out loud. Choose one to start a conversation.</p>
+        <div class="voice-row">${picks.map((p) => `
+          <a class="voice" href="#/person/${encodeURIComponent(p.person_id)}">
+            ${portrait(p, "voice-media")}
+            <span>${esc(personName(p))}</span>
+          </a>`).join("")}</div>
+        <a class="btn outline" href="#/people">Meet everyone</a>
+      </div>`;
+    voices.hidden = false;
+    hydrate(voices);
+  } catch { /* the landing page works without this section */ }
 }
 
 /* ================================================================ museums */
@@ -547,7 +636,7 @@ async function pageMuseum(page, id) {
   if (page !== activePage) return;
   $app.innerHTML = `
     <section class="banner">
-      ${media(m.museum_name, "banner-media")}
+      ${media(m.museum_name, "banner-media", "", { src: m.photo_url })}
       <div class="banner-text container">
         <a class="back light" href="#/museums">← All museums</a>
         <h1>${esc(m.museum_name)}</h1>
@@ -569,6 +658,8 @@ async function pageMuseum(page, id) {
         <button class="tab on" data-tab="artifacts" role="tab">Artifacts</button>
         <button class="tab" data-tab="people" role="tab">People</button>
         <button class="tab" data-tab="hotels" role="tab">Hotels nearby</button>
+        <button class="tab" data-tab="attractions" role="tab">Things to see nearby</button>
+        <button class="tab" data-tab="restaurants" role="tab">Where to eat</button>
       </div>
       <div id="tabbody"></div>
       ${guidePanel("Ask about this museum", `Tell me about ${m.museum_name}`)}
@@ -578,6 +669,23 @@ async function pageMuseum(page, id) {
   const map = drawMap(document.getElementById("map"), [m], 14);
   page.cleanups.push(() => map?.remove());
   wireGuide(page, { museum_id: id });
+
+  // Hotels, attractions and restaurants of the open tab also appear on the map.
+  const nearby = map && window.L ? L.layerGroup().addTo(map) : null;
+  const plot = (rows, nameOf) => {
+    if (!nearby) return;
+    nearby.clearLayers();
+    const pts = rows.filter((r) => r.latitude != null && r.longitude != null && r.latitude !== "" && r.longitude !== "")
+      .map((r) => {
+        const at = [Number(r.latitude), Number(r.longitude)];
+        L.circleMarker(at, { radius: 6, color: "#a5761f", weight: 2, fillOpacity: .85 }).addTo(nearby).bindPopup(esc(nameOf(r)));
+        return at;
+      });
+    if (m.latitude == null || m.latitude === "") return;
+    const home = [Number(m.latitude), Number(m.longitude)];
+    if (pts.length) map.fitBounds([home, ...pts], { padding: [30, 30], maxZoom: 15 });
+    else map.setView(home, 14);
+  };
 
   const body = document.getElementById("tabbody");
   const tabs = document.getElementById("tabs");
@@ -592,6 +700,10 @@ async function pageMuseum(page, id) {
       if (tab === "artifacts") body.innerHTML = grid(rows, (a) => artifactCard(a), "No artifacts recorded for this site yet.");
       if (tab === "people") body.innerHTML = grid(rows, (p) => personCard(p), "No people recorded for this site yet.");
       if (tab === "hotels") body.innerHTML = grid(rows, (h) => hotelCard(h), "No hotels found near this site.");
+      if (tab === "attractions") body.innerHTML = grid(rows, (p) => placeCard(p, "attraction"), "No attractions found near this site yet.");
+      if (tab === "restaurants") body.innerHTML = grid(rows, (p) => placeCard(p, "restaurant"), "No restaurants found near this site yet.");
+      plot(["hotels", "attractions", "restaurants"].includes(tab) ? rows : [],
+        (r) => first(r, ["hotel_name", "attraction_name", "restaurant_name", "name"]) || "");
       hydrate(body);
     } catch (e) { if (page === activePage && request === selection) body.innerHTML = errorBox(e); }
   };
@@ -633,7 +745,7 @@ async function pageArtifact(page, id) {
   $app.innerHTML = `
     <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/artifacts"}">← ${m ? esc(m.museum_name) : "All artifacts"}</a>
     <div class="artifact-layout">
-      ${media(a.artifact_name, "artifact-media", a.sources)}
+      ${media(a.artifact_name, "artifact-media", a.sources, { src: a.photo_url })}
       <div>
         <p class="kicker">${esc(a.artifact_type || "Artifact")}</p>
         <h1>${esc(a.artifact_name)}</h1>
@@ -643,6 +755,7 @@ async function pageArtifact(page, id) {
     </div>
     ${a.about ? `<div class="about prose">${esc(a.about)}</div>` : ""}
     ${a.sources && a.sources !== "unknown" ? `<p class="source">Sources: ${esc(a.sources)}</p>` : ""}
+    ${photoCredit(a)}
     ${guidePanel("Ask about this artifact", `What is ${a.artifact_name} made of?`)}
     <h2 class="section">Related people</h2>
     <div id="people">${loading()}</div>`;
@@ -661,19 +774,24 @@ async function pagePeople(page) {
   const [rows, byId] = await Promise.all([api("/people"), museumsById()]);
   if (page !== activePage) return;
   $app.innerHTML = `
-    <header class="page-head"><h1>People</h1><p>The kings, queens, gods and discoverers connected to the collections.</p></header>
+    <header class="page-head"><h1>People</h1><p>${rows.length} kings, queens, officials and discoverers connected to the collections. ${rows.some(canTalk) ? "Open someone marked <b>Speaks</b> and ask them a question." : ""}</p></header>
     <div class="toolbar">
       <input id="q" type="search" class="search" placeholder="Search people" aria-label="Search people">
       <select id="mus" aria-label="Museum"><option value="">All museums</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
+      ${rows.some(canTalk) ? '<label class="check"><input id="talk" type="checkbox"> Only people who speak</label>' : ""}
     </div>
     <div id="list"></div>`;
   const render = () => {
     const q = document.getElementById("q").value.toLowerCase(), mus = document.getElementById("mus").value;
-    const items = rows.filter((p) => (!mus || museumIds(p).includes(mus)) && (!q || Object.values(p).join(" ").toLowerCase().includes(q)))
+    const talk = document.getElementById("talk")?.checked;
+    const items = rows.filter((p) => (!mus || museumIds(p).includes(mus)) && (!talk || canTalk(p)) &&
+      (!q || [personName(p), personRole(p), p.dynasty, p.about].join(" ").toLowerCase().includes(q)))
       .sort((a, b) => personName(a).localeCompare(personName(b)));
-    document.getElementById("list").innerHTML = grid(items, (p) => personCard(p, byId), "No people match. Clear the search to see everyone.");
+    const list = document.getElementById("list");
+    list.innerHTML = grid(items, (p) => personCard(p, byId), "No people match. Clear the search to see everyone.");
+    hydrate(list);
   };
-  ["q", "mus"].forEach((id) => (document.getElementById(id).oninput = render));
+  ["q", "mus", "talk"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
   render();
 }
 
@@ -684,19 +802,35 @@ async function pagePerson(page, id) {
   const links = museumIds(p).filter((key) => byId[key]).map((key) =>
     `<a href="#/museum/${encodeURIComponent(key)}">${esc(byId[key].museum_name)}</a>`);
   const about = first(p, ["about", "biography", "description", "summary"]);
+  const name = personName(p);
+  const talks = canTalk(p);
+  const facts = extraFacts(p, ["person_name", "name", "full_name", "about", "biography", "description", "summary", "role", "title", "occupation"]);
   $app.innerHTML = `
     <a class="back" href="#/people">← All people</a>
-    <div class="person-head">
-      <span class="monogram big" aria-hidden="true">${esc(initials(personName(p)))}</span>
+    <div class="person-layout">
+      <figure class="person-figure">
+        ${talks ? talkerMarkup(p) : portrait(p, "person-photo")}
+        <figcaption>${talks ? "Animated portrait with a computer voice. " : ""}${photoCredit(p)}</figcaption>
+      </figure>
       <div>
-        <h1>${esc(personName(p))}</h1>
+        ${talks ? '<p class="kicker">Speaks</p>' : ""}
+        <h1>${esc(name)}</h1>
         <p class="meta">${[esc(personRole(p) || ""), ...links].filter(Boolean).join(" · ")}</p>
+        ${facts ? `<div class="facts">${facts}</div>` : ""}
+        ${talks ? `<button class="btn" type="button" data-intro>Hear ${esc(name)}</button>` : ""}
       </div>
     </div>
-    <div class="facts">${extraFacts(p, ["person_name", "name", "full_name", "about", "biography", "description", "summary", "role", "title", "occupation"])}</div>
     ${about ? `<div class="about prose">${esc(about)}</div>` : ""}
+    ${guidePanel(talks ? `Ask ${name} a question` : `Ask about ${name}`, `Tell me about ${name}`)}
     <h2 class="section">Related artifacts</h2>
     <div id="arts">${loading()}</div>`;
+  hydrate($app);
+  const talker = talks ? makeTalker($app.querySelector("[data-talker]"), p) : null;
+  if (talker) {
+    page.cleanups.push(talker.stop);
+    $app.querySelector("[data-intro]").onclick = () => talker.speak(introduction(p), "en");
+  }
+  wireGuide(page, { about: name }, talker);
   const el = document.getElementById("arts");
   try {
     const arts = await api(`/people/${id}/artifacts`);
@@ -709,8 +843,9 @@ async function pagePerson(page, id) {
 /* ================================================================ hotels */
 async function pageHotels(page) {
   $app.innerHTML = loading("Loading hotels");
-  const [rows, byId] = await Promise.all([api("/hotels"), museumsById()]);
+  const [allRows, byId] = await Promise.all([api("/hotels"), museumsById()]);
   if (page !== activePage) return;
+  const rows = allRows.filter((h) => !h.museum_id || byId[h.museum_id]);   // hotels of sites still on the website
   const prices = rows.map(hotelPrice).filter((p) => p != null);
   const maxP = prices.length ? Math.ceil(Math.max(...prices) / 10) * 10 : 0;
   $app.innerHTML = `
@@ -732,7 +867,9 @@ async function pageHotels(page) {
       (!q || Object.values(h).join(" ").toLowerCase().includes(q)));
     items.sort(sort === "price" ? (a, b) => (hotelPrice(a) ?? 1e12) - (hotelPrice(b) ?? 1e12) : (a, b) => (Number(hotelRating(b)) || 0) - (Number(hotelRating(a)) || 0));
     const distinct = [...new Map(items.map((h) => [h.hotel_id, h])).values()];
-    document.getElementById("list").innerHTML = grid(distinct, (h) => hotelCard(h, byId), "No hotels match. Raise the price limit or choose another museum.");
+    const list = document.getElementById("list");
+    list.innerHTML = grid(distinct, (h) => hotelCard(h, byId), "No hotels match. Raise the price limit or choose another museum.");
+    hydrate(list);
   };
   ["q", "mus", "max", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
   render();
@@ -904,6 +1041,133 @@ function wirePlan(out, plan, req, museums) {
   return map;
 }
 
+/* ================================================================ talking portraits
+   A person with media_status "animate" speaks with their photo: the jaw moves while the browser reads the text aloud.
+   face_x / face_y / face_w / face_h (0-1 of the picture, from the avatar notebook) say where the face is.
+   Without them, only the head moves. With "reduce motion" switched on, nothing moves. */
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function introduction(p) {
+  const role = personRole(p), dynasty = p.dynasty;
+  const plainName = personName(p).replace(/\s*\(.*?\)\s*/g, " ").trim();
+  const era = dynasty && !String(role || "").includes(dynasty) ? (/dynasty/i.test(dynasty) ? `, of the ${dynasty}` : `, ${dynasty}`) : "";
+  return `I am ${plainName}${role ? `, ${role}` : ""}${era}. Ask me about my life, my times and the treasures that tell my story.`;
+}
+
+const talkerMarkup = (p) => `
+  <div class="talker" data-talker data-state="idle">
+    <canvas role="img" aria-label="Animated portrait of ${esc(personName(p))}"></canvas>
+    <span class="ph" aria-hidden="true">${esc(initials(personName(p)))}</span>
+    <span class="talker-status" aria-live="polite"></span>
+  </div>`;
+
+/* Short pieces, because some browsers stop reading long texts after about 15 seconds. */
+const speechPieces = (text) => (String(text).match(/[^.!?؟]+[.!?؟]*\s*/g) || [String(text)])
+  .reduce((out, s) => { const last = out.length - 1; if (last >= 0 && (out[last] + s).length < 180) out[last] += s; else out.push(s); return out; }, [])
+  .map((s) => s.trim()).filter(Boolean);
+
+function makeTalker(el, p) {
+  const canvas = el.querySelector("canvas"), ctx = canvas.getContext("2d");
+  const status = el.querySelector(".talker-status");
+  const name = personName(p);
+  const box = ["face_x", "face_y", "face_w", "face_h"].map((k) => (p[k] == null || p[k] === "" ? NaN : Number(p[k])));
+  const face = box.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) && box[2] > 0.03 && box[3] > 0.03
+    ? { x: box[0], y: box[1], w: box[2], h: box[3] } : null;
+  let ready = false, speaking = false, open = 0, pulse = 0, t = 0, frame = null, current = null;
+
+  const img = new Image();
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  img.onload = () => { ready = true; el.classList.add("loaded"); draw(); };
+  img.onerror = () => el.classList.add("none");
+  img.src = p.photo_url;
+
+  function draw() {
+    if (!ready) return;
+    const r = canvas.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
+    if (!cw || !ch) return;
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(cw / iw, ch / ih);
+    // fill the frame and keep the face in view
+    const focusX = face ? (face.x + face.w / 2) * iw : iw / 2, focusY = face ? (face.y + face.h * 0.55) * ih : ih * 0.4;
+    const ox = Math.min(0, Math.max(cw - iw * s, cw / 2 - focusX * s));
+    const oy = Math.min(0, Math.max(ch - ih * s, ch * 0.45 - focusY * s));
+    const X = (u) => ox + u * iw * s, Y = (v) => oy + v * ih * s;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.save();
+    if (speaking && !REDUCED_MOTION.matches) {   // small head movement around the neck
+      const px = face ? X(face.x + face.w / 2) : cw / 2, py = face ? Y(Math.min(1, face.y + face.h * 1.4)) : ch * 0.85;
+      ctx.translate(px, py);
+      ctx.rotate(Math.sin(t * 1.3) * 0.012 + Math.sin(t * 0.7) * 0.006);
+      ctx.scale(1.03, 1.03);   // hides the frame's edges while the head tilts
+      ctx.translate(-px, -py + Math.sin(t * 2.1) * ch * 0.002);
+    }
+    ctx.drawImage(img, ox, oy, iw * s, ih * s);
+    if (face && open > 0.02 && !REDUCED_MOTION.matches) {
+      const left = X(face.x + face.w * 0.22), right = X(face.x + face.w * 0.78);
+      const mouth = Y(face.y + face.h * 0.76), chin = Y(Math.min(1, face.y + face.h * 1.12));
+      const drop = open * face.h * ih * s * 0.085, cx = (left + right) / 2, rx = (right - left) / 2;
+      ctx.save();   // 1. the jaw moves down
+      ctx.beginPath(); ctx.ellipse(cx, (mouth + chin) / 2 + drop / 2, rx, (chin - mouth) / 2 + drop, 0, 0, Math.PI * 2); ctx.clip();
+      ctx.beginPath(); ctx.rect(0, mouth + drop, cw, ch); ctx.clip();
+      ctx.drawImage(img, ox, oy + drop, iw * s, ih * s);
+      ctx.restore();
+      ctx.save();   // 2. the dark opening between the lips
+      ctx.fillStyle = "rgba(28, 14, 8, .85)"; ctx.shadowColor = "rgba(28, 14, 8, .6)"; ctx.shadowBlur = drop;
+      ctx.beginPath(); ctx.ellipse(cx, mouth + drop / 2, rx * 0.42, Math.max(0.5, drop / 2), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  const loop = (now) => {
+    t = now / 1000;
+    if (speaking) {
+      pulse *= 0.86;
+      const babble = 0.3 + 0.4 * Math.abs(Math.sin(t * 11)) * (0.65 + 0.35 * Math.sin(t * 3.7));
+      open += (Math.max(pulse, babble) - open) * 0.45;
+    } else open += (0 - open) * 0.3;
+    draw();
+    frame = speaking || open > 0.01 ? requestAnimationFrame(loop) : null;
+  };
+  const animate = () => { if (frame === null) frame = requestAnimationFrame(loop); };
+  const done = (token) => {
+    if (current !== token) return;
+    current = null; speaking = false; el.dataset.state = "idle"; status.textContent = ""; animate();
+  };
+
+  function stop() {
+    current = null; speaking = false; el.dataset.state = "idle"; status.textContent = "";
+    window.speechSynthesis?.cancel();
+  }
+
+  function speak(text, language = "en") {
+    if (!("speechSynthesis" in window)) { status.textContent = "This browser can't read text aloud."; return; }
+    stop();
+    const token = {};
+    current = token;
+    const pieces = speechPieces(text);
+    pieces.forEach((piece, i) => {
+      const u = new SpeechSynthesisUtterance(piece);
+      u.lang = language === "ar" ? "ar-EG" : "en-GB";
+      u.rate = 0.95;
+      u.onstart = () => {
+        if (current !== token) return;
+        speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
+      };
+      u.onboundary = () => { pulse = 1; };
+      u.onerror = () => done(token);
+      if (i === pieces.length - 1) u.onend = () => done(token);
+      window.speechSynthesis.speak(u);
+    });
+  }
+
+  const resize = "ResizeObserver" in window ? new ResizeObserver(() => draw()) : null;
+  resize?.observe(canvas);
+  return { speak, stop: () => { stop(); resize?.disconnect(); if (frame !== null) cancelAnimationFrame(frame); } };
+}
+
 /* ================================================================ museum assistant */
 function guidePanel(title, example) {
   return `<section class="panel guide" data-guide>
@@ -921,7 +1185,10 @@ function guidePanel(title, example) {
   </section>`;
 }
 
-function wireGuide(page, context = {}) {
+/* context.about = a person's name: added to questions like "What did you build?" so the catalog search finds them.
+   talker = the person's talking portrait: answers are spoken by the portrait. */
+function wireGuide(page, context = {}, talker = null) {
+  const { about, ...request } = context;
   const panel = $app.querySelector("[data-guide]");
   const form = panel.querySelector("form");
   const input = form.querySelector("textarea");
@@ -939,9 +1206,11 @@ function wireGuide(page, context = {}) {
     submit.disabled = true;
     output.innerHTML = loading("Reading the museum records", 1);
     try {
+      const asked = about && !question.toLowerCase().includes(about.toLowerCase())
+        ? `${question} (${about})`.slice(0, 1200) : question;
       const reply = await api("/assistant", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, previous_artifact: previousArtifact, ...context }),
+        body: JSON.stringify({ question: asked, previous_artifact: previousArtifact, ...request }),
         signal: page.controller.signal,
       });
       if (page !== activePage) return;
@@ -951,18 +1220,23 @@ function wireGuide(page, context = {}) {
       }
       const canSpeak = reply.status === "answer" && "speechSynthesis" in window;
       output.innerHTML = `<p dir="auto" lang="${reply.language === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
-        ${canSpeak ? '<button class="btn small ghost" type="button" data-speak>Play answer</button>' : ""}
+        ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${talker ? "Hear it again" : "Play answer"}</button>` : ""}
         ${citations.length ? `<details><summary>Sources and evidence</summary><ul>${citations.map((ref) => {
           const links = (ref.sources || []).map(safeUrl).filter(Boolean);
           return `<li><b>${esc(ref.title)}</b><blockquote>${esc(ref.quote)}</blockquote>
             ${links.map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>`).join(" · ")}</li>`;
         }).join("")}</ul></details>` : ""}`;
-      if (canSpeak) output.querySelector("[data-speak]").onclick = () => {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(reply.text);
-        utterance.lang = reply.language === "ar" ? "ar-EG" : "en-GB";
-        window.speechSynthesis.speak(utterance);
-      };
+      if (canSpeak) {
+        const play = () => {
+          if (talker) return talker.speak(reply.text, reply.language);
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(reply.text);
+          utterance.lang = reply.language === "ar" ? "ar-EG" : "en-GB";
+          window.speechSynthesis.speak(utterance);
+        };
+        output.querySelector("[data-speak]").onclick = play;
+        if (talker) play();   // the portrait answers straight away
+      }
     } catch (error) {
       if (page === activePage) output.innerHTML = errorBox(error);
     } finally {

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export MSYS_NO_PATHCONV=1   # Git Bash on Windows: keep Azure IDs like /subscriptions/... unchanged
+winpath() { cygpath -w "$1" 2>/dev/null || printf '%s\n' "$1"; }
 
 api_host="udjat-museum-api-cad3fmd4cdhnb6bd.uaenorth-01.azurewebsites.net"
 storage="udjatweb"
@@ -34,7 +36,9 @@ az webapp config appsettings set --ids "$api_id" \
   --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true --output none
 az webapp config set --ids "$api_id" \
   --startup-file "python -m uvicorn Backend.app:app --host 0.0.0.0 --port 8000" --output none
-az webapp deploy --ids "$api_id" --src-path "$package/backend.zip" --type zip --output none
+echo "Waiting 90 seconds so Azure finishes applying the settings before the upload..."
+sleep 90
+az webapp deploy --ids "$api_id" --src-path "$(winpath "$package/backend.zip")" --timeout 1800000 --type zip --output none
 
 api="https://$api_host"
 curl --fail --silent --show-error --retry 12 --retry-all-errors "$api/" |
@@ -53,7 +57,7 @@ curl --fail --silent --show-error -H 'Content-Type: application/json' \
 cp -r frontend "$package/site"
 printf '%s\n' "$revision" > "$package/site/release.txt"
 az storage blob upload-batch --account-name "$storage" --auth-mode login \
-  --destination '$web' --source "$package/site" --overwrite true --output none
+  --destination '$web' --source "$(winpath "$package/site")" --overwrite true --output none
 published="$(curl --fail --silent --show-error "${site%/}/release.txt?v=$revision")"
 [[ "$published" == "$revision" ]]
 echo "Verified Azure API and website release $revision at $site"

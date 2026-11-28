@@ -14,7 +14,8 @@ from udjat.assistant.museum_chat import UDJAT_EXPORT, load_udjat_export
 LOG = logging.getLogger(__name__)
 CACHE_SECONDS = 300
 # Newer tables: the site still works (without these sections) if one is missing or empty.
-OPTIONAL_TABLES = ("attraction", "restaurant", "museum_attraction", "museum_restaurant", "person_media")
+OPTIONAL_TABLES = ("attraction", "restaurant", "museum_attraction", "museum_restaurant", "person_media",
+                   "person_avatar_candidate")
 PLACE_KINDS = ("attraction", "restaurant")
 MEDIA_FIELDS = ("media_status", "photo_url", "avatar_file", "photo_credit", "photo_license",
                 "face_x", "face_y", "face_w", "face_h")
@@ -130,6 +131,15 @@ class Catalog:
                 row.update({field: chosen.get(field) for field in MEDIA_FIELDS})
             people.append(row)
         return people
+
+    PHOTO_FIELDS = ("person_id", "person_name", "candidate_no", "image_url", "photo_page", "photo_credit",
+                    "photo_license", "looks_like_remains", "good_for_animation", "chosen")
+
+    def photos(self, person_id=None):
+        """Every photo the avatar notebook downloaded for each person (the website tries them for a face)."""
+        rows = [{field: row.get(field) for field in self.PHOTO_FIELDS} for row in self.read("person_avatar_candidate")
+                if person_id is None or str(row.get("person_id")) == str(person_id)]
+        return sorted(rows, key=lambda row: (str(row["person_id"]), not row.get("chosen"), _rank(row.get("candidate_no"))))
 
     def places(self, kind, museum_id=None):
         """Attractions or restaurants near each museum, most popular first."""

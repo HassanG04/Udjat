@@ -139,6 +139,16 @@ def person(person_id: int):
     return find(people(), "person_id", person_id, "Person not found")
 
 
+@app.get("/people/{person_id}/photos")
+def person_photos(person_id: int):
+    return catalog.photos(person_id)
+
+
+@app.get("/photos")
+def photos():
+    return catalog.photos()
+
+
 @app.get("/people/{person_id}/artifacts")
 def person_artifacts(person_id: int):
     return related("person_id", person_id, artifacts(), "artifact_id")

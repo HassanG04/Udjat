@@ -582,7 +582,7 @@ async function pageLanding(page) {
     const speakers = (await api("/people")).filter(canTalk);
     if (!voices?.isConnected || !speakers.length) return;
     const famous = /tutankhamun|ramesses ii|nefertiti|cleopatra|hatshepsut|khufu|akhenaten|howard carter/i;
-    const picks = [...speakers.filter((p) => famous.test(personName(p))), ...speakers.filter((p) => !famous.test(personName(p)))].slice(0, 6);
+    const picks = [...speakers.filter((p) => famous.test(personName(p))), ...speakers.filter((p) => !famous.test(personName(p)))].slice(0, 12);
     voices.innerHTML = `
       <div class="band">
         <h2>Ask the pharaohs yourself</h2>
@@ -1057,9 +1057,10 @@ function wirePlan(out, plan, req, museums) {
    Best case: the browser finds ~470 points on the face (MediaPipe Face Landmarker, free, runs on the visitor's
    device) and moves the real lips, jaw, eyelids and eyebrows on a 3D-like face mesh (WebGL).
    If that is not possible (old browser, the photo's server blocks it, no face found), a simpler effect is used:
-   the jaw drops where the avatar notebook found the face (face_x / face_y / face_w / face_h).
-   With "reduce motion" switched on, nothing moves. */
+   the jaw drops at the mouth (from the face points, or the face box the avatar notebook found).
+   With "reduce motion" switched on, nothing moves by itself; the mouth only moves while the person speaks. */
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
+const hasSpeech = () => !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
 
 function introduction(p) {
   const role = personRole(p), dynasty = p.dynasty;
@@ -1155,6 +1156,41 @@ async function findFacePoints(img, box) {
     try { const pts = attempt(...r); if (pts && looksRight(pts)) return pts; } catch { /* try the next crop */ }
   }
   return null;
+}
+
+/* Where the mouth is (fractions of the picture), from the face points: for the simple effect without WebGL */
+function mouthFromPoints(pts) {
+  const lx = pts[61].x, rx = pts[291].x, faceH = Math.max(0.02, pts[152].y - pts[10].y);
+  return { cx: (lx + rx) / 2, half: Math.max(0.01, (rx - lx) / 2) * 1.6, lip: Math.max(0.006, (rx - lx) / 2) * 0.8,
+           mouth: (pts[13].y + pts[14].y) / 2, chin: Math.min(1, pts[152].y + faceH * 0.04), faceH };
+}
+
+/* iPhones and iPads only allow speech that starts from a tap. Speaking an empty sentence during the tap unlocks it,
+   so the answer can be read aloud when it arrives a moment later. */
+let speechUnlocked = false;
+function unlockSpeech() {
+  if (speechUnlocked || !(hasSpeech())) return;
+  speechUnlocked = true;
+  try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); } catch { /* not needed here */ }
+}
+document.addEventListener("pointerdown", unlockSpeech, { capture: true });
+document.addEventListener("keydown", unlockSpeech, { capture: true });
+
+/* Objects and flat pictures: never used as a talking face */
+const NOT_PORTRAIT = /coffin|sarcophag|canopic|stela|stele|false.?door|relief|king.?list|abydos_kl|block|ostrac|papyrus|axe|offering|table|tomb|wall|painting|group|family|halage|ciste/i;
+
+/* Load a photo so its pixels can be read (needed to find the face). If the photo's server refuses that, load it
+   anyway for showing (then img.crossOrigin is empty and no face can be searched). */
+function loadPhoto(url, readable = true) {
+  return new Promise((resolve) => {
+    const im = new Image();
+    im.decoding = "async";
+    im.referrerPolicy = "no-referrer";
+    if (readable) im.crossOrigin = "anonymous";
+    im.onload = () => resolve(im);
+    im.onerror = () => (readable ? loadPhoto(url, false).then(resolve) : resolve(null));
+    im.src = url;
+  });
 }
 
 /* Delaunay triangulation (Bowyer-Watson). points: [[x, y], ...] → [[i, j, k], ...] */
@@ -1340,36 +1376,52 @@ function makeTalker(el, p) {
   const box = ["face_x", "face_y", "face_w", "face_h"].map((k) => (p[k] == null || p[k] === "" ? NaN : Number(p[k])));
   const face = box.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) && box[2] > 0.03 && box[3] > 0.03
     ? { x: box[0], y: box[1], w: box[2], h: box[3] } : null;
-  let mesh = null, noFace = false, ready = false, speaking = false, frame = null, current = null, t = 0;
+  let mesh = null, flatMouth = null, noFace = false, ready = false, speaking = false, frame = null, current = null, t = 0;
   const showPoints = /[?&]points=1/.test(location.hash);   // add ?points=1 to the page address to see the face points
   // animation state: current values ease towards targets
   const m = { open: 0, widen: 0, blink: 0, brow: 0, yaw: 0, pitch: 0, smile: 0 };
   let smileUntil = 0;
   let pulse = 0, word = null, nextBlink = 2 + Math.random() * 3, blinkStart = -1;
 
-  const img = new Image();
-  img.decoding = "async";
-  img.referrerPolicy = "no-referrer";
-  img.crossOrigin = "anonymous";   // needed to read the face; if the photo's server refuses, load it without
-  img.onload = async () => {
+  let img = null;
+  (async () => {
+    img = await loadPhoto(p.photo_url);
+    if (!img) { el.classList.add("none"); return; }
     ready = true; el.classList.add("loaded"); render();
-    let checked = false;   // true only when the face finder really ran on this photo
+    let checked = false, pts = null, usedPhoto = null;   // checked: the face finder really ran
     try {
-      const pts = img.crossOrigin ? await findFacePoints(img, face) : undefined;
+      pts = img.crossOrigin ? await findFacePoints(img, face) : undefined;
       checked = pts !== undefined;
-      if (pts) {
-        mesh = makeFaceMesh(meshCanvas, img, pts);
-        if (mesh) {
-          meshCanvas.hidden = false; flat.hidden = true; el.classList.add("meshed"); animate();
-          rememberTalk(p, true);
-          const page = el.closest(".person-layout");
-          const label = page?.querySelector("[data-speaks-label]"); if (label) label.hidden = false;
-          const note = page?.querySelector("[data-talk-note]"); if (note) note.textContent = "Animated portrait with a computer voice. ";
-          const button = page?.querySelector("[data-intro]"); if (button) button.textContent = `Hear ${name}`;
+      if (!pts && checked) {   // no face in the main photo: try this person's other photos
+        const others = (await api(`/people/${encodeURIComponent(p.person_id)}/photos`).catch(() => []))
+          .filter((o) => safeUrl(o.image_url) && o.image_url !== p.photo_url && !o.looks_like_remains && !NOT_PORTRAIT.test(o.image_url))
+          .slice(0, 6);
+        for (const other of others) {
+          const im = await loadPhoto(other.image_url);
+          if (!im?.crossOrigin || !el.isConnected) continue;
+          const found = await findFacePoints(im, null).catch(() => null);
+          if (found) { img = im; pts = found; usedPhoto = other; break; }
         }
       }
-    } catch { mesh = null; }
-    if (!mesh) {   // no face found: the photo can't talk, so only the voice is offered (no "Speaks" label, no moving mouth)
+      if (pts) {
+        mesh = makeFaceMesh(meshCanvas, img, pts);
+        if (!mesh) flatMouth = mouthFromPoints(pts);   // no WebGL on this device: simple effect at the exact mouth
+        if (usedPhoto) {   // show the credit of the photo that is now used
+          const credit = el.closest(".person-figure")?.querySelector(".photo-credit");
+          const html = photoCredit(usedPhoto);
+          if (credit) credit.outerHTML = html;
+          else el.closest(".person-figure")?.querySelector("figcaption")?.insertAdjacentHTML("beforeend", html);
+        }
+        if (mesh) { meshCanvas.hidden = false; flat.hidden = true; el.classList.add("meshed"); }
+        rememberTalk(p, true);
+        const page = el.closest(".person-layout");
+        const label = page?.querySelector("[data-speaks-label]"); if (label) label.hidden = false;
+        const note = page?.querySelector("[data-talk-note]"); if (note) note.textContent = "Animated portrait with a computer voice. ";
+        const button = page?.querySelector("[data-intro]"); if (button) button.textContent = `Hear ${name}`;
+        render(); animate();
+      }
+    } catch { mesh = null; flatMouth = null; }
+    if (!mesh && !flatMouth) {   // no face found: the photo can't talk, so only the voice is offered (no "Speaks" label, no moving mouth)
       noFace = true; el.classList.add("voice-only"); render();
       if (checked) rememberTalk(p, false);   // don't remember a failure caused by a network problem
       const page = el.closest(".person-layout");
@@ -1379,12 +1431,7 @@ function makeTalker(el, p) {
       const button = page?.querySelector("[data-intro]");
       if (button) button.textContent = `Listen to ${name}`;
     }
-  };
-  img.onerror = () => {
-    if (img.crossOrigin) { img.removeAttribute("crossorigin"); img.crossOrigin = null; img.src = p.photo_url + ""; return; }
-    el.classList.add("none");
-  };
-  img.src = p.photo_url;
+  })();
 
   // how the photo fills the frame, keeping the mouth area in view
   function view() {
@@ -1392,12 +1439,12 @@ function makeTalker(el, p) {
     const cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
     const iw = img.naturalWidth, ih = img.naturalHeight;
     const cover = Math.max(cw / iw, ch / ih), contain = Math.min(cw / iw, ch / ih);
-    if (!mesh && (noFace || !face)) {   // no face known: show the whole photo, nothing cut off
+    if (!mesh && !flatMouth && (noFace || !face)) {   // no face known: show the whole photo, nothing cut off
       return { cw, ch, iw, ih, s: contain, ox: (cw - iw * contain) / 2, oy: (ch - ih * contain) / 2, whole: true };
     }
     // with a face: fill the frame, zoomed so the face is large (about 45% of the frame's height, at most 2.5x)
     const s = mesh ? Math.max(cover, Math.min(cover * 2.5, (ch * 0.45) / (mesh.focus.h * ih))) : cover;
-    const focus = mesh?.focus || { x: face.x + face.w / 2, y: face.y + face.h * 0.55 };
+    const focus = mesh?.focus || (flatMouth ? { x: flatMouth.cx, y: flatMouth.mouth - flatMouth.faceH * 0.3 } : { x: face.x + face.w / 2, y: face.y + face.h * 0.55 });
     const ox = Math.min(0, Math.max(cw - iw * s, cw / 2 - focus.x * iw * s));
     const oy = Math.min(0, Math.max(ch - ih * s, ch * 0.45 - focus.y * ih * s));
     return { cw, ch, iw, ih, s, ox, oy };
@@ -1434,15 +1481,16 @@ function makeTalker(el, p) {
       ctx.restore();
     }
     ctx.save();
-    if (speaking && !noFace && !REDUCED_MOTION.matches) {
-      const px = face ? X(face.x + face.w / 2) : cw / 2, py = face ? Y(Math.min(1, face.y + face.h * 1.4)) : ch * 0.85;
+    const g = flatMouth || (face && !noFace ? { cx: face.x + face.w / 2, half: face.w * 0.28, lip: face.w * 0.12,
+      mouth: face.y + face.h * 0.76, chin: Math.min(1, face.y + face.h * 1.12), faceH: face.h } : null);
+    if (speaking && g) {
+      const px = X(g.cx), py = Y(Math.min(1, g.chin + g.faceH * 0.3));
       ctx.translate(px, py); ctx.rotate(m.yaw * 0.25); ctx.scale(1.03, 1.03); ctx.translate(-px, -py);
     }
     ctx.drawImage(img, ox, oy, iw * s, ih * s);
-    if (face && !noFace && m.open > 0.02 && !REDUCED_MOTION.matches) {
-      const left = X(face.x + face.w * 0.22), right = X(face.x + face.w * 0.78);
-      const mouth = Y(face.y + face.h * 0.76), chin = Y(Math.min(1, face.y + face.h * 1.12));
-      const drop = m.open * face.h * ih * s * 0.07, cx = (left + right) / 2, rx = (right - left) / 2;
+    if (g && m.open > 0.02) {
+      const mouth = Y(g.mouth), chin = Y(g.chin), cx = X(g.cx), rx = g.half * iw * s;
+      const drop = m.open * g.faceH * ih * s * 0.07;
       ctx.save();
       ctx.beginPath(); ctx.ellipse(cx, (mouth + chin) / 2 + drop / 2, rx, (chin - mouth) / 2 + drop, 0, 0, Math.PI * 2); ctx.clip();
       ctx.beginPath(); ctx.rect(0, mouth + drop, cw, ch); ctx.clip();
@@ -1450,7 +1498,7 @@ function makeTalker(el, p) {
       ctx.restore();
       ctx.save();
       ctx.fillStyle = "rgba(28, 14, 8, .85)"; ctx.shadowColor = "rgba(28, 14, 8, .6)"; ctx.shadowBlur = drop;
-      ctx.beginPath(); ctx.ellipse(cx, mouth + drop / 2, rx * 0.42, Math.max(0.5, drop / 2), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx, mouth + drop / 2, g.lip * iw * s, Math.max(0.5, drop / 2), 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
     ctx.restore();
@@ -1459,10 +1507,12 @@ function makeTalker(el, p) {
   const ease = (key, target, k) => { m[key] += (target - m[key]) * k; };
   const loop = (now) => {
     t = now / 1000;
+    // "reduce motion" on the device: no idle movement, blinking or head turns, but the mouth still moves
+    // when the visitor asks the person to speak (that movement is the content they asked for)
     const still = REDUCED_MOTION.matches;
     // mouth: follow the letters of the word being spoken; without word timings, a natural-looking babble
     let target = { o: 0, w: 0 };
-    if (speaking && !still) {
+    if (speaking) {
       if (word && t - word.start < word.total + 0.12) {
         // the current letter, blending smoothly into the next one (as lips do between sounds)
         const at = t - word.start;
@@ -1477,10 +1527,12 @@ function makeTalker(el, p) {
       }
     }
     pulse *= 0.9;
-    ease("open", target.o, target.o > m.open ? 0.45 : 0.3); ease("widen", target.w, 0.22);   // mouths open fast, close a bit slower ease("brow", still ? 0 : pulse * 0.8, 0.2);
+    // mouths open fast and close a bit slower
+    ease("open", target.o, target.o > m.open ? 0.45 : 0.3); ease("widen", target.w, 0.22);
+    ease("brow", still ? 0 : pulse * 0.8, 0.2);
     ease("smile", !still && !speaking && t < smileUntil ? 0.7 : 0, 0.06);
     // head: a slow, small turn (a little more while speaking)
-    const amp = still ? 0 : speaking ? 1 : 0.35;
+    const amp = still ? (speaking ? 0.25 : 0) : speaking ? 1 : 0.35;
     ease("yaw", amp * (0.07 * Math.sin(t * 0.9) + 0.03 * Math.sin(t * 2.3)), 0.1);
     ease("pitch", amp * (0.04 * Math.sin(t * 1.3 + 1)), 0.1);
     // blinking every few seconds
@@ -1507,7 +1559,13 @@ function makeTalker(el, p) {
   }
 
   function speak(text, language = "en") {
-    if (!("speechSynthesis" in window)) { status.textContent = "This browser can't read text aloud."; return; }
+    if (!(hasSpeech())) {   // no voice on this device: the face still talks, timed to the text
+      stop();
+      const token = {}; current = token;
+      speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking (no sound in this browser)`; animate();
+      setTimeout(() => done(token), Math.min(30000, 600 + String(text).length * 70));
+      return;
+    }
     stop();
     const token = {};
     current = token;
@@ -1594,7 +1652,7 @@ function wireGuide(page, context = {}, talker = null) {
       if (reply.status === "answer") {
         previousArtifact = citations.find((ref) => ref.doc_id.startsWith("artifact:"))?.doc_id.split(":")[1] ?? null;
       }
-      const canSpeak = reply.status === "answer" && "speechSynthesis" in window;
+      const canSpeak = reply.status === "answer" && (hasSpeech() || !!talker);   // a talking face works even without sound
       output.innerHTML = `<p dir="auto" lang="${reply.language === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
         ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${talker ? "Hear it again" : "Play answer"}</button>` : ""}
         ${citations.length ? `<details><summary>Sources and evidence</summary><ul>${citations.map((ref) => {
@@ -1620,6 +1678,74 @@ function wireGuide(page, context = {}, talker = null) {
     }
   };
   page.cleanups.push(() => window.speechSynthesis?.cancel());
+}
+
+/* ================================================================ face check (for the team)
+   Open #/face-check. It looks for a face in every person's photos with the same face finder the website uses,
+   then gives the SQL that saves the best photo per person in Databricks. After running it, everyone who has a
+   usable face is marked "Speaks" for all visitors. */
+async function pageFaceCheck(page) {
+  $app.innerHTML = `<header class="page-head"><h1>Face check</h1>
+      <p>Finds a talking face for every person, using all the photos the avatar notebook downloaded. It runs in this browser and takes a few minutes. Keep this tab open until it finishes.</p></header>
+    <button class="btn" type="button" id="fc-start">Check all photos</button>
+    <p class="meta" id="fc-progress" aria-live="polite"></p>
+    <div id="fc-result"></div>`;
+  document.getElementById("fc-start").onclick = async (event) => {
+    event.target.disabled = true;
+    const progress = document.getElementById("fc-progress"), result = document.getElementById("fc-result");
+    try {
+      const [people, photos] = await Promise.all([api("/people"), api("/photos")]);
+      const byPerson = new Map();
+      photos.forEach((ph) => { const key = String(ph.person_id); if (!byPerson.has(key)) byPerson.set(key, []); byPerson.get(key).push(ph); });
+      if (!(await faceLandmarker())) throw new Error("The face finder could not load. Check the internet connection and try again.");
+      const rows = [], sql = [];
+      for (const [n, person] of people.entries()) {
+        if (page !== activePage) return;
+        progress.textContent = `Checking ${n + 1} of ${people.length}: ${personName(person)}`;
+        const options = (byPerson.get(String(person.person_id)) || [])
+          .filter((ph) => safeUrl(ph.image_url) && !ph.looks_like_remains && !NOT_PORTRAIT.test(ph.image_url));
+        let found = null;
+        for (const ph of options.slice(0, 8)) {
+          const im = await loadPhoto(ph.image_url);
+          if (!im?.crossOrigin) continue;
+          const pts = await findFacePoints(im, null).catch(() => null);
+          if (pts) { found = ph; break; }
+        }
+        const id = Number(person.person_id);
+        if (!Number.isFinite(id)) continue;
+        if (found) {
+          sql.push(`UPDATE udjat.gold.person_avatar_candidate SET chosen = (candidate_no = ${Number(found.candidate_no)}) WHERE person_id = ${id};`);
+          rememberTalk(person, true);
+        } else if (options.length) {
+          sql.push(`UPDATE udjat.gold.person_avatar_candidate SET chosen = false WHERE person_id = ${id};`);
+          rememberTalk(person, false);
+        }
+        rows.push({ person, found, tried: options.length });
+      }
+      const talking = rows.filter((r) => r.found).length;
+      progress.textContent = `Done: ${talking} of ${rows.length} people have a face that can talk.`;
+      const text = sql.join("\n");
+      result.innerHTML = `
+        <h2 class="section">Save it for every visitor</h2>
+        <p>Copy this, paste it in the Databricks SQL Editor and click Run all. Then run the <b>udjat_person_avatars</b> notebook once, so the website reads the new choices. The site picks them up within 5 minutes.</p>
+        <textarea id="fc-sql" rows="10" readonly style="width:100%;font-family:monospace">${esc(text)}</textarea>
+        <div class="guide-actions" style="justify-content:flex-start;margin:.6rem 0 2rem">
+          <button class="btn" type="button" id="fc-copy">Copy SQL</button>
+          <a class="btn ghost" download="face_check.sql" href="data:text/plain;charset=utf-8,${encodeURIComponent(text)}">Download as a file</a>
+        </div>
+        <h2 class="section">Results</h2>
+        <ul class="credits-list">${rows.map((r) => `<li><a href="#/person/${encodeURIComponent(r.person.person_id)}">${esc(personName(r.person))}</a>:
+          ${r.found ? `talks (photo ${esc(r.found.candidate_no)})` : r.tried ? "no face found" : "no photos"}</li>`).join("")}</ul>`;
+      document.getElementById("fc-copy").onclick = async (e) => {
+        try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; }
+        catch { document.getElementById("fc-sql").select(); }
+      };
+    } catch (error) {
+      progress.textContent = "";
+      result.innerHTML = errorBox(error);
+      event.target.disabled = false;
+    }
+  };
 }
 
 function pageCredits() {
@@ -1667,6 +1793,7 @@ async function router() {
         ${guidePanel("Ask Udjat", "What is the Dendera Zodiac?")}`;
       wireGuide(page);
     } else if (section === "credits") pageCredits();
+    else if (section === "face-check") await pageFaceCheck(page);
     else $app.innerHTML = '<h1>Page not found</h1><a class="btn" href="#/">Go to the home page</a>';
   } catch (error) {
     if (page !== activePage) return;

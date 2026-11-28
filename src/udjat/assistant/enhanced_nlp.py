@@ -304,6 +304,7 @@ def _first_person_rewrite(name: str, role: str, about: str) -> str:
     rewritten = text
     for pat, repl in patterns:
         rewritten = re.sub(pat, repl, rewritten, flags=re.I)
+    rewritten = re.sub(r"(?:^|(?<=[.!?]\s))(?:his|her)\s+(?=[a-z])", "My ", rewritten, flags=re.I)
     rewritten = re.sub(r"\b(?:his|her)\s+(?=[a-z])", "my ", rewritten, flags=re.I)
     rewritten = re.sub(r"\b(?:himself|herself)\b", "myself", rewritten, flags=re.I)
     if not rewritten.lower().startswith("i "):

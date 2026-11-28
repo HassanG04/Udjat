@@ -188,7 +188,17 @@ const artifactCard = (a, museumsById = {}) => `
     </div>
   </a>`;
 
-const canTalk = (p) => p.media_status === "animate" && !!safeUrl(p.photo_url);
+/* Who speaks with a moving face. The notebook's choice ("animate") is checked again in each visitor's browser by an
+   exact face finder; the result is remembered, so the People list shows "Speaks" only where it really works. */
+const TALK_KEY = "udjat-talk-v1";
+let talkSeen = {};
+try { talkSeen = JSON.parse(localStorage.getItem(TALK_KEY) || "{}"); } catch { talkSeen = {}; }
+function rememberTalk(p, works) {
+  talkSeen[p.person_id] = works;
+  try { localStorage.setItem(TALK_KEY, JSON.stringify(talkSeen)); } catch { /* storage is optional */ }
+}
+const hasPhoto = (p) => !!safeUrl(p.photo_url) && p.media_status !== "no_photo";
+const canTalk = (p) => hasPhoto(p) && talkSeen[p.person_id] !== false && (p.media_status === "animate" || talkSeen[p.person_id] === true);
 /* People's photos come only from the database: guessing from Wikipedia can show the wrong person. */
 const portrait = (p, cls) => media(personName(p), cls, "", { src: p.photo_url, wiki: false, empty: "Photo not found" });
 
@@ -804,20 +814,21 @@ async function pagePerson(page, id) {
   const about = first(p, ["about", "biography", "description", "summary"]);
   const name = personName(p);
   const talks = canTalk(p);
+  const tryFace = hasPhoto(p);   // every photo gets a chance: if a face is found, the person speaks
   const facts = extraFacts(p, ["person_name", "name", "full_name", "about", "biography", "description", "summary", "role", "title", "occupation"]);
   $app.innerHTML = `
     <a class="back" href="#/people">← All people</a>
     <div class="person-layout">
       <figure class="person-figure">
-        ${talks ? talkerMarkup(p) : portrait(p, "person-photo")}
-        <figcaption>${talks ? '<span data-talk-note>Animated portrait with a computer voice. </span>' : ""}${photoCredit(p)}</figcaption>
+        ${tryFace ? talkerMarkup(p) : portrait(p, "person-photo")}
+        <figcaption>${tryFace ? `<span data-talk-note>${talks ? "Animated portrait with a computer voice. " : "Computer voice. "}</span>` : ""}${photoCredit(p)}</figcaption>
       </figure>
       <div>
-        ${talks ? '<p class="kicker" data-speaks-label>Speaks</p>' : ""}
+        ${tryFace ? `<p class="kicker" data-speaks-label${talks ? "" : " hidden"}>Speaks</p>` : ""}
         <h1>${esc(name)}</h1>
         <p class="meta">${[esc(personRole(p) || ""), ...links].filter(Boolean).join(" · ")}</p>
         ${facts ? `<div class="facts">${facts}</div>` : ""}
-        ${talks ? `<button class="btn" type="button" data-intro>Hear ${esc(name)}</button>` : ""}
+        ${tryFace ? `<button class="btn" type="button" data-intro>${talks ? "Hear" : "Listen to"} ${esc(name)}</button>` : ""}
       </div>
     </div>
     ${about ? `<div class="about prose">${esc(about)}</div>` : ""}
@@ -825,7 +836,7 @@ async function pagePerson(page, id) {
     <h2 class="section">Related artifacts</h2>
     <div id="arts">${loading()}</div>`;
   hydrate($app);
-  const talker = talks ? makeTalker($app.querySelector("[data-talker]"), p) : null;
+  const talker = tryFace ? makeTalker($app.querySelector("[data-talker]"), p) : null;
   if (talker) {
     page.cleanups.push(talker.stop);
     $app.querySelector("[data-intro]").onclick = () => talker.speak(introduction(p), "en");
@@ -1116,7 +1127,7 @@ function viseme(ch) {
    A result is only accepted if it looks like a face the right way up (eyes above nose above mouth). */
 async function findFacePoints(img, box) {
   const landmarker = await faceLandmarker();
-  if (!landmarker) return null;
+  if (!landmarker) return undefined;   // the face finder couldn't load (network): not the photo's fault
   const iw = img.naturalWidth, ih = img.naturalHeight;
   const attempt = (x, y, w, h) => {
     x = Math.max(0, x); y = Math.max(0, y); w = Math.min(iw - x, w); h = Math.min(ih - y, h);
@@ -1207,9 +1218,15 @@ function makeFaceMesh(canvas, img, landmarks) {
 
   const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram();
-  gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 p;attribute vec2 u;varying vec2 v;void main(){v=u;gl_Position=vec4(p,0.,1.);}"));
-  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
-    "precision mediump float;uniform sampler2D t;uniform float d;varying vec2 v;void main(){gl_FragColor=mix(texture2D(t,v),vec4(.11,.05,.035,1.),d);}"));
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+    "attribute vec2 p;attribute vec2 u;attribute float k;varying vec2 v;varying float tk;void main(){v=u;tk=k;gl_Position=vec4(p,0.,1.);}"));
+  // inside the open mouth: a dark cavity, with the upper teeth showing just under the upper lip,
+  // both tinted with the statue's own colour so stone stays stone
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, [
+    "precision mediump float;uniform sampler2D t;uniform float d;uniform float teeth;uniform vec3 skin;varying vec2 v;varying float tk;",
+    "void main(){vec4 c=texture2D(t,v);vec3 cave=skin*.16;vec3 tooth=min(vec3(1.),skin*1.18+.08);",
+    "float band=smoothstep(.62,.95,tk)*teeth;vec3 inside=mix(cave,tooth,band);",
+    "gl_FragColor=vec4(mix(c.rgb,inside,d),1.);}"].join(""))); 
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
   gl.useProgram(prog);
@@ -1223,7 +1240,24 @@ function makeFaceMesh(canvas, img, landmarks) {
   const uLoc = gl.getAttribLocation(prog, "u"); gl.enableVertexAttribArray(uLoc); gl.vertexAttribPointer(uLoc, 2, gl.FLOAT, false, 0, 0);
   const posBuf = gl.createBuffer();
   const pLoc = gl.getAttribLocation(prog, "p");
-  const dLoc = gl.getUniformLocation(prog, "d");
+  const dLoc = gl.getUniformLocation(prog, "d"), teethLoc = gl.getUniformLocation(prog, "teeth"), skinLoc = gl.getUniformLocation(prog, "skin");
+  // teeth sit along the upper inner lip
+  const upperInner = new Set([191, 80, 81, 82, 13, 312, 311, 310, 415]);
+  const kBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, kBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(all.map((_, i) => (upperInner.has(i) ? 1 : 0))), gl.STATIC_DRAW);
+  const kLoc = gl.getAttribLocation(prog, "k"); gl.enableVertexAttribArray(kLoc); gl.vertexAttribPointer(kLoc, 1, gl.FLOAT, false, 0, 0);
+  // the statue's colour, from the cheeks and chin
+  let skin = [0.55, 0.42, 0.32];
+  try {
+    const c = document.createElement("canvas"); c.width = iw; c.height = ih;
+    const cx2 = c.getContext("2d"); cx2.drawImage(img, 0, 0);
+    const sum = [0, 0, 0]; let n = 0;
+    for (const i of [50, 280, 205, 425, 199, 175]) {
+      const [x, y] = P(i); const px = cx2.getImageData(Math.round(x), Math.round(y), 1, 1).data;
+      sum[0] += px[0]; sum[1] += px[1]; sum[2] += px[2]; n++;
+    }
+    skin = sum.map((v) => v / n / 255);
+  } catch { /* keep the default colour */ }
   const idx = new Uint16Array(triangles.flat());
   const idxBuf = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
   const pos = new Float32Array(all.length * 2), pix = new Float32Array(468 * 2 + all.length * 2);
@@ -1234,6 +1268,7 @@ function makeFaceMesh(canvas, img, landmarks) {
   const mouthY = (P(13)[1] + P(14)[1]) / 2, mouthX = (P(61)[0] + P(291)[0]) / 2, lipHalf = Math.max(2, dist(61, 291) / 2);
   const lower = new Set(FM.lowerLip), upper = new Set(FM.upperLip), brows = new Set(FM.brows);
   const lidTarget = new Map(FM.lids.map(([u, l]) => [u, l]));
+  const hingeY = (P(234)[1] + P(454)[1]) / 2 - faceH * 0.05;   // the jaw's hinge, near the ears
   const smooth = (x) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
 
   return {
@@ -1242,7 +1277,8 @@ function makeFaceMesh(canvas, img, landmarks) {
     draw(m, view) {
       const { ox, oy, s, cw, ch } = view;
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-      const drop = faceH * 0.085 * m.open;
+      // the jaw turns around the ear (its hinge), so the chin goes down more than the lower lip
+      const angle = 0.12 * m.open;
       for (let i = 0; i < all.length; i++) {
         let [x, y] = all[i];
         if (i < 468) {
@@ -1251,18 +1287,22 @@ function makeFaceMesh(canvas, img, landmarks) {
           // jaw: everything below the lips goes down, most in the middle of the face
           const below = by - mouthY;
           if (below > -lipHalf * 0.05 && !upper.has(i)) {
-            const across = smooth(1 - Math.abs(bx - mouthX) / (faceW * 0.55));
+            const across = smooth(1 - Math.abs(bx - mouthX) / (faceW * 0.6));
             const down = lower.has(i) ? 1 : smooth(below / (lipHalf * 0.35));
-            dy += drop * across * down;
+            const arm = Math.max(0, by - hingeY);                    // distance from the hinge
+            dy += angle * arm * across * down;
+            dx -= angle * (bx - mouthX) * 0.08 * across * down;      // the jaw narrows a little as it opens
+            if (lower.has(i)) dy += faceH * 0.012 * m.open;          // the lower lip drops away from the teeth
           }
-          if (upper.has(i)) dy -= drop * 0.12;
+          if (upper.has(i)) dy -= faceH * (0.006 + 0.01 * Math.max(0, m.widen)) * m.open;   // upper lip lifts, more on "ee"
           // a small smile after speaking: the corners of the mouth go up
           const corner = smooth(1 - Math.hypot(Math.abs(bx - mouthX) - lipHalf, (by - mouthY) * 1.5) / (lipHalf * 0.6));
           dy -= m.smile * lipHalf * 0.14 * corner;
           dx += Math.sign(bx - mouthX) * m.smile * lipHalf * 0.05 * corner;
           // lip shape: wider for "ee", rounder for "oo"
           const near = smooth(1 - Math.hypot(bx - mouthX, (by - mouthY) * 1.6) / (lipHalf * 1.9));
-          dx += (bx - mouthX) * m.widen * 0.2 * near;
+          dx += (bx - mouthX) * (m.widen * 0.2 - m.open * 0.06) * near;   // an open mouth is a little narrower
+          if (m.widen < 0) dy += (by - mouthY) * m.widen * -0.25 * near;    // "oo": the lips push together and forward
           // blinking and eyebrows
           if (lidTarget.has(i)) dy += (base[lidTarget.get(i)][1] - by) * 0.85 * m.blink;
           if (brows.has(i)) dy -= faceH * 0.025 * m.brow;
@@ -1280,9 +1320,11 @@ function makeFaceMesh(canvas, img, landmarks) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
       gl.enableVertexAttribArray(pLoc); gl.vertexAttribPointer(pLoc, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform3f(skinLoc, skin[0], skin[1], skin[2]);
+      gl.uniform1f(teethLoc, smooth((m.open - 0.25) / 0.45) * 0.85);
       gl.uniform1f(dLoc, 0);
       gl.drawElements(gl.TRIANGLES, faceCount, gl.UNSIGNED_SHORT, 0);
-      gl.uniform1f(dLoc, Math.min(0.92, m.open * 1.8));   // the gap between the lips darkens as the mouth opens
+      gl.uniform1f(dLoc, Math.min(0.95, m.open * 2.2));   // the gap between the lips fills with the inside of the mouth
       if (holeCount) gl.drawElements(gl.TRIANGLES, holeCount, gl.UNSIGNED_SHORT, faceCount * 2);
       return pix;
     },
@@ -1311,16 +1353,25 @@ function makeTalker(el, p) {
   img.crossOrigin = "anonymous";   // needed to read the face; if the photo's server refuses, load it without
   img.onload = async () => {
     ready = true; el.classList.add("loaded"); render();
-    if (!img.crossOrigin) return;
+    let checked = false;   // true only when the face finder really ran on this photo
     try {
-      const pts = await findFacePoints(img, face);
+      const pts = img.crossOrigin ? await findFacePoints(img, face) : undefined;
+      checked = pts !== undefined;
       if (pts) {
         mesh = makeFaceMesh(meshCanvas, img, pts);
-        if (mesh) { meshCanvas.hidden = false; flat.hidden = true; el.classList.add("meshed"); animate(); }
+        if (mesh) {
+          meshCanvas.hidden = false; flat.hidden = true; el.classList.add("meshed"); animate();
+          rememberTalk(p, true);
+          const page = el.closest(".person-layout");
+          const label = page?.querySelector("[data-speaks-label]"); if (label) label.hidden = false;
+          const note = page?.querySelector("[data-talk-note]"); if (note) note.textContent = "Animated portrait with a computer voice. ";
+          const button = page?.querySelector("[data-intro]"); if (button) button.textContent = `Hear ${name}`;
+        }
       }
     } catch { mesh = null; }
     if (!mesh) {   // no face found: the photo can't talk, so only the voice is offered (no "Speaks" label, no moving mouth)
       noFace = true; el.classList.add("voice-only"); render();
+      if (checked) rememberTalk(p, false);   // don't remember a failure caused by a network problem
       const page = el.closest(".person-layout");
       page?.querySelector("[data-speaks-label]")?.remove();
       const note = page?.querySelector("[data-talk-note]");
@@ -1412,15 +1463,21 @@ function makeTalker(el, p) {
     // mouth: follow the letters of the word being spoken; without word timings, a natural-looking babble
     let target = { o: 0, w: 0 };
     if (speaking && !still) {
-      if (word && t - word.start < word.letters.length * word.step + 0.15) {
-        const i = Math.floor((t - word.start) / word.step);
-        target = viseme(word.letters[Math.min(i, word.letters.length - 1)]);
+      if (word && t - word.start < word.total + 0.12) {
+        // the current letter, blending smoothly into the next one (as lips do between sounds)
+        const at = t - word.start;
+        let i = word.ends.findIndex((end) => at < end);
+        if (i < 0) i = word.letters.length - 1;
+        const startI = i ? word.ends[i - 1] : 0, frac = (at - startI) / Math.max(0.01, word.ends[i] - startI);
+        const a = viseme(word.letters[i]), b = viseme(word.letters[i + 1] || " ");
+        const mix = Math.max(0, (frac - 0.45) / 0.55);
+        target = { o: a.o + (b.o - a.o) * mix, w: a.w + (b.w - a.w) * mix };
       } else if (!word || t - word.start > 0.6) {
         target = { o: 0.25 + 0.45 * Math.abs(Math.sin(t * 10)) * (0.6 + 0.4 * Math.sin(t * 3.3)), w: 0.2 * Math.sin(t * 4.1) };
       }
     }
     pulse *= 0.9;
-    ease("open", target.o, 0.35); ease("widen", target.w, 0.25); ease("brow", still ? 0 : pulse * 0.8, 0.2);
+    ease("open", target.o, target.o > m.open ? 0.45 : 0.3); ease("widen", target.w, 0.22);   // mouths open fast, close a bit slower ease("brow", still ? 0 : pulse * 0.8, 0.2);
     ease("smile", !still && !speaking && t < smileUntil ? 0.7 : 0, 0.06);
     // head: a slow, small turn (a little more while speaking)
     const amp = still ? 0 : speaking ? 1 : 0.35;
@@ -1469,7 +1526,11 @@ function makeTalker(el, p) {
         const from = e.charIndex || 0;
         const len = e.charLength || (piece.slice(from).search(/\s|$/));
         const letters = piece.slice(from, from + Math.max(1, len)).toLowerCase();
-        word = { letters, start: performance.now() / 1000, step: 1 / (13 * rate) };
+        // vowels last longer than consonants; letters that make no sound of their own are short
+        const weight = (c) => (/[aeiouyاوي]/i.test(c) ? 1.4 : /[hjk']/i.test(c) ? 0.5 : 0.85);
+        const step = 1 / (13 * rate);
+        let sum = 0; const ends = [...letters].map((c) => (sum += weight(c) * step));
+        word = { letters, start: performance.now() / 1000, ends, total: sum };
         pulse = /[A-Z]/.test(piece[from] || "") || letters.length > 7 ? 1 : 0.4;   // eyebrows lift on names and long words
       };
       u.onerror = () => done(token);

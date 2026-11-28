@@ -22,7 +22,13 @@ cp src/udjat/assistant/{__init__,demo_records,museum_chat}.py "$package/build/sr
 cp src/udjat/assistant/data/udjat_gold_export.csv "$package/build/src/udjat/assistant/data/"
 cp Data/Hotels/*.csv "$package/build/Data/Hotels/"
 printf '%s\n' "$revision" > "$package/build/release.txt"
-(cd "$package/build" && zip -qr "$package/backend.zip" .)
+if command -v zip >/dev/null; then
+  (cd "$package/build" && zip -qr "$package/backend.zip" .)
+else   # Git Bash on Windows has no zip: Python makes it
+  python -c "import shutil, sys; shutil.make_archive(sys.argv[1], 'zip', sys.argv[2])" \
+    "$(cygpath -w "$package/backend" 2>/dev/null || echo "$package/backend")" \
+    "$(cygpath -w "$package/build" 2>/dev/null || echo "$package/build")"
+fi
 
 az webapp config appsettings set --ids "$api_id" \
   --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true --output none

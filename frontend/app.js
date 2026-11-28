@@ -1066,6 +1066,40 @@ const speechPieces = (text) => (String(text).match(/[^.!?؟]+[.!?؟]*\s*/g) || [
   .reduce((out, s) => { const last = out.length - 1; if (last >= 0 && (out[last] + s).length < 180) out[last] += s; else out.push(s); return out; }, [])
   .map((s) => s.trim()).filter(Boolean);
 
+/* Exact lip positions: the browser finds the face's landmarks (MediaPipe Face Landmarker, free, runs on the
+   visitor's device). Loaded once, only on pages with a talking portrait. If it can't load or finds no face,
+   the face box saved by the avatar notebook is used instead. */
+const MP_VERSION = "0.10.14";
+let landmarkerPromise = null;
+function faceLandmarker() {
+  landmarkerPromise ||= (async () => {
+    const vision = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/vision_bundle.mjs`);
+    const files = await vision.FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/wasm`);
+    return vision.FaceLandmarker.createFromOptions(files, {
+      baseOptions: {
+        modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+        delegate: "CPU",
+      },
+      runningMode: "IMAGE", numFaces: 1, minFaceDetectionConfidence: 0.3,
+    });
+  })().catch(() => null);
+  return landmarkerPromise;
+}
+
+/* Where the mouth is, as fractions (0-1) of the picture:
+   cx = middle of the mouth, half = half the jaw width, mouth = line between the lips, chin, faceH = face height */
+function mouthFromLandmarks(pts) {
+  const lx = pts[61].x, rx = pts[291].x;                       // corners of the mouth
+  const mouth = (pts[13].y + pts[14].y) / 2, chin = pts[152].y;  // between the lips, bottom of the chin
+  const faceH = Math.max(0.02, chin - pts[10].y);               // top of the forehead to the chin
+  return { cx: (lx + rx) / 2, half: Math.max(0.01, (rx - lx) / 2) * 1.7, lip: Math.max(0.006, (rx - lx) / 2) * 0.8,
+           mouth, chin: Math.min(1, chin + faceH * 0.04), faceH };
+}
+function mouthFromBox(f) {
+  return { cx: f.x + f.w / 2, half: f.w * 0.28, lip: f.w * 0.12,
+           mouth: f.y + f.h * 0.76, chin: Math.min(1, f.y + f.h * 1.12), faceH: f.h };
+}
+
 function makeTalker(el, p) {
   const canvas = el.querySelector("canvas"), ctx = canvas.getContext("2d");
   const status = el.querySelector(".talker-status");
@@ -1073,13 +1107,26 @@ function makeTalker(el, p) {
   const box = ["face_x", "face_y", "face_w", "face_h"].map((k) => (p[k] == null || p[k] === "" ? NaN : Number(p[k])));
   const face = box.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) && box[2] > 0.03 && box[3] > 0.03
     ? { x: box[0], y: box[1], w: box[2], h: box[3] } : null;
+  let geo = face ? mouthFromBox(face) : null;   // replaced by the exact landmarks when they are found
   let ready = false, speaking = false, open = 0, pulse = 0, t = 0, frame = null, current = null;
 
   const img = new Image();
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
-  img.onload = () => { ready = true; el.classList.add("loaded"); draw(); };
-  img.onerror = () => el.classList.add("none");
+  img.crossOrigin = "anonymous";   // needed to read the face; if the photo's server refuses, load it without
+  img.onload = async () => {
+    ready = true; el.classList.add("loaded"); draw();
+    if (!img.crossOrigin) return;
+    try {
+      const landmarker = await faceLandmarker();
+      const pts = landmarker?.detect(img)?.faceLandmarks?.[0];
+      if (pts && pts.length > 291) { geo = mouthFromLandmarks(pts); draw(); }
+    } catch { /* keep the face box */ }
+  };
+  img.onerror = () => {
+    if (img.crossOrigin) { img.removeAttribute("crossorigin"); img.crossOrigin = null; img.src = p.photo_url + ""; return; }
+    el.classList.add("none");
+  };
   img.src = p.photo_url;
 
   function draw() {
@@ -1090,24 +1137,24 @@ function makeTalker(el, p) {
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(cw / iw, ch / ih);
     // fill the frame and keep the face in view
-    const focusX = face ? (face.x + face.w / 2) * iw : iw / 2, focusY = face ? (face.y + face.h * 0.55) * ih : ih * 0.4;
+    const focusX = geo ? geo.cx * iw : iw / 2, focusY = geo ? (geo.mouth - geo.faceH * 0.25) * ih : ih * 0.4;
     const ox = Math.min(0, Math.max(cw - iw * s, cw / 2 - focusX * s));
     const oy = Math.min(0, Math.max(ch - ih * s, ch * 0.45 - focusY * s));
     const X = (u) => ox + u * iw * s, Y = (v) => oy + v * ih * s;
     ctx.clearRect(0, 0, cw, ch);
     ctx.save();
     if (speaking && !REDUCED_MOTION.matches) {   // small head movement around the neck
-      const px = face ? X(face.x + face.w / 2) : cw / 2, py = face ? Y(Math.min(1, face.y + face.h * 1.4)) : ch * 0.85;
+      const px = geo ? X(geo.cx) : cw / 2, py = geo ? Y(Math.min(1, geo.chin + geo.faceH * 0.3)) : ch * 0.85;
       ctx.translate(px, py);
       ctx.rotate(Math.sin(t * 1.3) * 0.012 + Math.sin(t * 0.7) * 0.006);
       ctx.scale(1.03, 1.03);   // hides the frame's edges while the head tilts
       ctx.translate(-px, -py + Math.sin(t * 2.1) * ch * 0.002);
     }
     ctx.drawImage(img, ox, oy, iw * s, ih * s);
-    if (face && open > 0.02 && !REDUCED_MOTION.matches) {
-      const left = X(face.x + face.w * 0.22), right = X(face.x + face.w * 0.78);
-      const mouth = Y(face.y + face.h * 0.76), chin = Y(Math.min(1, face.y + face.h * 1.12));
-      const drop = open * face.h * ih * s * 0.085, cx = (left + right) / 2, rx = (right - left) / 2;
+    if (geo && open > 0.02 && !REDUCED_MOTION.matches) {
+      const cx = X(geo.cx), rx = geo.half * iw * s, lipRx = geo.lip * iw * s;
+      const mouth = Y(geo.mouth), chin = Y(geo.chin);
+      const drop = open * geo.faceH * ih * s * 0.07;
       ctx.save();   // 1. the jaw moves down
       ctx.beginPath(); ctx.ellipse(cx, (mouth + chin) / 2 + drop / 2, rx, (chin - mouth) / 2 + drop, 0, 0, Math.PI * 2); ctx.clip();
       ctx.beginPath(); ctx.rect(0, mouth + drop, cw, ch); ctx.clip();
@@ -1115,7 +1162,7 @@ function makeTalker(el, p) {
       ctx.restore();
       ctx.save();   // 2. the dark opening between the lips
       ctx.fillStyle = "rgba(28, 14, 8, .85)"; ctx.shadowColor = "rgba(28, 14, 8, .6)"; ctx.shadowBlur = drop;
-      ctx.beginPath(); ctx.ellipse(cx, mouth + drop / 2, rx * 0.42, Math.max(0.5, drop / 2), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx, mouth + drop / 2, lipRx, Math.max(0.5, drop / 2), 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
     ctx.restore();

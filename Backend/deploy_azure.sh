@@ -56,7 +56,7 @@ curl --fail --silent --show-error -H 'Content-Type: application/json' \
 
 cp -r frontend "$package/site"
 printf '%s\n' "$revision" > "$package/site/release.txt"
-az storage blob upload-batch --account-name "$storage" --auth-mode login \
+az storage blob upload-batch --account-name "$storage" --auth-mode key \
   --destination '$web' --source "$(winpath "$package/site")" --overwrite true --output none
 published="$(curl --fail --silent --show-error "${site%/}/release.txt?v=$revision")"
 [[ "$published" == "$revision" ]]

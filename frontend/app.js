@@ -810,10 +810,10 @@ async function pagePerson(page, id) {
     <div class="person-layout">
       <figure class="person-figure">
         ${talks ? talkerMarkup(p) : portrait(p, "person-photo")}
-        <figcaption>${talks ? "Animated portrait with a computer voice. " : ""}${photoCredit(p)}</figcaption>
+        <figcaption>${talks ? '<span data-talk-note>Animated portrait with a computer voice. </span>' : ""}${photoCredit(p)}</figcaption>
       </figure>
       <div>
-        ${talks ? '<p class="kicker">Speaks</p>' : ""}
+        ${talks ? '<p class="kicker" data-speaks-label>Speaks</p>' : ""}
         <h1>${esc(name)}</h1>
         <p class="meta">${[esc(personRole(p) || ""), ...links].filter(Boolean).join(" · ")}</p>
         ${facts ? `<div class="facts">${facts}</div>` : ""}
@@ -1237,7 +1237,7 @@ function makeFaceMesh(canvas, img, landmarks) {
   const smooth = (x) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
 
   return {
-    focus: { x: mouthX / iw, y: (mouthY - faceH * 0.3) / ih },
+    focus: { x: mouthX / iw, y: (mouthY - faceH * 0.3) / ih, h: faceH / ih },
     /* m = { open, widen, blink, brow, yaw, pitch }, view = { ox, oy, s, cw, ch } */
     draw(m, view) {
       const { ox, oy, s, cw, ch } = view;
@@ -1319,7 +1319,15 @@ function makeTalker(el, p) {
         if (mesh) { meshCanvas.hidden = false; flat.hidden = true; el.classList.add("meshed"); animate(); }
       }
     } catch { mesh = null; }
-    if (!mesh) { noFace = true; render(); }   // no face found: the head moves, the mouth doesn't (better than the wrong place)
+    if (!mesh) {   // no face found: the photo can't talk, so only the voice is offered (no "Speaks" label, no moving mouth)
+      noFace = true; el.classList.add("voice-only"); render();
+      const page = el.closest(".person-layout");
+      page?.querySelector("[data-speaks-label]")?.remove();
+      const note = page?.querySelector("[data-talk-note]");
+      if (note) note.textContent = "Computer voice. ";
+      const button = page?.querySelector("[data-intro]");
+      if (button) button.textContent = `Listen to ${name}`;
+    }
   };
   img.onerror = () => {
     if (img.crossOrigin) { img.removeAttribute("crossorigin"); img.crossOrigin = null; img.src = p.photo_url + ""; return; }
@@ -1331,8 +1339,14 @@ function makeTalker(el, p) {
   function view() {
     const r = el.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
     const cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
-    const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(cw / iw, ch / ih);
-    const focus = mesh?.focus || (face ? { x: face.x + face.w / 2, y: face.y + face.h * 0.55 } : { x: 0.5, y: 0.4 });
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const cover = Math.max(cw / iw, ch / ih), contain = Math.min(cw / iw, ch / ih);
+    if (!mesh && (noFace || !face)) {   // no face known: show the whole photo, nothing cut off
+      return { cw, ch, iw, ih, s: contain, ox: (cw - iw * contain) / 2, oy: (ch - ih * contain) / 2, whole: true };
+    }
+    // with a face: fill the frame, zoomed so the face is large (about 45% of the frame's height, at most 2.5x)
+    const s = mesh ? Math.max(cover, Math.min(cover * 2.5, (ch * 0.45) / (mesh.focus.h * ih))) : cover;
+    const focus = mesh?.focus || { x: face.x + face.w / 2, y: face.y + face.h * 0.55 };
     const ox = Math.min(0, Math.max(cw - iw * s, cw / 2 - focus.x * iw * s));
     const oy = Math.min(0, Math.max(ch - ih * s, ch * 0.45 - focus.y * ih * s));
     return { cw, ch, iw, ih, s, ox, oy };
@@ -1358,12 +1372,18 @@ function makeTalker(el, p) {
   }
 
   /* simpler effect without the face mesh: the jaw area moves down */
-  function drawFlat({ cw, ch, iw, ih, s, ox, oy }) {
+  function drawFlat({ cw, ch, iw, ih, s, ox, oy, whole }) {
     if (flat.width !== cw || flat.height !== ch) { flat.width = cw; flat.height = ch; }
     const X = (u) => ox + u * iw * s, Y = (v) => oy + v * ih * s;
     ctx.clearRect(0, 0, cw, ch);
+    if (whole) {   // a soft, blurred copy of the photo fills the empty space around it
+      const c = Math.max(cw / iw, ch / ih);
+      ctx.save(); ctx.filter = "blur(18px) brightness(.65)";
+      ctx.drawImage(img, (cw - iw * c) / 2 - 20, (ch - ih * c) / 2 - 20, iw * c + 40, ih * c + 40);
+      ctx.restore();
+    }
     ctx.save();
-    if (speaking && !REDUCED_MOTION.matches) {
+    if (speaking && !noFace && !REDUCED_MOTION.matches) {
       const px = face ? X(face.x + face.w / 2) : cw / 2, py = face ? Y(Math.min(1, face.y + face.h * 1.4)) : ch * 0.85;
       ctx.translate(px, py); ctx.rotate(m.yaw * 0.25); ctx.scale(1.03, 1.03); ctx.translate(-px, -py);
     }

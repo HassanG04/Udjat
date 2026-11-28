@@ -581,3 +581,6 @@ input:not([type="range"]):not([type="checkbox"]), select, textarea,
 .card.place .where { font-size: .82rem; }
 .card.hotel.has-media .hotel-bottom, .card.place .hotel-bottom { padding-top: .6rem; }
 .card.person > .media.person-thumb { flex: none; display: grid; width: 64px; height: 64px; }
+/* full photo on a person's page (statues are often full-body: never cut off the head) */
+.person-photo img { object-fit: contain; object-position: 50% 50%; }
+.person-photo.loaded { background: var(--night-2); }

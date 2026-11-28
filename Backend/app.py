@@ -14,7 +14,7 @@ from urllib.request import urlopen
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -27,6 +27,7 @@ from trip_planner import HotelRegressor, build_trip, number
 from udjat.assistant.enhanced_nlp import HFRouterGenerator, SmartMuseumAssistant
 from udjat.assistant.museum_chat import FILES, build_knowledge
 from udjat.assistant.security import HFPromptGuard
+from udjat.assistant.tts import synthesize_speech
 
 load_dotenv()
 LOG = logging.getLogger(__name__)
@@ -265,6 +266,33 @@ def assistant(req: AssistantRequest):
     )
     result.pop("diagnostic", None)
     return result
+
+
+class SpeakRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=2500)
+    language: Literal["auto", "en", "ar"] = "auto"
+    gender: Literal["female", "male", "neutral"] = "neutral"
+    persona: Literal["person", "guide"] = "guide"
+
+
+@app.post("/speak")
+async def speak(req: SpeakRequest):
+    try:
+        audio, mime, voice = await synthesize_speech(req.text, req.language, req.gender, req.persona)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except Exception as exc:
+        LOG.warning("Neural TTS unavailable: %s", exc)
+        raise HTTPException(503, "Neural speech synthesis is unavailable.") from exc
+    return Response(content=audio, media_type=mime, headers={"X-Voice-Id": voice, "Cache-Control": "no-store"})
+
+
+@app.middleware("http")
+async def no_stale_site_cache(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/site"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 if (ROOT / "frontend").is_dir():

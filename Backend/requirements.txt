@@ -4,3 +4,4 @@ gunicorn
 databricks-sql-connector>=3,<5
 python-dotenv
 scikit-learn>=1.5,<2
+edge-tts>=7,<8

@@ -842,7 +842,7 @@ async function pagePerson(page, id) {
   const talker = tryFace ? makeTalker($app.querySelector("[data-talker]"), p) : null;
   if (talker) {
     page.cleanups.push(talker.stop);
-    $app.querySelector("[data-intro]").onclick = () => talker.speak(introduction(p), "en", p.persona_gender || "neutral");
+    $app.querySelector("[data-intro]").onclick = () => talker.speak(introduction(p), "en", p.persona_gender || "neutral", "person");
   }
   wireGuide(page, { person_id: id, about: name, gender: p.persona_gender || "neutral" }, talker);
   const el = document.getElementById("arts");
@@ -1156,6 +1156,37 @@ function configureUtterance(utterance, text, language = "en", gender = "neutral"
   if (gender === "female" && (!chosen || !VOICE_FEMALE.test(chosen.name))) utterance.pitch = 1.12;
   else if (gender === "male" && (!chosen || !VOICE_MALE.test(chosen.name))) utterance.pitch = 0.88;
   else utterance.pitch = 1.0;
+}
+
+let activeAudio = null;
+let sharedAudioCtx = null;
+function stopActiveAudio() {
+  if (activeAudio) {
+    try { activeAudio.pause(); } catch { /* ignore */ }
+    if (activeAudio._blobUrl) URL.revokeObjectURL(activeAudio._blobUrl);
+    activeAudio = null;
+  }
+  window.speechSynthesis?.cancel();
+}
+
+async function fetchNeuralAudio(text, language = "auto", gender = "neutral", persona = "guide") {
+  const res = await fetch(`${API}/speak`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      text: String(text || "").slice(0, 2500),
+      language: language === "ar" ? "ar" : language === "en" ? "en" : "auto",
+      gender: gender === "female" || gender === "male" ? gender : "neutral",
+      persona: persona === "person" ? "person" : "guide",
+    }),
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!res.ok) throw new Error(`TTS ${res.status}`);
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const audio = new Audio(url);
+  audio._blobUrl = url;
+  return audio;
 }
 
 function introduction(p) {
@@ -1473,6 +1504,7 @@ function makeTalker(el, p) {
   const face = box.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) && box[2] > 0.03 && box[3] > 0.03
     ? { x: box[0], y: box[1], w: box[2], h: box[3] } : null;
   let mesh = null, flatMouth = null, noFace = false, ready = false, speaking = false, frame = null, current = null, t = 0;
+  let audioAnalyser = null, audioBins = null;
   const showPoints = /[?&]points=1/.test(location.hash);   // add ?points=1 to the page address to see the face points
   // animation state: current values ease towards targets
   const m = { open: 0, widen: 0, blink: 0, brow: 0, yaw: 0, pitch: 0, smile: 0 };
@@ -1609,7 +1641,18 @@ function makeTalker(el, p) {
     // mouth: follow the letters of the word being spoken; without word timings, a natural-looking babble
     let target = { o: 0, w: 0 };
     if (speaking) {
-      if (word && t - word.start < word.total + 0.12) {
+      if (audioAnalyser && audioBins) {
+        audioAnalyser.getByteFrequencyData(audioBins);
+        let energy = 0;
+        const limit = Math.min(28, audioBins.length);
+        for (let bi = 1; bi < limit; bi++) energy += audioBins[bi];
+        const ampAudio = Math.min(1, (energy / Math.max(1, limit - 1)) / 95);
+        target = {
+          o: ampAudio > 0.04 ? Math.min(1, 0.08 + ampAudio * 1.15) : 0.03,
+          w: Math.sin(t * 7.5) * 0.25 * ampAudio,
+        };
+        if (ampAudio > 0.45) pulse = Math.max(pulse, ampAudio * 0.7);
+      } else if (word && t - word.start < word.total + 0.12) {
         // the current letter, blending smoothly into the next one (as lips do between sounds)
         const at = t - word.start;
         let i = word.ends.findIndex((end) => at < end);
@@ -1645,27 +1688,54 @@ function makeTalker(el, p) {
   const animate = () => { if (frame === null) frame = requestAnimationFrame(loop); };
   const done = (token) => {
     if (current !== token) return;
-    current = null; speaking = false; word = null; el.dataset.state = "idle"; status.textContent = "";
+    current = null; speaking = false; word = null; audioAnalyser = null; audioBins = null; el.dataset.state = "idle"; status.textContent = "";
     smileUntil = performance.now() / 1000 + 2.2; animate();
   };
 
   function stop() {
-    current = null; speaking = false; word = null; el.dataset.state = "idle"; status.textContent = "";
-    window.speechSynthesis?.cancel();
+    current = null; speaking = false; word = null; audioAnalyser = null; audioBins = null; el.dataset.state = "idle"; status.textContent = "";
+    stopActiveAudio();
   }
 
-  function speak(text, language = "en", gender = "neutral") {
+  async function speak(text, language = "en", gender = "neutral", persona = "person") {
     const cleanText = prepareSpeechText(text, language) || String(text || "");
-    if (!(hasSpeech())) {   // no voice on this device: the face still talks, timed to the text
-      stop();
-      const token = {}; current = token;
+    stop();
+    const token = {};
+    current = token;
+    status.textContent = `Preparing ${name}'s voice…`;
+    try {
+      const audio = await fetchNeuralAudio(cleanText, language, gender, persona);
+      if (current !== token) { URL.revokeObjectURL(audio._blobUrl); return; }
+      activeAudio = audio;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        try {
+          sharedAudioCtx ||= new Ctx();
+          if (sharedAudioCtx.state === "suspended") await sharedAudioCtx.resume();
+          const src = sharedAudioCtx.createMediaElementSource(audio);
+          audioAnalyser = sharedAudioCtx.createAnalyser();
+          audioAnalyser.fftSize = 128;
+          audioBins = new Uint8Array(audioAnalyser.frequencyBinCount);
+          src.connect(audioAnalyser);
+          audioAnalyser.connect(sharedAudioCtx.destination);
+        } catch { audioAnalyser = null; audioBins = null; }
+      }
+      audio.onplay = () => {
+        if (current !== token) return;
+        speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
+      };
+      audio.onended = () => { stopActiveAudio(); done(token); };
+      audio.onerror = () => { stopActiveAudio(); done(token); };
+      await audio.play();
+      return;
+    } catch {
+      if (current !== token) return;
+    }
+    if (!(hasSpeech())) {   // fallback when both backend neural TTS and browser speech are unavailable
       speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking (no sound in this browser)`; animate();
       setTimeout(() => done(token), Math.min(30000, 600 + cleanText.length * 70));
       return;
     }
-    stop();
-    const token = {};
-    current = token;
     const rate = 0.95;
     const pieces = speechPieces(cleanText);
     pieces.forEach((piece, i) => {
@@ -1680,12 +1750,11 @@ function makeTalker(el, p) {
         const from = e.charIndex || 0;
         const len = e.charLength || (piece.slice(from).search(/\s|$/));
         const letters = piece.slice(from, from + Math.max(1, len)).toLowerCase();
-        // vowels last longer than consonants; letters that make no sound of their own are short
         const weight = (c) => (/[aeiouyاوي]/i.test(c) ? 1.4 : /[hjk']/i.test(c) ? 0.5 : 0.85);
         const step = 1 / (13 * rate);
         let sum = 0; const ends = [...letters].map((c) => (sum += weight(c) * step));
         word = { letters, start: performance.now() / 1000, ends, total: sum };
-        pulse = /[A-Z]/.test(piece[from] || "") || letters.length > 7 ? 1 : 0.4;   // eyebrows lift on names and long words
+        pulse = /[A-Z]/.test(piece[from] || "") || letters.length > 7 ? 1 : 0.4;
       };
       u.onerror = () => done(token);
       if (i === pieces.length - 1) u.onend = () => done(token);
@@ -1736,8 +1805,8 @@ function wireGuide(page, context = {}, talker = null) {
     submit.disabled = true;
     output.innerHTML = loading("Reading the museum records", 1);
     try {
-      const isGreeting = /^(?:hi|hello|hey|مرحبا|اهلا|السلام عليكم)[!.\s]*$/i.test(question);
-      const asked = (about && !isGreeting && !question.toLowerCase().includes(about.toLowerCase()))
+      const isSmalltalk = /^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|how\s+are\s+you(?:\s+doing|\s+today)?|how(?:'s|\s+is)\s+it\s+going|what(?:'s|\s+is)\s+up|thanks?(?:\s+you)?|bye|goodbye|مرحبا|اهلا|السلام\s+عليكم|ازيك|عامل\s+ايه|عامله\s+ايه|اخبارك|شكرا)[?!.,\s]*$/i.test(question);
+      const asked = (about && !isSmalltalk && !question.toLowerCase().includes(about.toLowerCase()))
         ? `${question} (${about})`.slice(0, 1200) : question;
       const reply = await api("/assistant", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -1751,9 +1820,10 @@ function wireGuide(page, context = {}, talker = null) {
       }
       const spokenText = reply.speech_text || prepareSpeechText(reply.text, reply.language);
       const voiceGender = reply.persona_gender || gender || "neutral";
-      const personaBadge = reply.persona_name && reply.status === "answer"
-        ? `<div class="meta">${reply.persona === "person" ? "Speaking as " : ""}${esc(reply.persona_name)}</div>` : "";
-      const canSpeak = reply.status === "answer" && (hasSpeech() || !!talker);   // a talking face works even without sound
+      const voicePersona = reply.persona || (request.person_id ? "person" : "guide");
+      const personaBadge = reply.persona_name && (reply.status === "answer" || reply.status === "greeting")
+        ? `<div class="meta">${voicePersona === "person" ? "Speaking as " : ""}${esc(reply.persona_name)}</div>` : "";
+      const canSpeak = reply.status === "answer" || reply.status === "greeting";
       output.innerHTML = `${personaBadge}<p dir="auto" lang="${reply.language === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
         ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${talker ? "Hear it again" : "Play answer"}</button>` : ""}
         ${citations.length ? `<details><summary>Sources and evidence</summary><ul>${citations.map((ref) => {
@@ -1762,9 +1832,18 @@ function wireGuide(page, context = {}, talker = null) {
             ${links.map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>`).join(" · ")}</li>`;
         }).join("")}</ul></details>` : ""}`;
       if (canSpeak) {
-        const play = () => {
-          if (talker) return talker.speak(spokenText, reply.language, voiceGender);
-          window.speechSynthesis.cancel();
+        const play = async () => {
+          if (talker) return talker.speak(spokenText, reply.language, voiceGender, voicePersona);
+          stopActiveAudio();
+          try {
+            const audio = await fetchNeuralAudio(spokenText, reply.language, voiceGender, voicePersona);
+            if (page !== activePage) { URL.revokeObjectURL(audio._blobUrl); return; }
+            activeAudio = audio;
+            audio.onended = stopActiveAudio;
+            await audio.play();
+            return;
+          } catch { /* fall back to browser speech */ }
+          if (!hasSpeech()) return;
           const pieces = speechPieces(spokenText);
           pieces.forEach((piece) => {
             const utterance = new SpeechSynthesisUtterance(piece);
@@ -1781,7 +1860,7 @@ function wireGuide(page, context = {}, talker = null) {
       submit.disabled = false;
     }
   };
-  page.cleanups.push(() => window.speechSynthesis?.cancel());
+  page.cleanups.push(stopActiveAudio);
 }
 
 /* ================================================================ face check (for the team)

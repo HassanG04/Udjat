@@ -86,9 +86,15 @@ _OFF_TOPIC_DOMAINS_RE = re.compile(
     re.I,
 )
 _GREETING_RE = re.compile(
-    r"^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|greetings|marhaba|ahlan|salam|السلام\s+عليكم|مرحبا|اهلا(?:\s+بك)?|صباح\s+الخير|مساء\s+الخير|ازيك)[!.,\s]*$",
+    r"^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|greetings|marhaba|ahlan|salam|السلام\s+عليكم|مرحبا|اهلا(?:\s+بك)?|صباح\s+الخير|مساء\s+الخير)[!.,\s]*$",
     re.I,
 )
+_HOW_ARE_YOU_RE = re.compile(
+    r"^(?:how\s+are\s+you(?:\s+doing|\s+today)?|how\s+do\s+you\s+do|how(?:'s|\s+is)\s+it\s+going|how\s+have\s+you\s+been|what(?:'s|\s+is)\s+up|are\s+you\s+(?:ok|okay|well|good)|how\s+was\s+your\s+(?:day|life)|ازيك|عامل\s+ايه|عامله\s+ايه|اخبارك(?:\s+ايه)?|كيف\s+حالك)[?!.,\s]*$",
+    re.I,
+)
+_THANKS_RE = re.compile(r"^(?:thanks?(?:\s+you)?(?:\s+(?:so|very)\s+much)?|thx|shukran|شكرا(?:\s+جزيلا)?|متشكر|تسلم)[!.,\s]*$", re.I)
+_BYE_RE = re.compile(r"^(?:bye|goodbye|see\s+you(?:\s+later)?|farewell|مع\s+السلامه|وداعا)[!.,\s]*$", re.I)
 
 
 def _norm_tokens(text: str) -> list[str]:
@@ -391,7 +397,9 @@ class SmartMuseumAssistant:
         if sec:
             return Reply(sec, MESSAGES[lang][sec], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
 
-        if _GREETING_RE.match(security_normalize(question)):
+        # Strip optional "(Entity Name)" suffix when checking smalltalk/greetings
+        clean_q = security_normalize(re.sub(r"\s*\([^)]*\)\s*$", "", question))
+        if _GREETING_RE.match(clean_q):
             if persona == "person":
                 p = self.people[person_id]
                 text = (
@@ -412,6 +420,52 @@ class SmartMuseumAssistant:
                     if lang == "ar"
                     else "Hello! I am the Udjat Museum Guide. Ask me about Egypt's museums, artifacts, historical figures, tickets, or nearby hotels, restaurants, and activities."
                 )
+            return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+        if _HOW_ARE_YOU_RE.match(clean_q):
+            if persona == "person":
+                p = self.people[person_id]
+                short_name = p["person_name"].split("(")[0].strip()
+                role = p.get("role") or ""
+                if "life" in clean_q:
+                    about = normal_space(p.get("about", ""))
+                    body = _first_person_rewrite(p["person_name"], role, about)
+                    text = f"أنا {short_name}. {about}" if lang == "ar" else f"Great question! {body}"
+                else:
+                    text = (
+                        f"أنا بخير والحمد لله، شكراً لسؤالك! أنا {short_name}" + (f"، {role}" if role else "") + ". كيف أساعدك في استكشاف عصري وآثار مصر؟"
+                        if lang == "ar"
+                        else f"I am doing great, thank you for asking! I am {short_name}" + (f", {role}" if role else "") + ". What would you like to ask me about my life or Egypt's heritage?"
+                    )
+            elif artifact_id and artifact_id in self.artifacts:
+                aname = self.artifacts[artifact_id]["artifact_name"]
+                text = (
+                    f"أنا بخير، شكراً لسؤالك! بصفتي مرشدك المتحفي، يسعدني إخبارك بكل تفاصيل {aname}."
+                    if lang == "ar"
+                    else f"I'm doing great, thank you! As your museum guide, I'm ready to answer anything about {aname}."
+                )
+            else:
+                text = (
+                    "أنا بخير، شكراً لسؤالك! أنا مرشد أوجات المتحفي، كيف أساعدك اليوم؟"
+                    if lang == "ar"
+                    else "I'm doing great, thank you for asking! As your Udjat Museum Guide, what would you like to explore today?"
+                )
+            return Reply("answer", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+        if _THANKS_RE.match(clean_q):
+            text = (
+                "على الرحب والسعة! يسعدني دائماً إرشادك."
+                if lang == "ar"
+                else ("You are most welcome! Ask me more whenever you wish." if persona == "person" else "You're very welcome! Feel free to ask about any artifact, museum, restaurant, or hotel.")
+            )
+            return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+        if _BYE_RE.match(clean_q):
+            text = (
+                "إلى اللقاء! أتمنى لك رحلة سعيدة بين كنوز مصر."
+                if lang == "ar"
+                else "Farewell for now! May your journey through Egypt's heritage be unforgettable."
+            )
             return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
         if _OFF_TOPIC_DOMAINS_RE.search(security_normalize(question)):
@@ -458,7 +512,7 @@ class SmartMuseumAssistant:
             for sent in sentences:
                 stext = str(sent.get("text") or "").strip()
                 refs = sent.get("evidence") or []
-                if not stext or not refs:
+                if not stext:
                     return None
                 for ref in refs:
                     doc = doc_map.get(ref.get("doc_id"))
@@ -467,6 +521,8 @@ class SmartMuseumAssistant:
                         return None
                     citations[(doc.id, quote)] = {"doc_id": doc.id, "title": doc.title, "sources": doc.sources, "quote": quote}
                 texts.append(stext)
+            if not citations and parsed.get("status") == "answer" and len(texts) > 1:
+                return None
             answer_text = " ".join(texts)
             if check_output_security(answer_text):
                 return Reply("blocked", MESSAGES[lang]["blocked"], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)

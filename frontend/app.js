@@ -254,6 +254,8 @@ const hotelCard = (h, museumsById = {}) => {
 const placeCard = (p, kind) => {
   const name = first(p, [`${kind}_name`, "name"]) || "Place";
   const rating = Number(p.rating) || null, reviews = Number(p.reviews) || 0;
+  const label = kind === "attraction" && p.activity_subtype && (!p.category || p.category === "Tourist attraction")
+    ? pretty(p.activity_subtype) : p.category;
   const maps = p.latitude != null && p.longitude != null
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.latitude},${p.longitude}`)}` : null;
   const site = safeUrl(p.website);
@@ -265,8 +267,9 @@ const placeCard = (p, kind) => {
         <h3>${esc(name)}</h3>
         ${rating ? `<span class="rating" aria-label="Rated ${rating} out of 5">★ ${rating}</span>` : ""}
       </div>
-      ${p.category ? `<div class="where">${esc(p.category)}</div>` : ""}
+      ${label ? `<div class="where">${esc(label)}</div>` : ""}
       ${p.address ? `<div class="meta">${esc(p.address)}</div>` : ""}
+      ${p.opening_hours_text ? `<div class="meta">${esc(p.opening_hours_text)}</div>` : ""}
       <div class="tags">
         ${km(p.distance_km) ? `<span class="tag accent">${km(p.distance_km)} away</span>` : ""}
         ${reviews ? `<span class="tag">${fmt(reviews)} reviews</span>` : ""}
@@ -839,9 +842,9 @@ async function pagePerson(page, id) {
   const talker = tryFace ? makeTalker($app.querySelector("[data-talker]"), p) : null;
   if (talker) {
     page.cleanups.push(talker.stop);
-    $app.querySelector("[data-intro]").onclick = () => talker.speak(introduction(p), "en");
+    $app.querySelector("[data-intro]").onclick = () => talker.speak(introduction(p), "en", p.persona_gender || "neutral");
   }
-  wireGuide(page, { about: name }, talker);
+  wireGuide(page, { person_id: id, about: name, gender: p.persona_gender || "neutral" }, talker);
   const el = document.getElementById("arts");
   try {
     const arts = await api(`/people/${id}/artifacts`);
@@ -1005,6 +1008,8 @@ function renderPlan(plan, req) {
           ${h ? `<div class="hotel-line">${esc(h.distance_km)} km to the museum · ${h.price_per_night == null ? "Rate unavailable" :
             `${money(h.price_per_night)} per room, ${h.rooms} ${h.rooms === 1 ? "room" : "rooms"}`}</div>` :
             '<p class="meta">No nearby stay found within the planning budget.</p>'}
+          ${d.restaurants?.length ? `<div class="meta">Nearby dining: ${d.restaurants.map((r) => esc(r.name)).join(", ")}</div>` : ""}
+          ${d.attractions?.length ? `<div class="meta">Nearby activities: ${d.attractions.map((a) => esc(a.name)).join(", ")}</div>` : ""}
         </li>`;
       }).join("")}
     </ol>
@@ -1061,6 +1066,97 @@ function wirePlan(out, plan, req, museums) {
    With "reduce motion" switched on, nothing moves by itself; the mouth only moves while the person speaks. */
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 const hasSpeech = () => !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+
+let cachedVoices = [];
+function loadVoices() {
+  if (!hasSpeech()) return [];
+  cachedVoices = window.speechSynthesis.getVoices() || [];
+  return cachedVoices;
+}
+if (hasSpeech()) {
+  loadVoices();
+  window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
+}
+
+const VOICE_FEMALE = /female|woman|salma|sondos|laila|leila|rana|zira|sonia|libby|hazel|samantha|victoria|karen|serena|susan|aria|jenny|ava|emma|fiona|moira|tessa|natural.*female/i;
+const VOICE_MALE = /\bmale\b|\bman\b|shakir|hamed|naayf|tarik|george|ryan|david|mark|daniel|arthur|guy|andrew|brian|christopher|alex|oliver|natural.*male/i;
+const ROYAL_ORDINALS = {
+  I: "the First", II: "the Second", III: "the Third", IV: "the Fourth", V: "the Fifth",
+  VI: "the Sixth", VII: "the Seventh", VIII: "the Eighth", IX: "the Ninth", X: "the Tenth",
+  XI: "the Eleventh", XII: "the Twelfth", XIII: "the Thirteenth", XIV: "the Fourteenth", XV: "the Fifteenth",
+};
+const ROYAL_ROMAN_RE = new RegExp(
+  `\\b(Ramesses|Ramses|Amenhotep|Thutmose|Ptolemy|Seti|Ahmose|Amenemhat|Senusret|Mentuhotep|Nectanebo|Cleopatra|Hetepheres|Meresankh|Nitocris|Shepenupet|Amenirdis|Sobekemsaf|Pinedjem|Khufu|Pepi|Teti|Unas)\\s+(${Object.keys(ROYAL_ORDINALS).join("|")})\\b`,
+  "g"
+);
+const MONTHS_SPEECH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function detectScriptLang(text, hint = "en") {
+  if (/[\u0600-\u06ff]/.test(String(text || ""))) return "ar";
+  return hint === "ar" ? "ar" : "en";
+}
+
+function prepareSpeechText(text, language = "en") {
+  let clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  clean = clean.replace(/https?:\/\/\S+/g, "").replace(/[*_`#]+/g, "");
+  clean = clean.replace(/\([^)]*(?:Ancient Egyptian:|Egyptian:|transcribed|alt\.|ꜣ|ˁ|ḥ|ṯ|ỉ|š)[^)]*\)/gi, "");
+  clean = clean.replace(/\s+([.,!?;:])/g, "$1");
+  const lang = detectScriptLang(clean, language);
+  if (lang === "ar") {
+    return clean.replace(/\bEGP\b/gi, "جنيه مصري").replace(/\bUSD\b/gi, "دولار أمريكي").replace(/\bkm\b/gi, "كيلومتر").replace(/\s+/g, " ").trim();
+  }
+  return clean
+    .replace(ROYAL_ROMAN_RE, (_, name, num) => `${name} ${ROYAL_ORDINALS[num]}`)
+    .replace(/\bc\.\s*(\d)/g, "circa $1")
+    .replace(/\bfl\.\s*/g, "flourished ")
+    .replace(/\bBCE\b/g, "B C E")
+    .replace(/\bBC\b/g, "B C")
+    .replace(/\bCE\b/g, "C E")
+    .replace(/\bAD\b/g, "A D")
+    .replace(/\bEGP\s*(\d[\d,]*)/g, "$1 Egyptian pounds")
+    .replace(/(\d[\d,]*)\s*EGP\b/g, "$1 Egyptian pounds")
+    .replace(/\bUSD\s*(\d[\d,]*)/g, "$1 U S dollars")
+    .replace(/(\d[\d,]*)\s*km\b/g, "$1 kilometers")
+    .replace(/\b(KV|TT|QV)(\d+)\b/g, (_, pfx, num) => `${pfx.split("").join(" ")} ${num}`)
+    .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (full, y, m, d) => {
+      const mi = Number(m) - 1;
+      return mi >= 0 && mi < 12 ? `${MONTHS_SPEECH[mi]} ${Number(d)}, ${y}` : full;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function configureUtterance(utterance, text, language = "en", gender = "neutral") {
+  const lang = detectScriptLang(text, language);
+  const voices = cachedVoices.length ? cachedVoices : loadVoices();
+  const langPrefix = lang === "ar" ? "ar" : "en";
+  const matching = voices.filter((v) => String(v.lang || "").toLowerCase().startsWith(langPrefix));
+  const preferredLang = lang === "ar"
+    ? (v) => /ar-eg/i.test(v.lang)
+    : (v) => /en-gb/i.test(v.lang);
+  const genderPattern = gender === "female" ? VOICE_FEMALE : gender === "male" ? VOICE_MALE : null;
+
+  let chosen = null;
+  if (genderPattern) {
+    chosen = matching.find((v) => preferredLang(v) && genderPattern.test(v.name))
+      || matching.find((v) => genderPattern.test(v.name));
+  }
+  if (!chosen) {
+    chosen = matching.find(preferredLang) || matching[0] || null;
+  }
+  if (chosen) {
+    utterance.voice = chosen;
+    utterance.lang = chosen.lang;
+  } else {
+    utterance.lang = lang === "ar" ? "ar-EG" : "en-GB";
+  }
+  utterance.rate = lang === "ar" ? 0.96 : 0.95;
+  // Adjust pitch subtly only if no gender-matched voice exists for the requested persona
+  if (gender === "female" && (!chosen || !VOICE_FEMALE.test(chosen.name))) utterance.pitch = 1.12;
+  else if (gender === "male" && (!chosen || !VOICE_MALE.test(chosen.name))) utterance.pitch = 0.88;
+  else utterance.pitch = 1.0;
+}
 
 function introduction(p) {
   const role = personRole(p), dynasty = p.dynasty;
@@ -1558,23 +1654,23 @@ function makeTalker(el, p) {
     window.speechSynthesis?.cancel();
   }
 
-  function speak(text, language = "en") {
+  function speak(text, language = "en", gender = "neutral") {
+    const cleanText = prepareSpeechText(text, language) || String(text || "");
     if (!(hasSpeech())) {   // no voice on this device: the face still talks, timed to the text
       stop();
       const token = {}; current = token;
       speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking (no sound in this browser)`; animate();
-      setTimeout(() => done(token), Math.min(30000, 600 + String(text).length * 70));
+      setTimeout(() => done(token), Math.min(30000, 600 + cleanText.length * 70));
       return;
     }
     stop();
     const token = {};
     current = token;
     const rate = 0.95;
-    const pieces = speechPieces(text);
+    const pieces = speechPieces(cleanText);
     pieces.forEach((piece, i) => {
       const u = new SpeechSynthesisUtterance(piece);
-      u.lang = language === "ar" ? "ar-EG" : "en-GB";
-      u.rate = rate;
+      configureUtterance(u, piece, language, gender);
       u.onstart = () => {
         if (current !== token) return;
         speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
@@ -1622,7 +1718,7 @@ function guidePanel(title, example) {
 /* context.about = a person's name: added to questions like "What did you build?" so the catalog search finds them.
    talker = the person's talking portrait: answers are spoken by the portrait. */
 function wireGuide(page, context = {}, talker = null) {
-  const { about, ...request } = context;
+  const { about, gender, ...request } = context;
   const panel = $app.querySelector("[data-guide]");
   const form = panel.querySelector("form");
   const input = form.querySelector("textarea");
@@ -1640,7 +1736,8 @@ function wireGuide(page, context = {}, talker = null) {
     submit.disabled = true;
     output.innerHTML = loading("Reading the museum records", 1);
     try {
-      const asked = about && !question.toLowerCase().includes(about.toLowerCase())
+      const isGreeting = /^(?:hi|hello|hey|مرحبا|اهلا|السلام عليكم)[!.\s]*$/i.test(question);
+      const asked = (about && !isGreeting && !question.toLowerCase().includes(about.toLowerCase()))
         ? `${question} (${about})`.slice(0, 1200) : question;
       const reply = await api("/assistant", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -1652,8 +1749,12 @@ function wireGuide(page, context = {}, talker = null) {
       if (reply.status === "answer") {
         previousArtifact = citations.find((ref) => ref.doc_id.startsWith("artifact:"))?.doc_id.split(":")[1] ?? null;
       }
+      const spokenText = reply.speech_text || prepareSpeechText(reply.text, reply.language);
+      const voiceGender = reply.persona_gender || gender || "neutral";
+      const personaBadge = reply.persona_name && reply.status === "answer"
+        ? `<div class="meta">${reply.persona === "person" ? "Speaking as " : ""}${esc(reply.persona_name)}</div>` : "";
       const canSpeak = reply.status === "answer" && (hasSpeech() || !!talker);   // a talking face works even without sound
-      output.innerHTML = `<p dir="auto" lang="${reply.language === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
+      output.innerHTML = `${personaBadge}<p dir="auto" lang="${reply.language === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
         ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${talker ? "Hear it again" : "Play answer"}</button>` : ""}
         ${citations.length ? `<details><summary>Sources and evidence</summary><ul>${citations.map((ref) => {
           const links = (ref.sources || []).map(safeUrl).filter(Boolean);
@@ -1662,11 +1763,14 @@ function wireGuide(page, context = {}, talker = null) {
         }).join("")}</ul></details>` : ""}`;
       if (canSpeak) {
         const play = () => {
-          if (talker) return talker.speak(reply.text, reply.language);
+          if (talker) return talker.speak(spokenText, reply.language, voiceGender);
           window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(reply.text);
-          utterance.lang = reply.language === "ar" ? "ar-EG" : "en-GB";
-          window.speechSynthesis.speak(utterance);
+          const pieces = speechPieces(spokenText);
+          pieces.forEach((piece) => {
+            const utterance = new SpeechSynthesisUtterance(piece);
+            configureUtterance(utterance, piece, reply.language, voiceGender);
+            window.speechSynthesis.speak(utterance);
+          });
         };
         output.querySelector("[data-speak]").onclick = play;
         if (talker) play();   // the portrait answers straight away

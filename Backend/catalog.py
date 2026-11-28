@@ -2,6 +2,7 @@
 
 import csv
 from functools import lru_cache
+import json
 import logging
 import os
 import re
@@ -9,6 +10,18 @@ import time
 from urllib.parse import urlsplit
 
 from udjat.assistant.museum_chat import UDJAT_EXPORT, load_udjat_export
+from udjat.data_optimization import (
+    COMMERCIAL_CATEGORY_RE,
+    COMMERCIAL_NAME_RE,
+    clean_address_display,
+    clean_display_name,
+    clean_text,
+    infer_persona_gender,
+    parse_opening_hours,
+    to_bool,
+    to_float,
+    to_int,
+)
 
 
 LOG = logging.getLogger(__name__)
@@ -73,6 +86,37 @@ class Catalog:
     def _export(self):
         return load_udjat_export(self.root / "src" / "udjat" / "assistant" / "data" / UDJAT_EXPORT)
 
+    @staticmethod
+    def _coerce_csv_row(table, row):
+        out = dict(row)
+        for field in ("artifact_id", "person_id", "person_count", "artifact_count", "hotel_id",
+                      "restaurant_id", "attraction_id", "reviews", "search_rank", "popularity_rank",
+                      "number_beds", "egyptian_adult", "egyptian_student", "foreign_adult", "foreign_student"):
+            if field in out and out[field] != "":
+                val = to_int(out[field])
+                out[field] = val if val is not None else out[field]
+            elif field in out:
+                out[field] = None
+        for field in ("latitude", "longitude", "hotel_class", "overall_rating", "rating", "price_per_night", "distance_km"):
+            if field in out and out[field] != "":
+                val = to_float(out[field])
+                out[field] = val if val is not None else out[field]
+            elif field in out:
+                out[field] = None
+        for field in ("has_breakfast", "has_restaurant", "is_valid_activity", "is_commercial_operator", "overlaps_museum", "is_open_24h", "is_primary_listing"):
+            if field in out:
+                out[field] = to_bool(out[field])
+        if table == "person" and isinstance(out.get("museum_ids"), str):
+            raw_ids = out["museum_ids"].strip()
+            if raw_ids.startswith("["):
+                try:
+                    out["museum_ids"] = json.loads(raw_ids)
+                except ValueError:
+                    out["museum_ids"] = re.findall(r"[\w]+", raw_ids)
+            else:
+                out["museum_ids"] = re.findall(r"[\w]+", raw_ids)
+        return out
+
     @lru_cache(maxsize=32)
     def _read(self, table, bucket):
         if not self.snapshot:
@@ -83,9 +127,13 @@ class Catalog:
                     LOG.warning("Optional table %s is unavailable; that section stays empty", table)
                     return []
             return self.query(f"SELECT * FROM {self.tables[table]}")
+        gold_csv = self.root / "Data" / "Gold" / f"gold_{table}.csv"
+        if gold_csv.is_file():
+            with gold_csv.open(encoding="utf-8-sig", newline="") as file:
+                return [self._coerce_csv_row(table, row) for row in csv.DictReader(file)]
         if table in ("hotel", "museum_hotel"):
             with (self.root / "Data" / "Hotels" / f"gold_{table}.csv").open(encoding="utf-8-sig", newline="") as file:
-                return list(csv.DictReader(file))
+                return [self._coerce_csv_row(table, row) for row in csv.DictReader(file)]
         export = self._export()
         return export[table] if table in export else []
 
@@ -124,8 +172,14 @@ class Catalog:
         for person in self.read("person"):
             source = person.get("source_museums")
             museum_ids = set(source) if isinstance(source, (list, tuple)) else set(re.findall(r"[\w]+", str(source or "")))
+            if isinstance(person.get("museum_ids"), (list, tuple)):
+                museum_ids.update(person["museum_ids"])
             museum_ids.update(museums_by_person.get(str(person["person_id"]), ()))
-            row = {**person, "museum_ids": sorted(museum_ids)}
+            row = {
+                **person,
+                "museum_ids": sorted(museum_ids),
+                "persona_gender": person.get("persona_gender") or infer_persona_gender(person),
+            }
             chosen = media.get(str(person["person_id"]))
             if chosen:
                 row.update({field: chosen.get(field) for field in MEDIA_FIELDS})
@@ -142,17 +196,54 @@ class Catalog:
         return sorted(rows, key=lambda row: (str(row["person_id"]), not row.get("chosen"), _rank(row.get("candidate_no"))))
 
     def places(self, kind, museum_id=None):
-        """Attractions or restaurants near each museum, most popular first."""
+        """Attractions or restaurants near each museum, cleaned and ranked most popular first."""
         if kind not in PLACE_KINDS:
             raise ValueError(f"Unknown place kind: {kind}")
+        museum_names = {clean_text(m.get("museum_name")).casefold() for m in self.read("museum")}
+        museum_names.update({"edfu temple", "nubian museum"})
         by_id = {str(place[f"{kind}_id"]): place for place in self.read(kind)}
         result = []
         for link in self.read(f"museum_{kind}"):
             if museum_id is not None and link["museum_id"] != museum_id:
                 continue
             place = by_id.get(str(link[f"{kind}_id"]))
-            if place:
-                result.append({**place, **link, f"{kind}_name": place.get("name")})
+            if not place:
+                continue
+            name = clean_display_name(place.get("name") or place.get(f"{kind}_name"))
+            cat = clean_text(place.get("category"))
+            if kind == "attraction":
+                explicit_valid = place.get("is_valid_activity")
+                if explicit_valid is False or explicit_valid == 0:
+                    continue
+                if explicit_valid is None:
+                    if (COMMERCIAL_CATEGORY_RE.search(cat) or COMMERCIAL_NAME_RE.search(name)
+                            or name.casefold() in museum_names
+                            or ((to_int(place.get("reviews")) or 0) < 5 and not clean_text(place.get("description")))):
+                        continue
+            elif kind == "restaurant":
+                if cat.casefold() == "hotel":
+                    cat = "Nubian restaurant" if "nubian" in name.casefold() else "Restaurant"
+                elif "izakaya" in cat.casefold() and not any(w in name.casefold() for w in ("sushi", "izakaya", "ramen", "japan")):
+                    cat = "Egyptian restaurant" if any(w in name.casefold() for w in ("nile", "pharous")) else "Restaurant"
+
+            oh_text = place.get("opening_hours_text") or parse_opening_hours(place.get("opening_hours"))[0]
+            address = clean_address_display(place.get("clean_address") or place.get("address")) or clean_text(place.get("address"))
+            description = clean_text(place.get("description") or place.get("enriched_description"))
+            price_level = clean_text(place.get("price_level"))
+            if price_level not in {"$", "$$", "$$$", "$$$$"}:
+                price_level = None
+            merged = {
+                **place,
+                **link,
+                "name": name,
+                "category": cat,
+                "address": address,
+                "description": description or None,
+                "opening_hours_text": oh_text or None,
+                "price_level": price_level,
+                f"{kind}_name": name,
+            }
+            result.append(merged)
         return sorted(result, key=lambda row: (str(row["museum_id"]), _rank(row.get("popularity_rank"))))
 
     def hotels(self, museum_id=None):

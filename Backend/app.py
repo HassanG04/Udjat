@@ -24,13 +24,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from catalog import CACHE_SECONDS, Catalog, DatabaseUnavailable
 from trip_planner import HotelRegressor, build_trip, number
-from udjat.assistant.demo_records import RecordChat
+from udjat.assistant.enhanced_nlp import HFRouterGenerator, SmartMuseumAssistant
 from udjat.assistant.museum_chat import FILES, build_knowledge
+from udjat.assistant.security import HFPromptGuard
 
 load_dotenv()
 LOG = logging.getLogger(__name__)
 catalog = Catalog(ROOT)
-origins = os.getenv("ALLOWED_ORIGINS", "https://udjatweb.z1.web.core.windows.net")
+DEFAULT_ORIGINS = (
+    "https://udjatweb.z1.web.core.windows.net,"
+    "http://127.0.0.1:8819,http://localhost:8819,"
+    "http://127.0.0.1:8000,http://localhost:8000,"
+    "http://127.0.0.1:5500,http://localhost:5500"
+)
+origins = os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS)
 app = FastAPI(title="Udjat Museum API")
 app.add_middleware(
     CORSMiddleware,
@@ -58,7 +65,9 @@ def home():
     return {
         "status": "API is running",
         "planner": "hotel-regression",
-        "assistant": "museum-records",
+        "assistant": "hybrid-museum-rag",
+        "hf_llm": bool(os.getenv("HF_TOKEN", "").strip()),
+        "data_source": "snapshot" if catalog.snapshot else "databricks",
         "release": version_file.read_text(encoding="ascii").strip() if version_file.exists() else "development",
     }
 
@@ -191,14 +200,19 @@ def planner(req: PlanRequest):
     rate = 1 if req.currency == "EGP" else None
     if rate is None and not catalog.snapshot:
         rate = number(currency_rates(int(time.time() // 86400)).get(req.currency))
-    return build_trip(req, museums(), tickets, hotel_model(int(time.monotonic() // CACHE_SECONDS)),
-                      catalog.prices(), rate)
+    return build_trip(
+        req, museums(), tickets, hotel_model(int(time.monotonic() // CACHE_SECONDS)),
+        catalog.prices(), rate,
+        restaurants=catalog.places("restaurant"),
+        attractions=catalog.places("attraction"),
+    )
 
 
 class AssistantRequest(BaseModel):
     question: str = Field(min_length=1, max_length=1200)
     artifact_id: str | None = Field(default=None, max_length=80)
     museum_id: str | None = Field(default=None, max_length=80)
+    person_id: str | None = Field(default=None, max_length=80)
     previous_artifact: str | None = Field(default=None, max_length=80)
     language: Literal["auto", "en", "ar"] = "auto"
 
@@ -207,10 +221,21 @@ class AssistantRequest(BaseModel):
 def assistant_engine(bucket):
     tables = {
         table: [{key: "" if value is None else str(value) for key, value in row.items()}
-                for row in catalog.read(table)]
+                for row in (catalog.people() if table == "person" else catalog.read(table))]
         for table in FILES
     }
-    return RecordChat(build_knowledge(tables), tables)
+    tables["hotel"] = catalog.hotels()
+    tables["restaurant"] = catalog.places("restaurant")
+    tables["attraction"] = catalog.places("attraction")
+    for link_tbl in ("museum_hotel", "museum_restaurant", "museum_attraction"):
+        try:
+            tables[link_tbl] = catalog.read(link_tbl)
+        except Exception:
+            tables[link_tbl] = []
+    hf_token = os.getenv("HF_TOKEN", "").strip()
+    generator = HFRouterGenerator(token=hf_token) if hf_token else None
+    guard = HFPromptGuard(token=hf_token) if (hf_token and os.getenv("HF_PROMPT_GUARD_ENABLED") == "1") else None
+    return SmartMuseumAssistant(build_knowledge(tables), tables, generator=generator, hf_guard=guard)
 
 
 @app.post("/assistant")
@@ -219,11 +244,25 @@ def assistant(req: AssistantRequest):
     if not question:
         raise HTTPException(422, "Enter a museum question.")
     engine = assistant_engine(int(time.monotonic() // CACHE_SECONDS))
-    for kind, key in (("artifact", req.artifact_id), ("museum", req.museum_id),
-                      ("artifact", req.previous_artifact)):
-        if key and (kind, key) not in engine.records:
+    checks = (
+        ("artifact", req.artifact_id, engine.artifacts),
+        ("museum", req.museum_id, engine.museums),
+        ("person", req.person_id, engine.people),
+        ("artifact", req.previous_artifact, engine.artifacts),
+    )
+    for kind, key, store in checks:
+        if key and str(key) not in store:
             raise HTTPException(404, f"The selected {kind} was not found.")
-    result = asdict(engine.ask(question, req.artifact_id, req.language, req.museum_id, req.previous_artifact))
+    result = asdict(
+        engine.ask(
+            question,
+            artifact_id=req.artifact_id,
+            museum_id=req.museum_id,
+            person_id=req.person_id,
+            previous_artifact=req.previous_artifact,
+            language=req.language,
+        )
+    )
     result.pop("diagnostic", None)
     return result
 

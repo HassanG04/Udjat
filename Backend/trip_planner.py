@@ -1,7 +1,7 @@
 """Rank local hotel stays and assemble a budget-aware museum itinerary."""
 
 from collections import defaultdict
-from math import asin, ceil, cos, isfinite, radians, sin, sqrt
+from math import asin, ceil, cos, isfinite, log1p, radians, sin, sqrt
 import re
 
 from sklearn.ensemble import RandomForestRegressor
@@ -41,32 +41,71 @@ def distance_km(start, end):
     return 6371.0088 * 2 * asin(sqrt(min(1, a)))
 
 
+def _flag(value):
+    if value is None or str(value).strip() == "":
+        return -1
+    if isinstance(value, bool):
+        return int(value)
+    low = str(value).strip().casefold()
+    if low in {"true", "1", "yes"}:
+        return 1
+    if low in {"false", "0", "no"}:
+        return 0
+    return -1
+
+
 def hotel_features(hotel):
     latitude, longitude = coordinates(hotel)
+    h_class = number(hotel.get("hotel_class"))
+    reviews = number(hotel.get("reviews"))
+    beds = number(hotel.get("number_beds"))
+    food = str(hotel.get("food") or "").lower()
+    h_type = str(hotel.get("type") or "unknown").lower()
     return {
         "latitude": latitude,
         "longitude": longitude,
-        "class": number(hotel.get("hotel_class")) or 0,
-        "type": str(hotel.get("type") or "unknown").lower(),
-        "review_count": max(0, number(hotel.get("reviews")) or 0) ** 0.5,
+        "class": h_class if h_class is not None else -1.0,
+        "class_missing": int(h_class is None),
+        "type": h_type,
+        "is_vacation_rental": int(h_type == "vacation rental"),
+        "log_reviews": log1p(max(0.0, reviews or 0.0)),
+        "reviews_missing": int(reviews is None),
+        "has_breakfast": _flag(hotel.get("has_breakfast")) if hotel.get("has_breakfast") not in (None, "") else int("breakfast" in food),
+        "has_restaurant": _flag(hotel.get("has_restaurant")) if hotel.get("has_restaurant") not in (None, "") else int("restaurant" in food),
+        "has_kitchen": int("kitchen" in food),
+        "has_room_service": int("room service" in food),
+        "number_beds": beds if beds is not None else -1.0,
+        "beds_missing": int(beds is None),
     }
 
 
 class HotelRegressor:
-    """Learn expected guest ratings from hotel features and observed guest ratings."""
+    """Learn expected guest ratings from deduplicated hotel features and observed ratings."""
 
     def __init__(self, hotels):
-        self.hotels = [hotel for hotel in hotels if coordinates(hotel)]
+        deduped = {}
+        for hotel in hotels:
+            if not coordinates(hotel):
+                continue
+            hid = str(hotel.get("hotel_id"))
+            if hid not in deduped:
+                deduped[hid] = hotel
+        self.hotels = list(deduped.values())
         self.predictions = {}
-        train = [(hotel_features(h), rating) for h in self.hotels
-                 if (rating := number(h.get("overall_rating"))) is not None and 0 < rating <= 5]
+        train = [
+            (hotel_features(h), rating)
+            for h in self.hotels
+            if h.get("is_primary_listing") not in (0, "0", False)
+            and (rating := number(h.get("overall_rating"))) is not None
+            and 0 < rating <= 5
+        ]
         self.training_rows = len(train)
         if not train:
             return
         features, ratings = zip(*train)
         model = make_pipeline(
             DictVectorizer(sparse=False),
-            RandomForestRegressor(n_estimators=80, min_samples_leaf=3, max_depth=7, random_state=42),
+            RandomForestRegressor(n_estimators=120, min_samples_leaf=3, max_depth=8, random_state=42),
         )
         model.fit(features, ratings)
         estimates = model.predict([hotel_features(h) for h in self.hotels])
@@ -125,7 +164,7 @@ def pick_hotel(museum, regressor, rates, cap, rooms, preferences):
     }
 
 
-def build_trip(request, museums, tickets, regressor, price_rows, exchange_rate):
+def build_trip(request, museums, tickets, regressor, price_rows, exchange_rate, *, restaurants=None, attractions=None):
     """The budget is for the group. Rates are per room, measured proximity is mandatory."""
     notes = []
     text = request.notes.casefold()
@@ -199,6 +238,27 @@ def build_trip(request, museums, tickets, regressor, price_rows, exchange_rate):
     ticket_total = sum(value for value in ticket_values if value is not None)
     hotel_budget = max(0, request.budget - ticket_total)
     cap = hotel_budget / request.days
+    rest_by_museum = defaultdict(list)
+    for row in (restaurants or []):
+        if row.get("museum_id"):
+            rest_by_museum[row["museum_id"]].append({
+                "id": row.get("restaurant_id"),
+                "name": row.get("restaurant_name") or row.get("name"),
+                "category": row.get("category"),
+                "rating": number(row.get("rating")),
+                "distance_km": number(row.get("distance_km")),
+            })
+    attr_by_museum = defaultdict(list)
+    for row in (attractions or []):
+        if row.get("museum_id"):
+            attr_by_museum[row["museum_id"]].append({
+                "id": row.get("attraction_id"),
+                "name": row.get("attraction_name") or row.get("name"),
+                "category": row.get("activity_subtype") or row.get("category"),
+                "rating": number(row.get("rating")),
+                "distance_km": number(row.get("distance_km")),
+            })
+
     days = []
     for idx in range(request.days):
         m = entries[min(idx, len(entries) - 1)]
@@ -207,7 +267,12 @@ def build_trip(request, museums, tickets, regressor, price_rows, exchange_rate):
         museum_day = idx < len(entries)
         item = {"type": "museum", "id": m["museum_id"], "name": m["museum_name"], "address": m.get("address"),
                 "ticket_cost": ticket_values[idx]} if museum_day else {"type": "free", "name": f"Free day in {city}"}
-        days.append({"day": idx + 1, "city": city, "items": [item], "hotel": hotel})
+        day_entry = {"day": idx + 1, "city": city, "items": [item], "hotel": hotel}
+        if restaurants is not None:
+            day_entry["restaurants"] = rest_by_museum.get(m["museum_id"], [])[:3]
+        if attractions is not None:
+            day_entry["attractions"] = attr_by_museum.get(m["museum_id"], [])[:3]
+        days.append(day_entry)
     hotel_total = sum(d["hotel"]["price_per_night"] * rooms for d in days
                       if d["hotel"] and d["hotel"]["price_per_night"] is not None)
     all_prices = all(d["hotel"] and d["hotel"]["price_per_night"] is not None for d in days)

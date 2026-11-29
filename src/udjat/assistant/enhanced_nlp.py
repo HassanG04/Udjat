@@ -864,10 +864,12 @@ class SmartMuseumAssistant:
         label_en = {"hotel": "hotels", "restaurant": "restaurants", "attraction": "nearby activities and attractions"}[domain]
         label_ar = {"hotel": "الفنادق", "restaurant": "المطاعم", "attraction": "الأنشطة والمعالم القريبة"}[domain]
         museum_note = f" near {self.museums[museum_id]['museum_name']}" if museum_id in self.museums else ""
+        top_names = ", ".join(items)
+        lead_doc = hits[0].document.text
         if lang == "ar":
-            text = f"بصفتي مرشدك المتحفي، إليك أبرز {label_ar} المسجلة لدينا: {'، '.join(items)}. {hits[0].document.text}"
+            text = f"من أبرز {label_ar} القريبة المسجلة لدينا: {top_names}. {lead_doc}"
         else:
-            text = f"As your museum guide, here are top recorded {label_en}{museum_note}: {', '.join(items)}. {hits[0].document.text}"
+            text = f"Top recommended {label_en}{museum_note} include {top_names}. {lead_doc}"
         return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
     def _grounded_answer(
@@ -927,15 +929,15 @@ class SmartMuseumAssistant:
                 mname = self.museums.get(mid, {}).get("museum_name", mid)
                 if lang == "ar":
                     text = (
-                        f"بصفتي مرشدك المتحفي، حسب سجل الأسعار بتاريخ {t['last_checked']} لـ {mname}: "
-                        f"تذكرة المصري البالغ {t.get('egyptian_adult')} {t['currency']} (الطالب {t.get('egyptian_student')})، "
-                        f"والأجنبي البالغ {t.get('foreign_adult')} {t['currency']} (الطالب {t.get('foreign_student')})."
+                        f"أسعار تذاكر {mname} (المسجلة بتاريخ {t['last_checked']}): "
+                        f"للمصريين البالغين {t.get('egyptian_adult')} {t['currency']} (وللطالب {t.get('egyptian_student')} {t['currency']})، "
+                        f"وللزائر الأجنبي البالغ {t.get('foreign_adult')} {t['currency']} (وللطالب {t.get('foreign_student')} {t['currency']})."
                     )
                 else:
                     text = (
-                        f"As your museum guide, as recorded on {t['last_checked']} for {mname}: "
-                        f"Egyptian adult admission is {t['currency']} {t.get('egyptian_adult')} (student {t.get('egyptian_student')}), "
-                        f"and foreign adult admission is {t['currency']} {t.get('foreign_adult')} (student {t.get('foreign_student')})."
+                        f"For {mname} (prices recorded on {t['last_checked']}), admission is "
+                        f"{t['currency']} {t.get('egyptian_adult')} for Egyptian adults ({t.get('egyptian_student')} for students) "
+                        f"and {t['currency']} {t.get('foreign_adult')} for foreign visitors ({t.get('foreign_student')} for students)."
                     )
                 return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
@@ -947,15 +949,15 @@ class SmartMuseumAssistant:
             self._cite(primary_doc, f"address: {m['address']}", citations)
             if re.search(r"\b(?:where|address|located|city|map|اين|عنوان|موقع|مدينة)\b", q_low):
                 text = (
-                    f"بصفتي مرشدك المتحفي، يقع {m['museum_name']} في {m.get('city')} ({m.get('governorate')})، والعنوان المسجل هو: {m['address']}."
+                    f"يقع {m['museum_name']} في {m.get('city')} ({m.get('governorate')})، وعنوانه: {m['address']}."
                     if lang == "ar"
-                    else f"As your museum guide, {m['museum_name']} is located in {m.get('city')}, {m.get('governorate')}. Recorded address: {m['address']}."
+                    else f"{m['museum_name']} is in {m.get('city')}, {m.get('governorate')}, located at {m['address']}."
                 )
             else:
                 text = (
-                    f"بصفتي مرشدك المتحفي، يقع {m['museum_name']} في {m.get('city')}، ويضم {m.get('artifact_count', 0)} قطعة أثرية و{m.get('person_count', 0)} شخصية مسجلة."
+                    f"يقع {m['museum_name']} في {m.get('city')} ({m.get('governorate')}) عند {m['address']}، ويضم {m.get('artifact_count', 0)} قطعة أثرية و{m.get('person_count', 0)} شخصية تاريخية مسجلة."
                     if lang == "ar"
-                    else f"As your museum guide, {m['museum_name']} is in {m.get('city')}, {m.get('governorate')} ({m['address']}), with {m.get('artifact_count', 0)} cataloged artifacts and {m.get('person_count', 0)} historical figures."
+                    else f"{m['museum_name']} stands in {m.get('city')}, {m.get('governorate')} ({m['address']}). Our catalog records {m.get('artifact_count', 0)} artifacts and {m.get('person_count', 0)} historical figures associated with it."
                 )
             return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
 
@@ -975,9 +977,9 @@ class SmartMuseumAssistant:
             if a.get("material"):
                 self._cite(primary_doc, f"material: {a['material']}", citations)
                 text = (
-                    f"بصفتي مرشدك المتحفي، القطعة «{a['artifact_name']}» مصنوعة من: {a['material']}."
+                    f"القطعة الأثرية «{a['artifact_name']}» مصنوعة من {a['material']}."
                     if lang == "ar"
-                    else f"As your museum guide, {a['artifact_name']} is recorded as being made of {a['material']}."
+                    else f"{a['artifact_name']} is crafted from {a['material']}."
                 )
                 return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
 
@@ -985,59 +987,97 @@ class SmartMuseumAssistant:
             if a.get("creator"):
                 self._cite(primary_doc, f"creator: {a['creator']}", citations)
                 text = (
-                    f"بصفتي مرشدك المتحفي، المسجل كصانع أو منشئ لـ «{a['artifact_name']}» هو: {a['creator']}."
+                    f"تُنسَب قطعة «{a['artifact_name']}» في السجلات إلى {a['creator']}."
                     if lang == "ar"
-                    else f"As your museum guide, the recorded creator for {a['artifact_name']} is {a['creator']}."
+                    else f"Our records attribute {a['artifact_name']} to {a['creator']}."
                 )
                 return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
             # Creator unrecorded: explain clearly instead of failing silently!
             extras = [x for x in (
-                f"dated {a['creation_date_text']}" if a.get("creation_date_text") else "",
+                f"dated to {a['creation_date_text']}" if a.get("creation_date_text") else "",
                 f"made of {a['material']}" if a.get("material") else "",
-                f"found at {a['findspot']}" if a.get("findspot") else "",
+                f"discovered at {a['findspot']}" if a.get("findspot") else "",
             ) if x]
             text = (
-                f"بصفتي مرشدك المتحفي، اسم الصانع غير مسجل في السجلات لـ «{a['artifact_name']}»، لكن السجل يذكر أنها {'; '.join(extras) or about}."
+                f"اسم الصانع الفردي لـ «{a['artifact_name']}» غير مسجل في الكتالوج، لكن السجلات تذكر أنها {', '.join(extras) or about}."
                 if lang == "ar"
-                else f"As your museum guide, the individual maker of {a['artifact_name']} is not recorded in our catalog, though the records note it is {', '.join(extras)}."
+                else f"The individual maker of {a['artifact_name']} isn't recorded in our archives, though we do know it is {', '.join(extras)}."
             )
             return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
 
         if re.search(r"\b(?:where|findspot|found|original|located|displayed|museum|اين|عثر|الاصل|يعرض|متحف)\b", q_low):
-            parts = []
-            if a.get("findspot"):
-                self._cite(primary_doc, f"findspot: {a['findspot']}", citations)
-                parts.append(f"recorded findspot: {a['findspot']}")
-            if mname:
-                parts.append(f"cataloged under {mname}")
             found_orig = re.search(r"\boriginal now in ([^)]+)\)", a.get("findspot", ""), re.I)
-            if found_orig:
-                parts.append(f"with the original currently held in {found_orig.group(1)}")
-            if parts:
-                text = (
-                    f"بصفتي مرشدك المتحفي، حول «{a['artifact_name']}»: {'; '.join(parts)}."
-                    if lang == "ar"
-                    else f"As your museum guide, regarding {a['artifact_name']}: {'; '.join(parts)}."
-                )
+            if a.get("findspot") or mname:
+                if a.get("findspot"):
+                    self._cite(primary_doc, f"findspot: {a['findspot']}", citations)
+                if lang == "ar":
+                    clauses = []
+                    if a.get("findspot"):
+                        clauses.append(f"عُثر على «{a['artifact_name']}» في: {a['findspot']}")
+                    if mname:
+                        clauses.append(f"وهي مدرجة ضمن مقتنيات {mname}")
+                    if found_orig:
+                        clauses.append(f"بينما توجد النسخة الأصلية حالياً في {found_orig.group(1)}")
+                    text = "، ".join(clauses) + "."
+                else:
+                    clauses = []
+                    if a.get("findspot"):
+                        clauses.append(f"{a['artifact_name']} was uncovered at {a['findspot']}")
+                    else:
+                        clauses.append(f"{a['artifact_name']} is featured in our collection")
+                    if mname:
+                        clauses.append(f"and is cataloged under {mname}")
+                    if found_orig:
+                        clauses.append(f"with the original piece currently held in {found_orig.group(1)}")
+                    text = " ".join(clauses) + "."
                 return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
 
         if re.search(r"\b(?:when|date|dynasty|built|made|created|age|period|متى|تاريخ|اسرة|عصر)\b", q_low):
             bits = [x for x in (a.get("creation_date_text"), a.get("dynasty")) if x]
             if bits:
                 text = (
-                    f"بصفتي مرشدك المتحفي، يعود تاريخ «{a['artifact_name']}» وفق السجلات إلى: {' — '.join(bits)}."
+                    f"يعود تاريخ «{a['artifact_name']}» وفق السجلات إلى {' — '.join(bits)}."
                     if lang == "ar"
-                    else f"As your museum guide, {a['artifact_name']} is dated in our records to {', '.join(bits)}."
+                    else f"{a['artifact_name']} dates back to {', '.join(bits)}."
                 )
                 return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
 
-        # Default Museum Guide summary
+        # Sentence-level Wikipedia & catalog search for specific questions about an artifact
+        wiki_docs = self.docs_by_key.get(("wiki_a", key), [])
+        best_sents: list[tuple[float, str, Document]] = []
+        for doc in [d for d in ([primary_doc] + wiki_docs) if d]:
+            prose = about if doc is primary_doc else doc.text
+            if doc.kind == "wiki" and prose.startswith(f"{a['artifact_name']}. "):
+                prose = prose[len(a["artifact_name"]) + 2:].strip()
+            for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z])", prose):
+                s_clean = normal_space(sent)
+                if len(s_clean) < 25 or not s_clean[0].isupper() or not s_clean.endswith((".", "!", "?")):
+                    continue
+                rel = self.nlp_model.sentence_relevance(question, s_clean, entity_name=a["artifact_name"])
+                if rel["is_grounded"]:
+                    best_sents.append((float(rel["score"]), s_clean, doc))
+        if best_sents:
+            best_sents.sort(key=lambda item: (-item[0], len(item[1])))
+            chosen = []
+            for _, s_clean, doc in best_sents[:2]:
+                if s_clean not in chosen:
+                    chosen.append(s_clean)
+                    self._cite(doc, s_clean[:240], citations)
+            snippet = " ".join(chosen)
+            text = (
+                f"حول «{a['artifact_name']}»: {snippet}"
+                if lang == "ar"
+                else snippet
+            )
+            return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
+
+        # Natural Museum Guide summary
         lead = re.split(r"(?<=[.!?])\s+(?=[A-Z])", about, maxsplit=2)
         summary = " ".join(lead[:2]).strip()
         if lang == "ar":
-            text = f"بصفتي مرشدك المتحفي، إليك ما ورد في السجلات عن «{a['artifact_name']}»" + (f" ({mname})" if mname else "") + f": {summary}"
+            text = f"«{a['artifact_name']}»" + (f" (بـ {mname})" if mname else "") + f": {summary}"
         else:
-            text = f"As your museum guide, here is what our records show for {a['artifact_name']}" + (f" at {mname}" if mname else "") + f": {summary}"
+            text = (f"{summary} You can explore it in the {mname} collection." if mname and mname.lower() not in summary.lower() else summary) or f"{a['artifact_name']} at {mname}."
         return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
 
     def _check_artifact_misconception(self, q_low: str, a: dict[str, Any], mname: str, docs: list[Document], citations: list[dict], lang: str) -> str | None:
@@ -1157,25 +1197,36 @@ class SmartMuseumAssistant:
         if re.search(r"\b(?:when|born|birth|died|death|reign|dynasty|متى|ولد|ولدت|وفاة|توفيت|حكم|حكمت|اسرة)\b", q_match) or (
             intent_pred is not None and intent_pred.intent == "person_reign" and intent_pred.confidence >= 0.55
         ):
-            bits = [b for b in (
-                f"dynasty: {p['dynasty']}" if p.get("dynasty") else "",
-                f"reign: {p['reign_text']}" if p.get("reign_text") else "",
-                f"born: {p['birth_text']}" if p.get("birth_text") else "",
-                f"died: {p['death_text']}" if p.get("death_text") else "",
-            ) if b]
-            if bits:
+            if p.get("dynasty") or p.get("reign_text") or p.get("birth_text") or p.get("death_text"):
                 self._cite(primary_doc, f"dynasty: {p['dynasty']}" if p.get("dynasty") else about[:180], citations)
-                text = (
-                    f"تشير السجلات التاريخية لـ {short_name} إلى: {'، '.join(bits)}."
-                    if lang == "ar"
-                    else f"According to the historical records, {'; '.join(bits)}."
-                )
+                if lang == "ar":
+                    clauses = []
+                    if p.get("dynasty"):
+                        clauses.append(f"أنتمي إلى {p['dynasty']}")
+                    if p.get("reign_text"):
+                        clauses.append(f"وقد امتدت فترة حكمي في {p['reign_text']}")
+                    if p.get("birth_text"):
+                        clauses.append(f"وُلدتُ في {p['birth_text']}")
+                    if p.get("death_text"):
+                        clauses.append(f"وتوفيتُ في {p['death_text']}")
+                    text = "، ".join(clauses) + "."
+                else:
+                    clauses = []
+                    if p.get("dynasty"):
+                        clauses.append(f"I belonged to the {p['dynasty']}")
+                    if p.get("reign_text"):
+                        clauses.append(f"reigning around {p['reign_text']}" if clauses else f"I reigned around {p['reign_text']}")
+                    if p.get("birth_text"):
+                        clauses.append(f"was born {p['birth_text']}" if clauses else f"I was born {p['birth_text']}")
+                    if p.get("death_text"):
+                        clauses.append(f"and passed away {p['death_text']}" if clauses else f"I passed away {p['death_text']}")
+                    text = ", ".join(clauses) + "."
                 return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
             self._cite(primary_doc, about[:180] if about else (primary_doc.text[:180] if primary_doc else ""), citations)
             text = (
-                "السجلات المتاحة لي حالياً لا تتضمن تواريخ محددة للميلاد أو الوفاة أو فترة الحكم."
+                f"السجلات المتاحة لـ {short_name} لا تحدد تواريخ دقيقة للميلاد أو الوفاة أو فترة الحكم — لكن يمكنك سؤالي عن أعمالي أو الآثار المرتبطة بي!"
                 if lang == "ar"
-                else "My current historical records do not specify my exact birth, death, or reign dates."
+                else f"My surviving historical records don't pin down my exact birth, death, or reign dates — feel free to ask about my life or artifacts instead."
             )
             return Reply("insufficient", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
@@ -1258,24 +1309,28 @@ class SmartMuseumAssistant:
             }
             if matched_topic:
                 text = (
-                    f"السجلات المتاحة لي حالياً موجزة ولا تتضمن تفاصيل عن {topic_desc_ar[matched_topic]}، لذا لا يمكنني تأكيد ذلك من الكتالوج."
+                    f"السجلات المتاحة لي حالياً موجزة ولا تتضمن تفاصيل عن {topic_desc_ar[matched_topic]}، لكن يمكنك سؤالي عن سيرتي أو القطع الأثرية المرتبطة بي."
                     if lang == "ar"
-                    else f"My current catalog records are brief and do not include details about {topic_desc_en[matched_topic]}, so I cannot confirm that from the museum records."
+                    else f"My current catalog records are brief and do not include details about {topic_desc_en[matched_topic]}, so I cannot confirm that — though you can ask about my reign or the treasures linked to me."
                 )
             else:
                 text = (
-                    f"السجلات التاريخية المتاحة عن {short_name} لا تحتوي على معلومات كافية للإجابة بدقة عن هذا السؤال المحدد."
+                    f"السجلات التاريخية المتاحة عن {short_name} لا تحتوي على تفاصيل كافية للإجابة عن هذا السؤال — اسألني عن عصري أو الآثار المرتبطة بي!"
                     if lang == "ar"
-                    else f"My current historical records for {short_name} do not contain enough detail to answer that specific question."
+                    else f"My surviving historical records for {short_name} don't cover that specific detail — feel free to ask about my life, reign, or the artifacts connected to me!"
                 )
             return Reply("insufficient", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
         # 4. General identity / life summary
         self._cite(primary_doc, about[:220] if about else (primary_doc.text[:220] if primary_doc else ""), citations)
+        dynasty_note = f" from the {p['dynasty']}" if p.get("dynasty") and p["dynasty"].lower() not in about.lower() else ""
         if lang == "ar":
-            text = f"أنا {short_name} ({p.get('role') or 'شخصية تاريخية'}). {about}"
+            role_ar = f" — {p['role']}" if p.get("role") else ""
+            text = f"أنا {short_name}{role_ar}. {about}"
         else:
             text = _first_person_rewrite(p["person_name"], p.get("role", ""), about)
+            if dynasty_note and len(text.split()) < 28:
+                text = text.rstrip(".") + f",{dynasty_note}."
         return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
     def _check_person_misconception(self, q_low: str, p: dict[str, Any], lang: str) -> str | None:

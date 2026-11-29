@@ -4,7 +4,7 @@ from collections import defaultdict
 from math import asin, ceil, cos, isfinite, log1p, radians, sin, sqrt
 import re
 
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.pipeline import make_pipeline
 
@@ -59,21 +59,37 @@ def hotel_features(hotel):
     h_class = number(hotel.get("hotel_class"))
     reviews = number(hotel.get("reviews"))
     beds = number(hotel.get("number_beds"))
+    price = number(hotel.get("price_per_night"))
+    log_price = number(hotel.get("log_price_egp"))
+    if log_price is None and price is not None and price > 0:
+        log_price = log1p(price)
+    if log_price is not None:
+        # Winsorize price outliers (~25,000 EGP/night ceiling) so luxury outliers don't skew trees
+        log_price = min(log_price, 10.13)
+    nearest_km = number(hotel.get("nearest_museum_km"))
     food = str(hotel.get("food") or "").lower()
     h_type = str(hotel.get("type") or "unknown").lower()
+    city = str(hotel.get("city") or "unknown").lower()
     return {
         "latitude": latitude,
         "longitude": longitude,
+        "city": city,
         "class": h_class if h_class is not None else -1.0,
         "class_missing": int(h_class is None),
         "type": h_type,
         "is_vacation_rental": int(h_type == "vacation rental"),
         "log_reviews": log1p(max(0.0, reviews or 0.0)),
         "reviews_missing": int(reviews is None),
+        "log_price_egp": log_price if log_price is not None else -1.0,
+        "price_missing": int(log_price is None),
+        "price_outlier": int(str(hotel.get("price_outlier_flag") or "").lower() in {"1", "true"}),
+        "nearest_museum_km": nearest_km if nearest_km is not None else -1.0,
         "has_breakfast": _flag(hotel.get("has_breakfast")) if hotel.get("has_breakfast") not in (None, "") else int("breakfast" in food),
+        "has_free_breakfast": _flag(hotel.get("has_free_breakfast")) if hotel.get("has_free_breakfast") not in (None, "") else int("free breakfast" in food),
         "has_restaurant": _flag(hotel.get("has_restaurant")) if hotel.get("has_restaurant") not in (None, "") else int("restaurant" in food),
         "has_kitchen": int("kitchen" in food),
         "has_room_service": int("room service" in food),
+        "has_bar": _flag(hotel.get("has_bar")) if hotel.get("has_bar") not in (None, "") else int("bar" in food),
         "number_beds": beds if beds is not None else -1.0,
         "beds_missing": int(beds is None),
     }
@@ -103,13 +119,24 @@ class HotelRegressor:
         if not train:
             return
         features, ratings = zip(*train)
+        min_leaf = min(4, max(1, len(train) // 5))
         model = make_pipeline(
             DictVectorizer(sparse=False),
-            RandomForestRegressor(n_estimators=120, min_samples_leaf=3, max_depth=8, random_state=42),
+            GradientBoostingRegressor(
+                n_estimators=100,
+                learning_rate=0.05,
+                max_depth=3,
+                min_samples_leaf=min_leaf,
+                subsample=0.85 if len(train) >= 10 else 1.0,
+                random_state=42,
+            ),
         )
         model.fit(features, ratings)
         estimates = model.predict([hotel_features(h) for h in self.hotels])
-        self.predictions = {str(h["hotel_id"]): float(score) for h, score in zip(self.hotels, estimates)}
+        self.predictions = {
+            str(h["hotel_id"]): max(1.0, min(5.0, float(score)))
+            for h, score in zip(self.hotels, estimates)
+        }
 
     def nearby(self, museum):
         start = coordinates(museum)

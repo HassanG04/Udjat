@@ -124,8 +124,13 @@ class TrainedNLPGroundingTests(unittest.TestCase):
         self.assertIn("hasArabicVoice()", js_text)
         self.assertIn('<div class="person-info">', js_text)
         self.assertIn('<div class="artifact-info">', js_text)
-        self.assertIn('app.js?v=5', html_text)
+        self.assertIn('app.js?v=6', html_text)
+        self.assertIn('id="lang-toggle"', html_text)
+        self.assertIn('#/privacy', html_text)
+        self.assertIn('function pagePrivacy()', js_text)
         self.assertIn('.person-info .prose', css_text)
+        self.assertIn('.spotlight { background: var(--paper); color: var(--ink); }', css_text)
+        self.assertIn(':root[data-theme="dark"] .leaflet-container', css_text)
         # Keyless maps (zero CARTO API-keyed URLs) & animations always enabled across devices
         self.assertNotIn("cartocdn.com", js_text)
         self.assertIn("server.arcgisonline.com", js_text)
@@ -133,6 +138,8 @@ class TrainedNLPGroundingTests(unittest.TestCase):
         self.assertNotIn("prefers-reduced-motion: reduce", css_text)
         self.assertNotIn("REDUCED_MOTION.matches", js_text)
         self.assertIn("defer src=", html_text)
+        planner_src = Path("Backend/trip_planner.py").read_text(encoding="utf-8")
+        self.assertIn("GradientBoostingRegressor", planner_src)
 
     def test_api_quota_reduction_caching_and_gzip(self) -> None:
         from udjat.assistant.enhanced_nlp import SmartMuseumAssistant

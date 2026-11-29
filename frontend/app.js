@@ -4,6 +4,123 @@ const $app = document.getElementById("app");
 const cache = new Map();
 let activePage = null;
 
+/* ================================================================ language (EN / AR) */
+const LANG_KEY = "udjat-lang";
+let currentLang = "en";
+try {
+  const savedLang = localStorage.getItem(LANG_KEY);
+  if (savedLang === "ar" || savedLang === "en") currentLang = savedLang;
+} catch { /* storage is optional */ }
+
+const I18N = {
+  en: {
+    skip: "Skip to content",
+    nav_museums: "Museums", nav_artifacts: "Artifacts", nav_people: "People",
+    nav_hotels: "Hotels", nav_guide: "Ask Udjat", nav_planner: "Plan a trip",
+    nav_privacy: "Privacy & Copyright",
+    lang_btn: "AR", lang_label: "Switch language to Arabic",
+    footer_tag: "The udjat, the Eye of Horus, was worn for protection on every journey. We built this one for yours.",
+    hero_h1: "Follow the Nile through seven thousand years.",
+    hero_lede: "Find Egypt's great museums and temples, the treasures inside them and the people behind them. Then plan a trip that fits your budget.",
+    hero_plan: "Plan a trip", hero_explore: "Explore museums",
+    cnt_museums: "Museums and temples", cnt_artifacts: "Artifacts", cnt_people: "People",
+    ways_m_t: "Explore museums", ways_m_p: "Every site on one map, with its collection and the hotels nearby.",
+    ways_a_t: "Meet the treasures", ways_a_p: "Search the artifacts by dynasty or material, and see who they belonged to.", ways_a_go: "Browse artifacts",
+    ways_p_t: "Plan on your budget", ways_p_p: "Tell us how much you want to spend and for how many days. We'll plan each day and the hotels.", ways_p_go: "Start planning",
+    journey_h2: "Sail the Nile from north to south",
+    journey_p: "Scroll to travel from the Mediterranean to Abu Simbel, one city at a time.",
+    teaser_h2: "Where can your budget take you?",
+    teaser_p: "Start with three numbers. You can pick museums on the next step.",
+    teaser_budget: "Budget (USD)", teaser_days: "Days", teaser_trav: "Travellers", teaser_go: "Plan my trip",
+    spot_kicker: "From the collection", spot_btn: "Read its full story",
+    voices_h2: "Ask the pharaohs yourself", voices_all: "Meet everyone",
+    museums_h1: "Museums and temples", museums_search: "Search museums", all_cities: "All cities",
+    artifacts_h1: "Artifacts", artifacts_search: "Search by name, material or findspot", all_museums: "All museums", all_dynasties: "All dynasties",
+    people_h1: "People", people_search: "Search people",
+    hotels_h1: "Hotels", hotels_search: "Search hotels",
+    planner_h1: "Plan a trip", planner_p: "Tell us your budget and how long you have. We'll plan which museums to see each day and where to stay.",
+    guide_h1: "Museum guide", guide_title: "Ask Udjat", guide_example: "What is the Dendera Zodiac?",
+    guide_hint: "Ask in English or Arabic. Press Enter to send (Shift+Enter for a new line).",
+    guide_use_ex: "Use example", guide_ask: "Ask Udjat",
+    guide_hear_again: "Hear it again", guide_play: "Play answer", guide_sources: "Sources and evidence",
+    back_museums: "← All museums", back_artifacts: "← All artifacts", back_people: "← All people",
+    tab_artifacts: "Artifacts", tab_people: "People", tab_hotels: "Hotels nearby",
+    tab_attractions: "Things to see nearby", tab_restaurants: "Where to eat",
+    credits_h1: "Photo credits", privacy_h1: "Privacy & Copyright Policy",
+    not_found: "Page not found", go_home: "Go to the home page",
+  },
+  ar: {
+    skip: "تخطي إلى المحتوى",
+    nav_museums: "المتاحف", nav_artifacts: "الآثار", nav_people: "الشخصيات",
+    nav_hotels: "الفنادق", nav_guide: "اسأل أوجات", nav_planner: "خطط لرحلتك",
+    nav_privacy: "الخصوصية وحقوق النشر",
+    lang_btn: "EN", lang_label: "التبديل إلى الإنجليزية",
+    footer_tag: "كانت عين حورس (أوجات) تُحمل للحماية في كل رحلة، وقد صممنا هذا الدليل لرحلتك في مصر.",
+    hero_h1: "اتبع النيل عبر سبعة آلاف عام من الحضارة.",
+    hero_lede: "اكتشف متاحف ومعابد مصر الكبرى، والكنوز المحفوظة بداخلها، والشخصيات التي صنعت تاريخها، ثم خطط لرحلة تناسب ميزانيتك.",
+    hero_plan: "خطط لرحلتك", hero_explore: "استكشف المتاحف",
+    cnt_museums: "متاحف ومعابد", cnt_artifacts: "قطعة أثرية", cnt_people: "شخصية تاريخية",
+    ways_m_t: "استكشف المتاحف", ways_m_p: "جميع المواقع على خريطة واحدة مع مقتنياتها والفنادق القريبة.",
+    ways_a_t: "تعرّف على الكنوز", ways_a_p: "ابحث عن القطع الأثرية حسب الأسرة أو المادة، واكتشف لمن كانت تنتمي.", ways_a_go: "تصفح الآثار",
+    ways_p_t: "خطط حسب ميزانيتك", ways_p_p: "أخبرنا بالميزانية وعدد الأيام، وسنرتب لك جدول كل يوم والفنادق القريبة.", ways_p_go: "ابدأ التخطيط",
+    journey_h2: "أبحر في النيل من الشمال إلى الجنوب",
+    journey_p: "مرّر لأسفل للانتقال من البحر المتوسط إلى أبو سمبل مدينة تلو الأخرى.",
+    teaser_h2: "إلى أين تصل بك ميزانيتك؟",
+    teaser_p: "ابدأ بثلاثة أرقام فقط، ويمكنك اختيار المتاحف في الخطوة التالية.",
+    teaser_budget: "الميزانية (دولار)", teaser_days: "الأيام", teaser_trav: "المسافرون", teaser_go: "خطط رحلتي",
+    spot_kicker: "من مقتنيات المجموعة", spot_btn: "اقرأ قصتها الكاملة",
+    voices_h2: "اسأل الفراعنة بنفسك", voices_all: "تعرّف على جميع الشخصيات",
+    museums_h1: "المتاحف والمعابد", museums_search: "ابحث في المتاحف", all_cities: "كل المدن",
+    artifacts_h1: "القطع الأثرية", artifacts_search: "ابحث بالاسم أو المادة أو موقع الاكتشاف", all_museums: "كل المتاحف", all_dynasties: "كل الأسر",
+    people_h1: "الشخصيات التاريخية", people_search: "ابحث عن شخصية",
+    hotels_h1: "الفنادق", hotels_search: "ابحث في الفنادق",
+    planner_h1: "خطط لرحلتك", planner_p: "حدد ميزانيتك ومدة رحلتك، وسنقترح عليك خط سير يومياً مع الفنادق القريبة.",
+    guide_h1: "المرشد المتحفي", guide_title: "اسأل أوجات", guide_example: "ما هي دائرة البروج في دندرة؟",
+    guide_hint: "اسأل بالعربية أو الإنجليزية. اضغط Enter للإرسال (وShift+Enter لسطر جديد).",
+    guide_use_ex: "استخدم المثال", guide_ask: "اسأل أوجات",
+    guide_hear_again: "استمع مرة أخرى", guide_play: "تشغيل الإجابة", guide_sources: "المصادر والأدلة",
+    back_museums: "→ كل المتاحف", back_artifacts: "→ كل الآثار", back_people: "→ كل الشخصيات",
+    tab_artifacts: "الآثار", tab_people: "الشخصيات", tab_hotels: "فنادق قريبة",
+    tab_attractions: "أماكن قريبة للزيارة", tab_restaurants: "أماكن لتناول الطعام",
+    credits_h1: "مصادر الصور", privacy_h1: "سياسة الخصوصية وحقوق الملكية الفكرية",
+    not_found: "الصفحة غير موجودة", go_home: "العودة للصفحة الرئيسية",
+  },
+};
+
+const t = (key) => I18N[currentLang]?.[key] ?? I18N.en[key] ?? key;
+
+function applyLanguage() {
+  const isAr = currentLang === "ar";
+  document.documentElement.lang = isAr ? "ar" : "en";
+  document.documentElement.dir = isAr ? "rtl" : "ltr";
+  const langBtn = document.getElementById("lang-toggle");
+  if (langBtn) {
+    langBtn.textContent = t("lang_btn");
+    langBtn.setAttribute("aria-label", t("lang_label"));
+    langBtn.title = t("lang_label");
+  }
+  const skip = document.querySelector(".skip");
+  if (skip) skip.textContent = t("skip");
+  const navMap = { museums: "nav_museums", artifacts: "nav_artifacts", people: "nav_people", hotels: "nav_hotels", guide: "nav_guide", planner: "nav_planner" };
+  document.querySelectorAll("[data-nav]").forEach((a) => {
+    const k = navMap[a.dataset.nav];
+    if (k) a.textContent = t(k);
+  });
+  const fNav = document.querySelector("[data-footer-nav]");
+  if (fNav) {
+    const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_guide", "nav_planner", "nav_privacy"];
+    [...fNav.querySelectorAll("a")].forEach((a, idx) => { if (fMap[idx]) a.textContent = t(fMap[idx]); });
+  }
+  const fTag = document.querySelector("[data-footer-tagline]");
+  if (fTag) fTag.textContent = t("footer_tag");
+  const fCredit = document.querySelector("[data-footer-credit]");
+  if (fCredit) {
+    fCredit.innerHTML = isAr
+      ? `<a href="#/privacy">سياسة الخصوصية وحقوق النشر</a> · <a href="#/credits">مصادر الصور</a> · الخرائط &copy; Esri وOpenStreetMap. أسعار الصرف عبر <a href="https://www.exchangerate-api.com">ExchangeRate-API</a>.`
+      : `<a href="#/privacy">Privacy &amp; Copyright Policy</a> · <a href="#/credits">Photo credits</a> · Maps &copy; Esri, OpenStreetMap contributors. Currency estimates by <a href="https://www.exchangerate-api.com">ExchangeRate-API</a>.`;
+  }
+}
+
 /* ================================================================ helpers */
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const first = (row, keys) => { for (const k of keys) if (row && row[k] != null && row[k] !== "") return row[k]; return null; };
@@ -160,15 +277,25 @@ const revealObserver = "IntersectionObserver" in window
       entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); }
       });
-    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 })
+    }, { rootMargin: "120px 0px 120px 0px", threshold: 0.01 })
   : null;
 
 function hydrateReveal(root = document) {
+  const targets = [...(root.classList?.contains("in-view") && !root.classList.contains("visible") ? [root] : []), ...root.querySelectorAll(".in-view:not(.visible)")];
+  if (!targets.length) return;
   if (!revealObserver) {
-    root.querySelectorAll(".in-view:not(.visible)").forEach((el) => el.classList.add("visible"));
+    targets.forEach((el) => el.classList.add("visible"));
     return;
   }
-  root.querySelectorAll(".in-view:not(.visible)").forEach((el) => revealObserver.observe(el));
+  const vh = window.innerHeight || 900;
+  targets.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top <= vh * 1.15) {
+      requestAnimationFrame(() => el.classList.add("visible"));
+    } else {
+      revealObserver.observe(el);
+    }
+  });
 }
 
 /* Assign staggered --i index to cards and voice portraits for cascading entrance animation */
@@ -536,21 +663,22 @@ async function pageLanding(page) {
     .map((id) => museums.find((m) => m.museum_id === id)).filter(Boolean);
   if (heroSites.length < 3) heroSites.push(...museums.slice(0, 4));
 
+  const isAr = currentLang === "ar";
   $app.innerHTML = `
     <section class="hero">
       <div class="stars" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-text">
-          <h1>Follow the Nile through seven thousand years.</h1>
-          <p class="lede">Find Egypt's great museums and temples, the treasures inside them and the people behind them. Then plan a trip that fits your budget.</p>
+          <h1>${esc(t("hero_h1"))}</h1>
+          <p class="lede">${esc(t("hero_lede"))}</p>
           <div class="actions">
-            <a class="btn" href="#/planner">Plan a trip</a>
-            <a class="btn outline" href="#/museums">Explore museums</a>
+            <a class="btn" href="#/planner">${esc(t("hero_plan"))}</a>
+            <a class="btn outline" href="#/museums">${esc(t("hero_explore"))}</a>
           </div>
           <dl class="counts">
-            <div><dt>Museums and temples</dt><dd data-count="${museums.length}">0</dd></div>
-            <div><dt>Artifacts</dt><dd data-count="${totalArt}">0</dd></div>
-            <div><dt>People</dt><dd data-count="${totalPeople}">0</dd></div>
+            <div><dt>${esc(t("cnt_museums"))}</dt><dd data-count="${museums.length}">0</dd></div>
+            <div><dt>${esc(t("cnt_artifacts"))}</dt><dd data-count="${totalArt}">0</dd></div>
+            <div><dt>${esc(t("cnt_people"))}</dt><dd data-count="${totalPeople}">0</dd></div>
           </dl>
         </div>
         <figure class="pylon">
@@ -563,21 +691,36 @@ async function pageLanding(page) {
       <div class="frieze" aria-hidden="true"></div>
     </section>
 
+    <section class="plan-teaser">
+      <div class="band">
+        <div>
+          <h2>${esc(t("teaser_h2"))}</h2>
+          <p>${esc(t("teaser_p"))}</p>
+        </div>
+        <form class="quick" id="quick">
+          <div><label for="qb">${esc(t("teaser_budget"))}</label><input id="qb" type="number" min="1" placeholder="800" required></div>
+          <div><label for="qd">${esc(t("teaser_days"))}</label><input id="qd" type="number" min="1" max="30" value="4" required></div>
+          <div><label for="qt">${esc(t("teaser_trav"))}</label><input id="qt" type="number" min="1" max="20" value="2" required></div>
+          <button class="btn dark" type="submit">${esc(t("teaser_go"))}</button>
+        </form>
+      </div>
+    </section>
+
     <section class="band ways-band in-view">
       <div class="ways">
-        <a href="#/museums"><span class="glyph" aria-hidden="true">𓉐</span><h3>Explore museums</h3>
-          <p>Every site on one map, with its collection and the hotels nearby.</p><span class="go">See all ${museums.length} sites</span></a>
-        <a href="#/artifacts"><span class="glyph" aria-hidden="true">𓋹</span><h3>Meet the treasures</h3>
-          <p>Search the artifacts by dynasty or material, and see who they belonged to.</p><span class="go">Browse artifacts</span></a>
-        <a href="#/planner"><span class="glyph" aria-hidden="true">𓊛</span><h3>Plan on your budget</h3>
-          <p>Tell us how much you want to spend and for how many days. We'll plan each day and the hotels.</p><span class="go">Start planning</span></a>
+        <a href="#/museums"><span class="glyph" aria-hidden="true">𓉐</span><h3>${esc(t("ways_m_t"))}</h3>
+          <p>${esc(t("ways_m_p"))}</p><span class="go">${isAr ? `عرض جميع المواقع (${museums.length})` : `See all ${museums.length} sites`}</span></a>
+        <a href="#/artifacts"><span class="glyph" aria-hidden="true">𓋹</span><h3>${esc(t("ways_a_t"))}</h3>
+          <p>${esc(t("ways_a_p"))}</p><span class="go">${esc(t("ways_a_go"))}</span></a>
+        <a href="#/planner"><span class="glyph" aria-hidden="true">𓊛</span><h3>${esc(t("ways_p_t"))}</h3>
+          <p>${esc(t("ways_p_p"))}</p><span class="go">${esc(t("ways_p_go"))}</span></a>
       </div>
     </section>
 
     <section class="journey" id="journey">
       <div class="journey-head band">
-        <h2>Sail the Nile from north to south</h2>
-        <p>Scroll to travel from the Mediterranean to Abu Simbel, one city at a time.</p>
+        <h2>${esc(t("journey_h2"))}</h2>
+        <p>${esc(t("journey_p"))}</p>
       </div>
       <div class="journey-body">
         <div class="journey-map">${journeySVG(cities)}</div>
@@ -587,8 +730,8 @@ async function pageLanding(page) {
           ${media(c.museums[0].museum_name, "stop-media")}
               <div class="stop-text">
                 <h3>${esc(c.name)}</h3>
-                <p class="meta">${c.museums.length} ${c.museums.length === 1 ? "site" : "sites"} to visit</p>
-                <ul>${c.museums.map((m) => `<li><a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a><span>${fmt(m.artifact_count)} artifacts</span></li>`).join("")}</ul>
+                <p class="meta">${isAr ? `${c.museums.length} ${c.museums.length === 1 ? "موقع" : "مواقع"} للزيارة` : `${c.museums.length} ${c.museums.length === 1 ? "site" : "sites"} to visit`}</p>
+                <ul>${c.museums.map((m) => `<li><a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a><span>${fmt(m.artifact_count)} ${isAr ? "قطعة" : "artifacts"}</span></li>`).join("")}</ul>
               </div>
             </article>`).join("")}
         </div>
@@ -597,22 +740,7 @@ async function pageLanding(page) {
 
     <section class="spotlight" id="spotlight" hidden></section>
 
-    <section class="voices" id="voices" hidden></section>
-
-    <section class="plan-teaser in-view">
-      <div class="band">
-        <div>
-          <h2>Where can your budget take you?</h2>
-          <p>Start with three numbers. You can pick museums on the next step.</p>
-        </div>
-        <form class="quick" id="quick">
-          <div><label for="qb">Budget (USD)</label><input id="qb" type="number" min="1" placeholder="800" required></div>
-          <div><label for="qd">Days</label><input id="qd" type="number" min="1" max="30" value="4" required></div>
-          <div><label for="qt">Travellers</label><input id="qt" type="number" min="1" max="20" value="2" required></div>
-          <button class="btn dark" type="submit">Plan my trip</button>
-        </form>
-      </div>
-    </section>`;
+    <section class="voices" id="voices" hidden></section>`;
 
   hydrate($app);
   $app.querySelectorAll("[data-count]").forEach(countUp);
@@ -648,20 +776,21 @@ async function pageLanding(page) {
       const a = arts.find((x) => /mask of tutankhamun/i.test(x.artifact_name)) || arts[Math.floor(Math.random() * arts.length)];
       const m = museums.find((x) => x.museum_id === a.museum_id);
       const intro = a.about.split("\n")[0].split(/(?<=\.)\s+/).slice(0, 2).join(" ");
-      const facts = [["Dynasty", a.dynasty], ["Made of", a.material], ["Found at", a.findspot], ["Where to see it", m && m.museum_name]].filter(([, v]) => v);
+      const facts = isAr
+        ? [["الأسرة", a.dynasty], ["المادة", a.material], ["مكان الاكتشاف", a.findspot], ["المتحف", m && m.museum_name]].filter(([, v]) => v)
+        : [["Dynasty", a.dynasty], ["Made of", a.material], ["Found at", a.findspot], ["Where to see it", m && m.museum_name]].filter(([, v]) => v);
       el.innerHTML = `
         <div class="band spot-grid">
           ${media(a.artifact_name, "spot-media", a.sources, { src: a.photo_url })}
           <div>
-            <p class="kicker">From the collection</p>
+            <p class="kicker">${esc(t("spot_kicker"))}</p>
             <h2>${esc(a.artifact_name)}</h2>
             <p class="about">${esc(intro)}</p>
             <dl class="spot-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-            <a class="btn" href="#/artifact/${a.artifact_id}">Read its full story</a>
+            <a class="btn" href="#/artifact/${a.artifact_id}">${esc(t("spot_btn"))}</a>
           </div>
         </div>`;
       el.hidden = false;
-      el.classList.add("in-view");
       hydrate(el);
     } catch { /* the landing page works without the spotlight */ }
   })();
@@ -677,17 +806,16 @@ async function pageLanding(page) {
       const picks = [...speakers.filter((p) => famous.test(personName(p))), ...speakers.filter((p) => !famous.test(personName(p)))].slice(0, 12);
       voices.innerHTML = `
         <div class="band">
-          <h2>Ask the pharaohs yourself</h2>
-          <p>${speakers.length === 1 ? "One person" : `${speakers.length} people`} from the collections ${speakers.length === 1 ? "answers" : "answer"} your questions out loud. Choose one to start a conversation.</p>
+          <h2>${esc(t("voices_h2"))}</h2>
+          <p>${isAr ? `يمكن لـ ${speakers.length} شخصية من المجموعات الإجابة عن أسئلتك صوتياً. اختر إحداها لبدء الحوار.` : `${speakers.length === 1 ? "One person" : `${speakers.length} people`} from the collections ${speakers.length === 1 ? "answers" : "answer"} your questions out loud. Choose one to start a conversation.`}</p>
           <div class="voice-row">${picks.map((p) => `
             <a class="voice" href="#/person/${encodeURIComponent(p.person_id)}">
               ${portrait(p, "voice-media")}
               <span>${esc(personName(p))}</span>
             </a>`).join("")}</div>
-          <a class="btn outline" href="#/people">Meet everyone</a>
+          <a class="btn outline" href="#/people">${esc(t("voices_all"))}</a>
         </div>`;
       voices.hidden = false;
-      voices.classList.add("in-view");
       hydrate(voices);
     } catch { /* the landing page works without this section */ }
   })();
@@ -697,19 +825,20 @@ async function pageLanding(page) {
 
 /* ================================================================ museums */
 async function pageMuseums(page, params) {
-  $app.innerHTML = loading("Loading museums");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل المتاحف" : "Loading museums");
   const museums = await api("/museums");
   if (page !== activePage) return;
   const cities = uniq(museums.map((m) => m.city)).sort();
   let city = params.get("city") || "", q = "";
 
   $app.innerHTML = `
-    <header class="page-head"><h1>Museums and temples</h1><p>${museums.length} sites across Egypt. Choose one on the map or in the list.</p></header>
+    <header class="page-head"><h1>${esc(t("museums_h1"))}</h1><p>${isAr ? `${museums.length} موقعاً أثرياً ومتحفاً في مصر. اختر من الخريطة أو القائمة.` : `${museums.length} sites across Egypt. Choose one on the map or in the list.`}</p></header>
     <div id="map" class="map"></div>
     <div class="toolbar">
-      <input id="q" type="search" class="search" placeholder="Search museums" aria-label="Search museums">
+      <input id="q" type="search" class="search" placeholder="${esc(t("museums_search"))}" aria-label="${esc(t("museums_search"))}">
       <div class="chips" id="chips">
-        <button class="chip ${city ? "" : "on"}" data-city="">All cities</button>
+        <button class="chip ${city ? "" : "on"}" data-city="">${esc(t("all_cities"))}</button>
         ${cities.map((c) => `<button class="chip ${c === city ? "on" : ""}" data-city="${esc(c)}">${esc(c)}</button>`).join("")}
       </div>
     </div>
@@ -723,7 +852,7 @@ async function pageMuseums(page, params) {
   const render = () => {
     const items = museums.filter((m) => (!city || m.city === city) && (!q || `${m.museum_name} ${m.city} ${m.address}`.toLowerCase().includes(q)));
     const list = document.getElementById("list");
-    list.innerHTML = grid(items, museumCard, "No museums match your search. Try another name or choose All cities.");
+    list.innerHTML = grid(items, museumCard, isAr ? "لا توجد متاحف مطابقة للبحث. جرّب اسماً آخر أو اختر كل المدن." : "No museums match your search. Try another name or choose All cities.");
     hydrate(list);
   };
   document.getElementById("q").oninput = (e) => { q = e.target.value.toLowerCase(); render(); };
@@ -737,14 +866,15 @@ async function pageMuseums(page, params) {
 }
 
 async function pageMuseum(page, id) {
-  $app.innerHTML = loading("Loading museum");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل المتحف" : "Loading museum");
   const m = await api(`/museums/${encodeURIComponent(id)}`);
   if (page !== activePage) return;
   $app.innerHTML = `
     <section class="banner">
       ${media(m.museum_name, "banner-media", "", { src: m.photo_url })}
       <div class="banner-text container">
-        <a class="back light" href="#/museums">← All museums</a>
+        <a class="back light" href="#/museums">${esc(t("back_museums"))}</a>
         <h1>${esc(m.museum_name)}</h1>
         <p>${esc(uniq([m.city, m.governorate, m.country]).join(", "))}</p>
       </div>
@@ -752,23 +882,23 @@ async function pageMuseum(page, id) {
     <div class="container">
       <div class="museum-top">
         <div class="facts">
-          <div class="fact"><small>Address</small>${esc(m.address || "—")}</div>
-          <div class="fact"><small>Artifacts</small>${fmt(m.artifact_count)}</div>
-          <div class="fact"><small>People</small>${fmt(m.person_count)}</div>
+          <div class="fact"><small>${isAr ? "العنوان" : "Address"}</small>${esc(m.address || "—")}</div>
+          <div class="fact"><small>${esc(t("cnt_artifacts"))}</small>${fmt(m.artifact_count)}</div>
+          <div class="fact"><small>${esc(t("cnt_people"))}</small>${fmt(m.person_count)}</div>
           ${extraFacts(m, ["museum_name", "city", "governorate", "country", "address", "artifact_count", "person_count"])}
         </div>
-        <a class="btn" href="#/planner?museum=${encodeURIComponent(m.museum_id)}">Plan a trip here</a>
+        <a class="btn" href="#/planner?museum=${encodeURIComponent(m.museum_id)}">${isAr ? "خطط لرحلة إلى هنا" : "Plan a trip here"}</a>
       </div>
       <div id="map" class="map small"></div>
       <div class="tabs" id="tabs" role="tablist">
-        <button class="tab on" data-tab="artifacts" role="tab">Artifacts</button>
-        <button class="tab" data-tab="people" role="tab">People</button>
-        <button class="tab" data-tab="hotels" role="tab">Hotels nearby</button>
-        <button class="tab" data-tab="attractions" role="tab">Things to see nearby</button>
-        <button class="tab" data-tab="restaurants" role="tab">Where to eat</button>
+        <button class="tab on" data-tab="artifacts" role="tab">${esc(t("tab_artifacts"))}</button>
+        <button class="tab" data-tab="people" role="tab">${esc(t("tab_people"))}</button>
+        <button class="tab" data-tab="hotels" role="tab">${esc(t("tab_hotels"))}</button>
+        <button class="tab" data-tab="attractions" role="tab">${esc(t("tab_attractions"))}</button>
+        <button class="tab" data-tab="restaurants" role="tab">${esc(t("tab_restaurants"))}</button>
       </div>
       <div id="tabbody"></div>
-      ${guidePanel("Ask about this museum", `Tell me about ${m.museum_name}`)}
+      ${guidePanel(isAr ? "اسأل عن هذا المتحف" : "Ask about this museum", isAr ? `حدّثني عن ${m.museum_name}` : `Tell me about ${m.museum_name}`)}
     </div>`;
   $app.className = "";
   hydrate($app);
@@ -820,16 +950,17 @@ async function pageMuseum(page, id) {
 
 /* ================================================================ artifacts */
 async function pageArtifacts(page) {
-  $app.innerHTML = loading("Loading artifacts");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل الآثار" : "Loading artifacts");
   const [rows, byId] = await Promise.all([api("/artifacts"), museumsById()]);
   if (page !== activePage) return;
   const dynasties = uniq(rows.map((a) => a.dynasty)).sort();
   $app.innerHTML = `
-    <header class="page-head"><h1>Artifacts</h1><p>${rows.length} artifacts across Egypt's museums and temples.</p></header>
+    <header class="page-head"><h1>${esc(t("artifacts_h1"))}</h1><p>${isAr ? `${rows.length} قطعة أثرية في متاحف ومعابد مصر.` : `${rows.length} artifacts across Egypt's museums and temples.`}</p></header>
     <div class="toolbar">
-      <input id="q" type="search" class="search" placeholder="Search by name, material or findspot" aria-label="Search artifacts">
-      <select id="mus" aria-label="Museum"><option value="">All museums</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      <select id="dyn" aria-label="Dynasty"><option value="">All dynasties</option>${dynasties.map((d) => `<option>${esc(d)}</option>`).join("")}</select>
+      <input id="q" type="search" class="search" placeholder="${esc(t("artifacts_search"))}" aria-label="${esc(t("artifacts_search"))}">
+      <select id="mus" aria-label="${esc(t("nav_museums"))}"><option value="">${esc(t("all_museums"))}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
+      <select id="dyn" aria-label="${isAr ? "الأسرة" : "Dynasty"}"><option value="">${esc(t("all_dynasties"))}</option>${dynasties.map((d) => `<option>${esc(d)}</option>`).join("")}</select>
     </div>
     <div id="list"></div>`;
   const render = () => {
@@ -837,7 +968,7 @@ async function pageArtifacts(page) {
     const items = rows.filter((a) => (!mus || a.museum_id === mus) && (!dyn || a.dynasty === dyn) &&
       (!q || [a.artifact_name, a.artifact_type, a.material, a.findspot, a.dynasty].join(" ").toLowerCase().includes(q)));
     const list = document.getElementById("list");
-    list.innerHTML = grid(items, (a) => artifactCard(a, byId), "No artifacts match. Clear a filter to see more.");
+    list.innerHTML = grid(items, (a) => artifactCard(a, byId), isAr ? "لا توجد قطع أثرية مطابقة. امسح الفلتر لعرض المزيد." : "No artifacts match. Clear a filter to see more.");
     hydrate(list);
   };
   ["q", "mus", "dyn"].forEach((id) => (document.getElementById(id).oninput = render));
@@ -845,47 +976,49 @@ async function pageArtifacts(page) {
 }
 
 async function pageArtifact(page, id) {
-  $app.innerHTML = loading("Loading artifact");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل القطعة" : "Loading artifact");
   const [a, byId] = await Promise.all([api(`/artifacts/${id}`), museumsById()]);
   if (page !== activePage) return;
   const m = byId[a.museum_id];
   $app.innerHTML = `
-    <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/artifacts"}">← ${m ? esc(m.museum_name) : "All artifacts"}</a>
+    <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/artifacts"}">${m ? `${isAr ? "→" : "←"} ${esc(m.museum_name)}` : esc(t("back_artifacts"))}</a>
     <div class="artifact-layout">
       ${media(a.artifact_name, "artifact-media", a.sources, { src: a.photo_url })}
       <div class="artifact-info">
-        <p class="kicker">${esc(a.artifact_type || "Artifact")}</p>
+        <p class="kicker">${esc(a.artifact_type || (isAr ? "قطعة أثرية" : "Artifact"))}</p>
         <h1>${esc(a.artifact_name)}</h1>
-        ${m ? `<p class="meta">On display at <a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a></p>` : ""}
+        ${m ? `<p class="meta">${isAr ? "معروضة في" : "On display at"} <a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a></p>` : ""}
         <div class="facts">${extraFacts(a, ["artifact_name", "artifact_type", "about"])}</div>
         ${a.about ? `<div class="about prose">${esc(a.about)}</div>` : ""}
-        ${a.sources && a.sources !== "unknown" ? `<p class="source">Sources: ${esc(a.sources)}</p>` : ""}
+        ${a.sources && a.sources !== "unknown" ? `<p class="source">${isAr ? "المصادر:" : "Sources:"} ${esc(a.sources)}</p>` : ""}
         ${photoCredit(a)}
       </div>
     </div>
-    ${guidePanel("Ask about this artifact", `What is ${a.artifact_name} made of?`)}
-    <h2 class="section">Related people</h2>
+    ${guidePanel(isAr ? "اسأل عن هذه القطعة الأثرية" : "Ask about this artifact", isAr ? `مم صُنع ${a.artifact_name}؟` : `What is ${a.artifact_name} made of?`)}
+    <h2 class="section">${isAr ? "شخصيات مرتبطة" : "Related people"}</h2>
     <div id="people">${loading()}</div>`;
   hydrate($app);
   wireGuide(page, { artifact_id: id });
   const el = document.getElementById("people");
   try {
     const people = await api(`/artifacts/${id}/people`);
-    if (el.isConnected) el.innerHTML = grid(people, (p) => personCard(p, byId), "No people are linked to this artifact yet.");
+    if (el.isConnected) el.innerHTML = grid(people, (p) => personCard(p, byId), isAr ? "لا توجد شخصيات مرتبطة بهذه القطعة بعد." : "No people are linked to this artifact yet.");
   } catch (e) { if (el.isConnected) el.innerHTML = errorBox(e); }
 }
 
 /* ================================================================ people */
 async function pagePeople(page) {
-  $app.innerHTML = loading("Loading people");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل الشخصيات" : "Loading people");
   const [rows, byId] = await Promise.all([api("/people"), museumsById()]);
   if (page !== activePage) return;
   $app.innerHTML = `
-    <header class="page-head"><h1>People</h1><p>${rows.length} kings, queens, officials and discoverers connected to the collections. ${rows.some(canTalk) ? "Open someone marked <b>Speaks</b> and ask them a question." : ""}</p></header>
+    <header class="page-head"><h1>${esc(t("people_h1"))}</h1><p>${isAr ? `${rows.length} من الملوك والملكات وكبار المسؤولين والمكتشفين المرتبطين بالمجموعات. ${rows.some(canTalk) ? "افتح أي شخصية تحمل علامة <b>تتحدث</b> واسألها مباشرة." : ""}` : `${rows.length} kings, queens, officials and discoverers connected to the collections. ${rows.some(canTalk) ? "Open someone marked <b>Speaks</b> and ask them a question." : ""}`}</p></header>
     <div class="toolbar">
-      <input id="q" type="search" class="search" placeholder="Search people" aria-label="Search people">
-      <select id="mus" aria-label="Museum"><option value="">All museums</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      ${rows.some(canTalk) ? '<label class="check"><input id="talk" type="checkbox"> Only people who speak</label>' : ""}
+      <input id="q" type="search" class="search" placeholder="${esc(t("people_search"))}" aria-label="${esc(t("people_search"))}">
+      <select id="mus" aria-label="${esc(t("nav_museums"))}"><option value="">${esc(t("all_museums"))}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
+      ${rows.some(canTalk) ? `<label class="check"><input id="talk" type="checkbox"> ${isAr ? "الشخصيات المتحدثة فقط" : "Only people who speak"}</label>` : ""}
     </div>
     <div id="list"></div>`;
   const render = () => {
@@ -895,7 +1028,7 @@ async function pagePeople(page) {
       (!q || [personName(p), personRole(p), p.dynasty, p.about].join(" ").toLowerCase().includes(q)))
       .sort((a, b) => personName(a).localeCompare(personName(b)));
     const list = document.getElementById("list");
-    list.innerHTML = grid(items, (p) => personCard(p, byId), "No people match. Clear the search to see everyone.");
+    list.innerHTML = grid(items, (p) => personCard(p, byId), isAr ? "لا توجد شخصيات مطابقة. امسح البحث لعرض الجميع." : "No people match. Clear the search to see everyone.");
     hydrate(list);
   };
   ["q", "mus", "talk"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
@@ -903,6 +1036,7 @@ async function pagePeople(page) {
 }
 
 async function pagePerson(page, id) {
+  const isAr = currentLang === "ar";
   $app.innerHTML = loading();
   const [p, byId] = await Promise.all([api(`/people/${id}`), museumsById()]);
   if (page !== activePage) return;
@@ -914,23 +1048,23 @@ async function pagePerson(page, id) {
   const tryFace = hasPhoto(p);   // every photo gets a chance: if a face is found, the person speaks
   const facts = extraFacts(p, ["person_name", "name", "full_name", "about", "biography", "description", "summary", "role", "title", "occupation"]);
   $app.innerHTML = `
-    <a class="back" href="#/people">← All people</a>
+    <a class="back" href="#/people">${esc(t("back_people"))}</a>
     <div class="person-layout">
       <figure class="person-figure">
         ${tryFace ? talkerMarkup(p) : portrait(p, "person-photo")}
-        <figcaption>${tryFace ? `<span data-talk-note>${talks ? "Animated portrait with a computer voice. " : "Computer voice. "}</span>` : ""}${photoCredit(p)}</figcaption>
+        <figcaption>${tryFace ? `<span data-talk-note>${talks ? (isAr ? "صورة متحركة بصوت رقمي. " : "Animated portrait with a computer voice. ") : (isAr ? "صوت رقمي. " : "Computer voice. ")}</span>` : ""}${photoCredit(p)}</figcaption>
       </figure>
       <div class="person-info">
-        ${tryFace ? `<p class="kicker" data-speaks-label${talks ? "" : " hidden"}>Speaks</p>` : ""}
+        ${tryFace ? `<p class="kicker" data-speaks-label${talks ? "" : " hidden"}>${isAr ? "يتحدث" : "Speaks"}</p>` : ""}
         <h1>${esc(name)}</h1>
         <p class="meta">${[esc(personRole(p) || ""), ...links].filter(Boolean).join(" · ")}</p>
         ${facts ? `<div class="facts">${facts}</div>` : ""}
-        ${tryFace ? `<button class="btn" type="button" data-intro>${talks ? "Hear" : "Listen to"} ${esc(name)}</button>` : ""}
+        ${tryFace ? `<button class="btn" type="button" data-intro>${talks ? (isAr ? "استمع إلى" : "Hear") : (isAr ? "استمع إلى" : "Listen to")} ${esc(name)}</button>` : ""}
         ${about ? `<div class="about prose">${esc(about)}</div>` : ""}
       </div>
     </div>
-    ${guidePanel(talks ? `Ask ${name} a question` : `Ask about ${name}`, `Tell me about ${name}`)}
-    <h2 class="section">Related artifacts</h2>
+    ${guidePanel(talks ? (isAr ? `اسأل ${name}` : `Ask ${name} a question`) : (isAr ? `اسأل عن ${name}` : `Ask about ${name}`), isAr ? `حدّثني عن ${name}` : `Tell me about ${name}`)}
+    <h2 class="section">${isAr ? "آثار مرتبطة" : "Related artifacts"}</h2>
     <div id="arts">${loading()}</div>`;
   hydrate($app);
   const talker = tryFace ? makeTalker($app.querySelector("[data-talker]"), p) : null;
@@ -938,7 +1072,7 @@ async function pagePerson(page, id) {
     page.cleanups.push(talker.stop);
     $app.querySelector("[data-intro]").onclick = () => {
       unlockAudio();
-      talker.speak(introduction(p), "en", p.persona_gender || "neutral", "person");
+      talker.speak(introduction(p), currentLang === "ar" ? "ar" : "en", p.persona_gender || "neutral", "person");
     };
   }
   wireGuide(page, { person_id: id, about: name, gender: p.persona_gender || "neutral" }, talker);
@@ -946,27 +1080,28 @@ async function pagePerson(page, id) {
   try {
     const arts = await api(`/people/${id}/artifacts`);
     if (!el.isConnected) return;
-    el.innerHTML = grid(arts, (a) => artifactCard(a, byId), "No artifacts are linked to this person yet.");
+    el.innerHTML = grid(arts, (a) => artifactCard(a, byId), isAr ? "لا توجد آثار مرتبطة بهذه الشخصية بعد." : "No artifacts are linked to this person yet.");
     hydrate(el);
   } catch (e) { if (el.isConnected) el.innerHTML = errorBox(e); }
 }
 
 /* ================================================================ hotels */
 async function pageHotels(page) {
-  $app.innerHTML = loading("Loading hotels");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل الفنادق" : "Loading hotels");
   const [allRows, byId] = await Promise.all([api("/hotels"), museumsById()]);
   if (page !== activePage) return;
   const rows = allRows.filter((h) => !h.museum_id || byId[h.museum_id]);   // hotels of sites still on the website
   const prices = rows.map(hotelPrice).filter((p) => p != null);
   const maxP = prices.length ? Math.ceil(Math.max(...prices) / 10) * 10 : 0;
   $app.innerHTML = `
-    <header class="page-head"><h1>Hotels</h1><p>Places to stay near each museum. Or <a href="#/planner">let the planner choose for you</a>.</p></header>
+    <header class="page-head"><h1>${esc(t("hotels_h1"))}</h1><p>${isAr ? `أماكن للإقامة بالقرب من كل متحف، أو <a href="#/planner">دع المخطط يختار لك الأنسب</a>.` : `Places to stay near each museum. Or <a href="#/planner">let the planner choose for you</a>.`}</p></header>
     <div class="toolbar">
-      <input id="q" type="search" class="search" placeholder="Search hotels" aria-label="Search hotels">
-      <select id="mus" aria-label="Near museum"><option value="">Near any museum</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      ${maxP ? `<label class="range-label">Up to <b id="maxv">${fmt(maxP)}</b> EGP a night
+      <input id="q" type="search" class="search" placeholder="${esc(t("hotels_search"))}" aria-label="${esc(t("hotels_search"))}">
+      <select id="mus" aria-label="${isAr ? "بالقرب من متحف" : "Near museum"}"><option value="">${isAr ? "قرب أي متحف" : "Near any museum"}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
+      ${maxP ? `<label class="range-label">${isAr ? `حتى <b id="maxv">${fmt(maxP)}</b> جنيه/ليلة` : `Up to <b id="maxv">${fmt(maxP)}</b> EGP a night`}
         <input id="max" type="range" min="0" max="${maxP}" step="5" value="${maxP}"></label>` : ""}
-      <select id="sort" aria-label="Sort"><option value="price">Cheapest first</option><option value="rating">Best rated first</option></select>
+      <select id="sort" aria-label="${isAr ? "الترتيب" : "Sort"}"><option value="price">${isAr ? "الأقل سعراً أولاً" : "Cheapest first"}</option><option value="rating">${isAr ? "الأعلى تقييماً أولاً" : "Best rated first"}</option></select>
     </div>
     <div id="list"></div>`;
   const render = () => {
@@ -979,7 +1114,7 @@ async function pageHotels(page) {
     items.sort(sort === "price" ? (a, b) => (hotelPrice(a) ?? 1e12) - (hotelPrice(b) ?? 1e12) : (a, b) => (Number(hotelRating(b)) || 0) - (Number(hotelRating(a)) || 0));
     const distinct = [...new Map(items.map((h) => [h.hotel_id, h])).values()];
     const list = document.getElementById("list");
-    list.innerHTML = grid(distinct, (h) => hotelCard(h, byId), "No hotels match. Raise the price limit or choose another museum.");
+    list.innerHTML = grid(distinct, (h) => hotelCard(h, byId), isAr ? "لا توجد فنادق مطابقة. ارفع حد السعر أو اختر متحفاً آخر." : "No hotels match. Raise the price limit or choose another museum.");
     hydrate(list);
   };
   ["q", "mus", "max", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
@@ -988,42 +1123,43 @@ async function pageHotels(page) {
 
 /* ================================================================ planner */
 async function pagePlanner(page, params) {
-  $app.innerHTML = loading("Loading planner");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل المخطط" : "Loading planner");
   const museums = await api("/museums");
   if (page !== activePage) return;
   const pre = (params.get("museums") || params.get("museum") || "").split(",").filter(Boolean);
   const cities = citiesOf(museums);
 
   $app.innerHTML = `
-    <header class="page-head"><h1>Plan a trip</h1><p>Tell us your budget and how long you have. We'll plan which museums to see each day and where to stay.</p></header>
+    <header class="page-head"><h1>${esc(t("planner_h1"))}</h1><p>${esc(t("planner_p"))}</p></header>
     <div class="planner">
       <form class="panel form" id="form">
-        <label for="budget">Total budget</label>
+        <label for="budget">${isAr ? "إجمالي الميزانية" : "Total budget"}</label>
         <div class="budget-row">
           <input id="budget" type="number" min="1" step="1" required placeholder="800" value="${esc(params.get("budget") || 800)}">
-          <select id="currency" aria-label="Currency">${["USD", "EGP", "EUR"].map((c) => `<option ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
+          <select id="currency" aria-label="${isAr ? "العملة" : "Currency"}">${["USD", "EGP", "EUR"].map((c) => `<option ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
         </div>
-        <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="Budget slider">
+        <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="${isAr ? "شريط الميزانية" : "Budget slider"}">
         <div class="row2">
-          <div><label for="days">Days</label><div class="stepper" data-for="days"><button type="button" data-d="-1" aria-label="Fewer days">−</button><input id="days" type="number" min="1" max="30" value="${esc(params.get("days") || 4)}" required><button type="button" data-d="1" aria-label="More days">+</button></div></div>
-          <div><label for="travelers">Travellers</label><div class="stepper" data-for="travelers"><button type="button" data-d="-1" aria-label="Fewer travellers">−</button><input id="travelers" type="number" min="1" max="20" value="${esc(params.get("travelers") || 2)}" required><button type="button" data-d="1" aria-label="More travellers">+</button></div></div>
+          <div><label for="days">${esc(t("teaser_days"))}</label><div class="stepper" data-for="days"><button type="button" data-d="-1" aria-label="${isAr ? "أيام أقل" : "Fewer days"}">−</button><input id="days" type="number" min="1" max="30" value="${esc(params.get("days") || 4)}" required><button type="button" data-d="1" aria-label="${isAr ? "أيام أكثر" : "More days"}">+</button></div></div>
+          <div><label for="travelers">${esc(t("teaser_trav"))}</label><div class="stepper" data-for="travelers"><button type="button" data-d="-1" aria-label="${isAr ? "مسافرون أقل" : "Fewer travellers"}">−</button><input id="travelers" type="number" min="1" max="20" value="${esc(params.get("travelers") || 2)}" required><button type="button" data-d="1" aria-label="${isAr ? "مسافرون أكثر" : "More travellers"}">+</button></div></div>
         </div>
         <p class="hint" id="hint"></p>
-        <label>Museums to visit <span class="meta">(optional)</span></label>
+        <label>${isAr ? `المتاحف المراد زيارتها <span class="meta">(اختياري)</span>` : `Museums to visit <span class="meta">(optional)</span>`}</label>
         <div class="checklist">
           ${cities.map((c) => `<div class="city">${esc(c.name)}</div>
             ${c.museums.map((m) => `<label><input type="checkbox" value="${esc(m.museum_id)}" ${pre.includes(m.museum_id) ? "checked" : ""}> ${esc(m.museum_name)}</label>`).join("")}`).join("")}
         </div>
-        <label for="notes">Anything else? <span class="meta">(optional)</span></label>
-        <textarea id="notes" rows="3" maxlength="1200" placeholder="We love Tutankhamun, travelling with kids, prefer quiet hotels">${esc(params.get("notes") || "")}</textarea>
-        <button class="btn wide" id="go" type="submit">Plan my trip</button>
+        <label for="notes">${isAr ? `تفضيلات إضافية؟ <span class="meta">(اختياري)</span>` : `Anything else? <span class="meta">(optional)</span>`}</label>
+        <textarea id="notes" rows="3" maxlength="1200" placeholder="${isAr ? "نحب توت عنخ آمون، نسافر مع العائلة، نفضل فنادق هادئة" : "We love Tutankhamun, travelling with kids, prefer quiet hotels"}">${esc(params.get("notes") || "")}</textarea>
+        <button class="btn wide" id="go" type="submit">${esc(t("teaser_go"))}</button>
       </form>
       <section id="result" class="panel result" aria-live="polite">
         <div class="result-empty">
           <span class="glyph" aria-hidden="true">𓊛</span>
-          <h2>Your trip will appear here</h2>
-          <p>Set your budget and days, then choose <b>Plan my trip</b>.</p>
-          <p>Not sure which museums to pick? Leave them empty and the planner will choose a route from north to south.</p>
+          <h2>${isAr ? "سيظهر برنامج رحلتك هنا" : "Your trip will appear here"}</h2>
+          <p>${isAr ? `حدد ميزانيتك وعدد الأيام ثم اختر <b>${esc(t("teaser_go"))}</b>.` : `Set your budget and days, then choose <b>Plan my trip</b>.`}</p>
+          <p>${isAr ? "لست متأكداً أي المتاحف تختار؟ اتركها فارغة ليقترح المخطط مساراً من الشمال إلى الجنوب." : "Not sure which museums to pick? Leave them empty and the planner will choose a route from north to south."}</p>
         </div>
       </section>
     </div>`;
@@ -1031,7 +1167,7 @@ async function pagePlanner(page, params) {
   const $ = (id) => document.getElementById(id);
   const hint = () => {
     const b = Number($("budget").value) || 0, d = Number($("days").value) || 1, t = Number($("travelers").value) || 1;
-    $("hint").textContent = b ? `That's about ${fmt(b / d / t)} ${$("currency").value} per person per day.` : "";
+    $("hint").textContent = b ? (isAr ? `أي نحو ${fmt(b / d / t)} ${$("currency").value} للفرد يومياً.` : `That's about ${fmt(b / d / t)} ${$("currency").value} per person per day.`) : "";
   };
   $("budget-range").oninput = (e) => { $("budget").value = e.target.value; hint(); };
   $("budget").oninput = (e) => { $("budget-range").value = e.target.value; hint(); };
@@ -1056,8 +1192,8 @@ async function pagePlanner(page, params) {
     };
     map?.remove();
     map = null;
-    btn.disabled = true; btn.textContent = "Planning your trip…";
-    out.innerHTML = loading("Planning your journey", 1);
+    btn.disabled = true; btn.textContent = isAr ? "جاري تخطيط رحلتك…" : "Planning your trip…";
+    out.innerHTML = loading(isAr ? "جاري تخطيط رحلتك" : "Planning your journey", 1);
     try {
       const plan = await api("/planner", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -1068,7 +1204,7 @@ async function pagePlanner(page, params) {
       map = wirePlan(out, plan, body, museums);
       if (window.innerWidth < 920) out.scrollIntoView({ behavior: "smooth" });
     } catch (err) { if (page === activePage) out.innerHTML = errorBox(err); }
-    finally { btn.disabled = false; btn.textContent = "Plan my trip"; }
+    finally { btn.disabled = false; btn.textContent = t("teaser_go"); }
   };
   $("form").onsubmit = (e) => { e.preventDefault(); submit(); };
   if (params.get("go")) submit();
@@ -1331,6 +1467,10 @@ async function fetchNeuralAudio(text, language = "auto", gender = "neutral", per
 function introduction(p) {
   const role = personRole(p), dynasty = p.dynasty;
   const plainName = personName(p).replace(/\s*\(.*?\)\s*/g, " ").trim();
+  if (currentLang === "ar") {
+    const eraAr = dynasty && !String(role || "").includes(dynasty) ? `، من ${dynasty}` : "";
+    return `أنا ${plainName}${role ? `، ${role}` : ""}${eraAr}. اسألني عن حياتي وعصري والكنوز التي تروي قصتي.`;
+  }
   const era = dynasty && !String(role || "").includes(dynasty) ? (/dynasty/i.test(dynasty) ? `, of the ${dynasty}` : `, ${dynasty}`) : "";
   return `I am ${plainName}${role ? `, ${role}` : ""}${era}. Ask me about my life, my times and the treasures that tell my story.`;
 }
@@ -1916,15 +2056,16 @@ function makeTalker(el, p) {
 
 /* ================================================================ museum assistant */
 function guidePanel(title, example) {
+  const isAr = currentLang === "ar";
   return `<section class="panel guide" data-guide>
     <h2>${esc(title)}</h2>
-    <p>Ask in English or Arabic. Press Enter to send (Shift+Enter for a new line).</p>
+    <p>${esc(t("guide_hint"))}</p>
     <form class="guide-form">
-      <label class="sr-only" for="museum-question">Your question</label>
+      <label class="sr-only" for="museum-question">${isAr ? "سؤالك" : "Your question"}</label>
       <textarea id="museum-question" rows="3" maxlength="1200" placeholder="${esc(example)}" required></textarea>
       <div class="guide-actions">
-        <button class="btn small ghost" type="button" data-example="${esc(example)}">Use example</button>
-        <button class="btn" type="submit">Ask Udjat</button>
+        <button class="btn small ghost" type="button" data-example="${esc(example)}">${esc(t("guide_use_ex"))}</button>
+        <button class="btn" type="submit">${esc(t("guide_ask"))}</button>
       </div>
     </form>
     <div class="guide-answer" aria-live="polite"></div>
@@ -1961,7 +2102,7 @@ function wireGuide(page, context = {}, talker = null) {
     if (!question || submit.disabled) return;
     unlockAudio();
     submit.disabled = true;
-    output.innerHTML = loading("Reading the museum records", 1);
+    output.innerHTML = loading(currentLang === "ar" ? "جاري البحث في سجلات المتحف" : "Reading the museum records", 1);
     try {
       const isSmalltalk = /^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|how\s+are\s+you(?:\s+doing|\s+today)?|how(?:'s|\s+is)\s+it\s+going|what(?:'s|\s+is)\s+up|thanks?(?:\s+you)?|bye|goodbye|مرحبا|اهلا|السلام\s+عليكم|ازيك|عامل\s+ايه|عامله\s+ايه|اخبارك|شكرا)[?!.,\s]*$/i.test(question);
       const asked = (about && !request.person_id && !request.artifact_id && !request.museum_id && !isSmalltalk && !question.toLowerCase().includes(about.toLowerCase()))
@@ -1981,14 +2122,14 @@ function wireGuide(page, context = {}, talker = null) {
       const voiceGender = reply.persona_gender || gender || "neutral";
       const voicePersona = reply.persona || (request.person_id ? "person" : "guide");
       const personaBadge = reply.persona_name && (reply.status === "answer" || reply.status === "greeting" || reply.status === "insufficient")
-        ? `<div class="meta">${voicePersona === "person" ? "Speaking as " : ""}${esc(reply.persona_name)}</div>` : "";
+        ? `<div class="meta">${voicePersona === "person" ? (currentLang === "ar" ? "يتحدث بصوت " : "Speaking as ") : ""}${esc(reply.persona_name)}</div>` : "";
       const canSpeak = reply.status !== "blocked" && Boolean(spokenText);
       output.innerHTML = `${personaBadge}<p dir="auto" lang="${replyLang === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
-        ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${talker ? "Hear it again" : "Play answer"}</button>` : ""}
-        ${citations.length ? `<details><summary>Sources and evidence</summary><ul>${citations.map((ref) => {
+        ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${esc(talker ? t("guide_hear_again") : t("guide_play"))}</button>` : ""}
+        ${citations.length ? `<details><summary>${esc(t("guide_sources"))}</summary><ul>${citations.map((ref) => {
           const links = (ref.sources || []).map(safeUrl).filter(Boolean);
           return `<li><b>${esc(ref.title)}</b><blockquote>${esc(ref.quote)}</blockquote>
-            ${links.map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>`).join(" · ")}</li>`;
+            ${links.map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${currentLang === "ar" ? `المصدر ${i + 1}` : `Source ${i + 1}`}</a>`).join(" · ")}</li>`;
         }).join("")}</ul></details>` : ""}`;
       if (canSpeak) {
         const play = async () => {
@@ -2092,10 +2233,80 @@ async function pageFaceCheck(page) {
 }
 
 function pageCredits() {
-  $app.innerHTML = `<header class="page-head"><h1>Photo credits</h1>
-    <p>Each Wikimedia Commons file page lists its photographer and licence. Some collection images are selected from the corresponding Wikipedia article.</p></header>
+  const isAr = currentLang === "ar";
+  $app.innerHTML = `<header class="page-head"><h1>${esc(t("credits_h1"))}</h1>
+    <p>${isAr ? "تُظهر كل صفحة ملف على ويكيميديا كومنز اسم المصور والترخيص المعتمد. وبعض صور المقتنيات مختارة من مقالات ويكيبيديا المقابلة." : "Each Wikimedia Commons file page lists its photographer and licence. Some collection images are selected from the corresponding Wikipedia article."}</p></header>
     <ul class="credits-list">${Object.entries(photos).map(([name, photo]) =>
       `<li><a href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join("")}</ul>`;
+}
+
+function pagePrivacy() {
+  const isAr = currentLang === "ar";
+  $app.innerHTML = isAr
+    ? `<header class="page-head">
+        <h1>سياسة الخصوصية وحقوق الملكية الفكرية</h1>
+        <p>كيفية التعامل مع الصور والمحتوى التاريخي وبيانات المتصفح في منصة أوجات (Udjat).</p>
+      </header>
+      <div class="policy-grid">
+        <article class="panel policy-card">
+          <h2>١. حقوق النشر والصور الفوتوغرافية</h2>
+          <p>تُعرض صور المتاحف والقطع الأثرية والشخصيات التاريخية في هذا الموقع لأغراض تعليمية وتوثيقية غير تجارية فقط.</p>
+          <ul>
+            <li>تعتمد المنصة على صور منشورة عبر <strong>ويكيميديا كومنز (Wikimedia Commons)</strong> و<strong>ويكيبيديا</strong> بموجب تراخيص مشاع إبداعي مفتوحة (مثل CC BY وCC BY-SA) أو ضمن الملكية العامة (Public Domain).</li>
+            <li>يظهر رابط المصدر الأصلي والترخيص أسفل كل صورة وعلى صفحة <a href="#/credits">مصادر الصور</a> التي توثّق المصوّر وشروط إعادة الاستخدام.</li>
+            <li>لا يدّعي مشروع أوجات ملكية أي صورة أو مادة تاريخية محمية لطرف ثالث، وتبقى جميع الحقوق محفوظة لأصحابها الأصليين وفق تراخيصهم.</li>
+          </ul>
+        </article>
+        <article class="panel policy-card">
+          <h2>٢. الاستخدام المسموح وطلبات التصحيح أو الإزالة</h2>
+          <ul>
+            <li>عند إعادة استخدام أي صورة خارج المنصة، يجب الالتزام بشروط الترخيص الأصلي على صفحة ويكيميديا كومنز (مثل ذكر اسم المؤلف والترخيص بالمثل).</li>
+            <li>إذا كنت صاحب حق نشر وترى أن صورة أو نصاً معروضاً يحتاج لتحديث الإسناد أو التعديل أو الإزالة الفورية، يُرجى فتح بلاغ عبر <a href="https://github.com/HassanG04/depi_museum/issues" target="_blank" rel="noopener noreferrer">صفحة المشروع على GitHub</a> مع رابط المادة واسم الصفحة ليتم التعامل معه فوراً.</li>
+          </ul>
+        </article>
+        <article class="panel policy-card">
+          <h2>٣. الخصوصية والتخزين المحلي والميزات الصوتية</h2>
+          <ul>
+            <li><strong>بدون حسابات أو تتبع إعلاني:</strong> لا يتطلب الموقع تسجيل دخول ولا يستخدم ملفات تعريف ارتباط إعلانية أو تحليلات تتبع شخصية.</li>
+            <li><strong>التخزين المحلي:</strong> يحفظ المتصفح فقط تفضيلاتك في <code>localStorage</code> مثل المظهر (<code>udjat-theme</code>) واللغة (<code>udjat-lang</code>).</li>
+            <li><strong>تحريك الصور:</strong> يعمل رصد ملامح التماثيل والصور محلياً داخل متصفحك (MediaPipe FaceMesh) دون استخدام الكاميرا أو جمع أي بيانات حيوية للزوار.</li>
+            <li><strong>اسأل أوجات:</strong> تُعالج الأسئلة محلياً عبر مرشد القواعد والبحث أولاً، وتخضع لمرشح أمان قبل المعالجة؛ وعند تفعيل رمز <code>HF_TOKEN</code> تُرسل مقتطفات الاستعلام عبر واجهة Hugging Face لصياغة الإجابة فقط.</li>
+            <li><strong>مزوّدو الخدمة الخارجيون:</strong> تعتمد الخرائط والخطوط وأسعار الصرف على Esri وOpenStreetMap وGoogle Fonts وExchangeRate-API وفق سياسات الخصوصية الخاصة بكل مزود.</li>
+          </ul>
+        </article>
+      </div>`
+    : `<header class="page-head">
+        <h1>Privacy &amp; Copyright Policy</h1>
+        <p>How Udjat handles museum photography, copyrighted material, open licences, and visitor privacy.</p>
+      </header>
+      <div class="policy-grid">
+        <article class="panel policy-card">
+          <h2>1. Copyrighted Material &amp; Photographs</h2>
+          <p>Photographs of Egyptian museums, temples, artifacts, and historical figures on Udjat are presented strictly for non-commercial educational and cultural guidance.</p>
+          <ul>
+            <li>Visual media is sourced from <strong>Wikimedia Commons</strong> and <strong>Wikipedia</strong> under open Creative Commons licences (such as CC BY and CC BY-SA) or public domain dedications.</li>
+            <li>Every item retains its source link and licence note on its detail card and in the <a href="#/credits">Photo credits</a> directory documenting photographer attribution.</li>
+            <li>Udjat does not claim copyright ownership over third-party photographs or historical texts; original rights remain with the credited creators and institutions.</li>
+          </ul>
+        </article>
+        <article class="panel policy-card">
+          <h2>2. Attribution, Reuse &amp; Takedown Requests</h2>
+          <ul>
+            <li>Before reusing or redistributing any photograph outside Udjat, visitors must inspect and follow the licence terms (attribution / ShareAlike) listed on its linked Wikimedia Commons file page.</li>
+            <li>If you are a rights holder or institution and believe any photograph, caption, or citation requires updated attribution or removal, please open a notice on the <a href="https://github.com/HassanG04/depi_museum/issues" target="_blank" rel="noopener noreferrer">Udjat GitHub repository issues page</a> with the exact URL and item name for prompt review and removal.</li>
+          </ul>
+        </article>
+        <article class="panel policy-card">
+          <h2>3. Visitor Privacy, Camera &amp; Browser Storage</h2>
+          <ul>
+            <li><strong>No accounts or ad tracking:</strong> Udjat does not require registration and stores zero third-party advertising trackers.</li>
+            <li><strong>Local preferences:</strong> Only lightweight UI settings (<code>udjat-theme</code>, <code>udjat-lang</code>, and optional avatar cache metadata) are saved locally in your browser's <code>localStorage</code>.</li>
+            <li><strong>Portrait lip-sync &amp; face mesh:</strong> Landmark detection runs purely in-browser against curated static artwork images—it never opens your camera or processes visitor biometrics.</li>
+            <li><strong>Ask Udjat &amp; AI routing:</strong> Questions are safety-checked and answered primarily against the local museum catalog; when an optional <code>HF_TOKEN</code> is configured on the server, queries may be formatted via the Hugging Face Inference Router.</li>
+            <li><strong>External map &amp; media providers:</strong> Map tiles (Esri / OpenStreetMap), typography (Google Fonts), and exchange rates (ExchangeRate-API) follow their respective service policies.</li>
+          </ul>
+        </article>
+      </div>`;
 }
 
 /* ================================================================ router */
@@ -2132,12 +2343,13 @@ async function router() {
     else if (section === "hotels") await pageHotels(page);
     else if (section === "planner") await pagePlanner(page, params);
     else if (section === "guide") {
-      $app.innerHTML = `<header class="page-head"><h1>Museum guide</h1></header>
-        ${guidePanel("Ask Udjat", "What is the Dendera Zodiac?")}`;
+      $app.innerHTML = `<header class="page-head"><h1>${esc(t("guide_h1"))}</h1></header>
+        ${guidePanel(t("guide_title"), t("guide_example"))}`;
       wireGuide(page);
     } else if (section === "credits") pageCredits();
+    else if (section === "privacy") pagePrivacy();
     else if (section === "face-check") await pageFaceCheck(page);
-    else $app.innerHTML = '<h1>Page not found</h1><a class="btn" href="#/">Go to the home page</a>';
+    else $app.innerHTML = `<h1>${esc(t("not_found"))}</h1><a class="btn" href="#/">${esc(t("go_home"))}</a>`;
   } catch (error) {
     if (page !== activePage) return;
     $app.className = "container";
@@ -2152,6 +2364,13 @@ document.querySelector(".skip").addEventListener("click", (event) => {
 document.querySelector(".menu-btn").addEventListener("click", (event) => {
   event.currentTarget.setAttribute("aria-expanded", String(document.body.classList.toggle("menu-open")));
 });
+document.getElementById("lang-toggle")?.addEventListener("click", () => {
+  currentLang = currentLang === "ar" ? "en" : "ar";
+  try { localStorage.setItem(LANG_KEY, currentLang); } catch { /* storage is optional */ }
+  applyLanguage();
+  router();
+});
 window.addEventListener("hashchange", router);
 window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", window.scrollY > 10), { passive: true });
+applyLanguage();
 router();

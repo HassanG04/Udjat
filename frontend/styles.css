@@ -475,7 +475,7 @@ h2.section { margin-top: 3rem; }
   color: var(--muted); background: var(--stone); margin-top: .5rem;
 }
 .pkg-prompt b { color: var(--ink); display: block; margin-bottom: .25rem; font-size: 1.02rem; }
-.pkg-detail { border-top: 2px solid var(--line); padding-top: 1.35rem; margin-top: .6rem; animation: reveal .35s var(--ease-out-expo) both; }
+.pkg-detail { border-top: 2px solid var(--line); padding-top: 1.35rem; margin-top: .6rem; scroll-margin-top: 88px; animation: reveal .35s var(--ease-out-expo) both; }
 .booking-hub {
   margin: 1.15rem 0 1.4rem; padding: 1.15rem 1.25rem; border-radius: 16px;
   background: linear-gradient(135deg, rgba(31,138,132,.10), rgba(201,150,47,.10));

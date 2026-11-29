@@ -1200,7 +1200,8 @@ async function pagePlanner(page, params) {
         body: JSON.stringify(body), signal: page.controller.signal,
       });
       if (page !== activePage) return;
-      const packages = (plan.packages && plan.packages.length) ? plan.packages : [plan];
+      const packages = await ensureThreePackages(plan, body, museums);
+      if (page !== activePage) return;
       out.innerHTML = renderPackagePicker(packages, body);
       const detailEl = out.querySelector("#pkg-detail");
 
@@ -1213,11 +1214,11 @@ async function pagePlanner(page, params) {
           const on = Number(card.dataset.pkgIdx) === idx;
           card.classList.toggle("selected", on);
           const pickBtn = card.querySelector("[data-pick-pkg]");
-          if (pickBtn) pickBtn.textContent = on ? (isAr ? "تم الاختيار ✓" : "Selected ✓") : (isAr ? "اختر واحجز" : "Choose & view booking links");
+          if (pickBtn) pickBtn.textContent = on ? (isAr ? "تم الاختيار ✓" : "Selected ✓") : (isAr ? "اختر هذه الباقة واحجز" : "Choose & view booking links");
         });
         detailEl.innerHTML = `<div class="pkg-detail">${renderPlan(chosen, body)}</div>`;
         map = wirePlan(detailEl, chosen, body, museums);
-        if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
       };
 
       out.querySelectorAll("[data-pkg-idx]").forEach((card) => {
@@ -1237,6 +1238,203 @@ async function pagePlanner(page, params) {
   };
   $("form").onsubmit = (e) => { e.preventDefault(); submit(); };
   if (params.get("go")) submit();
+}
+
+function haversineKm(a, b) {
+  const rad = (d) => d * Math.PI / 180;
+  const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]);
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 6371.0088 * 2 * Math.asin(Math.sqrt(Math.min(1, s)));
+}
+
+function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}) {
+  const seenH = new Set(), seenT = new Set(), seenP = new Set();
+  const hotels = [], tickets = [], places = [];
+  const days = (pkg.days || []).map((d) => {
+    const items = (d.items || []).map((it) => {
+      if (it.type !== "museum") return it;
+      const m = byMuseum[it.id] || {};
+      const city = it.city || m.city || d.city || "";
+      const lat = it.latitude ?? (m.latitude != null ? Number(m.latitude) : null);
+      const lon = it.longitude ?? (m.longitude != null ? Number(m.longitude) : null);
+      const tUrl = safeUrl(it.ticket_booking_url) || (it.id === "gem" ? "https://tickets.gem.eg/" : "https://egymonuments.com/");
+      const mUrl = safeUrl(it.maps_url) || (lat != null && lon != null
+        ? `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${it.name} ${city} Egypt`)}`);
+      if (it.id && !seenT.has(it.id)) {
+        seenT.add(it.id);
+        tickets.push({
+          day: d.day, city, museum_id: it.id, name: it.name,
+          ticket_cost: it.ticket_cost ?? null, booking_url: tUrl,
+          official_info_url: safeUrl(it.ticket_source_url), maps_url: mUrl,
+        });
+      }
+      return { ...it, city, latitude: lat, longitude: lon, ticket_booking_url: tUrl, maps_url: mUrl };
+    });
+    let hotel = d.hotel ? { ...d.hotel } : null;
+    if (hotel) {
+      const cat = hotelCatalogById[String(hotel.id)] || {};
+      const city = hotel.city || cat.city || d.city || "";
+      const direct = safeUrl(hotel.link) || safeUrl(cat.link);
+      const bUrl = (hotel.booking_is_direct ? safeUrl(hotel.booking_url) : null)
+        || direct
+        || safeUrl(hotel.booking_url)
+        || `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${hotel.name || ""} ${city} Egypt`.trim())}`;
+      const mUrl = safeUrl(hotel.maps_url) || (hotel.latitude != null && hotel.longitude != null
+        ? `https://www.google.com/maps/search/?api=1&query=${hotel.latitude},${hotel.longitude}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.name || ""} ${city} Egypt`)}`);
+      hotel = {
+        ...hotel,
+        city,
+        hotel_class: hotel.hotel_class ?? (Number(cat.hotel_class) || null),
+        catalog_price: hotel.catalog_price ?? (Number(cat.price_per_night) || null),
+        catalog_currency: hotel.catalog_currency || (cat.price_per_night ? (cat.currency || "EGP") : null),
+        booking_url: bUrl,
+        booking_is_direct: Boolean(hotel.booking_is_direct || direct),
+        maps_url: mUrl,
+      };
+      const hid = String(hotel.id || hotel.name);
+      if (!seenH.has(hid)) {
+        seenH.add(hid);
+        hotels.push({ day: d.day, city, ...hotel });
+      }
+    }
+    [["restaurant", d.restaurants || []], ["attraction", d.attractions || []]].forEach(([kind, list]) => {
+      list.slice(0, 2).forEach((pl) => {
+        if (!pl?.name || seenP.has(`${kind}:${pl.name}`)) return;
+        seenP.add(`${kind}:${pl.name}`);
+        const web = safeUrl(pl.website);
+        const mUrl = safeUrl(pl.maps_url) || (pl.latitude != null && pl.longitude != null
+          ? `https://www.google.com/maps/search/?api=1&query=${pl.latitude},${pl.longitude}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${pl.name} ${d.city || ""} Egypt`)}`);
+        places.push({
+          kind, day: d.day, city: d.city || "", name: pl.name, category: pl.category,
+          rating: pl.rating ?? null, website: web, booking_url: web || mUrl,
+          has_direct_website: Boolean(web), maps_url: mUrl,
+        });
+      });
+    });
+    return { ...d, items, hotel };
+  });
+  return { ...pkg, days, booking_links: pkg.booking_links?.hotels?.length ? {
+    hotels, tickets, places: (pkg.booking_links.places?.length ? pkg.booking_links.places : places),
+  } : { hotels, tickets, places } };
+}
+
+async function ensureThreePackages(plan, req, museums) {
+  const byMuseum = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
+  if (Array.isArray(plan.packages) && plan.packages.length >= 3) {
+    return plan.packages.map((pkg) => enrichPackageLinks(pkg, byMuseum));
+  }
+  const allHotels = await api("/hotels").catch(() => []);
+  const uniqHotels = [...new Map(allHotels.map((h) => [String(h.hotel_id), h])).values()];
+  const hotelById = Object.fromEntries(uniqHotels.map((h) => [String(h.hotel_id), h]));
+  const rooms = Math.ceil((Number(req.travelers) || 2) / 2);
+
+  const pickNearby = (m, mode, avoidIds) => {
+    const mCoords = m.latitude != null && m.longitude != null ? [Number(m.latitude), Number(m.longitude)] : null;
+    const pool = uniqHotels.filter((h) => {
+      if (h.latitude == null || h.longitude == null || !mCoords) return h.museum_id === m.museum_id;
+      return haversineKm(mCoords, [Number(h.latitude), Number(h.longitude)]) <= 12;
+    });
+    if (!pool.length) return null;
+    const scored = pool.map((h) => {
+      const dist = mCoords && h.latitude != null ? haversineKm(mCoords, [Number(h.latitude), Number(h.longitude)]) : (Number(h.distance_km) || 3);
+      const rating = Number(h.overall_rating) || 4.0;
+      const cls = Number(h.hotel_class) || 0;
+      const price = Number(h.price_per_night) || 3000;
+      const avoid = avoidIds.has(String(h.hotel_id)) && pool.length > 1 ? 0.6 : 0;
+      const score = mode === "saver"
+        ? rating - 0.12 * dist - 0.00025 * price - avoid
+        : rating + 0.35 * cls - 0.08 * dist + (safeUrl(h.link) ? 0.15 : 0) - avoid;
+      return { h, dist, score };
+    }).sort((a, b) => b.score - a.score);
+    const chosen = scored[0].h;
+    return {
+      id: chosen.hotel_id, name: chosen.name || chosen.hotel_name || "Hotel", city: chosen.city || m.city || "",
+      hotel_class: Number(chosen.hotel_class) || null, distance_km: Number(scored[0].dist.toFixed(2)),
+      latitude: Number(chosen.latitude), longitude: Number(chosen.longitude),
+      price_per_night: null, catalog_price: Number(chosen.price_per_night) || null,
+      catalog_currency: chosen.price_per_night ? (chosen.currency || "EGP") : null,
+      rooms, rating: Number(chosen.overall_rating) || null, link: chosen.link || null,
+    };
+  };
+
+  const balancedBase = enrichPackageLinks({
+    ...plan, id: plan.id || "balanced", tier: "balanced", recommended: true,
+    title: plan.title || "Balanced Signature Route", title_ar: plan.title_ar || "الباقة المتوازنة (الموصى بها)",
+    tagline: plan.tagline || "Curated highlights paired with top value-to-rating hotels within walking or short drive distance.",
+    tagline_ar: plan.tagline_ar || "أبرز المعالم السياحية مع فنادق متوازنة السعر والتقييم بالقرب من كل مزار.",
+  }, byMuseum, hotelById);
+
+  const usedBalancedHotels = new Set((balancedBase.days || []).map((d) => d.hotel && String(d.hotel.id)).filter(Boolean));
+  const balancedMuseums = new Set((balancedBase.days || []).map((d) => d.items?.[0]?.id).filter(Boolean));
+  const requested = (req.museum_ids || []).length > 0;
+  const flagshipIds = new Set(["gem", "giza_pyramids", "nmec", "karnak", "abu_simbel", "egyptian_museum"]);
+
+  const pickRoute = (mode) => {
+    if (requested) return (balancedBase.days || []).map((d) => byMuseum[d.items?.[0]?.id]).filter(Boolean);
+    const sorted = [...museums].sort((a, b) => {
+      if (mode === "premium") {
+        const df = (flagshipIds.has(b.museum_id) ? 1 : 0) - (flagshipIds.has(a.museum_id) ? 1 : 0);
+        if (df) return df;
+        const da = (balancedMuseums.has(a.museum_id) ? 1 : 0) - (balancedMuseums.has(b.museum_id) ? 1 : 0);
+        if (da) return da;
+      } else {
+        const da = (balancedMuseums.has(a.museum_id) ? 1 : 0) - (balancedMuseums.has(b.museum_id) ? 1 : 0);
+        if (da) return da;
+      }
+      return (Number(b.artifact_count) || 0) - (Number(a.artifact_count) || 0);
+    });
+    const out = [], seenCities = new Set();
+    for (const m of sorted) {
+      if (!seenCities.has(m.city)) { out.push(m); seenCities.add(m.city); }
+      if (out.length === Number(req.days || 3)) break;
+    }
+    for (const m of sorted) {
+      if (out.length >= Number(req.days || 3)) break;
+      if (!out.includes(m)) out.push(m);
+    }
+    return out.length ? out : (balancedBase.days || []).map((d) => byMuseum[d.items?.[0]?.id]).filter(Boolean);
+  };
+
+  const makeVariant = (mode, avoidH, title, titleAr, tagline, taglineAr) => {
+    const route = pickRoute(mode);
+    const days = Array.from({ length: Number(req.days || route.length || 1) }, (_, idx) => {
+      const m = route[Math.min(idx, route.length - 1)] || {};
+      const city = m.city || "Egypt";
+      const hotel = m.museum_id ? pickNearby(m, mode, avoidH) : null;
+      const baseMatch = (balancedBase.days || []).find((d) => d.items?.[0]?.id === m.museum_id);
+      return {
+        day: idx + 1, city, hotel,
+        items: [{ type: "museum", id: m.museum_id, name: m.museum_name || "Museum", city }],
+        restaurants: baseMatch?.restaurants || [], attractions: baseMatch?.attractions || [],
+      };
+    });
+    const cities = uniq(days.map((d) => d.city)).join(", ");
+    return enrichPackageLinks({
+      id: mode, tier: mode, recommended: false, title, title_ar: titleAr, tagline, tagline_ar: taglineAr,
+      source: plan.source || "hotel-regression", currency: req.currency, budget: req.budget,
+      summary: `${req.days}-day trip for ${req.travelers} through ${cities}.`,
+      estimated_hotel_cost: null, estimated_ticket_cost: null, remaining_budget: null,
+      days, notes: balancedBase.notes || [],
+    }, byMuseum, hotelById);
+  };
+
+  const saver = makeVariant(
+    "saver", usedBalancedHotels,
+    "Smart Saver Explorer", "باقة التوفير الذكية",
+    "Best-value stays and heritage stops that keep more of your budget free for food & transport.",
+    "فنادق اقتصادية ومواقع تراثية تمنحك أعلى قيمة وتترك الجزء الأكبر من ميزانيتك للتنقل والطعام."
+  );
+  const usedSaverHotels = new Set((saver.days || []).map((d) => d.hotel && String(d.hotel.id)).filter(Boolean));
+  const premium = makeVariant(
+    "premium", new Set([...usedBalancedHotels, ...usedSaverHotels]),
+    "Grand Curated Comfort", "الباقة المميزة والراحة",
+    "Flagship monuments paired with highest-rated, higher-class stays up to your comfort budget.",
+    "أيقونات مصر الكبرى مع أفضل الفنادق تقييماً وأعلى الدرجات المتاحة ضمن ميزانيتك."
+  );
+  return [saver, balancedBase, premium];
 }
 
 function guideHotelSummary(pkg, req) {

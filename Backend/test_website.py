@@ -66,6 +66,26 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(high_budget["days"][0]["hotel"]["id"], "close")
         self.assertEqual(high_budget["remaining_budget"], 1200)
 
+    def test_planner_returns_three_packages_with_booking_links(self):
+        req = app.PlanRequest(budget=800, currency="USD", days=3, travelers=2)
+        plan = app.planner(req)
+        packages = plan.get("packages") or []
+        self.assertEqual([pkg["id"] for pkg in packages], ["saver", "balanced", "premium"])
+        signatures = {
+            tuple((d["items"][0].get("id"), d["hotel"].get("id") if d.get("hotel") else None) for d in pkg["days"])
+            for pkg in packages
+        }
+        self.assertGreaterEqual(len(signatures), 2)
+        for pkg in packages:
+            links = pkg["booking_links"]
+            self.assertEqual(len(links["hotels"]), len(pkg["days"]))
+            self.assertEqual(len(links["tickets"]), len(pkg["days"]))
+            for h in links["hotels"]:
+                self.assertTrue(str(h["booking_url"]).startswith(("http://", "https://")))
+                self.assertTrue(str(h["maps_url"]).startswith("https://"))
+            for t in links["tickets"]:
+                self.assertIn(t["booking_url"], ("https://tickets.gem.eg/", "https://egymonuments.com/"))
+
 
 if __name__ == "__main__":
     unittest.main()

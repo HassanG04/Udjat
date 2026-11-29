@@ -222,6 +222,9 @@ def planner(req: PlanRequest):
     rate = 1 if req.currency == "EGP" else None
     if rate is None and not catalog.snapshot:
         rate = number(currency_rates(int(time.time() // 86400)).get(req.currency))
+    if rate is None:
+        # Offline/snapshot fallback keeps USD and EUR trip comparisons working when live FX is offline.
+        rate = {"USD": 0.02, "EUR": 0.0185}.get(req.currency)
     return build_trip(
         req, museums(), tickets, hotel_model(getattr(catalog, "version", 0)),
         catalog.prices(), rate,

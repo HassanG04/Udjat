@@ -573,23 +573,60 @@ function citiesOf(museums) {
     .sort((a, b) => b.lat - a.lat);
 }
 
+/* Where each city's circle and name go. Cities that sit close together on the map (Cairo, Giza, Saqqara) are
+   pushed apart so every circle can be seen and tapped; a thin line links a moved circle to its real place. */
+function journeyLayout(cities, g = nileGeometry()) {
+  const { W, X, Y } = g;
+  const MIN = 26;   // smallest gap between two circles (map units)
+  const pts = cities.map((c) => ({ c, tx: X(c.lon), ty: Y(c.lat), x: X(c.lon), y: Y(c.lat) }));
+  for (let round = 0; round < 120; round++) {
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j];
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d >= MIN) continue;
+      if (d < 0.01) { dx = 1; dy = 0.3; d = Math.hypot(dx, dy); }
+      const push = (MIN - d) / 2;
+      a.x -= (dx / d) * push; a.y -= (dy / d) * push;
+      b.x += (dx / d) * push; b.y += (dy / d) * push;
+    }
+    pts.forEach((p) => { p.x += (p.tx - p.x) * 0.02; p.y += (p.ty - p.y) * 0.02; });   // stay near the real place
+  }
+  // names: beside the circle, on the side it was pushed to; moved up or down a little if they would overlap
+  const boxes = [];
+  const hits = (box) => boxes.some((o) => box.x1 < o.x2 && box.x2 > o.x1 && box.y1 < o.y2 && box.y2 > o.y1) ||
+    pts.some((p) => p.x + 8 > box.x1 && p.x - 8 < box.x2 && p.y + 8 > box.y1 && p.y - 8 < box.y2);
+  pts.forEach((p) => {
+    const width = p.c.name.length * 7.6 + 4;
+    const moved = p.x - p.tx;
+    const prefer = Math.abs(moved) > 3 ? Math.sign(moved) : (p.x > W * 0.62 ? -1 : 1);
+    let pick = null;
+    for (const dy of [0, 12, -12, 20, -20]) {
+      for (const side of [prefer, -prefer]) {
+        const lx = side > 0 ? p.x + 13 : p.x - 13;
+        const box = { x1: side > 0 ? lx : lx - width, x2: side > 0 ? lx + width : lx, y1: p.y + dy - 9, y2: p.y + dy + 9 };
+        if (!hits(box)) { pick = { lx, ly: p.y + dy + 5, side, box }; break; }
+      }
+      if (pick) break;
+    }
+    pick ||= { lx: prefer > 0 ? p.x + 13 : p.x - 13, ly: p.y + 5, side: prefer, box: null };
+    if (pick.box) boxes.push(pick.box);
+    Object.assign(p, { lx: pick.lx, ly: pick.ly, anchor: pick.side > 0 ? "start" : "end" });
+  });
+  return pts;
+}
+
 function journeySVG(cities) {
   const g = nileGeometry();
   const { W, H, X, Y } = g;
   const coast = `M0,0 H${W} V${Y(31.3).toFixed(1)} C${(W * .8).toFixed(1)},${Y(31.62).toFixed(1)} ${(W * .55).toFixed(1)},${Y(31.58).toFixed(1)} ${X(30.4).toFixed(1)},${Y(31.52).toFixed(1)} S${X(29.75).toFixed(1)},${Y(31.18).toFixed(1)} 0,${Y(31.08).toFixed(1)} Z`;
-  let lastX = -100, lastY = -100, side = 1;
-  const dots = cities.map((c, i) => {
-    let x = X(c.lon);
-    const y = Y(c.lat);
-    if (Math.hypot(x - lastX, y - lastY) < 14) x = lastX + (x < lastX ? -14 : 14);
-    side = y - lastY < 34 ? -side : (x > W * 0.6 ? -1 : 1);
-    lastX = x;
-    lastY = y;
-    const tx = side > 0 ? x + 15 : x - 15;
-    return `<g class="jdot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.name)}" aria-pressed="false">
-      <circle class="jdot-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"></circle>
-      <circle class="jdot-core" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"></circle>
-      <text x="${tx.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="${side > 0 ? "start" : "end"}">${esc(c.name)}</text></g>`;
+  const f = (n) => n.toFixed(1);
+  const dots = journeyLayout(cities, g).map((p, i) => {
+    const moved = Math.hypot(p.x - p.tx, p.y - p.ty) > 4;
+    return `<g class="jdot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.c.name)}" aria-pressed="false">
+      ${moved ? `<line class="jdot-lead" x1="${f(p.tx)}" y1="${f(p.ty)}" x2="${f(p.x)}" y2="${f(p.y)}"></line><circle class="jdot-spot" cx="${f(p.tx)}" cy="${f(p.ty)}" r="2.2"></circle>` : ""}
+      <circle class="jdot-halo" cx="${f(p.x)}" cy="${f(p.y)}" r="8"></circle>
+      <circle class="jdot-core" cx="${f(p.x)}" cy="${f(p.y)}" r="7"></circle>
+      <text x="${f(p.lx)}" y="${f(p.ly)}" text-anchor="${p.anchor}">${esc(p.c.name)}</text></g>`;
   }).join("");
   const mainD = g.path(NILE_MAIN);
   return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Nile with the cities that have museums">
@@ -621,13 +658,27 @@ function startJourney(section, cities) {
   });
   river.style.strokeDasharray = total;
   let current = stopsAt[0] || 0, target = current, frame = null;
+  /* Phones: the whole Nile is too tall for the small map strip, so the map shows a closer view
+     that travels down the river with the glowing dot. Wider screens keep the whole map. */
+  const phone = window.matchMedia("(max-width: 860px)");
+  const camera = (pt) => {
+    if (!phone.matches) { svg.setAttribute("viewBox", `0 0 ${g.W} ${g.H}`); return; }
+    const box = svg.getBoundingClientRect();
+    const aspect = box.width && box.height ? box.width / box.height : 1.4;
+    const w = Math.min(g.W, 250), h = Math.min(g.H, w / aspect);
+    const x = Math.min(g.W - w, Math.max(0, pt.x - w / 2));
+    const y = Math.min(g.H - h, Math.max(0, pt.y - h * 0.45));
+    svg.setAttribute("viewBox", `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  };
   const place = (len) => {
     river.style.strokeDashoffset = total - len;
-    if (beacon) {
-      const pt = river.getPointAtLength(Math.min(total, Math.max(0, len)));
-      beacon.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
-    }
+    const pt = river.getPointAtLength(Math.min(total, Math.max(0, len)));
+    if (beacon) beacon.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+    camera(pt);
   };
+  const refit = () => place(current);
+  phone.addEventListener?.("change", refit);
+  window.addEventListener("resize", refit, { passive: true });
   const tick = () => {
     current += (target - current) * 0.09;
     if (Math.abs(target - current) < 0.5) current = target;
@@ -661,7 +712,10 @@ function startJourney(section, cities) {
     entries.forEach((e) => { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
   }, { rootMargin: "-45% 0px -45% 0px" }) : null;
   steps.forEach((step) => io?.observe(step));
-  return () => { io?.disconnect(); if (frame !== null) cancelAnimationFrame(frame); };
+  return () => {
+    io?.disconnect(); if (frame !== null) cancelAnimationFrame(frame);
+    phone.removeEventListener?.("change", refit); window.removeEventListener("resize", refit);
+  };
 }
 
 /* ================================================================ landing page */

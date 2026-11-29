@@ -235,6 +235,8 @@ input[type=range] { accent-color: var(--faience); width: 100%; }
 .journey .jdot text { fill: var(--dim); font-family: var(--body); font-size: 14px; font-weight: 500; transition: fill .3s; }
 .journey .jdot.active circle.jdot-core { stroke: var(--ochre); fill: var(--ochre); }
 .journey .jdot.active text { fill: #fff; font-weight: 600; }
+.journey .jdot-lead { stroke: rgba(201,150,47,.55); stroke-width: 1.2; stroke-dasharray: 2 2; }
+.journey .jdot-spot { fill: rgba(201,150,47,.8); }
 .journey .nile-beacon circle { fill: #ffe08a; stroke: var(--night); stroke-width: 2.5; filter: drop-shadow(0 0 10px rgba(201,150,47,.95)); }
 .journey-steps { display: flex; flex-direction: column; gap: 3.2rem; padding: 1.5rem 0 2rem; }
 .stop {
@@ -257,6 +259,10 @@ input[type=range] { accent-color: var(--faience); width: 100%; }
 @media (max-width: 860px) {
   .journey-body { grid-template-columns: 1fr; }
   .journey-map { position: sticky; top: 64px; height: 36vh; z-index: 2; background: linear-gradient(180deg, var(--night) 80%, transparent); justify-content: center; }
+  /* the map fills its strip; the view follows the river (see startJourney) */
+  .journey-map { height: 40vh; min-height: 230px; max-height: 360px; overflow: hidden; background: var(--night); box-shadow: 0 16px 18px -8px var(--night); }
+  .journey-map svg { width: 100%; height: 100%; max-height: none; }
+  .journey .jdot text { font-size: 13px; }
   .journey-steps { gap: 2.5rem; padding-top: 1.2rem; }
 }
 

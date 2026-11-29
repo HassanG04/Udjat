@@ -1472,7 +1472,7 @@ function haversineKm(a, b) {
   return 6371.0088 * 2 * Math.asin(Math.sqrt(Math.min(1, s)));
 }
 
-function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}) {
+function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}, restByName = {}, attrByName = {}) {
   const seenH = new Set(), seenT = new Set(), seenP = new Set();
   const hotels = [], tickets = [], places = [];
   const days = (pkg.days || []).map((d) => {
@@ -1524,19 +1524,23 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}) {
     }
     const dayMid = items[0]?.id || null;
     const restaurants = (d.restaurants || []).map((r) => {
-      const web = safeUrl(r.website);
+      const catR = restByName[String(r.name || "").toLowerCase()] || {};
+      const web = safeUrl(r.website) || safeUrl(catR.website);
       const menuUrl = safeUrl(r.menu_url) || web || `https://www.google.com/search?q=${encodeURIComponent(`${r.name || ""} ${d.city || ""} Egypt menu`.trim())}`;
       const mUrl = safeUrl(r.maps_url) || (r.latitude != null && r.longitude != null
         ? `https://www.google.com/maps/search/?api=1&query=${r.latitude},${r.longitude}`
         : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${r.name || ""} ${d.city || ""} Egypt`)}`);
-      return { ...r, website: web, menu_url: menuUrl, maps_url: mUrl };
+      const rid = r.id || r.restaurant_id || catR.restaurant_id || catR.place_id || r.place_id || null;
+      return { ...r, id: rid, website: web, menu_url: menuUrl, maps_url: mUrl, photo_url: safeUrl(r.photo_url) || safeUrl(catR.photo_url) };
     });
     const attractions = (d.attractions || []).map((a) => {
-      const web = safeUrl(a.website);
+      const catA = attrByName[String(a.name || "").toLowerCase()] || {};
+      const web = safeUrl(a.website) || safeUrl(catA.website);
       const mUrl = safeUrl(a.maps_url) || (a.latitude != null && a.longitude != null
         ? `https://www.google.com/maps/search/?api=1&query=${a.latitude},${a.longitude}`
         : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.name || ""} ${d.city || ""} Egypt`)}`);
-      return { ...a, website: web, maps_url: mUrl };
+      const aid = a.id || a.attraction_id || catA.attraction_id || catA.place_id || a.place_id || null;
+      return { ...a, id: aid, website: web, maps_url: mUrl, photo_url: safeUrl(a.photo_url) || safeUrl(catA.photo_url) };
     });
     [["restaurant", restaurants], ["attraction", attractions]].forEach(([kind, list]) => {
       list.slice(0, 2).forEach((pl) => {
@@ -1567,9 +1571,11 @@ async function ensureThreePackages(plan, req, museums, preloadedHotels = [], pre
   const allHotels = preloadedHotels?.length ? preloadedHotels : await api("/hotels").catch(() => []);
   const uniqHotels = [...new Map(allHotels.map((h) => [String(h.hotel_id), h])).values()];
   const hotelById = Object.fromEntries(uniqHotels.map((h) => [String(h.hotel_id), h]));
+  const restByName = Object.fromEntries((preloadedRests || []).filter((r) => r.name).map((r) => [String(r.name).toLowerCase(), r]));
+  const attrByName = Object.fromEntries((preloadedAttrs || []).filter((a) => a.name).map((a) => [String(a.name).toLowerCase(), a]));
 
   if (Array.isArray(plan.packages) && plan.packages.length >= 3) {
-    return plan.packages.map((pkg) => enrichPackageLinks(pkg, byMuseum, hotelById));
+    return plan.packages.map((pkg) => enrichPackageLinks(pkg, byMuseum, hotelById, restByName, attrByName));
   }
 
   const rooms = Math.ceil((Number(req.travelers) || 2) / 2);
@@ -1648,7 +1654,7 @@ async function ensureThreePackages(plan, req, museums, preloadedHotels = [], pre
       summary: `${req.days}-day trip for ${req.travelers} through ${cities}.`,
       estimated_hotel_cost: null, estimated_ticket_cost: null, remaining_budget: null,
       days, notes: plan.notes || [],
-    }, byMuseum, hotelById);
+    }, byMuseum, hotelById, restByName, attrByName);
   };
 
   let balancedPkg = enrichPackageLinks({
@@ -1656,7 +1662,7 @@ async function ensureThreePackages(plan, req, museums, preloadedHotels = [], pre
     title: plan.title || "Balanced Signature Route", title_ar: plan.title_ar || "الباقة المتوازنة (الموصى بها)",
     tagline: plan.tagline || "One well-rated base hotel near East & West Bank highlights with balanced stays and dining.",
     tagline_ar: plan.tagline_ar || "فندق واحد بتقييم متميز مع برنامج متكامل للمعابد والمتاحف والمطاعم القريبة.",
-  }, byMuseum, hotelById);
+  }, byMuseum, hotelById, restByName, attrByName);
   // Enforce comfortable 1-hotel standard if legacy backend paired multiple hotels on default route
   if (!promptedMulti && (balancedPkg.hotel_count || 0) > 1 && !(req.museum_ids || []).length) {
     balancedPkg = makeClusterPlan(

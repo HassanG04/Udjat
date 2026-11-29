@@ -472,7 +472,7 @@ body.pkg-hovering .pkg-scrim { opacity: 1; }
 .pkg-card {
   position: relative; display: flex; flex-direction: column; gap: .65rem; padding: 1.05rem;
   border: 2px solid var(--line); border-radius: 18px; background: var(--field, #fff); color: var(--ink);
-  cursor: pointer; will-change: transform, filter, opacity; transform-origin: center 35%;
+  cursor: pointer; will-change: transform, filter, opacity; transform-origin: center top;
   transition: transform .42s var(--ease-spring), filter .34s var(--ease), opacity .34s var(--ease), border-color .25s, box-shadow .38s var(--ease);
 }
 .pkg-grid.is-hovering .pkg-card:not(.is-hovered),

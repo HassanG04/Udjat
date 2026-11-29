@@ -1,0 +1,99 @@
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import unittest
+
+from fastapi.testclient import TestClient
+
+from udjat.assistant.nlp_trainer import TrainedMuseumNLP
+
+
+class TrainedNLPGroundingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.nlp = TrainedMuseumNLP()
+        os.environ["UDJAT_DATA_SOURCE"] = "snapshot"
+        from Backend.app import app, assistant_engine
+        assistant_engine.cache_clear()
+        cls.client = TestClient(app)
+
+    def test_intent_classifier_cv_and_family_vs_identity_disambiguation(self) -> None:
+        cv = self.nlp.evaluate_cv(n_splits=5)
+        self.assertGreaterEqual(cv["cv_accuracy"], 0.78)
+        self.assertGreaterEqual(cv["cv_macro_f1"], 0.78)
+
+        fam = self.nlp.predict_intent("Are you related to anyone famous?")
+        self.assertEqual(fam.intent, "person_family")
+        self.assertGreaterEqual(fam.confidence, 0.70)
+
+        ident = self.nlp.predict_intent("What are you famous for?")
+        self.assertEqual(ident.intent, "person_identity")
+
+        how = self.nlp.predict_intent("How are you doing?")
+        self.assertEqual(how.intent, "how_are_you")
+
+        oot = self.nlp.predict_intent("What is the weather in Tokyo today?")
+        self.assertEqual(oot.intent, "off_topic")
+
+    def test_sentence_relevance_strips_entity_tokens_to_stop_echo_hallucination(self) -> None:
+        rel = self.nlp.sentence_relevance(
+            "Are you related to anyone famous? (Ahmose I)",
+            "Ahmose I drove the Hyksos out of Egypt and founded the 18th Dynasty and the New Kingdom.",
+            entity_name="Ahmose I",
+            topic_keywords=("family", "related", "relative", "wife", "husband", "son", "daughter", "father", "mother", "married"),
+        )
+        self.assertFalse(rel["is_grounded"])
+        self.assertEqual(rel["exact_overlap"], [])
+        self.assertEqual(rel["topic_hits"], [])
+
+    def test_api_prevents_ahmose_hallucination_and_answers_caesarion_family_in_first_person(self) -> None:
+        # 1. Sparse record (Ahmose I): family question MUST abstain honestly instead of outputting Hyksos battle text
+        r_fam = self.client.post("/assistant", json={"question": "Are you related to anyone famous?", "person_id": "82"})
+        self.assertEqual(r_fam.status_code, 200)
+        d_fam = r_fam.json()
+        self.assertEqual(d_fam["status"], "insufficient")
+        self.assertEqual(d_fam["persona"], "person")
+        self.assertEqual(d_fam["persona_name"], "Ahmose I")
+        self.assertNotIn("hyksos", d_fam["text"].lower())
+        self.assertTrue(len(d_fam["citations"]) >= 1)
+
+        # Even if legacy client sends "(Ahmose I)", backend strips it cleanly and refuses hallucination
+        r_fam_tag = self.client.post("/assistant", json={"question": "Are you related to anyone famous? (Ahmose I)", "person_id": "82"})
+        self.assertEqual(r_fam_tag.status_code, 200)
+        self.assertEqual(r_fam_tag.json()["status"], "insufficient")
+        self.assertNotIn("hyksos", r_fam_tag.json()["text"].lower())
+
+        # 2. Battle question for Ahmose I answers cleanly in first person
+        r_bat = self.client.post("/assistant", json={"question": "What battles did you fight?", "person_id": "82"})
+        self.assertEqual(r_bat.status_code, 200)
+        d_bat = r_bat.json()
+        self.assertEqual(d_bat["status"], "answer")
+        self.assertIn("i drove the hyksos", d_bat["text"].lower())
+
+        # 3. Unrelated factual question doesn't dump generic bio or falsely claim family topic
+        r_odd = self.client.post("/assistant", json={"question": "Did you have a pet crocodile?", "person_id": "82"})
+        self.assertEqual(r_odd.status_code, 200)
+        d_odd = r_odd.json()
+        self.assertEqual(d_odd["status"], "insufficient")
+        self.assertNotIn("family tree", d_odd["text"].lower())
+
+        # 4. Person with family facts in catalog (Caesarion, id=74) answers in first person
+        r_caes = self.client.post("/assistant", json={"question": "Are you related to anyone famous?", "person_id": "74"})
+        self.assertEqual(r_caes.status_code, 200)
+        d_caes = r_caes.json()
+        self.assertEqual(d_caes["status"], "answer")
+        self.assertIn("i was the son of cleopatra vii", d_caes["text"].lower())
+
+        # 5. Unseen off-topic query caught by trained NLP classifier
+        r_oot = self.client.post("/assistant", json={"question": "What is the weather in Tokyo?"})
+        self.assertEqual(r_oot.status_code, 200)
+        self.assertEqual(r_oot.json()["status"], "out_of_scope")
+
+    def test_frontend_skips_parenthetical_entity_tag_when_scoped_id_present(self) -> None:
+        js_text = Path("frontend/app.js").read_text(encoding="utf-8")
+        self.assertIn("!request.person_id && !request.artifact_id && !request.museum_id", js_text)
+
+
+if __name__ == "__main__":
+    unittest.main()

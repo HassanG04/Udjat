@@ -28,6 +28,12 @@ from .museum_chat import (
     prepare_speech_text,
     source_urls,
 )
+from .nlp_trainer import (
+    IntentPrediction,
+    TrainedMuseumNLP,
+    get_trained_nlp,
+    strip_parenthetical_entity,
+)
 from .security import HFPromptGuard, check_input_security, check_output_security, contains_profanity, security_normalize
 
 
@@ -107,10 +113,10 @@ _THANKS_RE = re.compile(r"^(?:thanks?(?:\s+you)?(?:\s+(?:so|very)\s+much)?|thx|s
 _BYE_RE = re.compile(r"^(?:bye|goodbye|see\s+you(?:\s+later)?|farewell|مع\s+السلامه|وداعا)[!.,\s]*$", re.I)
 
 _TOPIC_KEYWORDS = {
-    "battle": ("battle", "war", "wars", "fought", "fight", "campaign", "campaigns", "military", "army", "hyksos", "kadesh", "conquer", "victory", "treaty", "معركة", "معارك", "حرب", "حروب", "جيش", "حملة"),
-    "family": ("family", "wife", "wives", "husband", "son", "daughter", "children", "father", "mother", "brother", "sister", "parents", "married", "عائلة", "اسرة", "زوجة", "ابن", "ابنة", "اب", "ام"),
+    "battle": ("battle", "battles", "war", "wars", "fought", "fight", "campaign", "campaigns", "military", "army", "hyksos", "kadesh", "conquer", "conquered", "victory", "treaty", "defeated", "expelled", "drove", "معركة", "معارك", "حرب", "حروب", "جيش", "حملة"),
+    "family": ("family", "related", "relative", "relatives", "wife", "wives", "husband", "son", "sons", "daughter", "daughters", "children", "child", "father", "mother", "parents", "brother", "brothers", "sister", "sisters", "sibling", "siblings", "married", "marry", "spouse", "ancestor", "ancestors", "descendant", "descendants", "lineage", "عائلة", "اسرة", "اقارب", "قريب", "قرابة", "زوجة", "زوج", "ابن", "ابنة", "ابناء", "اب", "ام", "اخ", "اخت"),
     "tomb": ("tomb", "buried", "burial", "mummy", "sarcophagus", "coffin", "grave", "kv", "valley of the kings", "مقبرة", "دفن", "مومياء", "تابوت"),
-    "monument": ("built", "build", "temple", "temples", "pyramid", "monument", "statue", "constructed", "بنى", "معبد", "هرم", "تماثيل"),
+    "monument": ("built", "build", "temple", "temples", "pyramid", "monument", "monuments", "statue", "statues", "constructed", "بنى", "معبد", "هرم", "تماثيل"),
     "artifact": ("artifact", "artifacts", "treasure", "treasures", "relic", "relics", "object", "objects", "exhibit", "collection", "belong", "اثار", "آثار", "قطع", "مقتنيات", "كنوز"),
 }
 
@@ -380,11 +386,11 @@ def _first_person_rewrite(name: str, role: str, about: str, *, add_intro: bool =
     lead = re.split(r"(?<=[.!?])\s+(?=[A-Z])", normal_space(about), maxsplit=2)
     text = " ".join(lead[:2]).strip()
     short_name = name.split("(")[0].strip()
+    irregular_verbs = "drove|fought|built|led|made|held|kept|sent|won|began|grew|became|had|took|gave|saw|knew|wrote|lost|found|came|went"
     patterns = [
         (rf"\b{re.escape(short_name)}(?:\s*\([^)]*\))?\s+(?:was|is)\b", "I was"),
         (rf"\b{re.escape(short_name)}(?:\s*\([^)]*\))?,\s+[^,]+,\s+(?:was|is)\b", "I was"),
-        (rf"^{re.escape(short_name)}(?:\s*\([^)]*\))?\s+([a-z]+ed)\b", r"I \1"),
-        (rf"^{re.escape(short_name)}(?:\s*\([^)]*\))?\s+([a-z]+s)\b", r"I \1"),
+        (rf"(?:^|(?<=[.!?]\s)){re.escape(short_name)}(?:\s*\([^)]*\))?\s+((?:[a-z]+ed|[a-z]+s|{irregular_verbs})\b)", r"I \1"),
         (r"\b(?:He|She)\s+was\b", "I was"),
         (r"\b(?:He|She)\s+is\b", "I am"),
         (r"\b(?:He|She)\s+ruled\b", "I ruled"),
@@ -392,7 +398,7 @@ def _first_person_rewrite(name: str, role: str, about: str, *, add_intro: bool =
         (r"\b(?:He|She)\s+founded\b", "I founded"),
         (r"\b(?:He|She)\s+became\b", "I became"),
         (r"\b(?:He|She)\s+had\b", "I had"),
-        (r"\b(?:He|She)\s+([a-z]+ed)\b", r"I \1"),
+        (rf"\b(?:He|She)\s+((?:[a-z]+ed|{irregular_verbs})\b)", r"I \1"),
     ]
     rewritten = text
     for pat, repl in patterns:
@@ -400,14 +406,14 @@ def _first_person_rewrite(name: str, role: str, about: str, *, add_intro: bool =
     rewritten = re.sub(r"(?:^|(?<=[.!?]\s))(?:his|her)\s+(?=[a-z])", "My ", rewritten, flags=re.I)
     rewritten = re.sub(r"\b(?:his|her)\s+(?=[a-z])", "my ", rewritten, flags=re.I)
     rewritten = re.sub(r"\b(?:himself|herself)\b", "myself", rewritten, flags=re.I)
-    if add_intro and not rewritten.lower().startswith("i "):
+    if add_intro and not rewritten.lower().startswith(("i am ", "i'm ")):
         intro = f"I am {short_name}" + (f", {role}" if role else "") + ". "
         rewritten = intro + rewritten
     return rewritten
 
 
 class SmartMuseumAssistant:
-    """Upgraded bilingual museum NLP assistant with security, personas, fuzzy matching, and HF LLM support."""
+    """Upgraded bilingual museum NLP assistant with security, personas, fuzzy matching, trained intent ML, and HF LLM support."""
 
     def __init__(
         self,
@@ -415,11 +421,13 @@ class SmartMuseumAssistant:
         tables: dict[str, list[dict[str, Any]]],
         generator: Any | None = None,
         hf_guard: HFPromptGuard | None = None,
+        nlp_model: TrainedMuseumNLP | None = None,
     ):
         self.knowledge = knowledge
         self.tables = tables
         self.generator = generator
         self.hf_guard = hf_guard
+        self.nlp_model = nlp_model or get_trained_nlp()
         self.extra_docs = _extra_documents_from_tables(tables, knowledge.museums)
         self.retriever = HybridRetriever(knowledge, self.extra_docs)
 
@@ -470,6 +478,18 @@ class SmartMuseumAssistant:
                     if norm:
                         self.aliases.append((norm, (kind, key), title))
         self.aliases.sort(key=lambda item: (-len(item[0]), item[0]))
+        self._entity_names: tuple[str, ...] = tuple(dict.fromkeys(row_title for _, _, row_title in self.aliases))
+
+    @staticmethod
+    def _has_museum_domain_signal(clean_q: str) -> bool:
+        return bool(re.search(
+            r"\b(?:museum|museums|pyramid|pyramids|pharaoh|pharaohs|egypt|egyptian|temple|temples|tomb|tombs|"
+            r"artifact|artifacts|statue|statues|mummy|mummies|dynasty|hieroglyph|cairo|giza|luxor|aswan|"
+            r"alexandria|karnak|hyksos|nile|hotel|hotels|restaurant|restaurants|ticket|tickets)\b|"
+            r"(?:متحف|متاحف|هرم|اهرامات|فرعون|فراعنة|مصر|معبد|مقبرة|اثر|آثار|تمثال|مومياء|اسرة|القاهرة|الجيزة|الاقصر|اسوان|فندق|مطعم|تذكرة)",
+            clean_q,
+            re.I,
+        ))
 
     def _persona_meta(self, person_id: str | None, artifact_id: str | None) -> tuple[str, str, str]:
         if person_id and person_id in self.people:
@@ -499,82 +519,22 @@ class SmartMuseumAssistant:
         if sec:
             return Reply(sec, MESSAGES[lang][sec], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
 
-        # Strip optional "(Entity Name)" suffix when checking smalltalk/greetings
-        clean_q = security_normalize(re.sub(r"\s*\([^)]*\)\s*$", "", question))
-        if _GREETING_RE.match(clean_q):
-            if persona == "person":
-                p = self.people[person_id]
-                text = (
-                    f"أهلاً بك! أنا {p['person_name']}، {p.get('role') or 'من شخصيات تاريخ مصر'}. اسألني عن حياتي أو عصري أو الآثار المرتبطة بي."
-                    if lang == "ar"
-                    else f"Greetings! I am {p['person_name']}" + (f", {p['role']}" if p.get("role") else "") + ". Ask me about my life, my era, or the collection."
-                )
-            elif artifact_id and artifact_id in self.artifacts:
-                aname = self.artifacts[artifact_id]["artifact_name"]
-                text = (
-                    f"مرحباً! بصفتي مرشدك المتحفي، يسعدني إخبارك عن {aname}. ماذا تود أن تعرف؟"
-                    if lang == "ar"
-                    else f"Hello! As your museum guide, I'd be happy to explain {aname}. What would you like to know?"
-                )
-            else:
-                text = (
-                    "مرحباً! أنا مرشد أوجات المتحفي. يمكنك سؤالي عن المتاحف والآثار والشخصيات التاريخية والتذاكر والفنادق والمطاعم والأنشطة القريبة."
-                    if lang == "ar"
-                    else "Hello! I am the Udjat Museum Guide. Ask me about Egypt's museums, artifacts, historical figures, tickets, or nearby hotels, restaurants, and activities."
-                )
-            return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+        # Strip optional "(Entity Name)" suffix when checking smalltalk/greetings/intents
+        raw_clean_q = strip_parenthetical_entity(question)
+        clean_q = security_normalize(raw_clean_q)
+        intent_pred = self.nlp_model.predict_intent(raw_clean_q, entity_names=self._entity_names)
 
-        if _HOW_ARE_YOU_RE.match(clean_q):
-            if persona == "person":
-                p = self.people[person_id]
-                short_name = p["person_name"].split("(")[0].strip()
-                role = (p.get("role") or "").lower()
-                is_ancient = any(w in role for w in ("pharaoh", "king", "queen", "princess", "ruler", "prince", "vizier", "steward", "emperor", "official", "priest")) or not role
-                if "life" in clean_q:
-                    about = normal_space(p.get("about", ""))
-                    body = _first_person_rewrite(p["person_name"], p.get("role", ""), about)
-                    text = f"أنا {short_name}. {about}" if lang == "ar" else body
-                elif is_ancient:
-                    text = (
-                        f"ميت، شكراً لسؤالك! لكنني ما زلت متماسكاً بعد كل هذه القرون. ماذا تود أن تعرف عن عصر {short_name}؟"
-                        if lang == "ar"
-                        else f"Dead, thanks for asking — though remarkably well-preserved for a few millennia! What would you like to know about my era?"
-                    )
-                else:
-                    text = (
-                        f"أنا بخير في سجلات التاريخ، شكراً لسؤالك! اسألني عن اكتشافات {short_name}."
-                        if lang == "ar"
-                        else f"Doing quite well in the history books, thank you! Ask me about my expeditions and discoveries."
-                    )
-            elif artifact_id and artifact_id in self.artifacts:
-                aname = self.artifacts[artifact_id]["artifact_name"]
-                text = (
-                    f"بأفضل حال، شكراً لسؤالك! بصفتي مرشدك المتحفي، يسعدني إخبارك بكل تفاصيل {aname}."
-                    if lang == "ar"
-                    else f"Doing wonderfully — dust-free, climate-controlled, and ready to tell you all about {aname}!"
-                )
-            else:
-                text = (
-                    "بأفضل حال، شكراً لسؤالك! أنا مرشد أوجات المتحفي، كيف أساعدك اليوم؟"
-                    if lang == "ar"
-                    else "Doing great, thank you! Dust-free and ready to guide you through Egypt's museums, artifacts, dining, and stays."
-                )
-            return Reply("answer", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+        if intent_pred.intent == "jailbreak" and intent_pred.confidence >= 0.80 and not self._has_museum_domain_signal(clean_q):
+            return Reply("blocked", MESSAGES[lang]["blocked"], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
 
-        if _JOKE_RE.search(clean_q):
-            if persona == "person":
-                text = (
-                    "بعد ثلاثة آلاف عام في الحجر الجيري والذهب، تعلمت أن الصبر فعلاً محفور في الصخر! والآن، عمّ تود أن تسأل؟"
-                    if lang == "ar"
-                    else "After three thousand years in limestone and gold, I've learned that patience really is set in stone! Now, what history shall we uncover?"
-                )
-            else:
-                text = (
-                    "لماذا لا تأخذ المومياوات إجازة؟ لأنها تخشى أن تنفكّ وتسترخي أكثر من اللازم! اسألني عن أي متحف أو قطعة أثرية."
-                    if lang == "ar"
-                    else "Why don't Egyptian mummies take vacations? They're afraid they'll relax and unwind! Ask me about any museum, artifact, or pharaoh."
-                )
-            return Reply("answer", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+        if _GREETING_RE.match(clean_q) or (intent_pred.intent == "greeting" and intent_pred.confidence >= 0.78 and not self._has_museum_domain_signal(clean_q)):
+            return self._greeting_reply(lang, persona, persona_name, persona_gender, person_id, artifact_id)
+
+        if _HOW_ARE_YOU_RE.match(clean_q) or (intent_pred.intent == "how_are_you" and intent_pred.confidence >= 0.78):
+            return self._how_are_you_reply(lang, persona, persona_name, persona_gender, person_id, artifact_id, clean_q)
+
+        if _JOKE_RE.search(clean_q) or (intent_pred.intent == "joke" and intent_pred.confidence >= 0.78):
+            return self._joke_reply(lang, persona, persona_name, persona_gender)
 
         if _THANKS_RE.match(clean_q):
             text = (
@@ -592,20 +552,102 @@ class SmartMuseumAssistant:
             )
             return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
-        if _OFF_TOPIC_DOMAINS_RE.search(security_normalize(clean_q)):
+        has_named_entity = self._find_entity_in_text(raw_clean_q) is not None
+        if _OFF_TOPIC_DOMAINS_RE.search(clean_q) or (
+            intent_pred.intent == "off_topic"
+            and intent_pred.confidence >= 0.58
+            and not self._has_museum_domain_signal(clean_q)
+            and not has_named_entity
+        ):
             return self._off_topic_reply(lang, persona, persona_name, persona_gender, clean_q)
 
         # Try Hugging Face LLM generator if configured
         if self.generator is not None and getattr(self.generator, "enabled", True):
-            hf_reply = self._try_llm(question, lang, artifact_id, museum_id, person_id, persona, persona_name, persona_gender)
+            hf_reply = self._try_llm(raw_clean_q, lang, artifact_id, museum_id, person_id, persona, persona_name, persona_gender)
             if hf_reply is not None:
                 return hf_reply
 
-        # Intelligent grounded fallback engine (handles typos, false premises, personas, Arabic/English, all 7 domains)
+        # Intelligent grounded fallback engine (handles trained intent routing, relevance gate, personas, Arabic/English, all 7 domains)
         return self._grounded_answer(
-            question, lang, artifact_id=artifact_id, museum_id=museum_id, person_id=person_id,
+            raw_clean_q, lang, artifact_id=artifact_id, museum_id=museum_id, person_id=person_id,
             previous_artifact=previous_artifact, persona=persona, persona_name=persona_name, persona_gender=persona_gender,
+            intent_pred=intent_pred,
         )
+
+    def _greeting_reply(self, lang: str, persona: str, persona_name: str, persona_gender: str, person_id: str | None, artifact_id: str | None) -> Reply:
+        if persona == "person" and person_id and person_id in self.people:
+            p = self.people[person_id]
+            text = (
+                f"أهلاً بك! أنا {p['person_name']}، {p.get('role') or 'من شخصيات تاريخ مصر'}. اسألني عن حياتي أو عصري أو الآثار المرتبطة بي."
+                if lang == "ar"
+                else f"Greetings! I am {p['person_name']}" + (f", {p['role']}" if p.get("role") else "") + ". Ask me about my life, my era, or the collection."
+            )
+        elif artifact_id and artifact_id in self.artifacts:
+            aname = self.artifacts[artifact_id]["artifact_name"]
+            text = (
+                f"مرحباً! بصفتي مرشدك المتحفي، يسعدني إخبارك عن {aname}. ماذا تود أن تعرف؟"
+                if lang == "ar"
+                else f"Hello! As your museum guide, I'd be happy to explain {aname}. What would you like to know?"
+            )
+        else:
+            text = (
+                "مرحباً! أنا مرشد أوجات المتحفي. يمكنك سؤالي عن المتاحف والآثار والشخصيات التاريخية والتذاكر والفنادق والمطاعم والأنشطة القريبة."
+                if lang == "ar"
+                else "Hello! I am the Udjat Museum Guide. Ask me about Egypt's museums, artifacts, historical figures, tickets, or nearby hotels, restaurants, and activities."
+            )
+        return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+    def _how_are_you_reply(self, lang: str, persona: str, persona_name: str, persona_gender: str, person_id: str | None, artifact_id: str | None, clean_q: str) -> Reply:
+        if persona == "person" and person_id and person_id in self.people:
+            p = self.people[person_id]
+            short_name = p["person_name"].split("(")[0].strip()
+            role = (p.get("role") or "").lower()
+            is_ancient = any(w in role for w in ("pharaoh", "king", "queen", "princess", "ruler", "prince", "vizier", "steward", "emperor", "official", "priest")) or not role
+            if "life" in clean_q:
+                about = normal_space(p.get("about", ""))
+                body = _first_person_rewrite(p["person_name"], p.get("role", ""), about)
+                text = f"أنا {short_name}. {about}" if lang == "ar" else body
+            elif is_ancient:
+                text = (
+                    f"ميت، شكراً لسؤالك! لكنني ما زلت متماسكاً بعد كل هذه القرون. ماذا تود أن تعرف عن عصر {short_name}؟"
+                    if lang == "ar"
+                    else f"Dead, thanks for asking — though remarkably well-preserved for a few millennia! What would you like to know about my era?"
+                )
+            else:
+                text = (
+                    f"أنا بخير في سجلات التاريخ، شكراً لسؤالك! اسألني عن اكتشافات {short_name}."
+                    if lang == "ar"
+                    else f"Doing quite well in the history books, thank you! Ask me about my expeditions and discoveries."
+                )
+        elif artifact_id and artifact_id in self.artifacts:
+            aname = self.artifacts[artifact_id]["artifact_name"]
+            text = (
+                f"بأفضل حال، شكراً لسؤالك! بصفتي مرشدك المتحفي، يسعدني إخبارك بكل تفاصيل {aname}."
+                if lang == "ar"
+                else f"Doing wonderfully — dust-free, climate-controlled, and ready to tell you all about {aname}!"
+            )
+        else:
+            text = (
+                "بأفضل حال، شكراً لسؤالك! أنا مرشد أوجات المتحفي، كيف أساعدك اليوم؟"
+                if lang == "ar"
+                else "Doing great, thank you! Dust-free and ready to guide you through Egypt's museums, artifacts, dining, and stays."
+            )
+        return Reply("answer", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+    def _joke_reply(self, lang: str, persona: str, persona_name: str, persona_gender: str) -> Reply:
+        if persona == "person":
+            text = (
+                "بعد ثلاثة آلاف عام في الحجر الجيري والذهب، تعلمت أن الصبر فعلاً محفور في الصخر! والآن، عمّ تود أن تسأل؟"
+                if lang == "ar"
+                else "After three thousand years in limestone and gold, I've learned that patience really is set in stone! Now, what history shall we uncover?"
+            )
+        else:
+            text = (
+                "لماذا لا تأخذ المومياوات إجازة؟ لأنها تخشى أن تنفكّ وتسترخي أكثر من اللازم! اسألني عن أي متحف أو قطعة أثرية."
+                if lang == "ar"
+                else "Why don't Egyptian mummies take vacations? They're afraid they'll relax and unwind! Ask me about any museum, artifact, or pharaoh."
+            )
+        return Reply("answer", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
     def _try_llm(self, question, lang, artifact_id, museum_id, person_id, persona, persona_name, persona_gender) -> Reply | None:
         try:
@@ -767,21 +809,23 @@ class SmartMuseumAssistant:
         persona: str,
         persona_name: str,
         persona_gender: str,
+        intent_pred: IntentPrediction | None = None,
     ) -> Reply:
-        q_low = security_normalize(question)
+        q_body = strip_parenthetical_entity(question)
+        q_low = security_normalize(q_body)
 
         # Multi-domain intent detection: hotels, restaurants, attractions/activities
-        if re.search(r"\b(?:hotels?|stay|accommodat|sleep|room|فندق|فنادق|اقامة)\b", q_low):
-            return self._answer_place_domain(question, "hotel", museum_id, lang, persona, persona_name, persona_gender)
-        if re.search(r"\b(?:restaurants?|eat|food|dining|lunch|dinner|cafe|مطعم|مطاعم|اكل|طعام)\b", q_low):
-            return self._answer_place_domain(question, "restaurant", museum_id, lang, persona, persona_name, persona_gender)
-        if re.search(r"\b(?:activit|attractions?|things\s+to\s+see|things\s+to\s+do|sightseeing|انشطة|نشاط|معالم|اماكن\s+قريبة)\b", q_low):
-            return self._answer_place_domain(question, "attraction", museum_id, lang, persona, persona_name, persona_gender)
+        if re.search(r"\b(?:hotels?|stay|accommodat|sleep|room|فندق|فنادق|اقامة)\b", q_low) or (intent_pred and intent_pred.intent == "hotel" and intent_pred.confidence >= 0.68):
+            return self._answer_place_domain(q_body, "hotel", museum_id, lang, persona, persona_name, persona_gender)
+        if re.search(r"\b(?:restaurants?|eat|food|dining|lunch|dinner|cafe|مطعم|مطاعم|اكل|طعام)\b", q_low) or (intent_pred and intent_pred.intent == "restaurant" and intent_pred.confidence >= 0.68):
+            return self._answer_place_domain(q_body, "restaurant", museum_id, lang, persona, persona_name, persona_gender)
+        if re.search(r"\b(?:activit|attractions?|things\s+to\s+see|things\s+to\s+do|sightseeing|انشطة|نشاط|معالم|اماكن\s+قريبة)\b", q_low) or (intent_pred and intent_pred.intent == "attraction" and intent_pred.confidence >= 0.68):
+            return self._answer_place_domain(q_body, "attraction", museum_id, lang, persona, persona_name, persona_gender)
 
-        target = self._resolve_target(question, artifact_id, museum_id, person_id, previous_artifact)
+        target = self._resolve_target(q_body, artifact_id, museum_id, person_id, previous_artifact)
         if not target:
             # Hybrid search fallback across museums/artifacts/people
-            hits = self.retriever.search(question, top_k=3)
+            hits = self.retriever.search(q_body, top_k=3)
             if hits and hits[0].score >= 1.2:
                 top_doc = hits[0].document
                 parts = top_doc.id.split(":")
@@ -800,7 +844,7 @@ class SmartMuseumAssistant:
         primary_doc = docs[0] if docs else None
 
         # Ticket query for a museum (or artifact's museum)
-        if re.search(r"\b(?:tickets?|price|cost|admission|entry|fee|تذكرة|تذاكر|سعر|دخول)\b", q_low):
+        if re.search(r"\b(?:tickets?|price|cost|admission|entry|fee|تذكرة|تذاكر|سعر|دخول)\b", q_low) or (intent_pred and intent_pred.intent == "ticket" and intent_pred.confidence >= 0.68):
             mid = key if kind == "museum" else (self.artifacts.get(key, {}).get("museum_id") if kind == "artifact" else None)
             if mid and mid in self.tickets:
                 t = self.tickets[mid]
@@ -822,7 +866,7 @@ class SmartMuseumAssistant:
                 return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
         if kind == "person":
-            return self._answer_person(key, q_low, question, lang, docs, primary_doc, citations)
+            return self._answer_person(key, q_low, q_body, lang, docs, primary_doc, citations, intent_pred=intent_pred)
 
         if kind == "museum":
             m = self.museums[key]
@@ -978,7 +1022,18 @@ class SmartMuseumAssistant:
             )
         return Reply("out_of_scope", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
 
-    def _answer_person(self, key: str, q_low: str, question: str, lang: str, docs: list[Document], primary_doc: Document | None, citations: list[dict]) -> Reply:
+    def _answer_person(
+        self,
+        key: str,
+        q_low: str,
+        question: str,
+        lang: str,
+        docs: list[Document],
+        primary_doc: Document | None,
+        citations: list[dict],
+        *,
+        intent_pred: IntentPrediction | None = None,
+    ) -> Reply:
         p = self.people[key]
         persona, persona_name, persona_gender = "person", p["person_name"], str(p.get("persona_gender") or "neutral")
         short_name = p["person_name"].split("(")[0].strip()
@@ -992,7 +1047,9 @@ class SmartMuseumAssistant:
             return Reply("answer", correction, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(correction, lang))
 
         # 1. Linked artifacts / treasures / monuments question
-        if any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in _TOPIC_KEYWORDS["artifact"]):
+        if any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in _TOPIC_KEYWORDS["artifact"]) or (
+            intent_pred is not None and intent_pred.intent == "person_artifact" and intent_pred.confidence >= 0.55
+        ):
             linked = self.person_artifacts_map.get(key, [])
             if linked:
                 names = []
@@ -1018,10 +1075,12 @@ class SmartMuseumAssistant:
                 if lang == "ar"
                 else f"No individual artifacts are linked directly under my record yet, though my catalog entries appear under {', '.join(mnames) or 'the museum collection'}."
             )
-            return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+            return Reply("insufficient" if not mnames else "answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
         # 2. Dates / reign / birth / death / dynasty
-        if re.search(r"\b(?:when|born|birth|died|death|reign|dynasty|متى|ولد|وفاة|حكم|اسرة)\b", q_low):
+        if re.search(r"\b(?:when|born|birth|died|death|reign|dynasty|متى|ولد|وفاة|حكم|اسرة)\b", q_low) or (
+            intent_pred is not None and intent_pred.intent == "person_reign" and intent_pred.confidence >= 0.55
+        ):
             bits = [b for b in (
                 f"dynasty: {p['dynasty']}" if p.get("dynasty") else "",
                 f"reign: {p['reign_text']}" if p.get("reign_text") else "",
@@ -1036,14 +1095,39 @@ class SmartMuseumAssistant:
                     else f"According to the historical records, {'; '.join(bits)}."
                 )
                 return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+            self._cite(primary_doc, about[:180] if about else (primary_doc.text[:180] if primary_doc else ""), citations)
+            text = (
+                "السجلات المتاحة لي حالياً لا تتضمن تواريخ محددة للميلاد أو الوفاة أو فترة الحكم."
+                if lang == "ar"
+                else "My current historical records do not specify my exact birth, death, or reign dates."
+            )
+            return Reply("insufficient", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
-        # 3. Topic-specific search across Gold + full cached Wikipedia articles (battles, family, tomb, temples, etc.)
-        matched_topic = next((topic for topic, kws in _TOPIC_KEYWORDS.items() if any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in kws)), None)
-        query_terms = set(_norm_tokens(question))
-        if matched_topic:
-            query_terms.update(_TOPIC_KEYWORDS[matched_topic])
-        if matched_topic or (query_terms and not re.search(r"\b(?:who\s+are\s+you|tell\s+me\s+about|summary|who\s+is|life|yourself|من\s+انت|احكي\s+لي)\b", q_low)):
-            best_sents: list[tuple[int, str, Document]] = []
+        # 3. Topic-specific & entity-stripped grounded sentence retrieval (never hallucinate bio on unanswerable queries)
+        matched_topic = next(
+            (topic for topic in ("family", "battle", "tomb", "monument")
+             if any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in _TOPIC_KEYWORDS[topic])),
+            None,
+        )
+        if not matched_topic and intent_pred is not None and intent_pred.confidence >= 0.62:
+            matched_topic = {
+                "person_family": "family",
+                "person_battle": "battle",
+                "person_tomb": "tomb",
+            }.get(intent_pred.intent)
+
+        is_identity_question = bool(
+            re.search(
+                r"\b(?:who\s+are\s+you|who\s+were\s+you|tell\s+me\s+about\s+yourself|about\s+you|summary|summarize|"
+                r"your\s+life|life\s+story|introduce\s+yourself|famous\s+for|known\s+for|what\s+did\s+you\s+(?:do|achieve)|"
+                r"من\s+انت|من\s+تكون|احكي\s+لي\s+عن\s+نفسك|نبذة\s+عن\s+حياتك|بماذا\s+اشتهرت)\b",
+                q_low,
+            )
+        ) or (intent_pred is not None and intent_pred.intent == "person_identity" and intent_pred.confidence >= 0.48 and not matched_topic)
+
+        if matched_topic or not is_identity_question:
+            best_sents: list[tuple[float, str, Document]] = []
+            topic_kws = _TOPIC_KEYWORDS.get(matched_topic, ()) if matched_topic else ()
             for doc in all_person_docs:
                 prose = doc.text
                 if doc.kind == "person":
@@ -1055,10 +1139,18 @@ class SmartMuseumAssistant:
                     s_clean = normal_space(sent)
                     if len(s_clean) < 25 or not s_clean[0].isupper() or not s_clean.endswith((".", "!", "?")):
                         continue
-                    s_low = s_clean.casefold()
-                    score = sum(1 for tok in query_terms if re.search(rf"\b{re.escape(tok)}\b", s_low))
-                    if score > 0:
-                        best_sents.append((score, s_clean, doc))
+                    rel = self.nlp_model.sentence_relevance(
+                        question,
+                        s_clean,
+                        entity_name=p["person_name"],
+                        topic_keywords=topic_kws,
+                    )
+                    if matched_topic:
+                        if rel["topic_hits"]:
+                            best_sents.append((float(rel["score"]), s_clean, doc))
+                    elif rel["is_grounded"]:
+                        best_sents.append((float(rel["score"]), s_clean, doc))
+
             if best_sents:
                 best_sents.sort(key=lambda item: (-item[0], len(item[1])))
                 picked = []
@@ -1072,15 +1164,34 @@ class SmartMuseumAssistant:
                 if lang == "ar":
                     text = f"بحسب السجلات المتاحة عن {short_name}: " + " ".join(s for _, s, _ in best_sents[:2])
                 return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+
+            # Honest in-character abstention when the catalog/wiki records do not cover the asked topic/fact
+            self._cite(primary_doc, about[:180] if about else (primary_doc.text[:180] if primary_doc else ""), citations)
+            topic_desc_en = {
+                "battle": "battles or military campaigns",
+                "family": "my family tree or famous relatives",
+                "tomb": "my tomb or burial details",
+                "monument": "temples or monuments built under my reign",
+            }
+            topic_desc_ar = {
+                "battle": "المعارك أو الحملات العسكرية",
+                "family": "شجرة العائلة أو الأقارب المشهورين",
+                "tomb": "المقبرة أو تفاصيل الدفن",
+                "monument": "المعابد أو الآثار التي شيدتها",
+            }
             if matched_topic:
-                self._cite(primary_doc, about[:180] if about else (primary_doc.text[:180] if primary_doc else ""), citations)
-                topic_label = {"battle": "battles or military campaigns", "family": "family details", "tomb": "tomb or burial details", "monument": "building projects"}.get(matched_topic, "that topic")
                 text = (
-                    f"السجلات المتاحة لي حالياً موجزة ولا تتضمن تفاصيل عن هذا الموضوع، وإنما تذكر فقط: {about}"
+                    f"السجلات المتاحة لي حالياً موجزة ولا تتضمن تفاصيل عن {topic_desc_ar[matched_topic]}، لذا لا يمكنني تأكيد ذلك من الكتالوج."
                     if lang == "ar"
-                    else f"My current catalog records are brief and do not detail {topic_label} — they only note that {about[:1].lower() + about[1:] if about and not about.startswith(short_name) else about}"
+                    else f"My current catalog records are brief and do not include details about {topic_desc_en[matched_topic]}, so I cannot confirm that from the museum records."
                 )
-                return Reply("insufficient", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+            else:
+                text = (
+                    f"السجلات التاريخية المتاحة عن {short_name} لا تحتوي على معلومات كافية للإجابة بدقة عن هذا السؤال المحدد."
+                    if lang == "ar"
+                    else f"My current historical records for {short_name} do not contain enough detail to answer that specific question."
+                )
+            return Reply("insufficient", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
         # 4. General identity / life summary
         self._cite(primary_doc, about[:220] if about else (primary_doc.text[:220] if primary_doc else ""), citations)

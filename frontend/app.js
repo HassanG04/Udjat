@@ -1806,7 +1806,7 @@ function wireGuide(page, context = {}, talker = null) {
     output.innerHTML = loading("Reading the museum records", 1);
     try {
       const isSmalltalk = /^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|how\s+are\s+you(?:\s+doing|\s+today)?|how(?:'s|\s+is)\s+it\s+going|what(?:'s|\s+is)\s+up|thanks?(?:\s+you)?|bye|goodbye|مرحبا|اهلا|السلام\s+عليكم|ازيك|عامل\s+ايه|عامله\s+ايه|اخبارك|شكرا)[?!.,\s]*$/i.test(question);
-      const asked = (about && !isSmalltalk && !question.toLowerCase().includes(about.toLowerCase()))
+      const asked = (about && !request.person_id && !request.artifact_id && !request.museum_id && !isSmalltalk && !question.toLowerCase().includes(about.toLowerCase()))
         ? `${question} (${about})`.slice(0, 1200) : question;
       const reply = await api("/assistant", {
         method: "POST", headers: { "Content-Type": "application/json" },

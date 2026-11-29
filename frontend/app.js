@@ -402,7 +402,10 @@ const hotelCard = (h, museumsById = {}) => {
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       <div class="hotel-bottom">
         ${price != null ? `<span><span class="price">${fmt(price)}</span><span class="meta"> ${esc(h.currency || "EGP")} a night</span></span>` : `<span class="meta">Price not available</span>`}
-        ${link ? `<a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">View hotel</a>` : ""}
+        <span class="booking-links">
+          <a class="btn small ghost" href="#/hotel/${encodeURIComponent(h.hotel_id)}">Hotel page</a>
+          ${link ? `<a class="btn small" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Book hotel ↗</a>` : ""}
+        </span>
       </div>
     </div>
   </div>`;
@@ -434,8 +437,9 @@ const placeCard = (p, kind) => {
         ${p.price_level ? `<span class="tag">${esc(p.price_level)}</span>` : ""}
       </div>
       <div class="hotel-bottom">
-        ${maps ? `<a class="btn small ghost" href="${esc(maps)}" target="_blank" rel="noopener noreferrer">Directions</a>` : ""}
-        ${site ? `<a class="btn small ghost" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Website</a>` : ""}
+        ${(p[`${kind}_id`] || p.place_id) ? `<a class="btn small ghost" href="#/${esc(kind)}/${encodeURIComponent(p[`${kind}_id`] || p.place_id)}">${kind === "restaurant" ? "Restaurant page" : "Activity page"}</a>` : ""}
+        ${site ? `<a class="btn small" href="${esc(site)}" target="_blank" rel="noopener noreferrer">${kind === "restaurant" ? "Menu / Website ↗" : "Website ↗"}</a>` : ""}
+        ${maps ? `<a class="btn small ghost" href="${esc(maps)}" target="_blank" rel="noopener noreferrer">Directions ↗</a>` : ""}
       </div>
     </div>
   </div>`;
@@ -1121,6 +1125,102 @@ async function pageHotels(page) {
   render();
 }
 
+async function pageHotel(page, id) {
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل الفندق" : "Loading hotel");
+  const [rows, byId] = await Promise.all([api("/hotels"), museumsById()]);
+  if (page !== activePage) return;
+  const matches = rows.filter((r) => String(r.hotel_id) === String(id));
+  const h = matches[0];
+  if (!h) {
+    $app.innerHTML = `<h1>${isAr ? "الفندق غير موجود" : "Hotel not found"}</h1><a class="btn" href="#/hotels">${isAr ? "كل الفنادق" : "All hotels"}</a>`;
+    return;
+  }
+  const nearMuseums = matches.map((r) => byId[r.museum_id]).filter(Boolean);
+  const price = hotelPrice(h), rating = hotelRating(h);
+  const link = hotelLink(h) || `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${hotelName(h)} ${h.city || ""} Egypt`.trim())}`;
+  const maps = h.latitude != null && h.longitude != null
+    ? `https://www.google.com/maps/search/?api=1&query=${h.latitude},${h.longitude}` : null;
+  $app.innerHTML = `
+    <a class="back" href="#/hotels">${isAr ? "→ كل الفنادق" : "← All hotels"}</a>
+    <div class="artifact-layout">
+      ${media(hotelName(h), "artifact-media", "", { src: first(h, ["photo_url", "photo_thumb_url"]), wiki: false })}
+      <div class="artifact-info">
+        <p class="kicker">${esc(pretty(h.type || (isAr ? "فندق" : "Hotel")))}</p>
+        <h1>${esc(hotelName(h))}</h1>
+        <p class="meta">${esc(uniq([h.city, first(h, ["address", "location"])]).join(" · "))}</p>
+        <div class="facts">
+          <div class="fact"><small>${isAr ? "التقييم" : "Guest rating"}</small>${rating ? `★ ${esc(rating)}` : "—"}</div>
+          <div class="fact"><small>${isAr ? "النجوم" : "Class"}</small>${Number(h.hotel_class) > 0 ? "★".repeat(Math.round(Number(h.hotel_class))) : "—"}</div>
+          <div class="fact"><small>${isAr ? "السعر التقريبي" : "Nightly rate"}</small>${price != null ? `${fmt(price)} ${esc(h.currency || "EGP")}` : (isAr ? "انظر موقع الحجز" : "Check live rate")}</div>
+          <div class="fact"><small>${isAr ? "المرافق" : "Amenities"}</small>${[yes(h.has_breakfast) && (isAr ? "إفطار" : "Breakfast"), yes(h.has_restaurant) && (isAr ? "مطعم" : "Restaurant")].filter(Boolean).join(" · ") || "—"}</div>
+        </div>
+        <div class="booking-links">
+          <a class="btn" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${isAr ? "احجز الفندق ↗" : "Book hotel ↗"}</a>
+          ${maps ? `<a class="btn ghost" href="${esc(maps)}" target="_blank" rel="noopener noreferrer">${isAr ? "الموقع على الخريطة ↗" : "Open map ↗"}</a>` : ""}
+        </div>
+        ${nearMuseums.length ? `<div class="tags" style="margin-top:1rem">${nearMuseums.map((m) => `<a class="tag accent" href="#/museum/${encodeURIComponent(m.museum_id)}">${isAr ? "قريب من:" : "Near"} ${esc(m.museum_name)}</a>`).join("")}</div>` : ""}
+      </div>
+    </div>
+    ${h.latitude != null && h.longitude != null ? '<div id="map" class="map small"></div>' : ""}`;
+  hydrate($app);
+  if (h.latitude != null && h.longitude != null && window.L) {
+    const map = baseMap(document.getElementById("map"));
+    page.cleanups.push(() => map?.remove());
+    L.marker([Number(h.latitude), Number(h.longitude)], { icon: pin("★") }).addTo(map).bindPopup(esc(hotelName(h)));
+    map.setView([Number(h.latitude), Number(h.longitude)], 14);
+  }
+}
+
+async function pagePlace(page, kind, id) {
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading();
+  const [rows, byId] = await Promise.all([api(kind === "restaurant" ? "/restaurants" : "/attractions"), museumsById()]);
+  if (page !== activePage) return;
+  const idKey = kind === "restaurant" ? "restaurant_id" : "attraction_id";
+  const matches = rows.filter((r) => String(r[idKey] || r.place_id || "") === String(id));
+  const p = matches[0];
+  if (!p) {
+    $app.innerHTML = `<h1>${esc(t("not_found"))}</h1><a class="btn" href="#/planner">${esc(t("nav_planner"))}</a>`;
+    return;
+  }
+  const name = first(p, [`${kind}_name`, "name"]) || "Place";
+  const m = p.museum_id && byId[p.museum_id];
+  const web = safeUrl(p.website);
+  const menuUrl = web || (kind === "restaurant"
+    ? `https://www.google.com/search?q=${encodeURIComponent(`${name} ${p.city || ""} Egypt menu`.trim())}` : null);
+  const maps = p.latitude != null && p.longitude != null
+    ? `https://www.google.com/maps/search/?api=1&query=${p.latitude},${p.longitude}` : null;
+  $app.innerHTML = `
+    <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/planner"}">${m ? `← ${esc(m.museum_name)}` : `← ${esc(t("nav_planner"))}`}</a>
+    <div class="artifact-layout">
+      ${media(name, "artifact-media", "", { src: p.photo_url, wiki: false })}
+      <div class="artifact-info">
+        <p class="kicker">${esc(p.category || (kind === "restaurant" ? (isAr ? "مطعم" : "Dining") : (isAr ? "نشاط" : "Activity")))}</p>
+        <h1>${esc(name)}</h1>
+        <p class="meta">${esc(uniq([p.city, p.address]).join(" · "))}</p>
+        <div class="facts">
+          <div class="fact"><small>${isAr ? "التقييم" : "Rating"}</small>${p.rating ? `★ ${esc(p.rating)}` : "—"}</div>
+          ${p.price_level ? `<div class="fact"><small>${isAr ? "الفئة السعرية" : "Price level"}</small>${esc(p.price_level)}</div>` : ""}
+          ${p.opening_hours_text ? `<div class="fact"><small>${isAr ? "مواعيد العمل" : "Hours"}</small>${esc(p.opening_hours_text)}</div>` : ""}
+        </div>
+        ${p.enriched_description || p.description ? `<div class="about prose">${esc(p.enriched_description || p.description)}</div>` : ""}
+        <div class="booking-links" style="margin-top:1rem">
+          ${menuUrl ? `<a class="btn" href="${esc(menuUrl)}" target="_blank" rel="noopener noreferrer">${kind === "restaurant" ? (isAr ? "قائمة الطعام والموقع ↗" : "Menu & Website ↗") : (isAr ? "الموقع / الحجز ↗" : "Website / Book ↗")}</a>` : ""}
+          ${maps ? `<a class="btn ghost" href="${esc(maps)}" target="_blank" rel="noopener noreferrer">${isAr ? "الاتجاهات ↗" : "Directions ↗"}</a>` : ""}
+        </div>
+      </div>
+    </div>
+    ${p.latitude != null && p.longitude != null ? '<div id="map" class="map small"></div>' : ""}`;
+  hydrate($app);
+  if (p.latitude != null && p.longitude != null && window.L) {
+    const map = baseMap(document.getElementById("map"));
+    page.cleanups.push(() => map?.remove());
+    L.marker([Number(p.latitude), Number(p.longitude)], { icon: pin("★") }).addTo(map).bindPopup(esc(name));
+    map.setView([Number(p.latitude), Number(p.longitude)], 15);
+  }
+}
+
 /* ================================================================ planner */
 async function pagePlanner(page, params) {
   const isAr = currentLang === "ar";
@@ -1129,10 +1229,15 @@ async function pagePlanner(page, params) {
   if (page !== activePage) return;
   const pre = (params.get("museums") || params.get("museum") || "").split(",").filter(Boolean);
   const cities = citiesOf(museums);
+  const extrasReq = Promise.all([
+    api("/hotels").catch(() => []),
+    api("/restaurants").catch(() => []),
+    api("/attractions").catch(() => []),
+  ]);
 
   $app.innerHTML = `
     <header class="page-head"><h1>${esc(t("planner_h1"))}</h1><p>${esc(t("planner_p"))}</p></header>
-    <div class="planner">
+    <div class="planner-stack">
       <form class="panel form" id="form">
         <label for="budget">${isAr ? "إجمالي الميزانية" : "Total budget"}</label>
         <div class="budget-row">
@@ -1140,38 +1245,116 @@ async function pagePlanner(page, params) {
           <select id="currency" aria-label="${isAr ? "العملة" : "Currency"}">${["USD", "EGP", "EUR"].map((c) => `<option ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
         </div>
         <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="${isAr ? "شريط الميزانية" : "Budget slider"}">
-        <div class="row2">
-          <div><label for="days">${esc(t("teaser_days"))}</label><div class="stepper" data-for="days"><button type="button" data-d="-1" aria-label="${isAr ? "أيام أقل" : "Fewer days"}">−</button><input id="days" type="number" min="1" max="30" value="${esc(params.get("days") || 4)}" required><button type="button" data-d="1" aria-label="${isAr ? "أيام أكثر" : "More days"}">+</button></div></div>
-          <div><label for="travelers">${esc(t("teaser_trav"))}</label><div class="stepper" data-for="travelers"><button type="button" data-d="-1" aria-label="${isAr ? "مسافرون أقل" : "Fewer travellers"}">−</button><input id="travelers" type="number" min="1" max="20" value="${esc(params.get("travelers") || 2)}" required><button type="button" data-d="1" aria-label="${isAr ? "مسافرون أكثر" : "More travellers"}">+</button></div></div>
-        </div>
         <p class="hint" id="hint"></p>
-        <label>${isAr ? `المتاحف المراد زيارتها <span class="meta">(اختياري)</span>` : `Museums to visit <span class="meta">(optional)</span>`}</label>
-        <div class="checklist">
-          ${cities.map((c) => `<div class="city">${esc(c.name)}</div>
-            ${c.museums.map((m) => `<label><input type="checkbox" value="${esc(m.museum_id)}" ${pre.includes(m.museum_id) ? "checked" : ""}> ${esc(m.museum_name)}</label>`).join("")}`).join("")}
+
+        <div class="planner-primary-actions">
+          <button class="btn" id="go" type="submit">${esc(t("teaser_go"))}</button>
+          <button class="btn ghost adv-toggle" id="adv-toggle" type="button" aria-expanded="false" aria-controls="adv-panel">
+            <span>▾</span> ${isAr ? "خيارات متقدمة" : "Advanced options"}
+          </button>
+          <span class="meta" id="adv-summary"></span>
         </div>
-        <label for="notes">${isAr ? `تفضيلات إضافية؟ <span class="meta">(اختياري)</span>` : `Anything else? <span class="meta">(optional)</span>`}</label>
-        <textarea id="notes" rows="3" maxlength="1200" placeholder="${isAr ? "نحب توت عنخ آمون، نسافر مع العائلة، نفضل فنادق هادئة" : "We love Tutankhamun, travelling with kids, prefer quiet hotels"}">${esc(params.get("notes") || "")}</textarea>
-        <button class="btn wide" id="go" type="submit">${esc(t("teaser_go"))}</button>
+
+        <div id="adv-panel" class="adv-panel" hidden>
+          <div class="adv-sections">
+            <section class="adv-sec">
+              <h3>${isAr ? "الأيام والمسافرون" : "Days & Travellers"}</h3>
+              <div class="row2">
+                <div><label for="days">${esc(t("teaser_days"))}</label><div class="stepper" data-for="days"><button type="button" data-d="-1" aria-label="${isAr ? "أيام أقل" : "Fewer days"}">−</button><input id="days" type="number" min="1" max="30" value="${esc(params.get("days") || 4)}" required><button type="button" data-d="1" aria-label="${isAr ? "أيام أكثر" : "More days"}">+</button></div></div>
+                <div><label for="travelers">${esc(t("teaser_trav"))}</label><div class="stepper" data-for="travelers"><button type="button" data-d="-1" aria-label="${isAr ? "مسافرون أقل" : "Fewer travellers"}">−</button><input id="travelers" type="number" min="1" max="20" value="${esc(params.get("travelers") || 2)}" required><button type="button" data-d="1" aria-label="${isAr ? "مسافرون أكثر" : "More travellers"}">+</button></div></div>
+              </div>
+              <label class="check" style="margin-top:.85rem">
+                <input id="multi-hotel" type="checkbox">
+                <span>${isAr ? "السماح بأكثر من فندق واحد خلال الرحلة (الافتراضي: فندق واحد مريح)" : "Allow multiple hotels (default keeps 1 comfortable hotel)"}</span>
+              </label>
+            </section>
+
+            <section class="adv-sec">
+              <h3>${isAr ? "المتاحف والمعابد" : "Museums & Sites"}</h3>
+              <p class="meta">${isAr ? "اختياري — اتركه فارغاً ليختار المخطط ٣ مسارات مختلفة." : "Optional — leave empty to generate 3 varied itineraries."}</p>
+              <div class="checklist" id="museum-checklist">
+                ${cities.map((c) => `<div class="city">${esc(c.name)}</div>
+                  ${c.museums.map((m) => `<label><input type="checkbox" value="${esc(m.museum_id)}" ${pre.includes(m.museum_id) ? "checked" : ""}> ${esc(m.museum_name)}</label>`).join("")}`).join("")}
+              </div>
+            </section>
+
+            <section class="adv-sec">
+              <h3>${isAr ? "المطاعم وتفضيلات الطعام" : "Restaurants & Dining"}</h3>
+              <div class="adv-chips" id="dining-chips">
+                <button type="button" class="adv-chip" data-style="egyptian">${isAr ? "مطبخ مصري" : "Egyptian"}</button>
+                <button type="button" class="adv-chip" data-style="seafood">${isAr ? "مأكولات بحرية" : "Seafood"}</button>
+                <button type="button" class="adv-chip" data-style="cafe">${isAr ? "مقاهي" : "Café"}</button>
+                <button type="button" class="adv-chip" data-style="nile">${isAr ? "إطلالة على النيل" : "Nile view"}</button>
+              </div>
+              <div class="checklist" id="rest-checklist"><span class="meta">${isAr ? "جاري تحميل المطاعم…" : "Loading restaurants…"}</span></div>
+            </section>
+
+            <section class="adv-sec">
+              <h3>${isAr ? "الأنشطة وملاحظات إضافية" : "Activities & Notes"}</h3>
+              <div class="checklist" id="attr-checklist" style="max-height:130px"><span class="meta">${isAr ? "جاري تحميل الأنشطة…" : "Loading activities…"}</span></div>
+              <label for="notes">${isAr ? "تفضيلات أخرى؟" : "Anything else?"}</label>
+              <textarea id="notes" rows="2" maxlength="1200" placeholder="${isAr ? "نحب توت عنخ آمون، نسافر مع العائلة، نفضل فنادق هادئة" : "We love Tutankhamun, travelling with kids, prefer quiet hotels"}">${esc(params.get("notes") || "")}</textarea>
+            </section>
+          </div>
+        </div>
       </form>
+
       <section id="result" class="panel result" aria-live="polite">
         <div class="result-empty">
           <span class="glyph" aria-hidden="true">𓊛</span>
-          <h2>${isAr ? "سيظهر برنامج رحلتك هنا" : "Your trip will appear here"}</h2>
-          <p>${isAr ? `حدد ميزانيتك وعدد الأيام ثم اختر <b>${esc(t("teaser_go"))}</b>.` : `Set your budget and days, then choose <b>Plan my trip</b>.`}</p>
-          <p>${isAr ? "لست متأكداً أي المتاحف تختار؟ اتركها فارغة ليقترح المخطط مساراً من الشمال إلى الجنوب." : "Not sure which museums to pick? Leave them empty and the planner will choose a route from north to south."}</p>
+          <h2>${isAr ? "ستظهر الباقات الثلاث المقترحة هنا" : "Your 3 trip packages will appear here"}</h2>
+          <p>${isAr ? `أدخل ميزانيتك ثم اضغط <b>${esc(t("teaser_go"))}</b> لاستعراض ٣ رحلات مختلفة بفندق واحد مريح.` : `Enter your budget and choose <b>Plan my trip</b> to compare 3 distinct comfortable packages.`}</p>
         </div>
       </section>
-    </div>`;
+    </div>
+    <div class="pkg-scrim" id="pkg-scrim" aria-hidden="true"></div>`;
 
   const $ = (id) => document.getElementById(id);
+  const updateSummary = () => {
+    const d = Number($("days").value) || 4, tr = Number($("travelers").value) || 2;
+    const multi = $("multi-hotel")?.checked;
+    const picked = document.querySelectorAll("#museum-checklist input:checked").length;
+    $("adv-summary").textContent = isAr
+      ? `${d} أيام · ${tr} مسافرون · ${multi ? "فنادق متعددة" : "فندق واحد مريح"}${picked ? ` · ${picked} متاحف` : ""}`
+      : `${d} days · ${tr} travellers · ${multi ? "Multi-hotel" : "1 comfortable hotel"}${picked ? ` · ${picked} sites` : ""}`;
+  };
   const hint = () => {
     const b = Number($("budget").value) || 0, d = Number($("days").value) || 1, t = Number($("travelers").value) || 1;
     $("hint").textContent = b ? (isAr ? `أي نحو ${fmt(b / d / t)} ${$("currency").value} للفرد يومياً.` : `That's about ${fmt(b / d / t)} ${$("currency").value} per person per day.`) : "";
+    updateSummary();
   };
+
+  $("adv-toggle").onclick = () => {
+    const panel = $("adv-panel");
+    const open = panel.hidden;
+    panel.hidden = !open;
+    $("adv-toggle").setAttribute("aria-expanded", String(open));
+    $("adv-toggle").querySelector("span").textContent = open ? "▴" : "▾";
+  };
+  $("dining-chips").onclick = (e) => {
+    const chip = e.target.closest(".adv-chip");
+    if (chip) chip.classList.toggle("on");
+  };
+  extrasReq.then(([, rests, attrs]) => {
+    if (page !== activePage) return;
+    const uniqR = [...new Map((rests || []).filter((r) => r.restaurant_id && r.name).map((r) => [String(r.restaurant_id), r])).values()]
+      .sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)).slice(0, 40);
+    const rBox = $("rest-checklist");
+    if (rBox) rBox.innerHTML = uniqR.length
+      ? uniqR.map((r) => `<label><input type="checkbox" value="${esc(r.restaurant_id)}"> ${esc(r.name)} <span class="meta">(${esc(r.city || "")}${r.rating ? ` ★${r.rating}` : ""})</span></label>`).join("")
+      : `<span class="meta">${isAr ? "لا توجد مطاعم إضافية." : "Default dining picks will be paired automatically."}</span>`;
+    const uniqA = [...new Map((attrs || []).filter((a) => a.attraction_id && a.name).map((a) => [String(a.attraction_id), a])).values()]
+      .sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)).slice(0, 40);
+    const aBox = $("attr-checklist");
+    if (aBox) aBox.innerHTML = uniqA.length
+      ? uniqA.map((a) => `<label><input type="checkbox" value="${esc(a.attraction_id)}"> ${esc(a.name)} <span class="meta">(${esc(a.city || "")})</span></label>`).join("")
+      : `<span class="meta">${isAr ? "سيتم اختيار أبرز الأنشطة القريبة تلقائياً." : "Nearby highlights will be paired automatically."}</span>`;
+  });
+
   $("budget-range").oninput = (e) => { $("budget").value = e.target.value; hint(); };
   $("budget").oninput = (e) => { $("budget-range").value = e.target.value; hint(); };
-  ["days", "travelers", "currency"].forEach((id) => ($(id).oninput = hint));
+  ["days", "travelers", "currency", "multi-hotel"].forEach((id) => $(id)?.addEventListener("input", hint));
+  $("museum-checklist")?.addEventListener("change", updateSummary);
   document.querySelectorAll(".stepper").forEach((s) => s.addEventListener("click", (e) => {
     const d = Number(e.target.dataset.d); if (!d) return;
     const inp = $(s.dataset.for);
@@ -1180,42 +1363,84 @@ async function pagePlanner(page, params) {
   hint();
 
   let map = null;
-  page.cleanups.push(() => map?.remove());
+  let slideTimers = [];
+  const stopSlides = () => { slideTimers.forEach(clearInterval); slideTimers = []; };
+  page.cleanups.push(() => {
+    stopSlides();
+    document.body.classList.remove("pkg-hovering");
+    map?.remove();
+  });
+
   const submit = async () => {
     const btn = $("go"), out = $("result");
     if (btn.disabled || !$("form").reportValidity()) return;
     const body = {
       budget: Number($("budget").value), currency: $("currency").value,
       days: Number($("days").value), travelers: Number($("travelers").value),
-      museum_ids: [...document.querySelectorAll(".checklist input:checked")].map((i) => i.value),
+      museum_ids: [...document.querySelectorAll("#museum-checklist input:checked")].map((i) => i.value),
       cities: [], notes: $("notes").value,
+      allow_multi_hotel: Boolean($("multi-hotel")?.checked),
+      restaurant_ids: [...document.querySelectorAll("#rest-checklist input:checked")].map((i) => i.value),
+      dining_styles: [...document.querySelectorAll("#dining-chips .adv-chip.on")].map((c) => c.dataset.style),
+      attraction_ids: [...document.querySelectorAll("#attr-checklist input:checked")].map((i) => i.value),
     };
+    stopSlides();
+    document.body.classList.remove("pkg-hovering");
     map?.remove();
     map = null;
     btn.disabled = true; btn.textContent = isAr ? "جاري تخطيط رحلتك…" : "Planning your trip…";
-    out.innerHTML = loading(isAr ? "جاري تخطيط رحلتك" : "Planning your journey", 1);
+    out.innerHTML = loading(isAr ? "جاري تجهيز ٣ باقات مريحة" : "Building your 3 comfortable packages", 3);
     try {
-      const plan = await api("/planner", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body), signal: page.controller.signal,
-      });
+      const [plan, extras] = await Promise.all([
+        api("/planner", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body), signal: page.controller.signal,
+        }),
+        extrasReq,
+      ]);
       if (page !== activePage) return;
-      const packages = await ensureThreePackages(plan, body, museums);
+      const [allHotels, allRestaurants, allAttractions] = extras;
+      const byMuseum = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
+      const packages = await ensureThreePackages(plan, body, museums, allHotels, allRestaurants, allAttractions);
       if (page !== activePage) return;
-      out.innerHTML = renderPackagePicker(packages, body);
+
+      out.innerHTML = renderPackagePicker(packages, body, byMuseum, allHotels);
+      hydrate(out);
+      slideTimers = startPackageSlideshows(out);
+
+      const gridEl = out.querySelector(".pkg-grid");
       const detailEl = out.querySelector("#pkg-detail");
+
+      out.querySelectorAll(".pkg-card").forEach((card) => {
+        card.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "touch") return;
+          card.classList.add("is-hovered");
+          gridEl?.classList.add("is-hovering");
+          document.body.classList.add("pkg-hovering");
+        });
+        card.addEventListener("pointerleave", () => {
+          card.classList.remove("is-hovered");
+          if (!gridEl?.querySelector(".pkg-card.is-hovered")) {
+            gridEl?.classList.remove("is-hovering");
+            document.body.classList.remove("pkg-hovering");
+          }
+        });
+      });
 
       const choosePackage = (idx, scroll = true) => {
         const chosen = packages[idx];
         if (!chosen) return;
-        map?.remove();
-        map = null;
+        document.body.classList.remove("pkg-hovering");
+        gridEl?.classList.remove("is-hovering");
         out.querySelectorAll(".pkg-card").forEach((card) => {
+          card.classList.remove("is-hovered");
           const on = Number(card.dataset.pkgIdx) === idx;
           card.classList.toggle("selected", on);
           const pickBtn = card.querySelector("[data-pick-pkg]");
-          if (pickBtn) pickBtn.textContent = on ? (isAr ? "تم الاختيار ✓" : "Selected ✓") : (isAr ? "اختر هذه الباقة واحجز" : "Choose & view booking links");
+          if (pickBtn) pickBtn.textContent = on ? (isAr ? "تم الاختيار ✓" : "Selected ✓") : (isAr ? "اختر هذه الباقة واحجز" : "Choose this trip & book");
         });
+        map?.remove();
+        map = null;
         detailEl.innerHTML = `<div class="pkg-detail">${renderPlan(chosen, body)}</div>`;
         map = wirePlan(detailEl, chosen, body, museums);
         if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1232,7 +1457,7 @@ async function pagePlanner(page, params) {
         const presetIdx = packages.findIndex((p) => p.id === presetPkg);
         if (presetIdx >= 0) choosePackage(presetIdx, false);
       }
-      if (window.innerWidth < 920) out.scrollIntoView({ behavior: "smooth" });
+      out.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (err) { if (page === activePage) out.innerHTML = errorBox(err); }
     finally { btn.disabled = false; btn.textContent = t("teaser_go"); }
   };
@@ -1284,14 +1509,12 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}) {
         ? `https://www.google.com/maps/search/?api=1&query=${hotel.latitude},${hotel.longitude}`
         : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.name || ""} ${city} Egypt`)}`);
       hotel = {
-        ...hotel,
-        city,
+        ...hotel, city,
         hotel_class: hotel.hotel_class ?? (Number(cat.hotel_class) || null),
         catalog_price: hotel.catalog_price ?? (Number(cat.price_per_night) || null),
         catalog_currency: hotel.catalog_currency || (cat.price_per_night ? (cat.currency || "EGP") : null),
-        booking_url: bUrl,
-        booking_is_direct: Boolean(hotel.booking_is_direct || direct),
-        maps_url: mUrl,
+        photo_url: safeUrl(hotel.photo_url) || safeUrl(cat.photo_url || cat.photo_thumb_url),
+        booking_url: bUrl, booking_is_direct: Boolean(hotel.booking_is_direct || direct), maps_url: mUrl,
       };
       const hid = String(hotel.id || hotel.name);
       if (!seenH.has(hid)) {
@@ -1299,142 +1522,166 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}) {
         hotels.push({ day: d.day, city, ...hotel });
       }
     }
-    [["restaurant", d.restaurants || []], ["attraction", d.attractions || []]].forEach(([kind, list]) => {
+    const dayMid = items[0]?.id || null;
+    const restaurants = (d.restaurants || []).map((r) => {
+      const web = safeUrl(r.website);
+      const menuUrl = safeUrl(r.menu_url) || web || `https://www.google.com/search?q=${encodeURIComponent(`${r.name || ""} ${d.city || ""} Egypt menu`.trim())}`;
+      const mUrl = safeUrl(r.maps_url) || (r.latitude != null && r.longitude != null
+        ? `https://www.google.com/maps/search/?api=1&query=${r.latitude},${r.longitude}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${r.name || ""} ${d.city || ""} Egypt`)}`);
+      return { ...r, website: web, menu_url: menuUrl, maps_url: mUrl };
+    });
+    const attractions = (d.attractions || []).map((a) => {
+      const web = safeUrl(a.website);
+      const mUrl = safeUrl(a.maps_url) || (a.latitude != null && a.longitude != null
+        ? `https://www.google.com/maps/search/?api=1&query=${a.latitude},${a.longitude}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.name || ""} ${d.city || ""} Egypt`)}`);
+      return { ...a, website: web, maps_url: mUrl };
+    });
+    [["restaurant", restaurants], ["attraction", attractions]].forEach(([kind, list]) => {
       list.slice(0, 2).forEach((pl) => {
         if (!pl?.name || seenP.has(`${kind}:${pl.name}`)) return;
         seenP.add(`${kind}:${pl.name}`);
-        const web = safeUrl(pl.website);
-        const mUrl = safeUrl(pl.maps_url) || (pl.latitude != null && pl.longitude != null
-          ? `https://www.google.com/maps/search/?api=1&query=${pl.latitude},${pl.longitude}`
-          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${pl.name} ${d.city || ""} Egypt`)}`);
         places.push({
-          kind, day: d.day, city: d.city || "", name: pl.name, category: pl.category,
-          rating: pl.rating ?? null, website: web, booking_url: web || mUrl,
-          has_direct_website: Boolean(web), maps_url: mUrl,
+          id: pl.id, kind, museum_id: dayMid, day: d.day, city: d.city || "", name: pl.name,
+          category: pl.category, rating: pl.rating ?? null, website: pl.website,
+          menu_url: pl.menu_url || pl.website || pl.maps_url,
+          booking_url: pl.menu_url || pl.website || pl.maps_url,
+          has_direct_website: Boolean(pl.website), maps_url: pl.maps_url, photo_url: safeUrl(pl.photo_url),
         });
       });
     });
-    return { ...d, items, hotel };
+    return { ...d, items, hotel, restaurants, attractions };
   });
-  return { ...pkg, days, booking_links: pkg.booking_links?.hotels?.length ? {
-    hotels, tickets, places: (pkg.booking_links.places?.length ? pkg.booking_links.places : places),
-  } : { hotels, tickets, places } };
+  return {
+    ...pkg,
+    single_hotel: hotels.length <= 1,
+    hotel_count: hotels.length,
+    days,
+    booking_links: { hotels, tickets, places },
+  };
 }
 
-async function ensureThreePackages(plan, req, museums) {
+async function ensureThreePackages(plan, req, museums, preloadedHotels = [], preloadedRests = [], preloadedAttrs = []) {
   const byMuseum = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
-  if (Array.isArray(plan.packages) && plan.packages.length >= 3) {
-    return plan.packages.map((pkg) => enrichPackageLinks(pkg, byMuseum));
-  }
-  const allHotels = await api("/hotels").catch(() => []);
+  const allHotels = preloadedHotels?.length ? preloadedHotels : await api("/hotels").catch(() => []);
   const uniqHotels = [...new Map(allHotels.map((h) => [String(h.hotel_id), h])).values()];
   const hotelById = Object.fromEntries(uniqHotels.map((h) => [String(h.hotel_id), h]));
-  const rooms = Math.ceil((Number(req.travelers) || 2) / 2);
 
-  const pickNearby = (m, mode, avoidIds) => {
-    const mCoords = m.latitude != null && m.longitude != null ? [Number(m.latitude), Number(m.longitude)] : null;
-    const pool = uniqHotels.filter((h) => {
-      if (h.latitude == null || h.longitude == null || !mCoords) return h.museum_id === m.museum_id;
-      return haversineKm(mCoords, [Number(h.latitude), Number(h.longitude)]) <= 12;
+  if (Array.isArray(plan.packages) && plan.packages.length >= 3) {
+    return plan.packages.map((pkg) => enrichPackageLinks(pkg, byMuseum, hotelById));
+  }
+
+  const rooms = Math.ceil((Number(req.travelers) || 2) / 2);
+  const promptedMulti = Boolean(req.allow_multi_hotel) || /multiple\s*hotels?|multi[- ]hotel|different\s*hotels?|change\s*hotels?/i.test(req.notes || "");
+
+  const pickSingleHotelForRoute = (route, mode, avoidIds) => {
+    const coords = route.filter((m) => m.latitude != null && m.longitude != null).map((m) => [Number(m.latitude), Number(m.longitude)]);
+    if (!coords.length) return null;
+    const findWithin = (radKm) => uniqHotels.filter((h) => {
+      if (h.latitude == null || h.longitude == null) return false;
+      const hc = [Number(h.latitude), Number(h.longitude)];
+      return coords.every((mc) => haversineKm(mc, hc) <= radKm);
     });
+    let pool = findWithin(10);
+    if (!pool.length) pool = findWithin(16);
     if (!pool.length) return null;
     const scored = pool.map((h) => {
-      const dist = mCoords && h.latitude != null ? haversineKm(mCoords, [Number(h.latitude), Number(h.longitude)]) : (Number(h.distance_km) || 3);
+      const hc = [Number(h.latitude), Number(h.longitude)];
+      const dist = coords.reduce((s, mc) => s + haversineKm(mc, hc), 0) / coords.length;
       const rating = Number(h.overall_rating) || 4.0;
       const cls = Number(h.hotel_class) || 0;
+      const isRental = String(h.type || "").toLowerCase() === "vacation rental" ? 0.35 : 0;
       const price = Number(h.price_per_night) || 3000;
       const avoid = avoidIds.has(String(h.hotel_id)) && pool.length > 1 ? 0.6 : 0;
       const score = mode === "saver"
         ? rating - 0.12 * dist - 0.00025 * price - avoid
-        : rating + 0.35 * cls - 0.08 * dist + (safeUrl(h.link) ? 0.15 : 0) - avoid;
+        : rating + 0.30 * cls - 0.08 * dist - isRental + (safeUrl(h.link) ? 0.15 : 0) - avoid;
       return { h, dist, score };
     }).sort((a, b) => b.score - a.score);
     const chosen = scored[0].h;
     return {
-      id: chosen.hotel_id, name: chosen.name || chosen.hotel_name || "Hotel", city: chosen.city || m.city || "",
+      id: chosen.hotel_id, name: chosen.name || chosen.hotel_name || "Hotel", city: chosen.city || route[0]?.city || "",
       hotel_class: Number(chosen.hotel_class) || null, distance_km: Number(scored[0].dist.toFixed(2)),
       latitude: Number(chosen.latitude), longitude: Number(chosen.longitude),
       price_per_night: null, catalog_price: Number(chosen.price_per_night) || null,
       catalog_currency: chosen.price_per_night ? (chosen.currency || "EGP") : null,
+      photo_url: chosen.photo_url || chosen.photo_thumb_url || null,
       rooms, rating: Number(chosen.overall_rating) || null, link: chosen.link || null,
     };
   };
 
-  const balancedBase = enrichPackageLinks({
-    ...plan, id: plan.id || "balanced", tier: "balanced", recommended: true,
-    title: plan.title || "Balanced Signature Route", title_ar: plan.title_ar || "الباقة المتوازنة (الموصى بها)",
-    tagline: plan.tagline || "Curated highlights paired with top value-to-rating hotels within walking or short drive distance.",
-    tagline_ar: plan.tagline_ar || "أبرز المعالم السياحية مع فنادق متوازنة السعر والتقييم بالقرب من كل مزار.",
-  }, byMuseum, hotelById);
-
-  const usedBalancedHotels = new Set((balancedBase.days || []).map((d) => d.hotel && String(d.hotel.id)).filter(Boolean));
-  const balancedMuseums = new Set((balancedBase.days || []).map((d) => d.items?.[0]?.id).filter(Boolean));
-  const requested = (req.museum_ids || []).length > 0;
-  const flagshipIds = new Set(["gem", "giza_pyramids", "nmec", "karnak", "abu_simbel", "egyptian_museum"]);
-
-  const pickRoute = (mode) => {
-    if (requested) return (balancedBase.days || []).map((d) => byMuseum[d.items?.[0]?.id]).filter(Boolean);
-    const sorted = [...museums].sort((a, b) => {
-      if (mode === "premium") {
-        const df = (flagshipIds.has(b.museum_id) ? 1 : 0) - (flagshipIds.has(a.museum_id) ? 1 : 0);
-        if (df) return df;
-        const da = (balancedMuseums.has(a.museum_id) ? 1 : 0) - (balancedMuseums.has(b.museum_id) ? 1 : 0);
-        if (da) return da;
-      } else {
-        const da = (balancedMuseums.has(a.museum_id) ? 1 : 0) - (balancedMuseums.has(b.museum_id) ? 1 : 0);
-        if (da) return da;
-      }
-      return (Number(b.artifact_count) || 0) - (Number(a.artifact_count) || 0);
-    });
-    const out = [], seenCities = new Set();
-    for (const m of sorted) {
-      if (!seenCities.has(m.city)) { out.push(m); seenCities.add(m.city); }
-      if (out.length === Number(req.days || 3)) break;
-    }
-    for (const m of sorted) {
-      if (out.length >= Number(req.days || 3)) break;
-      if (!out.includes(m)) out.push(m);
-    }
-    return out.length ? out : (balancedBase.days || []).map((d) => byMuseum[d.items?.[0]?.id]).filter(Boolean);
+  const CLUSTERS = {
+    saver: ["egyptian_museum", "nmec", "islamic_art", "coptic"],
+    balanced: ["karnak", "luxor_temple", "valley_of_the_kings", "deir_el_bahari", "luxor_museum"],
+    premium: ["gem", "giza_pyramids", "egyptian_museum", "nmec"],
   };
+  const restByM = {};
+  (preloadedRests || []).forEach((r) => { if (r.museum_id) (restByM[r.museum_id] ||= []).push(r); });
+  const attrByM = {};
+  (preloadedAttrs || []).forEach((a) => { if (a.museum_id) (attrByM[a.museum_id] ||= []).push(a); });
 
-  const makeVariant = (mode, avoidH, title, titleAr, tagline, taglineAr) => {
-    const route = pickRoute(mode);
+  const makeClusterPlan = (mode, avoidIds, title, titleAr, tagline, taglineAr, recommended = false) => {
+    const requested = (req.museum_ids || []).length > 0;
+    const rawRoute = requested
+      ? (req.museum_ids || []).map((id) => byMuseum[id]).filter(Boolean).slice(0, Number(req.days || 3))
+      : CLUSTERS[mode].map((id) => byMuseum[id]).filter(Boolean);
+    const route = rawRoute.length ? rawRoute : museums.slice(0, Number(req.days || 3));
+    const singleHotel = !promptedMulti ? pickSingleHotelForRoute(route, mode, avoidIds) : null;
     const days = Array.from({ length: Number(req.days || route.length || 1) }, (_, idx) => {
       const m = route[Math.min(idx, route.length - 1)] || {};
       const city = m.city || "Egypt";
-      const hotel = m.museum_id ? pickNearby(m, mode, avoidH) : null;
-      const baseMatch = (balancedBase.days || []).find((d) => d.items?.[0]?.id === m.museum_id);
+      const h = singleHotel || pickSingleHotelForRoute([m], mode, avoidIds);
+      const mc = m.latitude != null ? [Number(m.latitude), Number(m.longitude)] : null;
+      const hotel = h ? { ...h, distance_km: mc && h.latitude != null ? Number(haversineKm(mc, [h.latitude, h.longitude]).toFixed(2)) : h.distance_km } : null;
       return {
         day: idx + 1, city, hotel,
         items: [{ type: "museum", id: m.museum_id, name: m.museum_name || "Museum", city }],
-        restaurants: baseMatch?.restaurants || [], attractions: baseMatch?.attractions || [],
+        restaurants: (restByM[m.museum_id] || []).slice(0, 3),
+        attractions: (attrByM[m.museum_id] || []).slice(0, 3),
       };
     });
     const cities = uniq(days.map((d) => d.city)).join(", ");
     return enrichPackageLinks({
-      id: mode, tier: mode, recommended: false, title, title_ar: titleAr, tagline, tagline_ar: taglineAr,
+      id: mode, tier: mode, recommended, title, title_ar: titleAr, tagline, tagline_ar: taglineAr,
       source: plan.source || "hotel-regression", currency: req.currency, budget: req.budget,
       summary: `${req.days}-day trip for ${req.travelers} through ${cities}.`,
       estimated_hotel_cost: null, estimated_ticket_cost: null, remaining_budget: null,
-      days, notes: balancedBase.notes || [],
+      days, notes: plan.notes || [],
     }, byMuseum, hotelById);
   };
 
-  const saver = makeVariant(
-    "saver", usedBalancedHotels,
+  let balancedPkg = enrichPackageLinks({
+    ...plan, id: plan.id || "balanced", tier: "balanced", recommended: true,
+    title: plan.title || "Balanced Signature Route", title_ar: plan.title_ar || "الباقة المتوازنة (الموصى بها)",
+    tagline: plan.tagline || "One well-rated base hotel near East & West Bank highlights with balanced stays and dining.",
+    tagline_ar: plan.tagline_ar || "فندق واحد بتقييم متميز مع برنامج متكامل للمعابد والمتاحف والمطاعم القريبة.",
+  }, byMuseum, hotelById);
+  // Enforce comfortable 1-hotel standard if legacy backend paired multiple hotels on default route
+  if (!promptedMulti && (balancedPkg.hotel_count || 0) > 1 && !(req.museum_ids || []).length) {
+    balancedPkg = makeClusterPlan(
+      "balanced", new Set(),
+      "Balanced Signature Route", "الباقة المتوازنة (الموصى بها)",
+      "One well-rated base hotel near East & West Bank highlights with balanced stays and dining.",
+      "فندق واحد بتقييم متميز مع برنامج متكامل للمعابد والمتاحف والمطاعم القريبة.",
+      true,
+    );
+  }
+  const usedBal = new Set((balancedPkg.days || []).map((d) => d.hotel && String(d.hotel.id)).filter(Boolean));
+  const saverPkg = makeClusterPlan(
+    "saver", usedBal,
     "Smart Saver Explorer", "باقة التوفير الذكية",
-    "Best-value stays and heritage stops that keep more of your budget free for food & transport.",
-    "فنادق اقتصادية ومواقع تراثية تمنحك أعلى قيمة وتترك الجزء الأكبر من ميزانيتك للتنقل والطعام."
+    "One comfortable value hotel paired with classic Cairo heritage stops & lower ticket costs.",
+    "فندق واحد مريح واقتصادي بالقرب من معالم القاهرة التراثية مع توفير أكبر لبقية رحلتك.",
   );
-  const usedSaverHotels = new Set((saver.days || []).map((d) => d.hotel && String(d.hotel.id)).filter(Boolean));
-  const premium = makeVariant(
-    "premium", new Set([...usedBalancedHotels, ...usedSaverHotels]),
+  const usedSav = new Set((saverPkg.days || []).map((d) => d.hotel && String(d.hotel.id)).filter(Boolean));
+  const premiumPkg = makeClusterPlan(
+    "premium", new Set([...usedBal, ...usedSav]),
     "Grand Curated Comfort", "الباقة المميزة والراحة",
-    "Flagship monuments paired with highest-rated, higher-class stays up to your comfort budget.",
-    "أيقونات مصر الكبرى مع أفضل الفنادق تقييماً وأعلى الدرجات المتاحة ضمن ميزانيتك."
+    "One luxury-tier comfort stay covering Giza & flagship Egyptian treasures with top amenities.",
+    "إقامة واحدة فاخرة تغطي منطقة الجيزة وأبرز كنوز مصر الكبرى بأعلى مستوى من الراحة.",
   );
-  return [saver, balancedBase, premium];
+  return [saverPkg, balancedPkg, premiumPkg];
 }
 
 function guideHotelSummary(pkg, req) {
@@ -1449,9 +1696,66 @@ function guideHotelSummary(pkg, req) {
   return currentLang === "ar" ? "تحقق عبر الرابط" : "Check live rates";
 }
 
-function renderPackagePicker(packages, req) {
+function packageGallery(pkg, byMuseum, hotelCatalogById) {
+  const isAr = currentLang === "ar";
+  const slides = [], seen = new Set();
+  const push = (label, photoUrl, wikiName) => {
+    if (!label || seen.has(label)) return;
+    seen.add(label);
+    slides.push({ label, photoUrl: safeUrl(photoUrl), wikiName });
+  };
+  (pkg.days || []).forEach((d) => {
+    const it = d.items?.[0];
+    if (it?.type === "museum") {
+      const m = byMuseum[it.id] || {};
+      push(`${isAr ? `اليوم ${d.day}: ` : `Day ${d.day}: `}${it.name}`, m.photo_url || m.photo_thumb_url, it.name);
+    }
+    if (d.hotel?.name) {
+      const hc = hotelCatalogById[String(d.hotel.id)] || {};
+      push(
+        `${isAr ? "الفندق: " : "Hotel: "}${d.hotel.name}`,
+        d.hotel.photo_url || hc.photo_url || hc.photo_thumb_url,
+        "",
+      );
+    }
+    (d.restaurants || []).slice(0, 1).forEach((r) => {
+      if (r?.name && safeUrl(r.photo_url)) push(`${isAr ? "مطعم: " : "Dining: "}${r.name}`, r.photo_url, "");
+    });
+    (d.attractions || []).slice(0, 1).forEach((a) => {
+      if (a?.name && safeUrl(a.photo_url)) push(a.name, a.photo_url, "");
+    });
+  });
+  return slides.slice(0, 5);
+}
+
+function startPackageSlideshows(root) {
+  const timers = [];
+  root.querySelectorAll("[data-pkg-slider]").forEach((slider, sIdx) => {
+    const slides = [...slider.querySelectorAll(".pkg-slide")];
+    const dots = [...slider.querySelectorAll(".pkg-dots i")];
+    const cap = slider.querySelector("[data-slide-label]");
+    if (slides.length <= 1) return;
+    let cur = 0;
+    const step = () => {
+      if (!slider.isConnected) return;
+      const prev = slides[cur];
+      prev.classList.remove("on");
+      prev.classList.add("leaving");
+      setTimeout(() => prev.classList.remove("leaving"), 900);
+      cur = (cur + 1) % slides.length;
+      slides[cur].classList.add("on");
+      dots.forEach((d, di) => d.classList.toggle("on", di === cur));
+      if (cap) cap.textContent = slides[cur].dataset.label || "";
+    };
+    timers.push(setInterval(step, 2500 + sIdx * 350));
+  });
+  return timers;
+}
+
+function renderPackagePicker(packages, req, byMuseum = {}, allHotels = []) {
   const isAr = currentLang === "ar";
   const cur = req.currency || "USD";
+  const hotelCatalogById = Object.fromEntries((allHotels || []).map((h) => [String(h.hotel_id), h]));
   const badgeLabel = (p) => {
     if (p.tier === "saver") return isAr ? "اقتصادي" : "Smart Saver";
     if (p.tier === "premium") return isAr ? "مميز" : "Grand Comfort";
@@ -1460,46 +1764,64 @@ function renderPackagePicker(packages, req) {
   const renderCard = (pkg, idx) => {
     const title = isAr ? (pkg.title_ar || pkg.title || `باقة ${idx + 1}`) : (pkg.title || `Package ${idx + 1}`);
     const tagline = isAr ? (pkg.tagline_ar || pkg.tagline || "") : (pkg.tagline || "");
+    const gallery = packageGallery(pkg, byMuseum, hotelCatalogById);
     const knownTix = pkg.estimated_ticket_cost != null
       ? `${fmt(pkg.estimated_ticket_cost)} ${esc(cur)}`
       : (() => {
         const sum = (pkg.days || []).reduce((s, d) => s + (Number(d.items?.[0]?.ticket_cost) || 0), 0);
         return sum > 0 ? `~${fmt(sum)}+ ${esc(cur)}` : (isAr ? "انظر البوابة" : "See portal");
       })();
+    const uniqueHotels = uniq((pkg.days || []).map((d) => d.hotel?.name).filter(Boolean));
+    const singleStayName = uniqueHotels[0] || (isAr ? "فندق مرن" : "Paired hotel");
     const stops = (pkg.days || []).slice(0, 4).map((d) => {
       const site = d.items?.[0]?.name || d.city || "";
-      const stay = d.hotel ? d.hotel.name : (isAr ? "إقامة مرنة" : "Flexible stay");
-      const stars = d.hotel?.hotel_class ? ` (${"★".repeat(d.hotel.hotel_class)})` : (d.hotel?.rating ? ` (★${d.hotel.rating})` : "");
-      return `<li><strong>${esc(isAr ? `اليوم ${d.day}:` : `Day ${d.day}:`)} ${esc(site)}</strong><span>${esc(stay)}${esc(stars)}</span></li>`;
+      return `<li><strong>${esc(isAr ? `اليوم ${d.day}:` : `Day ${d.day}:`)} ${esc(site)}</strong><span>${esc(d.city || "")}</span></li>`;
     }).join("");
     return `
       <article class="pkg-card" data-pkg-idx="${idx}" data-tier="${esc(pkg.tier || "balanced")}">
+        <div class="pkg-media" data-pkg-slider>
+          ${gallery.map((g, gi) => `<div class="pkg-slide ${gi === 0 ? "on" : ""}" data-label="${esc(g.label)}">
+            ${g.photoUrl ? media(g.label, "", "", { src: g.photoUrl, wiki: false }) : media(g.wikiName || g.label, "", "", { wiki: Boolean(g.wikiName) })}
+          </div>`).join("")}
+          ${gallery.length ? `<div class="pkg-slide-cap"><span data-slide-label>${esc(gallery[0].label)}</span>${gallery.length > 1 ? `<span class="pkg-dots">${gallery.map((_, di) => `<i class="${di === 0 ? "on" : ""}"></i>`).join("")}</span>` : ""}</div>` : ""}
+        </div>
         <div class="pkg-head">
           <span class="pkg-badge">${esc(badgeLabel(pkg))}</span>
-          <span class="meta">${esc(pkg.days?.length || req.days)} ${esc(isAr ? "أيام" : "days")}</span>
+          <span class="pkg-badge hotel-ok">${uniqueHotels.length <= 1 ? (isAr ? "فندق واحد مريح ✓" : "1 Hotel Stay ✓") : `${uniqueHotels.length} ${isAr ? "فنادق" : "hotels"}`}</span>
         </div>
         <h3>${esc(title)}</h3>
         ${tagline ? `<p class="pkg-tagline">${esc(tagline)}</p>` : ""}
         <div class="pkg-stats">
+          <div><span>${isAr ? "الفندق" : "Stay"}</span><b>${esc(singleStayName)}</b></div>
           <div><span>${isAr ? "تقدير الفنادق" : "Hotels est."}</span><b>${guideHotelSummary(pkg, req)}</b></div>
           <div><span>${isAr ? "التذاكر" : "Tickets est."}</span><b>${knownTix}</b></div>
         </div>
         <ul class="pkg-preview">${stops}</ul>
-        <button type="button" class="btn small wide" data-pick-pkg="${idx}">${isAr ? "اختر واحجز" : "Choose & view booking links"}</button>
+        <button type="button" class="btn small wide" data-pick-pkg="${idx}">${isAr ? "اختر هذه الباقة واحجز" : "Choose this trip & book"}</button>
       </article>`;
   };
   return `
     <div class="pkg-picker">
-      <h2>${isAr ? `اختر من بين ${packages.length} باقات مقترحة لرحلتك` : `Choose one of ${packages.length} planned trip packages`}</h2>
-      <p>${isAr ? "كل باقة تقترح مساراً وفنادق مختلفة تناسب ميزانيتك. اختر باقة لعرض روابط حجز الفنادق والتذاكر والبرنامج الكامل." : "Each package builds a different itinerary and stay tier for your budget. Select any package to unlock direct booking links and the full route."}</p>
+      <h2>${isAr ? `اختر من بين ${packages.length} باقات مقترحة لرحلتك` : `Choose one of ${packages.length} comfortable trip packages`}</h2>
+      <p>${isAr ? "مرر المؤشر على أي باقة لتكبيرها ومشاهدة صور المواقع والفندق بوضوح، ثم اختر الباقة لفتح جميع روابط الحجز." : "Hover over any card to zoom in and view the changing site & hotel photos clearly. Click to select and unlock all booking links."}</p>
       <div class="pkg-grid">${packages.map(renderCard).join("")}</div>
     </div>
     <div id="pkg-detail">
       <div class="pkg-prompt">
-        <b>${isAr ? "اختر إحدى الباقات الثلاث أعلاه للبدء" : "Pick one of the 3 packages above to get started"}</b>
-        <span>${isAr ? "بمجرد اختيار الباقة ستظهر لك روابط حجز الفندق، وحجز تذاكر المتاحف، والمطاعم والأنشطة القريبة مع خريطة المسار." : "Once you choose a package, booking links for your hotels, museum tickets, nearby dining, and route map will appear right here."}</span>
+        <b>${isAr ? "اختر إحدى الباقات الثلاث أعلاه للبدء" : "Pick one of the 3 packages above to view links & book"}</b>
+        <span>${isAr ? "ستظهر لك جميع روابط حجز الفندق، تذاكر المتاحف، وقوائم المطاعم مع صفحة تفاصيل كل عنصر." : "Selecting a package reveals both the one-click booking opener (Hotel + Tickets + Menus) and individual element & booking buttons."}</span>
       </div>
     </div>`;
+}
+
+function collectPackageBookingUrls(plan) {
+  const links = plan.booking_links || {};
+  const urls = [];
+  (links.hotels || []).forEach((h) => { const u = safeUrl(h.booking_url); if (u) urls.push(u); });
+  (links.tickets || []).forEach((t) => { const u = safeUrl(t.booking_url); if (u) urls.push(u); });
+  (links.places || []).filter((p) => p.kind === "restaurant").slice(0, 3)
+    .forEach((r) => { const u = safeUrl(r.menu_url) || safeUrl(r.booking_url); if (u) urls.push(u); });
+  return uniq(urls);
 }
 
 function renderBookingHub(plan, cur) {
@@ -1509,6 +1831,8 @@ function renderBookingHub(plan, cur) {
   const tickets = links.tickets || [];
   const places = links.places || [];
   if (!hotels.length && !tickets.length && !places.length) return "";
+  const allUrls = collectPackageBookingUrls(plan);
+
   const hotelRows = hotels.map((h) => {
     const bUrl = safeUrl(h.booking_url);
     const mUrl = safeUrl(h.maps_url);
@@ -1523,11 +1847,13 @@ function renderBookingHub(plan, cur) {
           <div class="meta">${stars}${esc(h.city || "")} · ${esc(h.distance_km)} km · ${esc(rateTxt)}</div>
         </div>
         <div class="booking-links">
-          ${bUrl ? `<a class="btn small" href="${esc(bUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? (h.booking_is_direct ? "احجز الفندق ↗" : "ابحث واحجز ↗") : (h.booking_is_direct ? "Book hotel ↗" : "Find & book hotel ↗")}</a>` : ""}
+          <a class="btn small ghost" href="#/hotel/${encodeURIComponent(h.id)}">${isAr ? "صفحة الفندق" : "Hotel page"}</a>
+          ${bUrl ? `<a class="btn small" href="${esc(bUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز الفندق ↗" : "Book hotel ↗"}</a>` : ""}
           ${mUrl ? `<a class="btn small ghost" href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الخريطة ↗" : "Map ↗"}</a>` : ""}
         </div>
       </div>`;
   }).join("");
+
   const ticketRows = tickets.map((tk) => {
     const tUrl = safeUrl(tk.booking_url);
     const infoUrl = safeUrl(tk.official_info_url);
@@ -1539,16 +1865,21 @@ function renderBookingHub(plan, cur) {
           <div class="meta">${isAr ? `اليوم ${tk.day}` : `Day ${tk.day}`} · ${esc(tk.city || "")} · ${esc(priceTxt)}</div>
         </div>
         <div class="booking-links">
-          ${tUrl ? `<a class="btn small" href="${esc(tUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "احجز التذكرة ↗" : "Book museum ticket ↗"}</a>` : ""}
+          <a class="btn small ghost" href="#/museum/${encodeURIComponent(tk.museum_id)}">${isAr ? "صفحة المتحف" : "Museum page"}</a>
+          ${tUrl ? `<a class="btn small" href="${esc(tUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز التذكرة ↗" : "Book ticket ↗"}</a>` : ""}
           ${infoUrl && infoUrl !== tUrl ? `<a class="btn small ghost" href="${esc(infoUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "مصدر الأسعار ↗" : "Official prices ↗"}</a>` : ""}
-          <a class="btn small ghost" href="#/museum/${encodeURIComponent(tk.museum_id)}">${isAr ? "دليل المتحف" : "Museum guide"}</a>
         </div>
       </div>`;
   }).join("");
+
   const placeRows = places.slice(0, 6).map((pl) => {
-    const pUrl = pl.has_direct_website ? safeUrl(pl.booking_url) : null;
+    const isRest = pl.kind === "restaurant";
+    const extUrl = safeUrl(pl.menu_url) || safeUrl(pl.booking_url);
     const mUrl = safeUrl(pl.maps_url);
-    const kindTxt = pl.kind === "restaurant" ? (isAr ? "مطعم" : "Dining") : (isAr ? "نشاط" : "Activity");
+    const elemHref = pl.id
+      ? `#/${isRest ? "restaurant" : "attraction"}/${encodeURIComponent(pl.id)}`
+      : (pl.museum_id ? `#/museum/${encodeURIComponent(pl.museum_id)}` : "#/museums");
+    const kindTxt = isRest ? (isAr ? "مطعم" : "Restaurant") : (isAr ? "نشاط" : "Activity");
     return `
       <div class="booking-item">
         <div>
@@ -1556,21 +1887,34 @@ function renderBookingHub(plan, cur) {
           <div class="meta">${esc(kindTxt)} · ${esc(pl.city || "")}${pl.rating ? ` · ★ ${esc(pl.rating)}` : ""}</div>
         </div>
         <div class="booking-links">
-          ${pUrl ? `<a class="btn small ghost" href="${esc(pUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الموقع / الحجز ↗" : "Website / Book ↗"}</a>` : ""}
-          ${mUrl ? `<a class="btn small ghost" href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الاتجاهات ↗" : "Directions ↗"}</a>` : ""}
+          <a class="btn small ghost" href="${elemHref}">${isRest ? (isAr ? "صفحة المطعم" : "Restaurant page") : (isAr ? "صفحة النشاط" : "Activity page")}</a>
+          ${extUrl ? `<a class="btn small" href="${esc(extUrl)}" target="_blank" rel="noopener noreferrer">${isRest ? (isAr ? "قائمة الطعام ↗" : "Menu & Book ↗") : (isAr ? "الموقع / الحجز ↗" : "Book / Directions ↗")}</a>` : ""}
+          ${mUrl && extUrl !== mUrl ? `<a class="btn small ghost" href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الاتجاهات ↗" : "Map ↗"}</a>` : ""}
         </div>
       </div>`;
   }).join("");
+
   return `
+    ${allUrls.length ? `
+    <div class="book-all-bar">
+      <div>
+        <h3>${isAr ? "احجز رحلتك كاملة بضغطة واحدة" : "Open all booking links for this trip"}</h3>
+        <p>${isAr ? `يفتح صفحة حجز الفندق + تذاكر المتاحف + قائمة المطاعم (${allUrls.length} روابط).` : `Opens hotel booking, official museum ticket pages, and restaurant menu links together (${allUrls.length} links).`}</p>
+        <div class="book-all-status" id="book-all-status" hidden></div>
+      </div>
+      <div class="book-all-actions">
+        <button type="button" class="btn" data-book-all>${isAr ? "فتح جميع روابط الحجز ↗" : "Open all booking pages ↗"}</button>
+      </div>
+    </div>` : ""}
     <section class="booking-hub" aria-label="${isAr ? "روابط الحجز" : "Booking links"}">
       <div>
-        <h3>${isAr ? "جاهز للحجز: روابط باقتك المختارة" : "Book your chosen trip"}</h3>
-        <p>${isAr ? "انتقل مباشرة إلى مواقع حجز الفنادق وبوابات التذاكر الرسمية والمواقع القريبة." : "Direct booking links for your paired hotels, official museum ticket portals, and nearby dining & activities."}</p>
+        <h3>${isAr ? "تفاصيل وروابط كل عنصر في خطتك" : "Individual booking links & element pages"}</h3>
+        <p>${isAr ? "بجانب كل عنصر: زر لفتح صفحته داخل الموقع وزر لصفحة الحجز أو المنيو." : "Next to each element: open its Udjat detail page or jump straight to its booking / menu page."}</p>
       </div>
       <div class="booking-groups">
-        ${hotelRows ? `<div class="booking-group"><h4>${isAr ? "١. حجز الفنادق" : "1. Book your hotels"}</h4><div class="booking-list">${hotelRows}</div></div>` : ""}
-        ${ticketRows ? `<div class="booking-group"><h4>${isAr ? "٢. حجز تذاكر المتاحف والمعابد" : "2. Book museum & site tickets"}</h4><div class="booking-list">${ticketRows}</div></div>` : ""}
-        ${placeRows ? `<div class="booking-group"><h4>${isAr ? "٣. المطاعم والأنشطة القريبة" : "3. Nearby dining & experiences"}</h4><div class="booking-list">${placeRows}</div></div>` : ""}
+        ${hotelRows ? `<div class="booking-group"><h4>${isAr ? `١. الفندق (${hotels.length === 1 ? "فندق واحد لكامل الرحلة" : hotels.length})` : `1. Base hotel (${hotels.length === 1 ? "1 hotel for your entire stay" : `${hotels.length} hotels`})`}</h4><div class="booking-list">${hotelRows}</div></div>` : ""}
+        ${ticketRows ? `<div class="booking-group"><h4>${isAr ? "٢. تذاكر المتاحف والمعابد" : "2. Museum & temple tickets"}</h4><div class="booking-list">${ticketRows}</div></div>` : ""}
+        ${placeRows ? `<div class="booking-group"><h4>${isAr ? "٣. المطاعم والأنشطة القريبة" : "3. Restaurants & nearby activities"}</h4><div class="booking-list">${placeRows}</div></div>` : ""}
       </div>
     </section>`;
 }
@@ -1600,7 +1944,7 @@ function renderPlan(plan, req) {
     <ol class="timeline">
       ${plan.days.map((d, i) => {
         const h = d.hotel, link = h && (safeUrl(h.booking_url) || hotelLink(h));
-        const hotel = h ? (link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(h.name)}</a>` : esc(h.name)) : "";
+        const hotel = h ? (h.id ? `<a href="#/hotel/${encodeURIComponent(h.id)}">${esc(h.name)}</a>` : esc(h.name)) : "";
         const mItem = d.items?.[0];
         const tLink = mItem?.type === "museum" ? safeUrl(mItem.ticket_booking_url) : null;
         return `<li style="--i:${i}">
@@ -1612,11 +1956,21 @@ function renderPlan(plan, req) {
             `${money(h.price_per_night)} / ${h.rooms} ${h.rooms === 1 ? (isAr ? "غرفة" : "room") : (isAr ? "غرف" : "rooms")}`}</div>` :
             `<p class="meta">${isAr ? "لم يُعثر على فندق قريب ضمن الميزانية المقدرة." : "No nearby stay found within the planning budget."}</p>`}
           <div class="day-book">
-            ${link ? `<a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${isAr ? "احجز الفندق ↗" : "Book hotel ↗"}</a>` : ""}
-            ${tLink ? `<a class="btn small ghost" href="${esc(tLink)}" target="_blank" rel="noopener noreferrer">${isAr ? "احجز التذكرة ↗" : "Book ticket ↗"}</a>` : ""}
+            ${h?.id ? `<a class="btn small ghost" href="#/hotel/${encodeURIComponent(h.id)}">${isAr ? "صفحة الفندق" : "Hotel page"}</a>` : ""}
+            ${link ? `<a class="btn small" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز الفندق ↗" : "Book hotel ↗"}</a>` : ""}
+            ${mItem?.type === "museum" ? `<a class="btn small ghost" href="#/museum/${encodeURIComponent(mItem.id)}">${isAr ? "صفحة المتحف" : "Museum page"}</a>` : ""}
+            ${tLink ? `<a class="btn small" href="${esc(tLink)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز التذكرة ↗" : "Book ticket ↗"}</a>` : ""}
           </div>
-          ${d.restaurants?.length ? `<div class="meta">${isAr ? "مطاعم قريبة:" : "Nearby dining:"} ${d.restaurants.map((r) => esc(r.name)).join(", ")}</div>` : ""}
-          ${d.attractions?.length ? `<div class="meta">${isAr ? "أنشطة قريبة:" : "Nearby activities:"} ${d.attractions.map((a) => esc(a.name)).join(", ")}</div>` : ""}
+          ${d.restaurants?.length ? `<div class="day-sublist">${d.restaurants.slice(0, 2).map((r) => {
+            const rPage = r.id ? `#/restaurant/${encodeURIComponent(r.id)}` : (mItem?.id ? `#/museum/${encodeURIComponent(mItem.id)}` : "#/museums");
+            const rMenu = safeUrl(r.menu_url) || safeUrl(r.website) || safeUrl(r.maps_url);
+            return `<div class="day-subrow"><span>🍽️ <strong>${esc(r.name)}</strong>${r.rating ? ` <span class="meta">★ ${esc(r.rating)}</span>` : ""}</span><span class="booking-links"><a class="btn small ghost" href="${rPage}">${isAr ? "صفحة المطعم" : "Page"}</a>${rMenu ? `<a class="btn small ghost" href="${esc(rMenu)}" target="_blank" rel="noopener noreferrer">${isAr ? "القائمة ↗" : "Menu ↗"}</a>` : ""}</span></div>`;
+          }).join("")}</div>` : ""}
+          ${d.attractions?.length ? `<div class="day-sublist">${d.attractions.slice(0, 2).map((a) => {
+            const aPage = a.id ? `#/attraction/${encodeURIComponent(a.id)}` : (mItem?.id ? `#/museum/${encodeURIComponent(mItem.id)}` : "#/museums");
+            const aUrl = safeUrl(a.website) || safeUrl(a.maps_url);
+            return `<div class="day-subrow"><span>🧭 <strong>${esc(a.name)}</strong>${a.rating ? ` <span class="meta">★ ${esc(a.rating)}</span>` : ""}</span><span class="booking-links"><a class="btn small ghost" href="${aPage}">${isAr ? "صفحة النشاط" : "Page"}</a>${aUrl ? `<a class="btn small ghost" href="${esc(aUrl)}" target="_blank" rel="noopener noreferrer">${a.website ? (isAr ? "الموقع ↗" : "Website ↗") : (isAr ? "الاتجاهات ↗" : "Map ↗")}</a>` : ""}</span></div>`;
+          }).join("")}</div>` : ""}
         </li>`;
       }).join("")}
     </ol>
@@ -1639,6 +1993,27 @@ function wirePlan(out, plan, req, museums) {
       else { await navigator.clipboard.writeText(link); e.target.textContent = currentLang === "ar" ? "تم نسخ الرابط" : "Link copied"; setTimeout(() => (e.target.textContent = currentLang === "ar" ? "مشاركة الخطة" : "Share plan"), 2000); }
     } catch { /* user closed the share sheet */ }
   };
+  const bookAllBtn = out.querySelector("[data-book-all]");
+  if (bookAllBtn) {
+    bookAllBtn.onclick = () => {
+      const urls = collectPackageBookingUrls(plan);
+      const isAr = currentLang === "ar";
+      let opened = 0, blocked = 0;
+      urls.forEach((u) => {
+        const w = window.open(u, "_blank", "noopener,noreferrer");
+        if (w) opened++; else blocked++;
+      });
+      const status = out.querySelector("#book-all-status");
+      if (status) {
+        status.hidden = false;
+        status.textContent = blocked
+          ? (isAr
+            ? `تم فتح ${opened} صفحة وأوقف المتصفح ${blocked} نافذة إضافية — اسمح بالنوافذ المنبثقة أو استخدم الأزرار بالأسفل.`
+            : `Opened ${opened} booking tab(s); your browser blocked ${blocked} extra popup(s). Allow popups for this site or click the individual links below.`)
+          : (isAr ? `تم فتح جميع صفحات الحجز (${opened}) بنجاح.` : `Opened all ${opened} booking pages.`);
+      }
+    };
+  }
   if (!window.L) return null;
   const byId = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
   const stops = plan.days.flatMap((d) => d.items.flatMap((it) => {
@@ -2701,7 +3076,7 @@ async function router() {
     const [section = "home", id] = parts;
     document.querySelectorAll("[data-nav]").forEach((a) => {
       const nav = a.dataset.nav;
-      const on = nav === section || ({ museum: "museums", artifact: "artifacts", person: "people" })[section] === nav;
+      const on = nav === section || ({ museum: "museums", artifact: "artifacts", person: "people", hotel: "hotels" })[section] === nav;
       a.classList.toggle("active", on);
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
@@ -2716,6 +3091,9 @@ async function router() {
     else if (section === "people") await pagePeople(page);
     else if (section === "person" && /^\d+$/.test(id || "")) await pagePerson(page, id);
     else if (section === "hotels") await pageHotels(page);
+    else if (section === "hotel" && id) await pageHotel(page, id);
+    else if (section === "restaurant" && id) await pagePlace(page, "restaurant", id);
+    else if (section === "attraction" && id) await pagePlace(page, "attraction", id);
     else if (section === "planner") await pagePlanner(page, params);
     else if (section === "guide") {
       $app.innerHTML = `<header class="page-head"><h1>${esc(t("guide_h1"))}</h1></header>

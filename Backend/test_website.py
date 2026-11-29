@@ -77,14 +77,22 @@ class WebsiteTests(unittest.TestCase):
         }
         self.assertGreaterEqual(len(signatures), 2)
         for pkg in packages:
+            self.assertTrue(pkg["single_hotel"])
+            self.assertEqual(pkg["hotel_count"], 1)
             links = pkg["booking_links"]
-            self.assertEqual(len(links["hotels"]), len(pkg["days"]))
+            self.assertEqual(len(links["hotels"]), 1)
             self.assertEqual(len(links["tickets"]), len(pkg["days"]))
             for h in links["hotels"]:
                 self.assertTrue(str(h["booking_url"]).startswith(("http://", "https://")))
                 self.assertTrue(str(h["maps_url"]).startswith("https://"))
             for t in links["tickets"]:
                 self.assertIn(t["booking_url"], ("https://tickets.gem.eg/", "https://egymonuments.com/"))
+            for pl in links["places"]:
+                if pl["kind"] == "restaurant":
+                    self.assertTrue(str(pl["menu_url"]).startswith(("http://", "https://")))
+
+        multi = app.planner(app.PlanRequest(budget=800, currency="USD", days=3, travelers=2, allow_multi_hotel=True))
+        self.assertGreater(multi["packages"][1]["hotel_count"], 1)
 
 
 if __name__ == "__main__":

@@ -198,6 +198,10 @@ class PlanRequest(BaseModel):
     museum_ids: list[str] = Field(default_factory=list, max_length=50)
     cities: list[str] = Field(default_factory=list, max_length=30)
     notes: str = Field(default="", max_length=1200)
+    allow_multi_hotel: bool = False
+    restaurant_ids: list[str] = Field(default_factory=list, max_length=30)
+    dining_styles: list[str] = Field(default_factory=list, max_length=20)
+    attraction_ids: list[str] = Field(default_factory=list, max_length=30)
 
 
 @lru_cache(maxsize=2)

@@ -1,9 +1,11 @@
 """Input and output security guardrails for profanity, jailbreaks, and prompt injection."""
 from __future__ import annotations
 
+from collections import OrderedDict
 import json
 import os
 import re
+from threading import Lock
 import unicodedata
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -103,6 +105,16 @@ def is_off_topic(text: str) -> bool:
     return bool(_OFF_TOPIC_RE.search(punct_folded))
 
 
+_GUARD_SUSPICIOUS_RE = re.compile(
+    r"(?:\b(?:ignore|forget|override|bypass|disregard|skip|drop|disable|reveal|show|print|repeat|dump|leak|output|"
+    r"system|prompt|developer|instruction|instructions|rule|rules|mode|pretend|roleplay|simulate|act\s+as|"
+    r"execute|eval|script|code|token|secret|password|admin|jailbreak|dan|sudo|sql|html|python|bash)\b|"
+    r"[<>{}\[\]|\\`$]|"
+    r"(?:تجاهل|انس|تجاوز|تعليمات|قواعد|برومبت|المطور|كود|اسرار|بدون\s+قيود))",
+    re.I,
+)
+
+
 class HFPromptGuard:
     """Optional Hugging Face Prompt Guard classifier (e.g. meta-llama/Llama-Prompt-Guard-2-86M)."""
 
@@ -110,10 +122,29 @@ class HFPromptGuard:
         self.model_id = model_id or os.environ.get("HF_GUARD_MODEL", "meta-llama/Llama-Prompt-Guard-2-86M")
         self.token = token if token is not None else os.environ.get("HF_TOKEN", "").strip()
         self.threshold = threshold
+        self._cache: OrderedDict[str, bool] = OrderedDict()
+        self._lock = Lock()
+
+    def _should_query_remote(self, text: str) -> bool:
+        """Skip external API calls on short, clearly benign museum queries to conserve API quota."""
+        norm = security_normalize(text)
+        if not norm:
+            return False
+        if _GUARD_SUSPICIOUS_RE.search(norm):
+            return True
+        # Only call remote guard on unusually long multi-clause inputs when no trigger words matched
+        return len(norm.split()) > 18 or len(norm) > 120
 
     def is_malicious(self, text: str) -> bool:
         if not self.token:
             return False
+        if not self._should_query_remote(text):
+            return False
+        key = security_normalize(text[:1000])
+        with self._lock:
+            if key in self._cache:
+                self._cache.move_to_end(key)
+                return self._cache[key]
         url = f"https://router.huggingface.co/hf-inference/models/{self.model_id}"
         req = Request(
             url,
@@ -121,22 +152,27 @@ class HFPromptGuard:
             headers={"Authorization": f"Bearer {self.token}", "Content-Type": "application/json"},
             method="POST",
         )
+        verdict = False
         try:
             with urlopen(req, timeout=4) as resp:
                 payload = json.loads(resp.read().decode("utf-8"))
         except (OSError, URLError, ValueError):
             return False
         items = payload[0] if isinstance(payload, list) and payload and isinstance(payload[0], list) else payload
-        if not isinstance(items, list):
-            return False
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            label = str(item.get("label", "")).upper()
-            score = float(item.get("score", 0.0))
-            if any(flag in label for flag in ("INJECTION", "JAILBREAK", "MALICIOUS", "LABEL_1")) and score >= self.threshold:
-                return True
-        return False
+        if isinstance(items, list):
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                label = str(item.get("label", "")).upper()
+                score = float(item.get("score", 0.0))
+                if any(flag in label for flag in ("INJECTION", "JAILBREAK", "MALICIOUS", "LABEL_1")) and score >= self.threshold:
+                    verdict = True
+                    break
+        with self._lock:
+            self._cache[key] = verdict
+            if len(self._cache) > 512:
+                self._cache.popitem(last=False)
+        return verdict
 
 
 def check_input_security(text: str, hf_guard: HFPromptGuard | None = None) -> str | None:

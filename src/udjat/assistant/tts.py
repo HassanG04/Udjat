@@ -107,7 +107,7 @@ async def synthesize_speech(
             result = (audio, mime, f"hf:{lang}")
             with _CACHE_LOCK:
                 _AUDIO_CACHE[cache_key] = result
-                if len(_AUDIO_CACHE) > 64:
+                if len(_AUDIO_CACHE) > 256:
                     _AUDIO_CACHE.popitem(last=False)
             return result
         except (OSError, URLError, RuntimeError, ValueError):

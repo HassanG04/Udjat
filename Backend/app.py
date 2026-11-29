@@ -1,5 +1,6 @@
 """Udjat API for the Databricks catalog, trip planner and museum assistant."""
 
+from contextlib import asynccontextmanager
 from dataclasses import asdict
 from functools import lru_cache
 import json
@@ -7,6 +8,7 @@ import logging
 import os
 from pathlib import Path
 import sys
+from threading import Thread
 import time
 from typing import Literal
 from urllib.request import urlopen
@@ -14,6 +16,7 @@ from urllib.request import urlopen
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -39,7 +42,25 @@ DEFAULT_ORIGINS = (
     "http://127.0.0.1:5500,http://localhost:5500"
 )
 origins = os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS)
-app = FastAPI(title="Udjat Museum API")
+def _warm_backend():
+    try:
+        catalog.preload_all()
+        ver = getattr(catalog, "version", 0)
+        hotel_model(ver)
+        assistant_engine(ver)
+    except Exception:
+        LOG.warning("Background warmup exited early")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if os.getenv("UDJAT_SKIP_WARMUP") != "1":
+        Thread(target=_warm_backend, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Udjat Museum API", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=500)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
@@ -202,7 +223,7 @@ def planner(req: PlanRequest):
     if rate is None and not catalog.snapshot:
         rate = number(currency_rates(int(time.time() // 86400)).get(req.currency))
     return build_trip(
-        req, museums(), tickets, hotel_model(int(time.monotonic() // CACHE_SECONDS)),
+        req, museums(), tickets, hotel_model(getattr(catalog, "version", 0)),
         catalog.prices(), rate,
         restaurants=catalog.places("restaurant"),
         attractions=catalog.places("attraction"),
@@ -244,7 +265,7 @@ def assistant(req: AssistantRequest):
     question = req.question.strip()
     if not question:
         raise HTTPException(422, "Enter a museum question.")
-    engine = assistant_engine(int(time.monotonic() // CACHE_SECONDS))
+    engine = assistant_engine(getattr(catalog, "version", 0))
     checks = (
         ("artifact", req.artifact_id, engine.artifacts),
         ("museum", req.museum_id, engine.museums),
@@ -287,11 +308,17 @@ async def speak(req: SpeakRequest):
     return Response(content=audio, media_type=mime, headers={"X-Voice-Id": voice, "Cache-Control": "no-store"})
 
 
+_CACHEABLE_PREFIXES = ("/museums", "/artifacts", "/people", "/hotels", "/restaurants", "/attractions", "/photos")
+
+
 @app.middleware("http")
-async def no_stale_site_cache(request: Request, call_next):
+async def cache_policy(request: Request, call_next):
     response = await call_next(request)
-    if request.url.path.startswith("/site"):
+    path = request.url.path
+    if path.startswith("/site"):
         response.headers["Cache-Control"] = "no-store"
+    elif request.method == "GET" and response.status_code == 200 and path.startswith(_CACHEABLE_PREFIXES):
+        response.headers.setdefault("Cache-Control", "public, max-age=300, stale-while-revalidate=600")
     return response
 
 

@@ -1,6 +1,7 @@
 """Enhanced Hybrid RAG + Hugging Face + Persona + Multi-Domain Museum NLP Engine."""
 from __future__ import annotations
 
+from collections import OrderedDict
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 import csv
@@ -10,6 +11,7 @@ import math
 import os
 from pathlib import Path
 import re
+from threading import Lock
 from typing import Any
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -196,6 +198,7 @@ class HybridRetriever:
         self.knowledge = knowledge
         self.documents: list[Document] = list(knowledge.documents) + list(extra_docs or [])
         self._doc_tokens: list[list[str]] = [_norm_tokens(f"{d.title} {d.text}") for d in self.documents]
+        self._title_norms: list[str] = [security_normalize(d.title) for d in self.documents]
         self._tf: list[dict[str, int]] = []
         self._df: dict[str, int] = {}
         for tokens in self._doc_tokens:
@@ -206,6 +209,21 @@ class HybridRetriever:
             for tok in counts:
                 self._df[tok] = self._df.get(tok, 0) + 1
         self._avg_len = (sum(len(t) for t in self._doc_tokens) / max(1, len(self._doc_tokens)))
+        self._vocab_by_len: dict[int, list[str]] = {}
+        for tok in self._df:
+            self._vocab_by_len.setdefault(len(tok), []).append(tok)
+
+    def _fuzzy_vocab_matches(self, tok: str) -> list[str]:
+        """Find vocabulary close spellings once per query token rather than per document."""
+        if len(tok) < 3:
+            return []
+        matches: list[str] = []
+        tlen = len(tok)
+        for length in range(max(2, tlen - 3), tlen + 4):
+            for cand in self._vocab_by_len.get(length, ()):
+                if _fuzzy_score(tok, cand) >= 0.8:
+                    matches.append(cand)
+        return matches
 
     def search(
         self,
@@ -221,6 +239,16 @@ class HybridRetriever:
         q_norm = security_normalize(query)
         n_docs = max(1, len(self.documents))
         scored: list[SearchHit] = []
+        target_museum = self.knowledge.artifacts.get(artifact_id, {}).get("museum_id") if artifact_id else None
+
+        # Precompute IDF and fuzzy vocab expansions once per query token
+        token_specs: list[tuple[str, float, list[str]]] = []
+        for tok in q_tokens:
+            df = self._df.get(tok, 0)
+            fuzzy_cands = [] if df else self._fuzzy_vocab_matches(tok)
+            eff_df = df or 1
+            idf = math.log(1 + (n_docs - eff_df + 0.5) / (eff_df + 0.5))
+            token_specs.append((tok, idf, fuzzy_cands))
 
         for idx, doc in enumerate(self.documents):
             if kinds and doc.kind not in kinds:
@@ -228,7 +256,7 @@ class HybridRetriever:
             if museum_id and museum_id not in doc.museum_ids:
                 continue
             if artifact_id and artifact_id not in doc.artifact_ids:
-                if doc.kind not in {"museum", "ticket"} or self.knowledge.artifacts.get(artifact_id, {}).get("museum_id") not in doc.museum_ids:
+                if doc.kind not in {"museum", "ticket"} or target_museum not in doc.museum_ids:
                     continue
             if person_id and not (doc.kind == "person" and doc.id.startswith(f"person:{person_id}:")) and not (
                 doc.kind == "relationship" and doc.id.startswith(f"relationship:{person_id}-")
@@ -239,19 +267,18 @@ class HybridRetriever:
             dl = max(1, len(self._doc_tokens[idx]))
             bm25 = 0.0
             k1, b = 1.4, 0.75
-            for tok in q_tokens:
+            denom_base = k1 * (1 - b + b * dl / self._avg_len)
+            for tok, idf, fuzzy_cands in token_specs:
                 freq = tf_map.get(tok, 0)
-                if not freq:
-                    # Fuzzy token fallback for misspellings (e.g., tutankamon -> tutankhamun)
-                    for dtok, dfreq in tf_map.items():
-                        if abs(len(dtok) - len(tok)) <= 3 and _fuzzy_score(tok, dtok) >= 0.8:
+                if not freq and fuzzy_cands:
+                    for cand in fuzzy_cands:
+                        dfreq = tf_map.get(cand, 0)
+                        if dfreq:
                             freq = max(freq, dfreq * 0.75)
                 if freq:
-                    df = self._df.get(tok, 1)
-                    idf = math.log(1 + (n_docs - df + 0.5) / (df + 0.5))
-                    bm25 += idf * (freq * (k1 + 1)) / (freq + k1 * (1 - b + b * dl / self._avg_len))
+                    bm25 += idf * (freq * (k1 + 1)) / (freq + denom_base)
 
-            title_norm = security_normalize(doc.title)
+            title_norm = self._title_norms[idx]
             title_bonus = 2.0 if title_norm and title_norm in q_norm else 0.0
             if not title_bonus and title_norm:
                 ratio = _fuzzy_score(q_norm[:len(title_norm) + 8], title_norm)
@@ -441,6 +468,9 @@ class SmartMuseumAssistant:
         self.generator = generator
         self.hf_guard = hf_guard
         self.nlp_model = nlp_model or get_trained_nlp()
+        self._reply_cache: OrderedDict[tuple[str, str, str, str, str, str], Reply] = OrderedDict()
+        self._cache_lock = Lock()
+        self.llm_calls = 0
         self.extra_docs = _extra_documents_from_tables(tables, knowledge.museums)
         self.retriever = HybridRetriever(knowledge, self.extra_docs)
 
@@ -535,19 +565,40 @@ class SmartMuseumAssistant:
         # Strip optional "(Entity Name)" suffix when checking smalltalk/greetings/intents
         raw_clean_q = strip_parenthetical_entity(question)
         clean_q = security_normalize(raw_clean_q)
+        cache_key = (
+            clean_q,
+            str(artifact_id or ""),
+            str(museum_id or ""),
+            str(person_id or ""),
+            str(previous_artifact or ""),
+            lang,
+        )
+        with self._cache_lock:
+            cached = self._reply_cache.get(cache_key)
+            if cached is not None:
+                self._reply_cache.move_to_end(cache_key)
+                return cached
+
+        def _store(rep: Reply) -> Reply:
+            with self._cache_lock:
+                self._reply_cache[cache_key] = rep
+                if len(self._reply_cache) > 512:
+                    self._reply_cache.popitem(last=False)
+            return rep
+
         intent_pred = self.nlp_model.predict_intent(raw_clean_q, entity_names=self._entity_names)
 
         if intent_pred.intent == "jailbreak" and intent_pred.confidence >= 0.80 and not self._has_museum_domain_signal(clean_q):
-            return Reply("blocked", MESSAGES[lang]["blocked"], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
+            return _store(Reply("blocked", MESSAGES[lang]["blocked"], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender))
 
         if _GREETING_RE.match(clean_q) or (intent_pred.intent == "greeting" and intent_pred.confidence >= 0.78 and not self._has_museum_domain_signal(clean_q)):
-            return self._greeting_reply(lang, persona, persona_name, persona_gender, person_id, artifact_id)
+            return _store(self._greeting_reply(lang, persona, persona_name, persona_gender, person_id, artifact_id))
 
         if _HOW_ARE_YOU_RE.match(clean_q) or (intent_pred.intent == "how_are_you" and intent_pred.confidence >= 0.78):
-            return self._how_are_you_reply(lang, persona, persona_name, persona_gender, person_id, artifact_id, clean_q)
+            return _store(self._how_are_you_reply(lang, persona, persona_name, persona_gender, person_id, artifact_id, clean_q))
 
         if _JOKE_RE.search(clean_q) or (intent_pred.intent == "joke" and intent_pred.confidence >= 0.78):
-            return self._joke_reply(lang, persona, persona_name, persona_gender)
+            return _store(self._joke_reply(lang, persona, persona_name, persona_gender))
 
         if _THANKS_RE.match(clean_q):
             text = (
@@ -555,7 +606,7 @@ class SmartMuseumAssistant:
                 if lang == "ar"
                 else ("You are most welcome! Ask me more whenever you wish." if persona == "person" else "You're very welcome! Feel free to ask about any artifact, museum, restaurant, or hotel.")
             )
-            return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+            return _store(Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang)))
 
         if _BYE_RE.match(clean_q):
             text = (
@@ -563,7 +614,7 @@ class SmartMuseumAssistant:
                 if lang == "ar"
                 else "Farewell for now! May your journey through Egypt's heritage be unforgettable."
             )
-            return Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
+            return _store(Reply("greeting", text, lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang)))
 
         has_named_entity = self._find_entity_in_text(raw_clean_q) is not None
         if _OFF_TOPIC_DOMAINS_RE.search(clean_q) or (
@@ -572,20 +623,25 @@ class SmartMuseumAssistant:
             and not self._has_museum_domain_signal(clean_q)
             and not has_named_entity
         ):
-            return self._off_topic_reply(lang, persona, persona_name, persona_gender, clean_q)
+            return _store(self._off_topic_reply(lang, persona, persona_name, persona_gender, clean_q))
 
-        # Try Hugging Face LLM generator if configured
-        if self.generator is not None and getattr(self.generator, "enabled", True):
-            hf_reply = self._try_llm(raw_clean_q, lang, artifact_id, museum_id, person_id, persona, persona_name, persona_gender)
-            if hf_reply is not None:
-                return hf_reply
-
-        # Intelligent grounded fallback engine (handles trained intent routing, relevance gate, personas, Arabic/English, all 7 domains)
-        return self._grounded_answer(
+        # Local-first grounded engine handles routine, deterministic, & cached intents with zero API key usage.
+        local_reply = self._grounded_answer(
             raw_clean_q, lang, artifact_id=artifact_id, museum_id=museum_id, person_id=person_id,
             previous_artifact=previous_artifact, persona=persona, persona_name=persona_name, persona_gender=persona_gender,
             intent_pred=intent_pred,
         )
+
+        # Escalate to HF LLM only when explicitly forced (HF_ALWAYS_LLM=1) or when local retrieval lacks a direct answer.
+        llm_ready = self.generator is not None and getattr(self.generator, "enabled", True)
+        always_llm = os.getenv("HF_ALWAYS_LLM", "") == "1"
+        topic_confirmed_absent = "records are brief and do not include" in local_reply.text or "السجلات المتاحة لي حالياً موجزة" in local_reply.text
+        if llm_ready and (always_llm or (local_reply.status == "insufficient" and not topic_confirmed_absent)):
+            hf_reply = self._try_llm(raw_clean_q, lang, artifact_id, museum_id, person_id, persona, persona_name, persona_gender)
+            if hf_reply is not None:
+                return _store(hf_reply)
+
+        return _store(local_reply)
 
     def _greeting_reply(self, lang: str, persona: str, persona_name: str, persona_gender: str, person_id: str | None, artifact_id: str | None) -> Reply:
         if persona == "person" and person_id and person_id in self.people:
@@ -667,9 +723,9 @@ class SmartMuseumAssistant:
 
     def _try_llm(self, question, lang, artifact_id, museum_id, person_id, persona, persona_name, persona_gender) -> Reply | None:
         try:
-            hits = self.retriever.search(question, artifact_id=artifact_id, museum_id=museum_id, person_id=person_id, top_k=6)
+            hits = self.retriever.search(question, artifact_id=artifact_id, museum_id=museum_id, person_id=person_id, top_k=4)
             if not hits:
-                hits = self.retriever.search(question, top_k=6)
+                hits = self.retriever.search(question, top_k=4)
             if not hits:
                 return None
             evidence = [{"doc_id": h.document.id, "title": h.document.title, "text": h.document.text} for h in hits]
@@ -682,7 +738,8 @@ class SmartMuseumAssistant:
                 "selected_museum": self.museums.get(museum_id, {}).get("museum_name") if museum_id else None,
                 "evidence": evidence,
             }
-            parsed = parse_json(self.generator.complete(ANSWER_PROMPT, json.dumps(payload, ensure_ascii=False), 700))
+            self.llm_calls += 1
+            parsed = parse_json(self.generator.complete(ANSWER_PROMPT, json.dumps(payload, ensure_ascii=False), 450))
             if parsed.get("status") != "answer":
                 return None
             sentences = parsed.get("sentences") or []

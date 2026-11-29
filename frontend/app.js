@@ -68,6 +68,7 @@ const photos = window.UDJAT_PHOTOS || {};
 let imgCache = {};
 try { imgCache = JSON.parse(localStorage.getItem(IMG_KEY) || "{}"); } catch { imgCache = {}; }
 const imgPending = new Map();
+const wikiMisses = new Set();
 
 function titlesFor(name, sources = "") {
   const n = String(name || "").trim();
@@ -79,7 +80,7 @@ function titlesFor(name, sources = "") {
 }
 
 async function wikiImage(name, sources) {
-  if (!name) return null;
+  if (!name || wikiMisses.has(name)) return null;
   if (Object.hasOwn(imgCache, name)) return imgCache[name];
   if (imgPending.has(name)) return imgPending.get(name);
   const pending = (async () => {
@@ -97,6 +98,7 @@ async function wikiImage(name, sources) {
         try { localStorage.setItem(IMG_KEY, JSON.stringify(imgCache)); } catch { /* storage is optional */ }
         return src;
       }
+      wikiMisses.add(name);
     } catch { /* the card continues to display its monogram */ }
     return null;
   })().finally(() => imgPending.delete(name));
@@ -151,31 +153,29 @@ function hydrate(root = document) {
 }
 
 /* ================================================================ motion helpers */
-const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-/* Scroll-triggered reveal: elements with .in-view get .visible when they enter the viewport */
-const revealObserver = "IntersectionObserver" in window && !REDUCED.matches
+/* Scroll-triggered reveal: elements with .in-view get .visible when they enter the viewport.
+   Always active regardless of OS reduced-motion setting so visual animations work everywhere. */
+const revealObserver = "IntersectionObserver" in window
   ? new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); }
       });
-    }, { rootMargin: "0px 0px -60px 0px", threshold: 0.08 })
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 })
   : null;
 
 function hydrateReveal(root = document) {
   if (!revealObserver) {
-    // Reduced motion or no IntersectionObserver: show everything immediately
     root.querySelectorAll(".in-view:not(.visible)").forEach((el) => el.classList.add("visible"));
     return;
   }
   root.querySelectorAll(".in-view:not(.visible)").forEach((el) => revealObserver.observe(el));
 }
 
-/* Assign staggered --i index to cards for cascading entrance animation */
+/* Assign staggered --i index to cards and voice portraits for cascading entrance animation */
 function staggerCards(root = document) {
-  root.querySelectorAll(".grid").forEach((grid) => {
-    [...grid.querySelectorAll(".card")].forEach((card, i) => {
-      card.style.setProperty("--i", String(Math.min(i, 12)));  // cap at 12 to avoid long delays
+  root.querySelectorAll(".grid, .voice-row").forEach((container) => {
+    [...container.querySelectorAll(".card, .voice")].forEach((el, i) => {
+      el.style.setProperty("--i", String(Math.min(i, 12)));  // cap at 12 to avoid long delays
     });
   });
 }
@@ -333,18 +333,54 @@ async function museumsById() {
 /* ================================================================ maps */
 function baseMap(el) {
   const map = L.map(el, { scrollWheelZoom: false });
-  const tiles = (theme) => theme === "dark"
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-  const layer = L.tileLayer(tiles(document.documentElement.dataset.theme), {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO', maxZoom: 19,
-  }).addTo(map);
-  const change = (event) => layer.setUrl(tiles(event.detail));
+  const lightUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+  const darkBaseUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  const darkRefUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}";
+  const osmUrl = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const attr = '&copy; <a href="https://www.esri.com">Esri</a> &amp; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+  let fallback = false;
+  let errCount = 0;
+  const baseLayer = L.tileLayer(lightUrl, { attribution: attr, maxZoom: 19 }).addTo(map);
+  const darkRefLayer = L.tileLayer(darkRefUrl, { maxNativeZoom: 16, maxZoom: 19, pane: "tilePane", zIndex: 250 });
+
+  const syncTheme = (theme) => {
+    const isDark = theme === "dark";
+    el.classList.toggle("map-osm-dark", isDark && fallback);
+    if (fallback) {
+      if (map.hasLayer(darkRefLayer)) map.removeLayer(darkRefLayer);
+      baseLayer.options.maxNativeZoom = 19;
+      baseLayer.setUrl(osmUrl);
+      return;
+    }
+    baseLayer.options.maxNativeZoom = isDark ? 16 : 19;
+    baseLayer.setUrl(isDark ? darkBaseUrl : lightUrl);
+    if (isDark) darkRefLayer.addTo(map);
+    else if (map.hasLayer(darkRefLayer)) map.removeLayer(darkRefLayer);
+  };
+
+  baseLayer.on("tileerror", () => {
+    if (fallback) return;
+    if (++errCount >= 3) {
+      fallback = true;
+      syncTheme(document.documentElement.dataset.theme);
+    }
+  });
+
+  syncTheme(document.documentElement.dataset.theme);
+  const change = (event) => syncTheme(event.detail);
   window.addEventListener("udjat-theme", change);
   map.on("unload", () => window.removeEventListener("udjat-theme", change));
+  setTimeout(() => { try { map.invalidateSize(); } catch { /* map unloaded */ } }, 150);
   return map;
 }
-const pin = (label) => L.divIcon({ className: "pin", html: `<span>${esc(label)}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] });
+const pin = (label) => L.divIcon({
+  className: "pin",
+  html: `<span>${label !== "" && label != null ? `<b class="pin-txt">${esc(label)}</b>` : ""}</span>`,
+  iconSize: [30, 30],
+  iconAnchor: [15, 30],
+  popupAnchor: [0, -28],
+});
 
 function drawMap(el, museums, zoom) {
   const pts = museums.filter((m) => m.latitude !== "" && m.longitude !== "" && m.latitude != null && m.longitude != null);
@@ -353,6 +389,7 @@ function drawMap(el, museums, zoom) {
   const map = baseMap(el);
   pts.forEach((m) =>
     L.marker([m.latitude, m.longitude], { icon: pin("") }).addTo(map)
+      .bindTooltip(esc(m.museum_name), { direction: "top", offset: [0, -28] })
       .bindPopup(`<b>${esc(m.museum_name)}</b><br>${esc(m.city || "")}<br><a href="#/museum/${encodeURIComponent(m.museum_id)}">Open museum</a>`));
   if (pts.length === 1) map.setView([pts[0].latitude, pts[0].longitude], zoom || 13);
   else map.fitBounds(pts.map((m) => [m.latitude, m.longitude]), { padding: [40, 40] });
@@ -406,25 +443,30 @@ function journeySVG(cities) {
     lastY = y;
     const tx = side > 0 ? x + 15 : x - 15;
     return `<g class="jdot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.name)}" aria-pressed="false">
-      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"></circle>
+      <circle class="jdot-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"></circle>
+      <circle class="jdot-core" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"></circle>
       <text x="${tx.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="${side > 0 ? "start" : "end"}">${esc(c.name)}</text></g>`;
   }).join("");
+  const mainD = g.path(NILE_MAIN);
   return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Nile with the cities that have museums">
     <defs>
       <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb8ae"/><stop offset="1" stop-color="#1f8a84"/></linearGradient>
     </defs>
     <path class="sea" d="${coast}"></path>
     <text class="sea-label" x="${W - 18}" y="24" text-anchor="end">Mediterranean Sea</text>
-    <path class="river ghost" d="${g.path(NILE_MAIN)}"></path>
+    <path class="river ghost" d="${mainD}"></path>
     <path class="river ghost thin" d="${g.path(NILE_DAMIETTA)}"></path>
-    <path class="river travelled" id="travelled" d="${g.path(NILE_MAIN)}"></path>
+    <path class="river travelled" id="travelled" d="${mainD}"></path>
+    <path class="river flow" d="${mainD}"></path>
     ${dots}
+    <g class="nile-beacon" id="nile-beacon"><circle cx="0" cy="0" r="6"></circle></g>
   </svg>`;
 }
 
 function startJourney(section, cities) {
   const svg = section.querySelector("svg");
   const river = svg.querySelector("#travelled");
+  const beacon = svg.querySelector("#nile-beacon");
   const total = river.getTotalLength();
   const g = nileGeometry();
   // where along the river each city sits (closest point on the path)
@@ -435,9 +477,15 @@ function startJourney(section, cities) {
   });
   river.style.strokeDasharray = total;
   let current = stopsAt[0] || 0, target = current, frame = null;
-  const place = (len) => { river.style.strokeDashoffset = total - len; };
+  const place = (len) => {
+    river.style.strokeDashoffset = total - len;
+    if (beacon) {
+      const pt = river.getPointAtLength(Math.min(total, Math.max(0, len)));
+      beacon.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+    }
+  };
   const tick = () => {
-    current += (target - current) * 0.08;
+    current += (target - current) * 0.09;
     if (Math.abs(target - current) < 0.5) current = target;
     place(current);
     frame = current !== target ? requestAnimationFrame(tick) : null;
@@ -475,7 +523,11 @@ function startJourney(section, cities) {
 /* ================================================================ landing page */
 async function pageLanding(page) {
   $app.innerHTML = `<section class="hero"><div class="hero-inner">${loading()}</div></section>`;
-  const museums = await api("/museums");
+  // Start all landing fetches concurrently instead of waiting sequentially across 3 waterfalls.
+  const museumsReq = api("/museums");
+  const artifactsReq = api("/artifacts").catch(() => null);
+  const peopleReq = api("/people").catch(() => null);
+  const museums = await museumsReq;
   if (page !== activePage) return;
   const cities = citiesOf(museums);
   const totalArt = museums.reduce((s, m) => s + (Number(m.artifact_count) || 0), 0);
@@ -587,52 +639,60 @@ async function pageLanding(page) {
   };
 
   const el = document.getElementById("spotlight");
-  try {
-    const arts = (await api("/artifacts")).filter((a) => a.about);
-    if (!el.isConnected) return;
-    if (!arts.length) throw new Error("No artifact stories yet");
-    const a = arts.find((x) => /mask of tutankhamun/i.test(x.artifact_name)) || arts[Math.floor(Math.random() * arts.length)];
-    const m = museums.find((x) => x.museum_id === a.museum_id);
-    const intro = a.about.split("\n")[0].split(/(?<=\.)\s+/).slice(0, 2).join(" ");
-    const facts = [["Dynasty", a.dynasty], ["Made of", a.material], ["Found at", a.findspot], ["Where to see it", m && m.museum_name]].filter(([, v]) => v);
-    el.innerHTML = `
-      <div class="band spot-grid">
-        ${media(a.artifact_name, "spot-media", a.sources, { src: a.photo_url })}
-        <div>
-          <p class="kicker">From the collection</p>
-          <h2>${esc(a.artifact_name)}</h2>
-          <p class="about">${esc(intro)}</p>
-          <dl class="spot-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-          <a class="btn" href="#/artifact/${a.artifact_id}">Read its full story</a>
-        </div>
-      </div>`;
-    el.hidden = false;
-    el.classList.add("in-view");
-    hydrate(el);
-  } catch { /* the landing page works without the spotlight */ }
+  const loadSpotlight = (async () => {
+    try {
+      const allArts = await artifactsReq;
+      const arts = (allArts || []).filter((a) => a.about);
+      if (!el.isConnected) return;
+      if (!arts.length) return;
+      const a = arts.find((x) => /mask of tutankhamun/i.test(x.artifact_name)) || arts[Math.floor(Math.random() * arts.length)];
+      const m = museums.find((x) => x.museum_id === a.museum_id);
+      const intro = a.about.split("\n")[0].split(/(?<=\.)\s+/).slice(0, 2).join(" ");
+      const facts = [["Dynasty", a.dynasty], ["Made of", a.material], ["Found at", a.findspot], ["Where to see it", m && m.museum_name]].filter(([, v]) => v);
+      el.innerHTML = `
+        <div class="band spot-grid">
+          ${media(a.artifact_name, "spot-media", a.sources, { src: a.photo_url })}
+          <div>
+            <p class="kicker">From the collection</p>
+            <h2>${esc(a.artifact_name)}</h2>
+            <p class="about">${esc(intro)}</p>
+            <dl class="spot-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+            <a class="btn" href="#/artifact/${a.artifact_id}">Read its full story</a>
+          </div>
+        </div>`;
+      el.hidden = false;
+      el.classList.add("in-view");
+      hydrate(el);
+    } catch { /* the landing page works without the spotlight */ }
+  })();
 
   // People whose portraits speak
   const voices = document.getElementById("voices");
-  try {
-    const speakers = (await api("/people")).filter(canTalk);
-    if (!voices?.isConnected || !speakers.length) return;
-    const famous = /tutankhamun|ramesses ii|nefertiti|cleopatra|hatshepsut|khufu|akhenaten|howard carter/i;
-    const picks = [...speakers.filter((p) => famous.test(personName(p))), ...speakers.filter((p) => !famous.test(personName(p)))].slice(0, 12);
-    voices.innerHTML = `
-      <div class="band">
-        <h2>Ask the pharaohs yourself</h2>
-        <p>${speakers.length === 1 ? "One person" : `${speakers.length} people`} from the collections ${speakers.length === 1 ? "answers" : "answer"} your questions out loud. Choose one to start a conversation.</p>
-        <div class="voice-row">${picks.map((p) => `
-          <a class="voice" href="#/person/${encodeURIComponent(p.person_id)}">
-            ${portrait(p, "voice-media")}
-            <span>${esc(personName(p))}</span>
-          </a>`).join("")}</div>
-        <a class="btn outline" href="#/people">Meet everyone</a>
-      </div>`;
-    voices.hidden = false;
-    voices.classList.add("in-view");
-    hydrate(voices);
-  } catch { /* the landing page works without this section */ }
+  const loadVoices = (async () => {
+    try {
+      const allPeople = await peopleReq;
+      const speakers = (allPeople || []).filter(canTalk);
+      if (!voices?.isConnected || !speakers.length) return;
+      const famous = /tutankhamun|ramesses ii|nefertiti|cleopatra|hatshepsut|khufu|akhenaten|howard carter/i;
+      const picks = [...speakers.filter((p) => famous.test(personName(p))), ...speakers.filter((p) => !famous.test(personName(p)))].slice(0, 12);
+      voices.innerHTML = `
+        <div class="band">
+          <h2>Ask the pharaohs yourself</h2>
+          <p>${speakers.length === 1 ? "One person" : `${speakers.length} people`} from the collections ${speakers.length === 1 ? "answers" : "answer"} your questions out loud. Choose one to start a conversation.</p>
+          <div class="voice-row">${picks.map((p) => `
+            <a class="voice" href="#/person/${encodeURIComponent(p.person_id)}">
+              ${portrait(p, "voice-media")}
+              <span>${esc(personName(p))}</span>
+            </a>`).join("")}</div>
+          <a class="btn outline" href="#/people">Meet everyone</a>
+        </div>`;
+      voices.hidden = false;
+      voices.classList.add("in-view");
+      hydrate(voices);
+    } catch { /* the landing page works without this section */ }
+  })();
+
+  await Promise.all([loadSpotlight, loadVoices]);
 }
 
 /* ================================================================ museums */
@@ -724,7 +784,8 @@ async function pageMuseum(page, id) {
     const pts = rows.filter((r) => r.latitude != null && r.longitude != null && r.latitude !== "" && r.longitude !== "")
       .map((r) => {
         const at = [Number(r.latitude), Number(r.longitude)];
-        L.circleMarker(at, { radius: 6, color: "#a5761f", weight: 2, fillOpacity: .85 }).addTo(nearby).bindPopup(esc(nameOf(r)));
+        L.circleMarker(at, { radius: 7, color: "#e0b45a", fillColor: "#c9962f", weight: 2, fillOpacity: .9 })
+          .addTo(nearby).bindTooltip(esc(nameOf(r)), { direction: "top" }).bindPopup(esc(nameOf(r)));
         return at;
       });
     if (m.latitude == null || m.latitude === "") return;
@@ -1078,16 +1139,24 @@ function wirePlan(out, plan, req, museums) {
   el.hidden = false;
   const map = baseMap(el);
   const points = [];
+  const museumPath = [];
   for (const { m, day, hotel } of stops) {
     const museum = [Number(m.latitude), Number(m.longitude)];
     points.push(museum);
-    L.marker(museum, { icon: pin(day) }).addTo(map).bindPopup(`<b>Day ${day}</b><br>${esc(m.museum_name)}`);
+    museumPath.push(museum);
+    L.marker(museum, { icon: pin(day) }).addTo(map)
+      .bindTooltip(`Day ${day}: ${esc(m.museum_name)}`, { direction: "top", offset: [0, -28] })
+      .bindPopup(`<b>Day ${day}</b><br>${esc(m.museum_name)}`);
     if (hotel) {
       const stay = [hotel.latitude, hotel.longitude];
       points.push(stay);
-      L.circleMarker(stay, { radius: 6, color: "#a5761f", fillOpacity: .8 }).addTo(map).bindPopup(esc(hotel.name));
-      L.polyline([stay, museum], { color: "#1f8a84", weight: 3, dashArray: "5 5" }).addTo(map);
+      L.circleMarker(stay, { radius: 6, color: "#e0b45a", fillColor: "#c9962f", fillOpacity: .9 })
+        .addTo(map).bindTooltip(esc(hotel.name), { direction: "top" }).bindPopup(esc(hotel.name));
+      L.polyline([stay, museum], { color: "#3fb8ae", weight: 3, dashArray: "5 5" }).addTo(map);
     }
+  }
+  if (museumPath.length > 1) {
+    L.polyline(museumPath, { color: "#c9962f", weight: 2.5, opacity: 0.75, dashArray: "8 6" }).addTo(map);
   }
   map.fitBounds(points, { padding: [30, 30], maxZoom: 13 });
   return map;
@@ -1099,8 +1168,7 @@ function wirePlan(out, plan, req, museums) {
    device) and moves the real lips, jaw, eyelids and eyebrows on a 3D-like face mesh (WebGL).
    If that is not possible (old browser, the photo's server blocks it, no face found), a simpler effect is used:
    the jaw drops at the mouth (from the face points, or the face box the avatar notebook found).
-   With "reduce motion" switched on, nothing moves by itself; the mouth only moves while the person speaks. */
-const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
+   Animations remain active across all devices so talking portraits always feel alive. */
 const hasSpeech = () => !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
 
 let cachedVoices = [];
@@ -1241,6 +1309,11 @@ async function fetchNeuralAudio(text, language = "auto", gender = "neutral", per
         body: payload,
         signal: AbortSignal.timeout(18000),
       });
+      if (res.status === 400 || res.status === 404) {
+        const err = new Error(`TTS ${res.status}`);
+        err.noRetry = true;
+        throw err;
+      }
       if (!res.ok) throw new Error(`TTS ${res.status}`);
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
@@ -1249,6 +1322,7 @@ async function fetchNeuralAudio(text, language = "auto", gender = "neutral", per
       return audio;
     } catch (err) {
       lastErr = err;
+      if (err && err.noRetry) break;
     }
   }
   throw lastErr || new Error("Neural TTS failed");
@@ -1581,14 +1655,15 @@ function makeTalker(el, p) {
     img = await loadPhoto(p.photo_url);
     if (!img) { el.classList.add("none"); return; }
     ready = true; el.classList.add("loaded"); render();
+    if (face) animate();
     let checked = false, pts = null, usedPhoto = null;   // checked: the face finder really ran
     try {
       pts = img.crossOrigin ? await findFacePoints(img, face) : undefined;
       checked = pts !== undefined;
-      if (!pts && checked) {   // no face in the main photo: try this person's other photos
+      if (!pts && checked) {   // no face in the main photo: try a couple of this person's other photos
         const others = (await api(`/people/${encodeURIComponent(p.person_id)}/photos`).catch(() => []))
           .filter((o) => safeUrl(o.image_url) && o.image_url !== p.photo_url && !o.looks_like_remains && !NOT_PORTRAIT.test(o.image_url))
-          .slice(0, 6);
+          .slice(0, 2);
         for (const other of others) {
           const im = await loadPhoto(other.image_url);
           if (!im?.crossOrigin || !el.isConnected) continue;
@@ -1614,15 +1689,19 @@ function makeTalker(el, p) {
         render(); animate();
       }
     } catch { mesh = null; flatMouth = null; }
-    if (!mesh && !flatMouth) {   // no face found: the photo can't talk, so only the voice is offered (no "Speaks" label, no moving mouth)
-      noFace = true; el.classList.add("voice-only"); render();
-      if (checked) rememberTalk(p, false);   // don't remember a failure caused by a network problem
-      const page = el.closest(".person-layout");
-      page?.querySelector("[data-speaks-label]")?.remove();
-      const note = page?.querySelector("[data-talk-note]");
-      if (note) note.textContent = "Computer voice. ";
-      const button = page?.querySelector("[data-intro]");
-      if (button) button.textContent = `Listen to ${name}`;
+    if (!mesh && !flatMouth) {
+      if (checked || !face) {   // confirmed no face (or no saved face box): voice-only mode
+        noFace = true; el.classList.add("voice-only"); render();
+        if (checked) rememberTalk(p, false);
+        const page = el.closest(".person-layout");
+        page?.querySelector("[data-speaks-label]")?.remove();
+        const note = page?.querySelector("[data-talk-note]");
+        if (note) note.textContent = "Computer voice. ";
+        const button = page?.querySelector("[data-intro]");
+        if (button) button.textContent = `Listen to ${name}`;
+      } else {   // MediaPipe unavailable/blocked (e.g., CORS): still animate jaw using saved Databricks face box
+        animate();
+      }
     }
   })();
 
@@ -1676,9 +1755,10 @@ function makeTalker(el, p) {
     ctx.save();
     const g = flatMouth || (face && !noFace ? { cx: face.x + face.w / 2, half: face.w * 0.28, lip: face.w * 0.12,
       mouth: face.y + face.h * 0.76, chin: Math.min(1, face.y + face.h * 1.12), faceH: face.h } : null);
-    if (speaking && g) {
+    if (g) {
       const px = X(g.cx), py = Y(Math.min(1, g.chin + g.faceH * 0.3));
-      ctx.translate(px, py); ctx.rotate(m.yaw * 0.25); ctx.scale(1.03, 1.03); ctx.translate(-px, -py);
+      const breath = 1 + (speaking ? 0.028 : 0.008 * Math.sin(t * 1.5));
+      ctx.translate(px, py); ctx.rotate(m.yaw * (speaking ? 0.28 : 0.14)); ctx.scale(breath, breath); ctx.translate(-px, -py);
     }
     ctx.drawImage(img, ox, oy, iw * s, ih * s);
     if (g && m.open > 0.02) {
@@ -1700,9 +1780,6 @@ function makeTalker(el, p) {
   const ease = (key, target, k) => { m[key] += (target - m[key]) * k; };
   const loop = (now) => {
     t = now / 1000;
-    // "reduce motion" on the device: no idle movement, blinking or head turns, but the mouth still moves
-    // when the visitor asks the person to speak (that movement is the content they asked for)
-    const still = REDUCED_MOTION.matches;
     // mouth: follow the letters of the word being spoken; without word timings, a natural-looking babble
     let target = { o: 0, w: 0 };
     if (speaking) {
@@ -1733,21 +1810,21 @@ function makeTalker(el, p) {
     pulse *= 0.9;
     // mouths open fast and close a bit slower
     ease("open", target.o, target.o > m.open ? 0.45 : 0.3); ease("widen", target.w, 0.22);
-    ease("brow", still ? 0 : pulse * 0.8, 0.2);
-    ease("smile", !still && !speaking && t < smileUntil ? 0.7 : 0, 0.06);
-    // head: a slow, small turn (a little more while speaking)
-    const amp = still ? (speaking ? 0.25 : 0) : speaking ? 1 : 0.35;
+    ease("brow", pulse * 0.8, 0.2);
+    ease("smile", !speaking && t < smileUntil ? 0.7 : 0, 0.06);
+    // head: a slow, natural turn (more expressive while speaking)
+    const amp = speaking ? 1.15 : 0.5;
     ease("yaw", amp * (0.07 * Math.sin(t * 0.9) + 0.03 * Math.sin(t * 2.3)), 0.1);
     ease("pitch", amp * (0.04 * Math.sin(t * 1.3 + 1)), 0.1);
     // blinking every few seconds
-    if (!still && t > nextBlink && blinkStart < 0) blinkStart = t;
+    if (t > nextBlink && blinkStart < 0) blinkStart = t;
     if (blinkStart >= 0) {
       const b = (t - blinkStart) / 0.18;
       m.blink = b < 1 ? Math.sin(b * Math.PI) : 0;
       if (b >= 1) { blinkStart = -1; nextBlink = t + 2.5 + Math.random() * 4; }
     }
     render();
-    const keepGoing = (mesh && !still) || speaking || m.open > 0.01 || m.smile > 0.01;
+    const keepGoing = Boolean(mesh || flatMouth || (!noFace && face) || speaking || m.open > 0.01 || m.smile > 0.01);
     frame = keepGoing ? requestAnimationFrame(loop) : null;
   };
   const animate = () => { if (frame === null) frame = requestAnimationFrame(loop); };

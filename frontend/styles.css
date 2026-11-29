@@ -261,7 +261,11 @@ input[type=range] { accent-color: var(--faience); width: 100%; }
   .journey-map { position: sticky; top: 64px; height: 36vh; z-index: 2; background: linear-gradient(180deg, var(--night) 80%, transparent); justify-content: center; }
   /* the map fills its strip; the view follows the river (see startJourney) */
   .journey-map { height: 40vh; min-height: 230px; max-height: 360px; overflow: hidden; background: var(--night); box-shadow: 0 16px 18px -8px var(--night); }
-  .journey-map svg { width: 100%; height: 100%; max-height: none; }
+  .journey-map { display: block; }
+  .journey-map svg { position: absolute; left: 0; top: 0; max-height: none; transform-origin: 0 0; will-change: transform; }
+  /* lighter drawing on phones so the map moves smoothly */
+  .journey .river.travelled { filter: none; }
+  .journey .nile-beacon circle { filter: none; stroke: var(--ochre); stroke-width: 3; }
   .journey .jdot text { font-size: 13px; }
   .journey-steps { gap: 2.5rem; padding-top: 1.2rem; }
 }

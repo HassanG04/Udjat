@@ -577,7 +577,7 @@ function citiesOf(museums) {
    pushed apart so every circle can be seen and tapped; a thin line links a moved circle to its real place. */
 function journeyLayout(cities, g = nileGeometry()) {
   const { W, X, Y } = g;
-  const MIN = 26;   // smallest gap between two circles (map units)
+  const MIN = 19;   // smallest gap between two circles (map units)
   const pts = cities.map((c) => ({ c, tx: X(c.lon), ty: Y(c.lat), x: X(c.lon), y: Y(c.lat) }));
   for (let round = 0; round < 120; round++) {
     for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
@@ -661,14 +661,24 @@ function startJourney(section, cities) {
   /* Phones: the whole Nile is too tall for the small map strip, so the map shows a closer view
      that travels down the river with the glowing dot. Wider screens keep the whole map. */
   const phone = window.matchMedia("(max-width: 860px)");
+  const mapBox = svg.parentElement;
+  const VIEW = 250;   // phones show this much of the map's width (the full map is 420)
+  /* The whole map is drawn once, larger, and slid inside its strip with a GPU transform.
+     Sliding a finished picture is much smoother on phones than redrawing the map every frame. */
+  let zoom = 0;
   const camera = (pt) => {
-    if (!phone.matches) { svg.setAttribute("viewBox", `0 0 ${g.W} ${g.H}`); return; }
-    const box = svg.getBoundingClientRect();
-    const aspect = box.width && box.height ? box.width / box.height : 1.4;
-    const w = Math.min(g.W, 250), h = Math.min(g.H, w / aspect);
+    if (!phone.matches) {
+      if (zoom) { svg.style.width = svg.style.height = svg.style.transform = ""; zoom = 0; }
+      return;
+    }
+    const bw = mapBox.clientWidth, bh = mapBox.clientHeight;
+    if (!bw || !bh) return;
+    const k = bw / VIEW;
+    if (k !== zoom) { zoom = k; svg.style.width = `${g.W * k}px`; svg.style.height = `${g.H * k}px`; }
+    const w = VIEW, h = Math.min(g.H, bh / k);
     const x = Math.min(g.W - w, Math.max(0, pt.x - w / 2));
     const y = Math.min(g.H - h, Math.max(0, pt.y - h * 0.45));
-    svg.setAttribute("viewBox", `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+    svg.style.transform = `translate3d(${(-x * k).toFixed(1)}px, ${(-y * k).toFixed(1)}px, 0)`;
   };
   const place = (len) => {
     river.style.strokeDashoffset = total - len;
@@ -676,11 +686,11 @@ function startJourney(section, cities) {
     if (beacon) beacon.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
     camera(pt);
   };
-  const refit = () => place(current);
+  const refit = () => { zoom = -1; place(current); follow(); };
   phone.addEventListener?.("change", refit);
   window.addEventListener("resize", refit, { passive: true });
   const tick = () => {
-    current += (target - current) * 0.09;
+    current += (target - current) * (phone.matches ? 0.16 : 0.09);
     if (Math.abs(target - current) < 0.5) current = target;
     place(current);
     frame = current !== target ? requestAnimationFrame(tick) : null;
@@ -693,7 +703,7 @@ function startJourney(section, cities) {
       d.classList.toggle("active", j === i);
       d.setAttribute("aria-pressed", String(j === i));
     });
-    target = stopsAt[i];
+    if (!phone.matches) target = stopsAt[i];   // phones: the river follows the scroll smoothly (see follow)
     if (frame === null) frame = requestAnimationFrame(tick);
   };
   dots.forEach((dot, i) => {
@@ -706,8 +716,27 @@ function startJourney(section, cities) {
       if (event.key === "Enter" || event.key === " ") { event.preventDefault(); jump(); }
     });
   });
+  /* Phones: the glowing dot moves with the scroll, gliding between cities instead of jumping from one to the next */
+  function follow() {
+    if (!phone.matches || !steps.length) return;
+    const top = mapBox.getBoundingClientRect().bottom;
+    const line = top + (window.innerHeight - top) * 0.4;
+    const centers = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+    let next = stopsAt[0];
+    if (line >= centers[centers.length - 1]) next = stopsAt[stopsAt.length - 1];
+    else if (line > centers[0]) {
+      const i = centers.findIndex((c, j) => line >= c && line < centers[j + 1]);
+      const f = (line - centers[i]) / Math.max(1, centers[i + 1] - centers[i]);
+      next = stopsAt[i] + (stopsAt[i + 1] - stopsAt[i]) * f;
+    }
+    target = next;
+    if (frame === null) frame = requestAnimationFrame(tick);
+  }
+  window.addEventListener("scroll", follow, { passive: true });
+  window.addEventListener("resize", refit, { passive: true });
   place(current);
   if (steps.length) activate(0);
+  follow();
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
   }, { rootMargin: "-45% 0px -45% 0px" }) : null;
@@ -715,6 +744,7 @@ function startJourney(section, cities) {
   return () => {
     io?.disconnect(); if (frame !== null) cancelAnimationFrame(frame);
     phone.removeEventListener?.("change", refit); window.removeEventListener("resize", refit);
+    window.removeEventListener("scroll", follow);
   };
 }
 

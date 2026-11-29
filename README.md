@@ -6,6 +6,21 @@ Google Search grounding. If Google Search is unavailable, discovery and enrichme
 live Wikipedia search and article HTML (including infobox data absent from plain-text extracts).
 Outputs retain the original GEM facts and parameter column layouts.
 
+The project now runs end to end:
+
+1. **Ingestion** (this pipeline) writes raw, facts and parameter CSVs for each museum or site.
+2. **Databricks Free Edition** loads them through Bronze, Silver and Gold tables in the `udjat` catalog,
+   and adds ticket prices, hotels, nearby attractions and restaurants, and photos of people, artifacts
+   and museums.
+3. **A FastAPI backend** on Azure App Service reads the Gold tables and serves them to the website.
+4. **The website** (plain HTML, CSS and JavaScript) is hosted as an Azure Storage static website and
+   updates automatically from GitHub. People on the site answer questions out loud with an animated face.
+
+| Part | Address |
+| --- | --- |
+| Website | https://udjatweb.z1.web.core.windows.net |
+| API | https://udjat-museum-api-cad3fmd4cdhnb6bd.uaenorth-01.azurewebsites.net (interactive docs at `/docs`) |
+
 ## Layout
 
 ```text
@@ -27,6 +42,23 @@ Data/
     bronze_load_manifest.json        # loaded files and verified checksums
 Medallion Structure/
   database_connector.ipynb          # SQLAlchemy connection + raw-document loading
+  udjat_notebook                    # Databricks: per-museum Bronze → Silver → Gold pipeline
+  udjat_workflow                    # Databricks: runs udjat_notebook for every *_raw_data volume
+  udjat_hotels_tables               # Databricks: creates the hotel, attraction and restaurant tables (safe to rerun)
+  udjat_hotels_notebook             # Databricks: hotels, attractions and restaurants from SerpApi
+  udjat_person_avatars              # Databricks: photos of people and which ones can talk
+Backend/
+  app.py                           # FastAPI endpoints (museums, people, artifacts, hotels, places, photos, assistant, planner)
+  catalog.py                       # reads the Gold tables, 5-minute cache, offline snapshot mode
+  trip_planner.py                  # budget planner
+  deploy_azure.sh                  # packs and deploys the API, then uploads the website
+  requirements.txt
+frontend/
+  index.html, app.js, styles.css   # the website (single page, hash routes such as #/people)
+  config.js                        # API address
+  photos.js                        # hand-picked museum photos
+.github/workflows/
+  deploy-website.yml               # uploads frontend/ to Azure Storage on every push to main
 src/udjat/
   ingestion.py                     # reusable extraction/enrichment and CLI
   paths.py                         # one source of truth for paths
@@ -152,16 +184,18 @@ supports `MUSEUM_HOTELS_CSV` for an explicit CSV path and `MUSEUM_HOTELS_TABLE` 
 a comma-separated list of three-part Databricks table names. Refresh the preview
 after adding a CSV. Hotel data stays outside the museum retrieval index.
 
-The downloaded hotel notebooks define these fields. They are Databricks source
-files, so coverage and null rates require the exported table rows.
+The hotel notebooks now produce these fields in `udjat.gold.hotel` (also in `udjat.silver.hotel`):
 
-| Requested field | Notebook output |
+| Requested field | Column |
 | --- | --- |
-| Latitude and longitude | `latitude` and `longitude` in `udjat.gold.hotel` |
-| Number of beds | No dedicated bed-count column in the hotel tables |
-| Stars | `hotel_class` in `udjat.gold.hotel`. `overall_rating` holds guest ratings. |
-| Food availability | Food services can appear as text in `udjat.silver.hotel_amenity.amenity`. No dedicated availability or meal-inclusion field. |
-| Price | `rate_per_night` and `total_rate` in `udjat.silver.hotel_price_snapshot`, with currency, stay dates and fetch time. Join to hotels on `property_token`. |
+| Latitude and longitude | `latitude`, `longitude` |
+| Number of beds | `number_beds` (from the hotel's essential information, when Google lists it) |
+| Stars | `hotel_class`. `overall_rating` holds guest ratings. |
+| Food | `food` (food-related amenities), `has_breakfast`, `has_restaurant` |
+| Price per night | `price_per_night` and `currency` (EGP). The full history stays in `udjat.silver.hotel_price_snapshot`. |
+| Photo | `photo_url`, `photo_thumb_url` |
+
+Hotels are linked to museums through `udjat.gold.museum_hotel` (`distance_km`, `search_rank`, up to 30 km away).
 
 ## Current run checkpoint
 
@@ -193,3 +227,187 @@ the source article's lead paragraph is used verbatim. Reviewed field corrections
 
 Use `uv run python -m udjat.ingestion --workers 1` to reuse checkpoints. The database was not
 reloaded during this parameter-extraction run; its previous raw-document snapshots remain unchanged.
+
+## Databricks pipeline (Free Edition)
+
+Everything runs in Databricks Free Edition: serverless compute, one SQL warehouse and the `udjat`
+catalog with `bronze`, `silver` and `gold` schemas. The notebooks are in `Medallion Structure/`.
+
+### Inputs
+
+- One volume per museum or site, named `<museum_id>_raw_data` in `udjat.bronze`, holding
+  `<museum_id>_raw.csv`, `<museum_id>_facts.csv` and `<museum_id>_parameters.csv`.
+  The facts file can carry optional `Photo URL` and `Photo Credit` columns to choose a photo by hand.
+- `/Volumes/udjat/bronze/gem_raw_data/museums_prices_locations.csv`: one row per museum or site with
+  address, coordinates and ticket prices (Egyptian and foreign, adult and student). Every museum in it is
+  added to `gold.museum`, and a museum without a row here stops the pipeline.
+- The SerpApi key is a Databricks secret (`udjat` scope, `serpapi_key`), never written in a notebook
+  or saved in raw responses.
+
+### Run order
+
+Run each notebook with **Run all**, one after the other:
+
+1. `udjat_hotels_tables`: creates missing tables and columns. Uses `CREATE TABLE IF NOT EXISTS`,
+   so it never deletes data.
+2. `udjat_workflow`: runs `udjat_notebook` for every `*_raw_data` volume (volumes named hotels,
+   attractions or restaurants are skipped).
+3. `udjat_hotels_notebook`: hotels, attractions and restaurants for every museum
+   (about 3 SerpApi searches per museum). Also writes CSV copies to `/Volumes/udjat/gold/exports`.
+4. `udjat_person_avatars`: photos of people (see below).
+
+### Gold tables
+
+| Table | Contents |
+| --- | --- |
+| `museum`, `museum_ticket` | Museums and sites with location, photo and ticket prices |
+| `person`, `artifact`, `person_artifact` | People (one row per person, `source_museums` lists their museums), artifacts and the links between them |
+| `hotel`, `museum_hotel` | Hotels and their distance from each museum |
+| `attraction`, `museum_attraction` | Up to 10 popular places within 15 km of each museum, with rating, reviews, category, opening hours and photo |
+| `restaurant`, `museum_restaurant` | Up to 10 restaurants within 5 km, with rating, price level and photo |
+| `person_avatar_candidate` | Up to 6 downloaded photos per person, with credit, licence and face check results |
+| `person_avatar`, `person_media` (views) | The photo each person talks with, and what the website shows: `animate`, `photo_only` or `no_photo` |
+
+People, artifacts and museums also have `photo_url`, `photo_thumb_url`, `photo_credit`,
+`photo_license` and `photo_page`. Photos come from the team's `Photo URL` first, then from a specific
+Wikipedia page in the sources, then from the subject's own Wikipedia page (never from the text in
+brackets, such as "official" in "Ti (official)").
+
+### Current data
+
+17 museums and sites, 95 people, 309 hotel links, 147 attractions and 170 restaurants.
+92 of the 95 people have photos.
+
+| Museum or site | `museum_id` | City | Hotels | Attractions | Restaurants | Group |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| Grand Egyptian Museum | `gem` | Giza | 18 | 10 | 10 | Museums from the ingestion pipeline |
+| Egyptian Museum | `egyptian_museum` | Cairo | 20 | 10 | 10 | Museums from the ingestion pipeline |
+| National Museum of Egyptian Civilization | `nmec` | Cairo | 20 | 10 | 10 | Museums from the ingestion pipeline |
+| Graeco-Roman Museum | `graeco_roman` | Alexandria | 20 | 10 | 10 | Museums from the ingestion pipeline |
+| Nubia Museum | `nubia` | Aswan | 20 | 10 | 10 | Museums from the ingestion pipeline |
+| Museum of Islamic Art | `islamic_art` | Cairo | 20 | 10 | 10 | Museums from the ingestion pipeline |
+| Coptic Museum | `coptic` | Cairo | 20 | 10 | 10 | Museums from the ingestion pipeline |
+| Karnak Temple Complex | `karnak` | Luxor | 20 | 10 | 10 | Temples and sites |
+| Luxor Temple | `luxor_temple` | Luxor | 20 | 10 | 10 | Temples and sites |
+| Deir el-Bahari (Temple of Hatshepsut) | `deir_el_bahari` | Luxor | 20 | 10 | 10 | Temples and sites |
+| Abu Simbel Temples | `abu_simbel` | Abu Simbel | 20 | 2 | 10 | Temples and sites |
+| Dendera Temple Complex | `dendera` | Dendera | 11 | 5 | 10 | Temples and sites |
+| Temple of Horus at Edfu | `edfu` | Edfu | 4 | 3 | 10 | Temples and sites |
+| Giza Pyramids Complex | `giza_pyramids` | Giza | 18 | 10 | 10 | Temples and sites |
+| Valley of the Kings | `valley_of_the_kings` | Luxor | 18 | 10 | 10 | New sites (November 2026) |
+| Saqqara Necropolis | `saqqara` | Saqqara | 20 | 7 | 10 | New sites (November 2026) |
+| Luxor Museum | `luxor_museum` | Luxor | 20 | 10 | 10 | New sites (November 2026) |
+
+The new sites added 14 people (among them Howard Carter, Imhotep, Ramesses I, Unas and Twosret) and linked
+existing people such as Tutankhamun, Ramesses II and Djoser to them. Small towns and remote sites (Edfu,
+Abu Simbel, Dendera) have fewer hotels and attractions nearby; the numbers reflect what is actually there.
+Philae, Kom Ombo, Medinet Habu and Valley of the Queens were prepared too and can be added later with the
+steps below.
+
+Ticket prices for the new sites come from the Ministry of Tourism and Antiquities list of November 2024
+and should be checked on the official ticket site before publishing.
+
+### Adding a museum or site
+
+1. Add its row to `museums_prices_locations.csv` (upload it without a `(1)` in the name).
+2. Create the volume `<museum_id>_raw_data` and upload its three CSV files.
+3. Run the four notebooks in the order above. No code changes are needed.
+
+### Exports
+
+CSV copies of the Gold tables can be written to `/Volumes/udjat/gold/exports` (existing files with the
+same name are replaced). The hotel notebook exports the hotel, attraction and restaurant tables itself.
+
+## Talking portraits
+
+People speak on the website with their own photo.
+
+**In Databricks**, `udjat_person_avatars` downloads up to 6 Wikipedia photos per person into the
+`udjat.gold.person_avatars` volume, records credit and licence, and checks each for one clear front-facing
+face (OpenCV, `opencv-python-headless==4.10.0.84`). Photos of human remains (mummies, skulls) and of objects
+(coffins, stelae, reliefs, group statues) are never animated. It waits and retries when Wikipedia asks it to
+slow down. A `rules_version` column makes it redo everyone automatically when the photo rules change;
+otherwise it only processes new people.
+
+**In the browser**, the website finds about 470 points on the face with MediaPipe Face Landmarker
+(free, runs on the visitor's device) and animates a WebGL face mesh: the jaw opens from its hinge, the lips
+take the shape of each letter, the inside of the mouth and the upper teeth appear in the statue's own colour,
+the eyes blink and the head turns slightly. The voice is the browser's speech synthesis, and answers come
+from the museum assistant.
+
+- If the main photo has no usable face, the person's other photos are tried.
+- Without WebGL, a simpler jaw movement is used at the exact mouth position. Without speech support, the face
+  still talks, timed to the text.
+- With "reduce motion" switched on, nothing moves by itself; the mouth moves only while the person speaks.
+- If no face can be found, the person gets the voice only and no "Speaks" label.
+- Add `?points=1` to a person's address (for example `#/person/24?points=1`) to see where the face was found.
+
+**Face check (for the team):** open `#/face-check` on the website and click **Check all photos**. It finds the
+best talking photo for every person and gives SQL to paste in the Databricks SQL Editor. Run it, then run
+`udjat_person_avatars` once, so every visitor sees the same people as "Speaks".
+
+To change one person's photo by hand:
+
+```sql
+SELECT candidate_no, good_for_animation, face_size, image_url
+FROM udjat.gold.person_avatar_candidate WHERE person_key = 'tutankhamun' ORDER BY candidate_no;
+
+UPDATE udjat.gold.person_avatar_candidate SET chosen = (candidate_no = 3) WHERE person_key = 'tutankhamun';  -- talk with photo 3
+UPDATE udjat.gold.person_avatar_candidate SET chosen = false WHERE person_key = 'tutankhamun';               -- photo only
+```
+
+The website labels animations as an animated portrait with a computer voice and shows each photo's credit.
+
+## Backend API
+
+FastAPI in `Backend/`, deployed to Azure App Service (Linux, Python 3.12, plan B1, region UAE North,
+resource group `museum-rg`). It reads the Gold tables through the Databricks SQL warehouse and caches each
+table for 5 minutes, so Databricks changes reach the site within 5 minutes without a redeploy. Optional
+tables (attractions, restaurants, person media, photos) return empty lists if they are missing.
+
+| Endpoint | Returns |
+| --- | --- |
+| `/museums`, `/museums/{id}` | Museums and sites |
+| `/museums/{id}/artifacts`, `…/people`, `…/hotels`, `…/attractions`, `…/restaurants` | What belongs to one museum |
+| `/artifacts`, `/artifacts/{id}`, `/artifacts/{id}/people` | Artifacts |
+| `/people`, `/people/{id}`, `/people/{id}/artifacts` | People, with `media_status`, photo and face position |
+| `/people/{id}/photos`, `/photos` | Every downloaded photo per person |
+| `/hotels`, `/attractions`, `/restaurants` | Everything near every museum |
+| `POST /assistant`, `POST /planner` | Museum assistant answers and budget trip plans |
+
+Settings (Azure **Environment variables**, or `Backend/.env` locally, which is never committed):
+`DATABRICKS_SERVER_HOSTNAME`, `DATABRICKS_HTTP_PATH`, `DATABRICKS_TOKEN`, `ALLOWED_ORIGINS`
+(defaults to the website address) and `SCM_DO_BUILD_DURING_DEPLOYMENT=true`.
+
+### Deploying the API
+
+From the repository root, in Git Bash, after `az login`:
+
+```bash
+bash Backend/deploy_azure.sh
+```
+
+The script sets the startup command (`python -m uvicorn Backend.app:app --host 0.0.0.0 --port 8000`),
+waits 90 seconds for the settings to apply, uploads the package and checks the live API. It works on
+Windows: Python makes the zip when `zip` is missing, and `MSYS_NO_PATHCONV=1` keeps Azure IDs intact.
+If it reports a failure after "Starting the site", check `/` on the API: a new `release` value means the
+deploy went through. The final website upload needs a Storage Blob Data role; the GitHub Action uploads the
+website anyway. Changing settings in the Azure Portal during a deploy stops the deploy.
+
+## Website
+
+The `frontend/` folder is uploaded to the `$web` container of the `udjatweb` storage account by
+`.github/workflows/deploy-website.yml` on every push to `main` that changes `frontend/`
+(secret `AZURE_STORAGE_CONNECTION_STRING`). Press Ctrl+F5 after a deploy to skip the browser cache.
+
+Pages: home (Nile journey, featured artifact, people who speak, trip teaser), museums with tabs for
+artifacts, people, hotels, things to see nearby and where to eat (with a map), artifacts, people, hotels,
+the museum assistant, the budget planner, photo credits and the team's face check. People's photos come
+only from the database, never guessed, so a person is never shown with someone else's face.
+
+## Team access
+
+- **GitHub:** repository `HassanG04/depi_museum`. Use `git pull` on `main` before starting work.
+- **Azure:** team members are added to `museum-rg` with the Contributor role (Access control (IAM)).
+- **Databricks:** each member uses their own token. Tokens, the SerpApi key and the storage connection
+  string are never committed.

@@ -130,6 +130,19 @@ const HIDDEN = /(^|_)(ids?|key)$|loaded_at|updated_at|created_at|^sources?$|sour
 const uniq = (arr) => [...new Set(arr.filter(Boolean))];
 const safeUrl = (value) => typeof value === "string" && /^https?:\/\//i.test(value) ? value : null;
 const museumIds = (row) => row.museum_ids || (row.museum_id ? [row.museum_id] : []);
+const mapsPlaceUrl = (row, fallbackQuery = "") => {
+  if (row?.latitude != null && row?.longitude != null && row.latitude !== "" && row.longitude !== "") {
+    return `https://www.google.com/maps/search/?api=1&query=${row.latitude},${row.longitude}`;
+  }
+  const q = String(fallbackQuery || "").trim();
+  return q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}` : null;
+};
+const restaurantMenuUrl = (name, city, website) =>
+  safeUrl(website) || `https://www.google.com/search?q=${encodeURIComponent(`${name || ""} ${city || ""} Egypt menu`.trim())}`;
+const hotelBookingUrl = (hotel, city = "") =>
+  hotelLink(hotel) || `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${hotelName(hotel)} ${city || hotel?.city || ""} Egypt`.trim())}`;
+const ticketPortalUrl = (museumId) => museumId === "gem" ? "https://tickets.gem.eg/" : "https://egymonuments.com/";
+const placeId = (row, kind) => row?.id || row?.[`${kind}_id`] || row?.place_id || null;
 
 function api(path, opts) {
   if (!opts && cache.has(path)) return cache.get(path);
@@ -417,9 +430,9 @@ const placeCard = (p, kind) => {
   const rating = Number(p.rating) || null, reviews = Number(p.reviews) || 0;
   const label = kind === "attraction" && p.activity_subtype && (!p.category || p.category === "Tourist attraction")
     ? pretty(p.activity_subtype) : p.category;
-  const maps = p.latitude != null && p.longitude != null
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.latitude},${p.longitude}`)}` : null;
+  const maps = mapsPlaceUrl(p, `${name} ${p.city || ""} Egypt`);
   const site = safeUrl(p.website);
+  const pid = placeId(p, kind);
   return `
   <div class="card place has-media">
     ${media(name, "card-media", "", { src: p.photo_url, wiki: false })}
@@ -437,7 +450,7 @@ const placeCard = (p, kind) => {
         ${p.price_level ? `<span class="tag">${esc(p.price_level)}</span>` : ""}
       </div>
       <div class="hotel-bottom">
-        ${(p[`${kind}_id`] || p.place_id) ? `<a class="btn small ghost" href="#/${esc(kind)}/${encodeURIComponent(p[`${kind}_id`] || p.place_id)}">${kind === "restaurant" ? "Restaurant page" : "Activity page"}</a>` : ""}
+        ${pid ? `<a class="btn small ghost" href="#/${esc(kind)}/${encodeURIComponent(pid)}">${kind === "restaurant" ? "Restaurant page" : "Activity page"}</a>` : ""}
         ${site ? `<a class="btn small" href="${esc(site)}" target="_blank" rel="noopener noreferrer">${kind === "restaurant" ? "Menu / Website ↗" : "Website ↗"}</a>` : ""}
         ${maps ? `<a class="btn small ghost" href="${esc(maps)}" target="_blank" rel="noopener noreferrer">Directions ↗</a>` : ""}
       </div>
@@ -1138,9 +1151,8 @@ async function pageHotel(page, id) {
   }
   const nearMuseums = matches.map((r) => byId[r.museum_id]).filter(Boolean);
   const price = hotelPrice(h), rating = hotelRating(h);
-  const link = hotelLink(h) || `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${hotelName(h)} ${h.city || ""} Egypt`.trim())}`;
-  const maps = h.latitude != null && h.longitude != null
-    ? `https://www.google.com/maps/search/?api=1&query=${h.latitude},${h.longitude}` : null;
+  const link = hotelBookingUrl(h);
+  const maps = mapsPlaceUrl(h, `${hotelName(h)} ${h.city || ""} Egypt`);
   $app.innerHTML = `
     <a class="back" href="#/hotels">${isAr ? "→ كل الفنادق" : "← All hotels"}</a>
     <div class="artifact-layout">
@@ -1187,10 +1199,8 @@ async function pagePlace(page, kind, id) {
   const name = first(p, [`${kind}_name`, "name"]) || "Place";
   const m = p.museum_id && byId[p.museum_id];
   const web = safeUrl(p.website);
-  const menuUrl = web || (kind === "restaurant"
-    ? `https://www.google.com/search?q=${encodeURIComponent(`${name} ${p.city || ""} Egypt menu`.trim())}` : null);
-  const maps = p.latitude != null && p.longitude != null
-    ? `https://www.google.com/maps/search/?api=1&query=${p.latitude},${p.longitude}` : null;
+  const menuUrl = kind === "restaurant" ? restaurantMenuUrl(name, p.city, web) : web;
+  const maps = mapsPlaceUrl(p, `${name} ${p.city || ""} Egypt`);
   $app.innerHTML = `
     <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/planner"}">${m ? `← ${esc(m.museum_name)}` : `← ${esc(t("nav_planner"))}`}</a>
     <div class="artifact-layout">
@@ -1482,10 +1492,8 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}, restByName = {
       const city = it.city || m.city || d.city || "";
       const lat = it.latitude ?? (m.latitude != null ? Number(m.latitude) : null);
       const lon = it.longitude ?? (m.longitude != null ? Number(m.longitude) : null);
-      const tUrl = safeUrl(it.ticket_booking_url) || (it.id === "gem" ? "https://tickets.gem.eg/" : "https://egymonuments.com/");
-      const mUrl = safeUrl(it.maps_url) || (lat != null && lon != null
-        ? `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
-        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${it.name} ${city} Egypt`)}`);
+      const tUrl = safeUrl(it.ticket_booking_url) || ticketPortalUrl(it.id);
+      const mUrl = safeUrl(it.maps_url) || mapsPlaceUrl({ latitude: lat, longitude: lon }, `${it.name} ${city} Egypt`);
       if (it.id && !seenT.has(it.id)) {
         seenT.add(it.id);
         tickets.push({
@@ -1502,12 +1510,8 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}, restByName = {
       const city = hotel.city || cat.city || d.city || "";
       const direct = safeUrl(hotel.link) || safeUrl(cat.link);
       const bUrl = (hotel.booking_is_direct ? safeUrl(hotel.booking_url) : null)
-        || direct
-        || safeUrl(hotel.booking_url)
-        || `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${hotel.name || ""} ${city} Egypt`.trim())}`;
-      const mUrl = safeUrl(hotel.maps_url) || (hotel.latitude != null && hotel.longitude != null
-        ? `https://www.google.com/maps/search/?api=1&query=${hotel.latitude},${hotel.longitude}`
-        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.name || ""} ${city} Egypt`)}`);
+        || safeUrl(hotel.booking_url) || hotelBookingUrl(cat.link ? cat : hotel, city);
+      const mUrl = safeUrl(hotel.maps_url) || mapsPlaceUrl(hotel, `${hotel.name || ""} ${city} Egypt`);
       hotel = {
         ...hotel, city,
         hotel_class: hotel.hotel_class ?? (Number(cat.hotel_class) || null),
@@ -1523,25 +1527,17 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}, restByName = {
       }
     }
     const dayMid = items[0]?.id || null;
-    const restaurants = (d.restaurants || []).map((r) => {
-      const catR = restByName[String(r.name || "").toLowerCase()] || {};
-      const web = safeUrl(r.website) || safeUrl(catR.website);
-      const menuUrl = safeUrl(r.menu_url) || web || `https://www.google.com/search?q=${encodeURIComponent(`${r.name || ""} ${d.city || ""} Egypt menu`.trim())}`;
-      const mUrl = safeUrl(r.maps_url) || (r.latitude != null && r.longitude != null
-        ? `https://www.google.com/maps/search/?api=1&query=${r.latitude},${r.longitude}`
-        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${r.name || ""} ${d.city || ""} Egypt`)}`);
-      const rid = r.id || r.restaurant_id || catR.restaurant_id || catR.place_id || r.place_id || null;
-      return { ...r, id: rid, website: web, menu_url: menuUrl, maps_url: mUrl, photo_url: safeUrl(r.photo_url) || safeUrl(catR.photo_url) };
-    });
-    const attractions = (d.attractions || []).map((a) => {
-      const catA = attrByName[String(a.name || "").toLowerCase()] || {};
-      const web = safeUrl(a.website) || safeUrl(catA.website);
-      const mUrl = safeUrl(a.maps_url) || (a.latitude != null && a.longitude != null
-        ? `https://www.google.com/maps/search/?api=1&query=${a.latitude},${a.longitude}`
-        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.name || ""} ${d.city || ""} Egypt`)}`);
-      const aid = a.id || a.attraction_id || catA.attraction_id || catA.place_id || a.place_id || null;
-      return { ...a, id: aid, website: web, maps_url: mUrl, photo_url: safeUrl(a.photo_url) || safeUrl(catA.photo_url) };
-    });
+    const normalizePlace = (row, kind, catalogMap) => {
+      const cat = catalogMap[String(row.name || "").toLowerCase()] || {};
+      const web = safeUrl(row.website) || safeUrl(cat.website);
+      const mUrl = safeUrl(row.maps_url) || mapsPlaceUrl(row, `${row.name || ""} ${d.city || ""} Egypt`);
+      const id = placeId(row, kind) || placeId(cat, kind);
+      const out = { ...row, id, website: web, maps_url: mUrl, photo_url: safeUrl(row.photo_url) || safeUrl(cat.photo_url) };
+      if (kind === "restaurant") out.menu_url = safeUrl(row.menu_url) || restaurantMenuUrl(row.name, d.city, web);
+      return out;
+    };
+    const restaurants = (d.restaurants || []).map((r) => normalizePlace(r, "restaurant", restByName));
+    const attractions = (d.attractions || []).map((a) => normalizePlace(a, "attraction", attrByName));
     [["restaurant", restaurants], ["attraction", attractions]].forEach(([kind, list]) => {
       list.slice(0, 2).forEach((pl) => {
         if (!pl?.name || seenP.has(`${kind}:${pl.name}`)) return;
@@ -1551,7 +1547,7 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}, restByName = {
           category: pl.category, rating: pl.rating ?? null, website: pl.website,
           menu_url: pl.menu_url || pl.website || pl.maps_url,
           booking_url: pl.menu_url || pl.website || pl.maps_url,
-          has_direct_website: Boolean(pl.website), maps_url: pl.maps_url, photo_url: safeUrl(pl.photo_url),
+          has_direct_website: Boolean(pl.website), maps_url: pl.maps_url, photo_url: pl.photo_url,
         });
       });
     });

@@ -19,8 +19,6 @@ from urllib.request import Request, urlopen
 from .museum_chat import (
     ANSWER_PROMPT,
     MESSAGES,
-    ROUTE_PROMPT,
-    VERIFY_PROMPT,
     Document,
     Knowledge,
     Reply,

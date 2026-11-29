@@ -21,7 +21,7 @@ from dotenv import load_dotenv
 from google import genai
 from pydantic import BaseModel, ConfigDict, Field
 
-from .paths import ROOT, csv_path, museum_dir, slug
+from .paths import ROOT, csv_path, museum_dir
 
 MUSEUMS = ['Egyptian Museum', 'National Museum of Egyptian Civilization',
            'Graeco-Roman Museum', 'Nubia Museum', 'Museum of Islamic Art', 'Coptic Museum']

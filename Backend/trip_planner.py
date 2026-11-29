@@ -180,18 +180,28 @@ def _hotel_booking_urls(hotel, city=""):
     return direct or fallback, bool(direct), _maps_url(hotel, search_q)
 
 
-def pick_hotel(museum, regressor, rates, cap, rooms, preferences, *, mode="balanced", avoid_ids=None):
-    options = regressor.nearby(museum)
+def _select_hotel(
+    options,
+    regressor,
+    rates,
+    cap,
+    rooms,
+    preferences,
+    *,
+    mode="balanced",
+    avoid_ids=None,
+    default_city="",
+):
+    """Rank affordable (or unpriced fallback) hotel options by tier strategy and format the winner."""
     affordable = [
-        (hotel, distance) for hotel, distance in options
+        (hotel, dist) for hotel, dist in options
         if str(hotel["hotel_id"]) in rates and rates[str(hotel["hotel_id"])] * rooms <= cap
     ]
-    unpriced = [(hotel, distance) for hotel, distance in options if str(hotel["hotel_id"]) not in rates]
+    unpriced = [(hotel, dist) for hotel, dist in options if str(hotel["hotel_id"]) not in rates]
     candidates = affordable or unpriced
     if not candidates:
         return None
     avoid = set(avoid_ids or ())
-    museum_city = museum.get("city") or ""
 
     def score(option):
         hotel, distance = option
@@ -206,32 +216,33 @@ def pick_hotel(museum, regressor, rates, cap, rooms, preferences, *, mode="balan
         guide_price = price if hotel_id in rates else (number(hotel.get("price_per_night")) or 0) * rooms
         diversity_penalty = 0.45 if (hotel_id in avoid and len(candidates) > 1) else 0
         if mode == "saver":
-            base = 0.85 * quality - 0.22 * distance - 0.55 * price / max(cap, 1) - 0.15 * log1p(guide_price) - diversity_penalty
+            base = 0.85 * quality - 0.18 * distance - 0.55 * price / max(cap, 1) - 0.15 * log1p(guide_price) - diversity_penalty
             return base, -guide_price, -distance
         if mode == "premium":
             is_rental = 0.35 if str(hotel.get("type") or "").lower() == "vacation rental" else 0
             comfort = 0.30 * hotel_class + (0.15 if _safe_http(hotel.get("link")) else 0) - is_rental
-            base = 1.2 * quality + comfort - 0.12 * distance - 0.05 * price / max(cap, 1) - diversity_penalty
+            base = 1.2 * quality + comfort - 0.10 * distance - 0.05 * price / max(cap, 1) - diversity_penalty
             return base, hotel_class, -distance
         comfort = 0.12 * hotel_class if "comfort" in preferences else 0
         price_weight = 0.35 if "family" in preferences else 0.15
-        return quality + comfort - 0.18 * distance - price_weight * price / max(cap, 1), -distance
+        return quality + comfort - 0.16 * distance - price_weight * price / max(cap, 1) - diversity_penalty * 0.5, -distance
 
     hotel, distance = max(candidates, key=score)
     hotel_id = str(hotel["hotel_id"])
     prediction = regressor.predictions.get(hotel_id)
-    city = hotel.get("city") or museum_city
+    city = hotel.get("city") or default_city
     booking_url, booking_is_direct, maps_url = _hotel_booking_urls(hotel, city)
     hotel_class = number(hotel.get("hotel_class"))
     cat_price = number(hotel.get("price_per_night"))
+    lat, lon = coordinates(hotel)
     return {
         "id": hotel["hotel_id"],
         "name": hotel.get("name") or hotel.get("hotel_name") or "Hotel",
         "city": city,
         "hotel_class": int(hotel_class) if hotel_class and 1 <= hotel_class <= 5 else None,
         "distance_km": round(distance, 2),
-        "latitude": coordinates(hotel)[0],
-        "longitude": coordinates(hotel)[1],
+        "latitude": lat,
+        "longitude": lon,
         "price_per_night": rates.get(hotel_id),
         "catalog_price": round(cat_price, 2) if cat_price is not None else None,
         "catalog_currency": (hotel.get("currency") or "EGP") if cat_price is not None else None,
@@ -244,6 +255,14 @@ def pick_hotel(museum, regressor, rates, cap, rooms, preferences, *, mode="balan
         "booking_is_direct": booking_is_direct,
         "maps_url": maps_url,
     }
+
+
+def pick_hotel(museum, regressor, rates, cap, rooms, preferences, *, mode="balanced", avoid_ids=None):
+    """Choose the best-fitting nearby hotel within `MAX_DISTANCE_KM` of one museum."""
+    return _select_hotel(
+        regressor.nearby(museum), regressor, rates, cap, rooms, preferences,
+        mode=mode, avoid_ids=avoid_ids, default_city=museum.get("city") or "",
+    )
 
 
 SINGLE_HOTEL_CLUSTERS = {
@@ -263,7 +282,18 @@ def _prompted_multi_hotel(request):
     ))
 
 
-def _pick_single_base_hotel(entries, regressor, rates, cap, rooms, preferences, *, mode="balanced", avoid_ids=None, max_radius_km=MAX_DISTANCE_KM):
+def _pick_single_base_hotel(
+    entries,
+    regressor,
+    rates,
+    cap,
+    rooms,
+    preferences,
+    *,
+    mode="balanced",
+    avoid_ids=None,
+    max_radius_km=MAX_DISTANCE_KM,
+):
     """Select one comfortable hotel covering every stop in `entries` within `max_radius_km`."""
     coords_list = [c for m in entries if (c := coordinates(m)) is not None]
     if not coords_list:
@@ -278,68 +308,11 @@ def _pick_single_base_hotel(entries, regressor, rates, cap, rooms, preferences, 
             options.append((hotel, sum(dists) / len(dists)))
     if not options:
         return None
-    affordable = [
-        (hotel, avg_d) for hotel, avg_d in options
-        if str(hotel["hotel_id"]) in rates and rates[str(hotel["hotel_id"])] * rooms <= cap
-    ]
-    unpriced = [(hotel, avg_d) for hotel, avg_d in options if str(hotel["hotel_id"]) not in rates]
-    candidates = affordable or unpriced
-    if not candidates:
-        return None
-    avoid = set(avoid_ids or ())
     anchor_city = (entries[0].get("city") or "") if entries else ""
-
-    def score(option):
-        hotel, distance = option
-        hotel_id = str(hotel["hotel_id"])
-        expected = regressor.predictions.get(hotel_id, 0)
-        rating = number(hotel.get("overall_rating"))
-        reviews = max(0, number(hotel.get("reviews")) or 0)
-        weight = reviews / (reviews + 40)
-        quality = expected * (1 - weight) + (rating if rating and 0 < rating <= 5 else expected) * weight
-        hotel_class = number(hotel.get("hotel_class")) or 0
-        price = rates.get(hotel_id, 0) * rooms
-        guide_price = price if hotel_id in rates else (number(hotel.get("price_per_night")) or 0) * rooms
-        diversity_penalty = 0.45 if (hotel_id in avoid and len(candidates) > 1) else 0
-        if mode == "saver":
-            base = 0.85 * quality - 0.16 * distance - 0.55 * price / max(cap, 1) - 0.15 * log1p(guide_price) - diversity_penalty
-            return base, -guide_price, -distance
-        if mode == "premium":
-            is_rental = 0.35 if str(hotel.get("type") or "").lower() == "vacation rental" else 0
-            comfort = 0.30 * hotel_class + (0.15 if _safe_http(hotel.get("link")) else 0) - is_rental
-            base = 1.2 * quality + comfort - 0.10 * distance - 0.05 * price / max(cap, 1) - diversity_penalty
-            return base, hotel_class, -distance
-        comfort = 0.12 * hotel_class if "comfort" in preferences else 0
-        price_weight = 0.35 if "family" in preferences else 0.15
-        return quality + comfort - 0.14 * distance - price_weight * price / max(cap, 1) - diversity_penalty * 0.5, -distance
-
-    hotel, avg_dist = max(candidates, key=score)
-    hotel_id = str(hotel["hotel_id"])
-    prediction = regressor.predictions.get(hotel_id)
-    city = hotel.get("city") or anchor_city
-    booking_url, booking_is_direct, maps_url = _hotel_booking_urls(hotel, city)
-    hotel_class = number(hotel.get("hotel_class"))
-    cat_price = number(hotel.get("price_per_night"))
-    return {
-        "id": hotel["hotel_id"],
-        "name": hotel.get("name") or hotel.get("hotel_name") or "Hotel",
-        "city": city,
-        "hotel_class": int(hotel_class) if hotel_class and 1 <= hotel_class <= 5 else None,
-        "distance_km": round(avg_dist, 2),
-        "latitude": coordinates(hotel)[0],
-        "longitude": coordinates(hotel)[1],
-        "price_per_night": rates.get(hotel_id),
-        "catalog_price": round(cat_price, 2) if cat_price is not None else None,
-        "catalog_currency": (hotel.get("currency") or "EGP") if cat_price is not None else None,
-        "rooms": rooms,
-        "rating": number(hotel.get("overall_rating")),
-        "predicted_rating": round(prediction, 2) if prediction is not None else None,
-        "photo_url": _safe_http(hotel.get("photo_url") or hotel.get("photo_thumb_url")),
-        "link": hotel.get("link"),
-        "booking_url": booking_url,
-        "booking_is_direct": booking_is_direct,
-        "maps_url": maps_url,
-    }
+    return _select_hotel(
+        options, regressor, rates, cap, rooms, preferences,
+        mode=mode, avoid_ids=avoid_ids, default_city=anchor_city,
+    )
 
 
 PACKAGE_META = {
@@ -431,6 +404,51 @@ def _collect_booking_links(days):
     return {"hotels": hotels, "tickets": tickets, "places": places}
 
 
+def _convert_rates(price_rows, currency, exchange_rate):
+    """Map `hotel_id -> nightly rate` in the target currency using exact or converted FX rows."""
+    rates = {}
+    for row in price_rows:
+        rate = number(row.get("rate_per_night"))
+        if rate is None or rate <= 0:
+            continue
+        hotel_id = str(row["hotel_id"])
+        if row.get("currency") == currency:
+            rates[hotel_id] = rate
+        elif row.get("currency") == "EGP" and exchange_rate and hotel_id not in rates:
+            rates[hotel_id] = rate * exchange_rate
+    return rates
+
+
+def _index_nearby_places(rows, kind):
+    """Group restaurant or attraction records by `museum_id` with normalized URLs."""
+    by_museum = defaultdict(list)
+    id_key = f"{kind}_id"
+    name_key = f"{kind}_name"
+    for row in (rows or []):
+        mid = row.get("museum_id")
+        if not mid:
+            continue
+        name = row.get(name_key) or row.get("name")
+        city = row.get("city") or ""
+        web = _safe_http(row.get("website"))
+        entry = {
+            "id": row.get(id_key),
+            "name": name,
+            "category": row.get("activity_subtype") or row.get("category") if kind == "attraction" else row.get("category"),
+            "price_level": row.get("price_level"),
+            "rating": number(row.get("rating")),
+            "distance_km": number(row.get("distance_km")),
+            "website": web,
+            "photo_url": _safe_http(row.get("photo_url")),
+            "maps_url": _maps_url(row, f"{name or ''} {city} Egypt"),
+        }
+        if kind == "restaurant":
+            entry["cuisine_type"] = row.get("cuisine_type")
+            entry["menu_url"] = web or f"https://www.google.com/search?q={quote_plus(f'{name or ''} {city} Egypt menu'.strip())}"
+        by_museum[mid].append(entry)
+    return by_museum
+
+
 def _build_single_trip(
     request,
     museums,
@@ -474,53 +492,28 @@ def _build_single_trip(
         return int("outdoors" in preferences and bool(re.search(r"temple|pyramid", m["museum_name"], re.I))) + int(
             "history" in preferences and m["museum_id"] in HISTORY_SITES)
 
-    rates = {}
-    for row in price_rows:
-        rate = number(row.get("rate_per_night"))
-        if rate is None or rate <= 0:
-            continue
-        hotel_id = str(row["hotel_id"])
-        if row.get("currency") == request.currency:
-            rates[hotel_id] = rate
-        elif row.get("currency") == "EGP" and exchange_rate and hotel_id not in rates:
-            rates[hotel_id] = rate * exchange_rate
+    rates = _convert_rates(price_rows, request.currency, exchange_rate)
 
     if not requested:
         if not prompted_multi:
-            cluster_key = mode
-            if mode == "balanced" and ("history" in preferences or "cairo" in text or "giza" in text or "pyramid" in text or "tutankhamun" in text):
+            if mode == "balanced" and ("history" in preferences or any(w in text for w in ("cairo", "giza", "pyramid", "tutankhamun"))):
                 cluster_ids = ("egyptian_museum", "gem", "giza_pyramids", "nmec", "coptic")
             else:
-                cluster_ids = SINGLE_HOTEL_CLUSTERS.get(cluster_key, ())
+                cluster_ids = SINGLE_HOTEL_CLUSTERS.get(mode, ())
             by_mid = {m["museum_id"]: m for m in chosen}
             clustered = [by_mid[mid] for mid in cluster_ids if mid in by_mid]
             if clustered:
                 chosen = clustered
-        if mode == "saver":
-            daily_ticket_cap = request.budget / request.days * 0.30
-        elif mode == "premium":
-            daily_ticket_cap = request.budget / request.days * 0.65
-        else:
-            daily_ticket_cap = request.budget / request.days * 0.45
+        cap_ratio = 0.30 if mode == "saver" else (0.65 if mode == "premium" else 0.45)
+        daily_ticket_cap = request.budget / request.days * cap_ratio
         if any((ticket_cost(m["museum_id"]) or 0) <= daily_ticket_cap for m in chosen):
             chosen = [m for m in chosen if (ticket_cost(m["museum_id"]) or 0) <= daily_ticket_cap]
 
         avoid_m = set(avoid_museums or ())
         if mode == "saver":
-            chosen.sort(key=lambda m: (
-                -interest(m),
-                not bool(regressor.nearby(m)),
-                (ticket_cost(m["museum_id"]) or 0),
-                -(number(m.get("artifact_count")) or 0),
-            ))
+            chosen.sort(key=lambda m: (-interest(m), not bool(regressor.nearby(m)), ticket_cost(m["museum_id"]) or 0, -(number(m.get("artifact_count")) or 0)))
         elif mode == "premium":
-            chosen.sort(key=lambda m: (
-                m["museum_id"] not in FLAGSHIP_SITES,
-                -interest(m),
-                not bool(regressor.nearby(m)),
-                m["museum_id"] in avoid_m and len(chosen) > request.days,
-                -(number(m.get("artifact_count")) or 0),
-            ))
+            chosen.sort(key=lambda m: (m["museum_id"] not in FLAGSHIP_SITES, -interest(m), not bool(regressor.nearby(m)), m["museum_id"] in avoid_m and len(chosen) > request.days, -(number(m.get("artifact_count")) or 0)))
         else:
             chosen.sort(key=lambda m: (-interest(m), not bool(regressor.nearby(m)), -(number(m.get("artifact_count")) or 0)))
 
@@ -549,54 +542,16 @@ def _build_single_trip(
     ticket_values = [ticket_cost(m["museum_id"]) for m in entries]
     ticket_total = sum(value for value in ticket_values if value is not None)
     hotel_budget = max(0, request.budget - ticket_total)
-    if mode == "saver":
-        cap = (hotel_budget * 0.65) / request.days
-    else:
-        cap = hotel_budget / request.days
+    cap = (hotel_budget * 0.65 if mode == "saver" else hotel_budget) / request.days
 
     rest_ids = {str(x) for x in (getattr(request, "restaurant_ids", None) or ())}
     dining_styles = [str(s).casefold() for s in (getattr(request, "dining_styles", None) or ())]
     attr_ids = {str(x) for x in (getattr(request, "attraction_ids", None) or ())}
 
-    rest_by_museum = defaultdict(list)
-    for row in (restaurants or []):
-        if row.get("museum_id"):
-            name = row.get("restaurant_name") or row.get("name")
-            city_r = row.get("city") or ""
-            web = _safe_http(row.get("website"))
-            menu_url = web or f"https://www.google.com/search?q={quote_plus(f'{name or ''} {city_r} Egypt menu'.strip())}"
-            rest_by_museum[row["museum_id"]].append({
-                "id": row.get("restaurant_id"),
-                "name": name,
-                "category": row.get("category"),
-                "cuisine_type": row.get("cuisine_type"),
-                "price_level": row.get("price_level"),
-                "rating": number(row.get("rating")),
-                "distance_km": number(row.get("distance_km")),
-                "website": web,
-                "menu_url": menu_url,
-                "photo_url": _safe_http(row.get("photo_url")),
-                "maps_url": _maps_url(row, f"{name or ''} {city_r} Egypt"),
-            })
-    attr_by_museum = defaultdict(list)
-    for row in (attractions or []):
-        if row.get("museum_id"):
-            name = row.get("attraction_name") or row.get("name")
-            city_a = row.get("city") or ""
-            attr_by_museum[row["museum_id"]].append({
-                "id": row.get("attraction_id"),
-                "name": name,
-                "category": row.get("activity_subtype") or row.get("category"),
-                "price_level": row.get("price_level"),
-                "rating": number(row.get("rating")),
-                "distance_km": number(row.get("distance_km")),
-                "website": _safe_http(row.get("website")),
-                "photo_url": _safe_http(row.get("photo_url")),
-                "maps_url": _maps_url(row, f"{name or ''} {city_a} Egypt"),
-            })
+    rest_by_museum = _index_nearby_places(restaurants, "restaurant")
+    attr_by_museum = _index_nearby_places(attractions, "attraction")
 
-    # Comfortable default: stay in ONE single base hotel unless user prompted for multiple
-    # or explicitly picked far-apart cities (> 16 km radius with no shared base hotel).
+    # Comfortable default: stay in ONE base hotel unless multi-hotel is prompted or stops are > 16 km apart.
     base_hotel = None
     if not prompted_multi:
         base_hotel = _pick_single_base_hotel(

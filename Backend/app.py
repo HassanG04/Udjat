@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from catalog import CACHE_SECONDS, Catalog, DatabaseUnavailable
+from catalog import Catalog, DatabaseUnavailable
 from trip_planner import HotelRegressor, build_trip, number
 from udjat.assistant.enhanced_nlp import HFRouterGenerator, SmartMuseumAssistant
 from udjat.assistant.museum_chat import FILES, build_knowledge

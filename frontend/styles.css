@@ -353,8 +353,6 @@ a.card:hover .monogram { transform: scale(1.08); box-shadow: inset 0 0 0 2px rgb
 .artifact-media { aspect-ratio: 4 / 5; border-radius: 180px 180px 16px 16px; }
 .artifact-media img { object-fit: cover; }
 @media (max-width: 820px) { .artifact-layout { grid-template-columns: 1fr; } .artifact-media { max-width: 360px; width: 100%; } }
-.person-head { display: flex; gap: 1.4rem; align-items: center; margin-bottom: .5rem; }
-.person-head h1 { margin: 0; }
 .map { height: 420px; border-radius: 18px; border: 1px solid var(--line); margin: 0 0 1.2rem; z-index: 1; overflow: hidden; box-shadow: 0 16px 36px -24px rgba(11,22,49,.45); direction: ltr; }
 .journey-map, .talker { direction: ltr; }
 .map.small { height: 300px; }
@@ -436,12 +434,6 @@ h2.section { margin-top: 3rem; }
 .bar .hotels { animation: grow 1s var(--ease) both; } @keyframes grow { from { width: 0; } }
 .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: .8rem; font-size: .92rem; align-items: center; }
 .legend .total { margin-left: auto; color: var(--muted); }
-.k { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
-.k.hotels { background: var(--ochre); }
-.k.left { background: var(--faience-soft); border: 1px solid #9fd0ca; }
-.k.left.over { background: var(--carnelian); border: 0; }
-.per-city { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
-.per-city span { font-size: .8rem; background: var(--stone); padding: .15rem .6rem; border-radius: 999px; color: var(--muted); }
 .timeline { list-style: none; margin: 0; padding: 0; padding-inline-start: .3rem; border-inline-start: 3px solid var(--faience); }
 .timeline > li { position: relative; padding: 0 0 1.6rem; padding-inline-start: 1.6rem; }
 .timeline > li { animation: arrive .5s var(--ease) both; animation-delay: calc(min(var(--i), 6) * 90ms + 200ms); }
@@ -455,7 +447,6 @@ h2.section { margin-top: 3rem; }
 .hotel-line { font-size: .92rem; color: var(--on-faience-soft); background: var(--faience-soft); display: inline-block; padding: .3rem .75rem; border-radius: 8px; margin-top: .3rem; }
 .notes { background: var(--notice); border: 1px solid var(--notice-line); color: var(--ink); border-radius: 12px; padding: .8rem 1rem; font-size: .92rem; }
 .notes ul { margin: 0; padding-left: 1.1rem; }
-.ai-text { white-space: pre-wrap; line-height: 1.75; }
 
 /* 3-package comparison, image flip slideshow, hover zoom & blur + booking hub */
 .pkg-scrim {

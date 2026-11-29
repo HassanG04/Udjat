@@ -90,9 +90,42 @@ class TrainedNLPGroundingTests(unittest.TestCase):
         self.assertEqual(r_oot.status_code, 200)
         self.assertEqual(r_oot.json()["status"], "out_of_scope")
 
-    def test_frontend_skips_parenthetical_entity_tag_when_scoped_id_present(self) -> None:
+    def test_arabic_colloquial_tickets_gender_and_speech_transliteration_cleanup(self) -> None:
+        from udjat.assistant.museum_chat import prepare_speech_text
+
+        r_id = self.client.post("/assistant", json={"question": "مين انتي", "person_id": "55"})
+        self.assertEqual(r_id.status_code, 200)
+        self.assertEqual(r_id.json()["status"], "answer")
+        self.assertEqual(r_id.json()["language"], "ar")
+
+        r_how = self.client.post("/assistant", json={"question": "ازيك", "person_id": "55"})
+        self.assertEqual(r_how.status_code, 200)
+        self.assertEqual(r_how.json()["status"], "answer")
+        self.assertIn("متماسكة", r_how.json()["text"])
+
+        r_tic = self.client.post("/assistant", json={"question": "ما هي أسعار التذاكر للمتحف المصري؟"})
+        self.assertEqual(r_tic.status_code, 200)
+        self.assertEqual(r_tic.json()["status"], "answer")
+        self.assertIn("550", r_tic.json()["text"])
+
+        spoken = prepare_speech_text("Title (nbt-t3wy) and (ḥmt-nswt(-wrt)) in Egypt.", "en")
+        self.assertNotIn("ḥmt", spoken)
+        self.assertNotIn("t3wy", spoken)
+
+    def test_frontend_accessibility_enter_to_send_and_tts_guards(self) -> None:
         js_text = Path("frontend/app.js").read_text(encoding="utf-8")
+        html_text = Path("frontend/index.html").read_text(encoding="utf-8")
+        css_text = Path("frontend/styles.css").read_text(encoding="utf-8")
+
         self.assertIn("!request.person_id && !request.artifact_id && !request.museum_id", js_text)
+        self.assertIn('event.key === "Enter" && !event.shiftKey', js_text)
+        self.assertIn("unlockAudio()", js_text)
+        self.assertIn('reply.status !== "blocked"', js_text)
+        self.assertIn("hasArabicVoice()", js_text)
+        self.assertIn('<div class="person-info">', js_text)
+        self.assertIn('<div class="artifact-info">', js_text)
+        self.assertIn('app.js?v=3', html_text)
+        self.assertIn('.person-info .prose', css_text)
 
 
 if __name__ == "__main__":

@@ -541,8 +541,14 @@ def prepare_speech_text(text: str, language: str = "en") -> str:
         return ""
     clean = re.sub(r"https?://\S+", "", clean)
     clean = re.sub(r"[*_`#]+", "", clean)
-    # Remove Egyptological Unicode transliterations / pronunciation hints inside parentheses
-    clean = re.sub(r"\([^)]*(?:Ancient Egyptian:|Egyptian:|transcribed|alt\.|ꜣ|ˁ|ḥ|ṯ|ỉ|š)[^)]*\)", "", clean, flags=re.I)
+    # Remove Egyptological Unicode transliterations / pronunciation hints inside parentheses (including 1 nested paren level)
+    for _ in range(2):
+        clean = re.sub(
+            r"\((?:\([^()]*\)|[^()])*?(?:Ancient Egyptian:|Egyptian:|transcribed|alt\.|ꜣ|ˁ|ḥ|ḫ|ṯ|ỉ|š|ḏ|ẖ|t3wy|niswt|nswt)(?:\([^()]*\)|[^()])*?\)",
+            "",
+            clean,
+            flags=re.I,
+        )
     clean = re.sub(r"\s+([.,!?;:])", r"\1", clean)
     if language == "ar":
         clean = re.sub(r"\bEGP\b", "جنيه مصري", clean, flags=re.I)

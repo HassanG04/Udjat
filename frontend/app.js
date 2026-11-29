@@ -759,16 +759,16 @@ async function pageArtifact(page, id) {
     <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/artifacts"}">← ${m ? esc(m.museum_name) : "All artifacts"}</a>
     <div class="artifact-layout">
       ${media(a.artifact_name, "artifact-media", a.sources, { src: a.photo_url })}
-      <div>
+      <div class="artifact-info">
         <p class="kicker">${esc(a.artifact_type || "Artifact")}</p>
         <h1>${esc(a.artifact_name)}</h1>
         ${m ? `<p class="meta">On display at <a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a></p>` : ""}
         <div class="facts">${extraFacts(a, ["artifact_name", "artifact_type", "about"])}</div>
+        ${a.about ? `<div class="about prose">${esc(a.about)}</div>` : ""}
+        ${a.sources && a.sources !== "unknown" ? `<p class="source">Sources: ${esc(a.sources)}</p>` : ""}
+        ${photoCredit(a)}
       </div>
     </div>
-    ${a.about ? `<div class="about prose">${esc(a.about)}</div>` : ""}
-    ${a.sources && a.sources !== "unknown" ? `<p class="source">Sources: ${esc(a.sources)}</p>` : ""}
-    ${photoCredit(a)}
     ${guidePanel("Ask about this artifact", `What is ${a.artifact_name} made of?`)}
     <h2 class="section">Related people</h2>
     <div id="people">${loading()}</div>`;
@@ -826,15 +826,15 @@ async function pagePerson(page, id) {
         ${tryFace ? talkerMarkup(p) : portrait(p, "person-photo")}
         <figcaption>${tryFace ? `<span data-talk-note>${talks ? "Animated portrait with a computer voice. " : "Computer voice. "}</span>` : ""}${photoCredit(p)}</figcaption>
       </figure>
-      <div>
+      <div class="person-info">
         ${tryFace ? `<p class="kicker" data-speaks-label${talks ? "" : " hidden"}>Speaks</p>` : ""}
         <h1>${esc(name)}</h1>
         <p class="meta">${[esc(personRole(p) || ""), ...links].filter(Boolean).join(" · ")}</p>
         ${facts ? `<div class="facts">${facts}</div>` : ""}
         ${tryFace ? `<button class="btn" type="button" data-intro>${talks ? "Hear" : "Listen to"} ${esc(name)}</button>` : ""}
+        ${about ? `<div class="about prose">${esc(about)}</div>` : ""}
       </div>
     </div>
-    ${about ? `<div class="about prose">${esc(about)}</div>` : ""}
     ${guidePanel(talks ? `Ask ${name} a question` : `Ask about ${name}`, `Tell me about ${name}`)}
     <h2 class="section">Related artifacts</h2>
     <div id="arts">${loading()}</div>`;
@@ -842,7 +842,10 @@ async function pagePerson(page, id) {
   const talker = tryFace ? makeTalker($app.querySelector("[data-talker]"), p) : null;
   if (talker) {
     page.cleanups.push(talker.stop);
-    $app.querySelector("[data-intro]").onclick = () => talker.speak(introduction(p), "en", p.persona_gender || "neutral", "person");
+    $app.querySelector("[data-intro]").onclick = () => {
+      unlockAudio();
+      talker.speak(introduction(p), "en", p.persona_gender || "neutral", "person");
+    };
   }
   wireGuide(page, { person_id: id, about: name, gender: p.persona_gender || "neutral" }, talker);
   const el = document.getElementById("arts");
@@ -1100,7 +1103,9 @@ function prepareSpeechText(text, language = "en") {
   let clean = String(text || "").replace(/\s+/g, " ").trim();
   if (!clean) return "";
   clean = clean.replace(/https?:\/\/\S+/g, "").replace(/[*_`#]+/g, "");
-  clean = clean.replace(/\([^)]*(?:Ancient Egyptian:|Egyptian:|transcribed|alt\.|ꜣ|ˁ|ḥ|ṯ|ỉ|š)[^)]*\)/gi, "");
+  for (let i = 0; i < 2; i++) {
+    clean = clean.replace(/\((?:\([^()]*\)|[^()])*?(?:Ancient Egyptian:|Egyptian:|transcribed|alt\.|ꜣ|ˁ|ḥ|ḫ|ṯ|ỉ|š|ḏ|ẖ|t3wy|niswt|nswt)(?:\([^()]*\)|[^()])*?\)/gi, "");
+  }
   clean = clean.replace(/\s+([.,!?;:])/g, "$1");
   const lang = detectScriptLang(clean, language);
   if (lang === "ar") {
@@ -1160,6 +1165,23 @@ function configureUtterance(utterance, text, language = "en", gender = "neutral"
 
 let activeAudio = null;
 let sharedAudioCtx = null;
+function unlockAudio() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  try {
+    sharedAudioCtx ||= new Ctx();
+    if (sharedAudioCtx.state === "suspended") {
+      sharedAudioCtx.resume().catch(() => {});
+    }
+    return sharedAudioCtx;
+  } catch {
+    return null;
+  }
+}
+function hasArabicVoice() {
+  const voices = cachedVoices.length ? cachedVoices : loadVoices();
+  return voices.some((v) => String(v.lang || "").toLowerCase().startsWith("ar"));
+}
 function stopActiveAudio() {
   if (activeAudio) {
     try { activeAudio.pause(); } catch { /* ignore */ }
@@ -1170,23 +1192,33 @@ function stopActiveAudio() {
 }
 
 async function fetchNeuralAudio(text, language = "auto", gender = "neutral", persona = "guide") {
-  const res = await fetch(`${API}/speak`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      text: String(text || "").slice(0, 2500),
-      language: language === "ar" ? "ar" : language === "en" ? "en" : "auto",
-      gender: gender === "female" || gender === "male" ? gender : "neutral",
-      persona: persona === "person" ? "person" : "guide",
-    }),
-    signal: AbortSignal.timeout(12000),
+  const resolvedLang = detectScriptLang(text, language);
+  const payload = JSON.stringify({
+    text: String(text || "").slice(0, 2500),
+    language: resolvedLang === "ar" ? "ar" : language === "en" ? "en" : "auto",
+    gender: gender === "female" || gender === "male" ? gender : "neutral",
+    persona: persona === "person" ? "person" : "guide",
   });
-  if (!res.ok) throw new Error(`TTS ${res.status}`);
-  const blob = await res.blob();
-  const url = URL.createObjectURL(blob);
-  const audio = new Audio(url);
-  audio._blobUrl = url;
-  return audio;
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`${API}/speak`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        signal: AbortSignal.timeout(18000),
+      });
+      if (!res.ok) throw new Error(`TTS ${res.status}`);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audio._blobUrl = url;
+      return audio;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("Neural TTS failed");
 }
 
 function introduction(p) {
@@ -1698,26 +1730,31 @@ function makeTalker(el, p) {
   }
 
   async function speak(text, language = "en", gender = "neutral", persona = "person") {
-    const cleanText = prepareSpeechText(text, language) || String(text || "");
+    const resolvedLang = detectScriptLang(text, language);
+    const cleanText = prepareSpeechText(text, resolvedLang) || String(text || "");
+    unlockAudio();
     stop();
     const token = {};
     current = token;
     status.textContent = `Preparing ${name}'s voice…`;
     try {
-      const audio = await fetchNeuralAudio(cleanText, language, gender, persona);
+      const audio = await fetchNeuralAudio(cleanText, resolvedLang, gender, persona);
       if (current !== token) { URL.revokeObjectURL(audio._blobUrl); return; }
       activeAudio = audio;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) {
+      const ctx = unlockAudio();
+      if (ctx) {
         try {
-          sharedAudioCtx ||= new Ctx();
-          if (sharedAudioCtx.state === "suspended") await sharedAudioCtx.resume();
-          const src = sharedAudioCtx.createMediaElementSource(audio);
-          audioAnalyser = sharedAudioCtx.createAnalyser();
-          audioAnalyser.fftSize = 128;
-          audioBins = new Uint8Array(audioAnalyser.frequencyBinCount);
-          src.connect(audioAnalyser);
-          audioAnalyser.connect(sharedAudioCtx.destination);
+          if (ctx.state === "suspended") await ctx.resume();
+          // Only route through MediaElementAudioSourceNode when AudioContext is actively running;
+          // a suspended AudioContext would mute the audio element completely.
+          if (ctx.state === "running") {
+            const src = ctx.createMediaElementSource(audio);
+            audioAnalyser = ctx.createAnalyser();
+            audioAnalyser.fftSize = 128;
+            audioBins = new Uint8Array(audioAnalyser.frequencyBinCount);
+            src.connect(audioAnalyser);
+            audioAnalyser.connect(ctx.destination);
+          }
         } catch { audioAnalyser = null; audioBins = null; }
       }
       audio.onplay = () => {
@@ -1731,16 +1768,16 @@ function makeTalker(el, p) {
     } catch {
       if (current !== token) return;
     }
-    if (!(hasSpeech())) {   // fallback when both backend neural TTS and browser speech are unavailable
-      speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking (no sound in this browser)`; animate();
+    if (!hasSpeech() || (resolvedLang === "ar" && !hasArabicVoice())) {   // never pass Arabic to an English-only browser voice that drops Arabic script
+      speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
       setTimeout(() => done(token), Math.min(30000, 600 + cleanText.length * 70));
       return;
     }
-    const rate = 0.95;
+    const rate = resolvedLang === "ar" ? 0.96 : 0.95;
     const pieces = speechPieces(cleanText);
     pieces.forEach((piece, i) => {
       const u = new SpeechSynthesisUtterance(piece);
-      configureUtterance(u, piece, language, gender);
+      configureUtterance(u, piece, resolvedLang, gender);
       u.onstart = () => {
         if (current !== token) return;
         speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
@@ -1771,7 +1808,7 @@ function makeTalker(el, p) {
 function guidePanel(title, example) {
   return `<section class="panel guide" data-guide>
     <h2>${esc(title)}</h2>
-    <p>Ask in English or Arabic. Udjat answers from the museum catalog and shows its sources.</p>
+    <p>Ask in English or Arabic. Press Enter to send (Shift+Enter for a new line).</p>
     <form class="guide-form">
       <label class="sr-only" for="museum-question">Your question</label>
       <textarea id="museum-question" rows="3" maxlength="1200" placeholder="${esc(example)}" required></textarea>
@@ -1798,10 +1835,21 @@ function wireGuide(page, context = {}, talker = null) {
     input.value = event.target.dataset.example;
     input.focus();
   };
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      unlockAudio();
+      if (!submit.disabled) {
+        if (typeof form.requestSubmit === "function") form.requestSubmit();
+        else submit.click();
+      }
+    }
+  });
   form.onsubmit = async (event) => {
     event.preventDefault();
     const question = input.value.trim();
     if (!question || submit.disabled) return;
+    unlockAudio();
     submit.disabled = true;
     output.innerHTML = loading("Reading the museum records", 1);
     try {
@@ -1818,13 +1866,14 @@ function wireGuide(page, context = {}, talker = null) {
       if (reply.status === "answer") {
         previousArtifact = citations.find((ref) => ref.doc_id.startsWith("artifact:"))?.doc_id.split(":")[1] ?? null;
       }
-      const spokenText = reply.speech_text || prepareSpeechText(reply.text, reply.language);
+      const replyLang = detectScriptLang(reply.text, reply.language);
+      const spokenText = reply.speech_text || prepareSpeechText(reply.text, replyLang);
       const voiceGender = reply.persona_gender || gender || "neutral";
       const voicePersona = reply.persona || (request.person_id ? "person" : "guide");
-      const personaBadge = reply.persona_name && (reply.status === "answer" || reply.status === "greeting")
+      const personaBadge = reply.persona_name && (reply.status === "answer" || reply.status === "greeting" || reply.status === "insufficient")
         ? `<div class="meta">${voicePersona === "person" ? "Speaking as " : ""}${esc(reply.persona_name)}</div>` : "";
-      const canSpeak = reply.status === "answer" || reply.status === "greeting";
-      output.innerHTML = `${personaBadge}<p dir="auto" lang="${reply.language === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
+      const canSpeak = reply.status !== "blocked" && Boolean(spokenText);
+      output.innerHTML = `${personaBadge}<p dir="auto" lang="${replyLang === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
         ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${talker ? "Hear it again" : "Play answer"}</button>` : ""}
         ${citations.length ? `<details><summary>Sources and evidence</summary><ul>${citations.map((ref) => {
           const links = (ref.sources || []).map(safeUrl).filter(Boolean);
@@ -1833,26 +1882,27 @@ function wireGuide(page, context = {}, talker = null) {
         }).join("")}</ul></details>` : ""}`;
       if (canSpeak) {
         const play = async () => {
-          if (talker) return talker.speak(spokenText, reply.language, voiceGender, voicePersona);
+          unlockAudio();
+          if (talker) return talker.speak(spokenText, replyLang, voiceGender, voicePersona);
           stopActiveAudio();
           try {
-            const audio = await fetchNeuralAudio(spokenText, reply.language, voiceGender, voicePersona);
+            const audio = await fetchNeuralAudio(spokenText, replyLang, voiceGender, voicePersona);
             if (page !== activePage) { URL.revokeObjectURL(audio._blobUrl); return; }
             activeAudio = audio;
             audio.onended = stopActiveAudio;
             await audio.play();
             return;
           } catch { /* fall back to browser speech */ }
-          if (!hasSpeech()) return;
+          if (!hasSpeech() || (replyLang === "ar" && !hasArabicVoice())) return;
           const pieces = speechPieces(spokenText);
           pieces.forEach((piece) => {
             const utterance = new SpeechSynthesisUtterance(piece);
-            configureUtterance(utterance, piece, reply.language, voiceGender);
+            configureUtterance(utterance, piece, replyLang, voiceGender);
             window.speechSynthesis.speak(utterance);
           });
         };
         output.querySelector("[data-speak]").onclick = play;
-        if (talker) play();   // the portrait answers straight away
+        play();
       }
     } catch (error) {
       if (page === activePage) output.innerHTML = errorBox(error);

@@ -127,6 +127,19 @@ def _norm_tokens(text: str) -> list[str]:
     return [w for w in words if w not in _STOPWORDS and len(w) > 1]
 
 
+def _ar_variants_text(norm_text: str) -> str:
+    """Append prefix-stripped Arabic word variants so `\\b...\\b` patterns match ال/و/ب/ل-prefixed words."""
+    extra: list[str] = []
+    for tok in re.findall(r"[\u0600-\u06ff]+", norm_text):
+        for pfx in ("وال", "بال", "كال", "فال", "لل", "ال"):
+            if tok.startswith(pfx) and len(tok) - len(pfx) >= 3:
+                extra.append(tok[len(pfx):])
+                break
+        if tok.startswith("و") and len(tok) >= 4:
+            extra.append(tok[1:])
+    return " ".join(extra)
+
+
 def _fuzzy_score(a: str, b: str) -> float:
     return SequenceMatcher(None, a, b).ratio()
 
@@ -608,11 +621,14 @@ class SmartMuseumAssistant:
                 body = _first_person_rewrite(p["person_name"], p.get("role", ""), about)
                 text = f"أنا {short_name}. {about}" if lang == "ar" else body
             elif is_ancient:
-                text = (
-                    f"ميت، شكراً لسؤالك! لكنني ما زلت متماسكاً بعد كل هذه القرون. ماذا تود أن تعرف عن عصر {short_name}؟"
-                    if lang == "ar"
-                    else f"Dead, thanks for asking — though remarkably well-preserved for a few millennia! What would you like to know about my era?"
-                )
+                if lang == "ar":
+                    text = (
+                        f"ميتة، شكراً لسؤالك! لكنني ما زلت متماسكة بعد كل هذه القرون. ماذا تود أن تعرف عن عصر {short_name}؟"
+                        if persona_gender == "female"
+                        else f"ميت، شكراً لسؤالك! لكنني ما زلت متماسكاً بعد كل هذه القرون. ماذا تود أن تعرف عن عصر {short_name}؟"
+                    )
+                else:
+                    text = f"Dead, thanks for asking — though remarkably well-preserved for a few millennia! What would you like to know about my era?"
             else:
                 text = (
                     f"أنا بخير في سجلات التاريخ، شكراً لسؤالك! اسألني عن اكتشافات {short_name}."
@@ -813,13 +829,14 @@ class SmartMuseumAssistant:
     ) -> Reply:
         q_body = strip_parenthetical_entity(question)
         q_low = security_normalize(q_body)
+        q_match = f"{q_low} {_ar_variants_text(q_low)}".strip()
 
         # Multi-domain intent detection: hotels, restaurants, attractions/activities
-        if re.search(r"\b(?:hotels?|stay|accommodat|sleep|room|فندق|فنادق|اقامة)\b", q_low) or (intent_pred and intent_pred.intent == "hotel" and intent_pred.confidence >= 0.68):
+        if re.search(r"\b(?:hotels?|stay|accommodat|sleep|room|فندق|فنادق|اقامة)\b", q_match) or (intent_pred and intent_pred.intent == "hotel" and intent_pred.confidence >= 0.68):
             return self._answer_place_domain(q_body, "hotel", museum_id, lang, persona, persona_name, persona_gender)
-        if re.search(r"\b(?:restaurants?|eat|food|dining|lunch|dinner|cafe|مطعم|مطاعم|اكل|طعام)\b", q_low) or (intent_pred and intent_pred.intent == "restaurant" and intent_pred.confidence >= 0.68):
+        if re.search(r"\b(?:restaurants?|eat|food|dining|lunch|dinner|cafe|مطعم|مطاعم|اكل|طعام)\b", q_match) or (intent_pred and intent_pred.intent == "restaurant" and intent_pred.confidence >= 0.68):
             return self._answer_place_domain(q_body, "restaurant", museum_id, lang, persona, persona_name, persona_gender)
-        if re.search(r"\b(?:activit|attractions?|things\s+to\s+see|things\s+to\s+do|sightseeing|انشطة|نشاط|معالم|اماكن\s+قريبة)\b", q_low) or (intent_pred and intent_pred.intent == "attraction" and intent_pred.confidence >= 0.68):
+        if re.search(r"\b(?:activit|attractions?|things\s+to\s+see|things\s+to\s+do|sightseeing|انشطة|نشاط|معالم|اماكن\s+قريبة)\b", q_match) or (intent_pred and intent_pred.intent == "attraction" and intent_pred.confidence >= 0.68):
             return self._answer_place_domain(q_body, "attraction", museum_id, lang, persona, persona_name, persona_gender)
 
         target = self._resolve_target(q_body, artifact_id, museum_id, person_id, previous_artifact)
@@ -834,7 +851,7 @@ class SmartMuseumAssistant:
 
         if not target:
             # Check if it's a clearly non-museum factual question vs missing museum data
-            if any(w in q_low for w in ("museum", "pyramid", "pharaoh", "egypt", "temple", "tomb", "artifact", "statue", "mummy", "متحف", "هرم", "فرعون", "معبد", "مومياء", "اثر")):
+            if any(w in q_match for w in ("museum", "pyramid", "pharaoh", "egypt", "temple", "tomb", "artifact", "statue", "mummy", "متحف", "هرم", "فرعون", "معبد", "مومياء", "اثر")):
                 return Reply("insufficient", MESSAGES[lang]["insufficient"], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
             return Reply("out_of_scope", MESSAGES[lang]["out_of_scope"], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
 
@@ -844,7 +861,7 @@ class SmartMuseumAssistant:
         primary_doc = docs[0] if docs else None
 
         # Ticket query for a museum (or artifact's museum)
-        if re.search(r"\b(?:tickets?|price|cost|admission|entry|fee|تذكرة|تذاكر|سعر|دخول)\b", q_low) or (intent_pred and intent_pred.intent == "ticket" and intent_pred.confidence >= 0.68):
+        if re.search(r"\b(?:tickets?|price|cost|admission|entry|fee|تذكرة|تذاكر|سعر|اسعار|دخول|بكم)\b", q_match) or (intent_pred and intent_pred.intent == "ticket" and intent_pred.confidence >= 0.68):
             mid = key if kind == "museum" else (self.artifacts.get(key, {}).get("museum_id") if kind == "artifact" else None)
             if mid and mid in self.tickets:
                 t = self.tickets[mid]
@@ -1041,13 +1058,15 @@ class SmartMuseumAssistant:
         wiki_docs = self.docs_by_key.get(("wiki_p", key), [])
         all_person_docs = [d for d in (docs + wiki_docs) if d]
 
+        q_match = f"{q_low} {_ar_variants_text(q_low)}".strip()
+
         correction = self._check_person_misconception(q_low, p, lang)
         if correction:
             self._cite(primary_doc, about[:200] if about else (primary_doc.text[:200] if primary_doc else ""), citations)
             return Reply("answer", correction, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(correction, lang))
 
         # 1. Linked artifacts / treasures / monuments question
-        if any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in _TOPIC_KEYWORDS["artifact"]) or (
+        if any(re.search(rf"\b{re.escape(w)}\b", q_match) for w in _TOPIC_KEYWORDS["artifact"]) or (
             intent_pred is not None and intent_pred.intent == "person_artifact" and intent_pred.confidence >= 0.55
         ):
             linked = self.person_artifacts_map.get(key, [])
@@ -1078,7 +1097,7 @@ class SmartMuseumAssistant:
             return Reply("insufficient" if not mnames else "answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
 
         # 2. Dates / reign / birth / death / dynasty
-        if re.search(r"\b(?:when|born|birth|died|death|reign|dynasty|متى|ولد|وفاة|حكم|اسرة)\b", q_low) or (
+        if re.search(r"\b(?:when|born|birth|died|death|reign|dynasty|متى|ولد|ولدت|وفاة|توفيت|حكم|حكمت|اسرة)\b", q_match) or (
             intent_pred is not None and intent_pred.intent == "person_reign" and intent_pred.confidence >= 0.55
         ):
             bits = [b for b in (
@@ -1106,7 +1125,7 @@ class SmartMuseumAssistant:
         # 3. Topic-specific & entity-stripped grounded sentence retrieval (never hallucinate bio on unanswerable queries)
         matched_topic = next(
             (topic for topic in ("family", "battle", "tomb", "monument")
-             if any(re.search(rf"\b{re.escape(w)}\b", q_low) for w in _TOPIC_KEYWORDS[topic])),
+             if any(re.search(rf"\b{re.escape(w)}\b", q_match) for w in _TOPIC_KEYWORDS[topic])),
             None,
         )
         if not matched_topic and intent_pred is not None and intent_pred.confidence >= 0.62:
@@ -1120,7 +1139,8 @@ class SmartMuseumAssistant:
             re.search(
                 r"\b(?:who\s+are\s+you|who\s+were\s+you|tell\s+me\s+about\s+yourself|about\s+you|summary|summarize|"
                 r"your\s+life|life\s+story|introduce\s+yourself|famous\s+for|known\s+for|what\s+did\s+you\s+(?:do|achieve)|"
-                r"من\s+انت|من\s+تكون|احكي\s+لي\s+عن\s+نفسك|نبذة\s+عن\s+حياتك|بماذا\s+اشتهرت)\b",
+                r"من\s+انت|من\s+انتي|من\s+تكون|مين\s+انت|مين\s+انتي|انت\s+مين|انتي\s+مين|عرفني\s+بنفسك|"
+                r"احكي\s+لي\s+عن\s+نفسك|احكيلي\s+عن\s+نفسك|احكيلي\s+عن\s+حياتك|قولي\s+عن\s+حياتك|قوليلي\s+عن\s+(?:نفسك|حياتك)|نبذة\s+عن\s+حياتك|بماذا\s+اشتهرت)\b",
                 q_low,
             )
         ) or (intent_pred is not None and intent_pred.intent == "person_identity" and intent_pred.confidence >= 0.48 and not matched_topic)
@@ -1136,7 +1156,7 @@ class SmartMuseumAssistant:
                 elif doc.kind == "wiki" and prose.startswith(f"{p['person_name']}. "):
                     prose = prose[len(p["person_name"]) + 2:].strip()
                 for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z])", prose):
-                    s_clean = normal_space(sent)
+                    s_clean = re.sub(r"^(?:Biography|Early life|Reign|Life|Overview|Death and burial)\s+", "", normal_space(sent))
                     if len(s_clean) < 25 or not s_clean[0].isupper() or not s_clean.endswith((".", "!", "?")):
                         continue
                     rel = self.nlp_model.sentence_relevance(

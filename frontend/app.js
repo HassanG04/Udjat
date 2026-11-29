@@ -4,6 +4,123 @@ const $app = document.getElementById("app");
 const cache = new Map();
 let activePage = null;
 
+/* ================================================================ language (EN / AR) */
+const LANG_KEY = "udjat-lang";
+let currentLang = "en";
+try {
+  const savedLang = localStorage.getItem(LANG_KEY);
+  if (savedLang === "ar" || savedLang === "en") currentLang = savedLang;
+} catch { /* storage is optional */ }
+
+const I18N = {
+  en: {
+    skip: "Skip to content",
+    nav_museums: "Museums", nav_artifacts: "Artifacts", nav_people: "People",
+    nav_hotels: "Hotels", nav_guide: "Ask Udjat", nav_planner: "Plan a trip",
+    nav_privacy: "Privacy & Copyright",
+    lang_btn: "AR", lang_label: "Switch language to Arabic",
+    footer_tag: "The udjat, the Eye of Horus, was worn for protection on every journey. We built this one for yours.",
+    hero_h1: "Follow the Nile through seven thousand years.",
+    hero_lede: "Find Egypt's great museums and temples, the treasures inside them and the people behind them. Then plan a trip that fits your budget.",
+    hero_plan: "Plan a trip", hero_explore: "Explore museums",
+    cnt_museums: "Museums and temples", cnt_artifacts: "Artifacts", cnt_people: "People",
+    ways_m_t: "Explore museums", ways_m_p: "Every site on one map, with its collection and the hotels nearby.",
+    ways_a_t: "Meet the treasures", ways_a_p: "Search the artifacts by dynasty or material, and see who they belonged to.", ways_a_go: "Browse artifacts",
+    ways_p_t: "Plan on your budget", ways_p_p: "Tell us how much you want to spend and for how many days. We'll plan each day and the hotels.", ways_p_go: "Start planning",
+    journey_h2: "Sail the Nile from north to south",
+    journey_p: "Scroll to travel from the Mediterranean to Abu Simbel, one city at a time.",
+    teaser_h2: "Where can your budget take you?",
+    teaser_p: "Start with three numbers. You can pick museums on the next step.",
+    teaser_budget: "Budget (USD)", teaser_days: "Days", teaser_trav: "Travellers", teaser_go: "Plan my trip",
+    spot_kicker: "From the collection", spot_btn: "Read its full story",
+    voices_h2: "Ask the pharaohs yourself", voices_all: "Meet everyone",
+    museums_h1: "Museums and temples", museums_search: "Search museums", all_cities: "All cities",
+    artifacts_h1: "Artifacts", artifacts_search: "Search by name, material or findspot", all_museums: "All museums", all_dynasties: "All dynasties",
+    people_h1: "People", people_search: "Search people",
+    hotels_h1: "Hotels", hotels_search: "Search hotels",
+    planner_h1: "Plan a trip", planner_p: "Tell us your budget and how long you have. We'll plan which museums to see each day and where to stay.",
+    guide_h1: "Museum guide", guide_title: "Ask Udjat", guide_example: "What is the Dendera Zodiac?",
+    guide_hint: "Ask in English or Arabic. Press Enter to send (Shift+Enter for a new line).",
+    guide_use_ex: "Use example", guide_ask: "Ask Udjat",
+    guide_hear_again: "Hear it again", guide_play: "Play answer", guide_sources: "Sources and evidence",
+    back_museums: "← All museums", back_artifacts: "← All artifacts", back_people: "← All people",
+    tab_artifacts: "Artifacts", tab_people: "People", tab_hotels: "Hotels nearby",
+    tab_attractions: "Things to see nearby", tab_restaurants: "Where to eat",
+    credits_h1: "Photo credits", privacy_h1: "Privacy & Copyright Policy",
+    not_found: "Page not found", go_home: "Go to the home page",
+  },
+  ar: {
+    skip: "تخطي إلى المحتوى",
+    nav_museums: "المتاحف", nav_artifacts: "الآثار", nav_people: "الشخصيات",
+    nav_hotels: "الفنادق", nav_guide: "اسأل أوجات", nav_planner: "خطط لرحلتك",
+    nav_privacy: "الخصوصية وحقوق النشر",
+    lang_btn: "EN", lang_label: "التبديل إلى الإنجليزية",
+    footer_tag: "كانت عين حورس (أوجات) تُحمل للحماية في كل رحلة، وقد صممنا هذا الدليل لرحلتك في مصر.",
+    hero_h1: "اتبع النيل عبر سبعة آلاف عام من الحضارة.",
+    hero_lede: "اكتشف متاحف ومعابد مصر الكبرى، والكنوز المحفوظة بداخلها، والشخصيات التي صنعت تاريخها، ثم خطط لرحلة تناسب ميزانيتك.",
+    hero_plan: "خطط لرحلتك", hero_explore: "استكشف المتاحف",
+    cnt_museums: "متاحف ومعابد", cnt_artifacts: "قطعة أثرية", cnt_people: "شخصية تاريخية",
+    ways_m_t: "استكشف المتاحف", ways_m_p: "جميع المواقع على خريطة واحدة مع مقتنياتها والفنادق القريبة.",
+    ways_a_t: "تعرّف على الكنوز", ways_a_p: "ابحث عن القطع الأثرية حسب الأسرة أو المادة، واكتشف لمن كانت تنتمي.", ways_a_go: "تصفح الآثار",
+    ways_p_t: "خطط حسب ميزانيتك", ways_p_p: "أخبرنا بالميزانية وعدد الأيام، وسنرتب لك جدول كل يوم والفنادق القريبة.", ways_p_go: "ابدأ التخطيط",
+    journey_h2: "أبحر في النيل من الشمال إلى الجنوب",
+    journey_p: "مرّر لأسفل للانتقال من البحر المتوسط إلى أبو سمبل مدينة تلو الأخرى.",
+    teaser_h2: "إلى أين تصل بك ميزانيتك؟",
+    teaser_p: "ابدأ بثلاثة أرقام فقط، ويمكنك اختيار المتاحف في الخطوة التالية.",
+    teaser_budget: "الميزانية (دولار)", teaser_days: "الأيام", teaser_trav: "المسافرون", teaser_go: "خطط رحلتي",
+    spot_kicker: "من مقتنيات المجموعة", spot_btn: "اقرأ قصتها الكاملة",
+    voices_h2: "اسأل الفراعنة بنفسك", voices_all: "تعرّف على جميع الشخصيات",
+    museums_h1: "المتاحف والمعابد", museums_search: "ابحث في المتاحف", all_cities: "كل المدن",
+    artifacts_h1: "القطع الأثرية", artifacts_search: "ابحث بالاسم أو المادة أو موقع الاكتشاف", all_museums: "كل المتاحف", all_dynasties: "كل الأسر",
+    people_h1: "الشخصيات التاريخية", people_search: "ابحث عن شخصية",
+    hotels_h1: "الفنادق", hotels_search: "ابحث في الفنادق",
+    planner_h1: "خطط لرحلتك", planner_p: "حدد ميزانيتك ومدة رحلتك، وسنقترح عليك خط سير يومياً مع الفنادق القريبة.",
+    guide_h1: "المرشد المتحفي", guide_title: "اسأل أوجات", guide_example: "ما هي دائرة البروج في دندرة؟",
+    guide_hint: "اسأل بالعربية أو الإنجليزية. اضغط Enter للإرسال (وShift+Enter لسطر جديد).",
+    guide_use_ex: "استخدم المثال", guide_ask: "اسأل أوجات",
+    guide_hear_again: "استمع مرة أخرى", guide_play: "تشغيل الإجابة", guide_sources: "المصادر والأدلة",
+    back_museums: "→ كل المتاحف", back_artifacts: "→ كل الآثار", back_people: "→ كل الشخصيات",
+    tab_artifacts: "الآثار", tab_people: "الشخصيات", tab_hotels: "فنادق قريبة",
+    tab_attractions: "أماكن قريبة للزيارة", tab_restaurants: "أماكن لتناول الطعام",
+    credits_h1: "مصادر الصور", privacy_h1: "سياسة الخصوصية وحقوق الملكية الفكرية",
+    not_found: "الصفحة غير موجودة", go_home: "العودة للصفحة الرئيسية",
+  },
+};
+
+const t = (key) => I18N[currentLang]?.[key] ?? I18N.en[key] ?? key;
+
+function applyLanguage() {
+  const isAr = currentLang === "ar";
+  document.documentElement.lang = isAr ? "ar" : "en";
+  document.documentElement.dir = isAr ? "rtl" : "ltr";
+  const langBtn = document.getElementById("lang-toggle");
+  if (langBtn) {
+    langBtn.textContent = t("lang_btn");
+    langBtn.setAttribute("aria-label", t("lang_label"));
+    langBtn.title = t("lang_label");
+  }
+  const skip = document.querySelector(".skip");
+  if (skip) skip.textContent = t("skip");
+  const navMap = { museums: "nav_museums", artifacts: "nav_artifacts", people: "nav_people", hotels: "nav_hotels", guide: "nav_guide", planner: "nav_planner" };
+  document.querySelectorAll("[data-nav]").forEach((a) => {
+    const k = navMap[a.dataset.nav];
+    if (k) a.textContent = t(k);
+  });
+  const fNav = document.querySelector("[data-footer-nav]");
+  if (fNav) {
+    const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_guide", "nav_planner", "nav_privacy"];
+    [...fNav.querySelectorAll("a")].forEach((a, idx) => { if (fMap[idx]) a.textContent = t(fMap[idx]); });
+  }
+  const fTag = document.querySelector("[data-footer-tagline]");
+  if (fTag) fTag.textContent = t("footer_tag");
+  const fCredit = document.querySelector("[data-footer-credit]");
+  if (fCredit) {
+    fCredit.innerHTML = isAr
+      ? `<a href="#/privacy">سياسة الخصوصية وحقوق النشر</a> · <a href="#/credits">مصادر الصور</a> · الخرائط &copy; Esri وOpenStreetMap. أسعار الصرف عبر <a href="https://www.exchangerate-api.com">ExchangeRate-API</a>.`
+      : `<a href="#/privacy">Privacy &amp; Copyright Policy</a> · <a href="#/credits">Photo credits</a> · Maps &copy; Esri, OpenStreetMap contributors. Currency estimates by <a href="https://www.exchangerate-api.com">ExchangeRate-API</a>.`;
+  }
+}
+
 /* ================================================================ helpers */
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const first = (row, keys) => { for (const k of keys) if (row && row[k] != null && row[k] !== "") return row[k]; return null; };
@@ -68,6 +185,7 @@ const photos = window.UDJAT_PHOTOS || {};
 let imgCache = {};
 try { imgCache = JSON.parse(localStorage.getItem(IMG_KEY) || "{}"); } catch { imgCache = {}; }
 const imgPending = new Map();
+const wikiMisses = new Set();
 
 function titlesFor(name, sources = "") {
   const n = String(name || "").trim();
@@ -79,7 +197,7 @@ function titlesFor(name, sources = "") {
 }
 
 async function wikiImage(name, sources) {
-  if (!name) return null;
+  if (!name || wikiMisses.has(name)) return null;
   if (Object.hasOwn(imgCache, name)) return imgCache[name];
   if (imgPending.has(name)) return imgPending.get(name);
   const pending = (async () => {
@@ -97,6 +215,7 @@ async function wikiImage(name, sources) {
         try { localStorage.setItem(IMG_KEY, JSON.stringify(imgCache)); } catch { /* storage is optional */ }
         return src;
       }
+      wikiMisses.add(name);
     } catch { /* the card continues to display its monogram */ }
     return null;
   })().finally(() => imgPending.delete(name));
@@ -146,9 +265,48 @@ function hydrate(root = document) {
     el.dataset.seen = "1";
     imgObserver ? imgObserver.observe(el) : fillImage(el);
   });
+  staggerCards(root);
+  hydrateReveal(root);
 }
 
 /* ================================================================ motion helpers */
+/* Scroll-triggered reveal: elements with .in-view get .visible when they enter the viewport.
+   Always active regardless of OS reduced-motion setting so visual animations work everywhere. */
+const revealObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); }
+      });
+    }, { rootMargin: "120px 0px 120px 0px", threshold: 0.01 })
+  : null;
+
+function hydrateReveal(root = document) {
+  const targets = [...(root.classList?.contains("in-view") && !root.classList.contains("visible") ? [root] : []), ...root.querySelectorAll(".in-view:not(.visible)")];
+  if (!targets.length) return;
+  if (!revealObserver) {
+    targets.forEach((el) => el.classList.add("visible"));
+    return;
+  }
+  const vh = window.innerHeight || 900;
+  targets.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top <= vh * 1.15) {
+      requestAnimationFrame(() => el.classList.add("visible"));
+    } else {
+      revealObserver.observe(el);
+    }
+  });
+}
+
+/* Assign staggered --i index to cards and voice portraits for cascading entrance animation */
+function staggerCards(root = document) {
+  root.querySelectorAll(".grid, .voice-row").forEach((container) => {
+    [...container.querySelectorAll(".card, .voice")].forEach((el, i) => {
+      el.style.setProperty("--i", String(Math.min(i, 12)));  // cap at 12 to avoid long delays
+    });
+  });
+}
+
 function countUp(el) {
   const target = Number(el.dataset.count) || 0;
   if (!target) { el.textContent = fmt(target); return; }
@@ -254,6 +412,8 @@ const hotelCard = (h, museumsById = {}) => {
 const placeCard = (p, kind) => {
   const name = first(p, [`${kind}_name`, "name"]) || "Place";
   const rating = Number(p.rating) || null, reviews = Number(p.reviews) || 0;
+  const label = kind === "attraction" && p.activity_subtype && (!p.category || p.category === "Tourist attraction")
+    ? pretty(p.activity_subtype) : p.category;
   const maps = p.latitude != null && p.longitude != null
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.latitude},${p.longitude}`)}` : null;
   const site = safeUrl(p.website);
@@ -265,8 +425,9 @@ const placeCard = (p, kind) => {
         <h3>${esc(name)}</h3>
         ${rating ? `<span class="rating" aria-label="Rated ${rating} out of 5">★ ${rating}</span>` : ""}
       </div>
-      ${p.category ? `<div class="where">${esc(p.category)}</div>` : ""}
+      ${label ? `<div class="where">${esc(label)}</div>` : ""}
       ${p.address ? `<div class="meta">${esc(p.address)}</div>` : ""}
+      ${p.opening_hours_text ? `<div class="meta">${esc(p.opening_hours_text)}</div>` : ""}
       <div class="tags">
         ${km(p.distance_km) ? `<span class="tag accent">${km(p.distance_km)} away</span>` : ""}
         ${reviews ? `<span class="tag">${fmt(reviews)} reviews</span>` : ""}
@@ -299,18 +460,54 @@ async function museumsById() {
 /* ================================================================ maps */
 function baseMap(el) {
   const map = L.map(el, { scrollWheelZoom: false });
-  const tiles = (theme) => theme === "dark"
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-  const layer = L.tileLayer(tiles(document.documentElement.dataset.theme), {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO', maxZoom: 19,
-  }).addTo(map);
-  const change = (event) => layer.setUrl(tiles(event.detail));
+  const lightUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+  const darkBaseUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  const darkRefUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}";
+  const osmUrl = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const attr = '&copy; <a href="https://www.esri.com">Esri</a> &amp; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+  let fallback = false;
+  let errCount = 0;
+  const baseLayer = L.tileLayer(lightUrl, { attribution: attr, maxZoom: 19 }).addTo(map);
+  const darkRefLayer = L.tileLayer(darkRefUrl, { maxNativeZoom: 16, maxZoom: 19, pane: "tilePane", zIndex: 250 });
+
+  const syncTheme = (theme) => {
+    const isDark = theme === "dark";
+    el.classList.toggle("map-osm-dark", isDark && fallback);
+    if (fallback) {
+      if (map.hasLayer(darkRefLayer)) map.removeLayer(darkRefLayer);
+      baseLayer.options.maxNativeZoom = 19;
+      baseLayer.setUrl(osmUrl);
+      return;
+    }
+    baseLayer.options.maxNativeZoom = isDark ? 16 : 19;
+    baseLayer.setUrl(isDark ? darkBaseUrl : lightUrl);
+    if (isDark) darkRefLayer.addTo(map);
+    else if (map.hasLayer(darkRefLayer)) map.removeLayer(darkRefLayer);
+  };
+
+  baseLayer.on("tileerror", () => {
+    if (fallback) return;
+    if (++errCount >= 3) {
+      fallback = true;
+      syncTheme(document.documentElement.dataset.theme);
+    }
+  });
+
+  syncTheme(document.documentElement.dataset.theme);
+  const change = (event) => syncTheme(event.detail);
   window.addEventListener("udjat-theme", change);
   map.on("unload", () => window.removeEventListener("udjat-theme", change));
+  setTimeout(() => { try { map.invalidateSize(); } catch { /* map unloaded */ } }, 150);
   return map;
 }
-const pin = (label) => L.divIcon({ className: "pin", html: `<span>${esc(label)}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] });
+const pin = (label) => L.divIcon({
+  className: "pin",
+  html: `<span>${label !== "" && label != null ? `<b class="pin-txt">${esc(label)}</b>` : ""}</span>`,
+  iconSize: [30, 30],
+  iconAnchor: [15, 30],
+  popupAnchor: [0, -28],
+});
 
 function drawMap(el, museums, zoom) {
   const pts = museums.filter((m) => m.latitude !== "" && m.longitude !== "" && m.latitude != null && m.longitude != null);
@@ -319,6 +516,7 @@ function drawMap(el, museums, zoom) {
   const map = baseMap(el);
   pts.forEach((m) =>
     L.marker([m.latitude, m.longitude], { icon: pin("") }).addTo(map)
+      .bindTooltip(esc(m.museum_name), { direction: "top", offset: [0, -28] })
       .bindPopup(`<b>${esc(m.museum_name)}</b><br>${esc(m.city || "")}<br><a href="#/museum/${encodeURIComponent(m.museum_id)}">Open museum</a>`));
   if (pts.length === 1) map.setView([pts[0].latitude, pts[0].longitude], zoom || 13);
   else map.fitBounds(pts.map((m) => [m.latitude, m.longitude]), { padding: [40, 40] });
@@ -372,25 +570,30 @@ function journeySVG(cities) {
     lastY = y;
     const tx = side > 0 ? x + 15 : x - 15;
     return `<g class="jdot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.name)}" aria-pressed="false">
-      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"></circle>
+      <circle class="jdot-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"></circle>
+      <circle class="jdot-core" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"></circle>
       <text x="${tx.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="${side > 0 ? "start" : "end"}">${esc(c.name)}</text></g>`;
   }).join("");
+  const mainD = g.path(NILE_MAIN);
   return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Nile with the cities that have museums">
     <defs>
       <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb8ae"/><stop offset="1" stop-color="#1f8a84"/></linearGradient>
     </defs>
     <path class="sea" d="${coast}"></path>
     <text class="sea-label" x="${W - 18}" y="24" text-anchor="end">Mediterranean Sea</text>
-    <path class="river ghost" d="${g.path(NILE_MAIN)}"></path>
+    <path class="river ghost" d="${mainD}"></path>
     <path class="river ghost thin" d="${g.path(NILE_DAMIETTA)}"></path>
-    <path class="river travelled" id="travelled" d="${g.path(NILE_MAIN)}"></path>
+    <path class="river travelled" id="travelled" d="${mainD}"></path>
+    <path class="river flow" d="${mainD}"></path>
     ${dots}
+    <g class="nile-beacon" id="nile-beacon"><circle cx="0" cy="0" r="6"></circle></g>
   </svg>`;
 }
 
 function startJourney(section, cities) {
   const svg = section.querySelector("svg");
   const river = svg.querySelector("#travelled");
+  const beacon = svg.querySelector("#nile-beacon");
   const total = river.getTotalLength();
   const g = nileGeometry();
   // where along the river each city sits (closest point on the path)
@@ -401,9 +604,15 @@ function startJourney(section, cities) {
   });
   river.style.strokeDasharray = total;
   let current = stopsAt[0] || 0, target = current, frame = null;
-  const place = (len) => { river.style.strokeDashoffset = total - len; };
+  const place = (len) => {
+    river.style.strokeDashoffset = total - len;
+    if (beacon) {
+      const pt = river.getPointAtLength(Math.min(total, Math.max(0, len)));
+      beacon.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+    }
+  };
   const tick = () => {
-    current += (target - current) * 0.08;
+    current += (target - current) * 0.09;
     if (Math.abs(target - current) < 0.5) current = target;
     place(current);
     frame = current !== target ? requestAnimationFrame(tick) : null;
@@ -441,7 +650,11 @@ function startJourney(section, cities) {
 /* ================================================================ landing page */
 async function pageLanding(page) {
   $app.innerHTML = `<section class="hero"><div class="hero-inner">${loading()}</div></section>`;
-  const museums = await api("/museums");
+  // Start all landing fetches concurrently instead of waiting sequentially across 3 waterfalls.
+  const museumsReq = api("/museums");
+  const artifactsReq = api("/artifacts").catch(() => null);
+  const peopleReq = api("/people").catch(() => null);
+  const museums = await museumsReq;
   if (page !== activePage) return;
   const cities = citiesOf(museums);
   const totalArt = museums.reduce((s, m) => s + (Number(m.artifact_count) || 0), 0);
@@ -450,21 +663,22 @@ async function pageLanding(page) {
     .map((id) => museums.find((m) => m.museum_id === id)).filter(Boolean);
   if (heroSites.length < 3) heroSites.push(...museums.slice(0, 4));
 
+  const isAr = currentLang === "ar";
   $app.innerHTML = `
     <section class="hero">
       <div class="stars" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-text">
-          <h1>Follow the Nile through seven thousand years.</h1>
-          <p class="lede">Find Egypt's great museums and temples, the treasures inside them and the people behind them. Then plan a trip that fits your budget.</p>
+          <h1>${esc(t("hero_h1"))}</h1>
+          <p class="lede">${esc(t("hero_lede"))}</p>
           <div class="actions">
-            <a class="btn" href="#/planner">Plan a trip</a>
-            <a class="btn outline" href="#/museums">Explore museums</a>
+            <a class="btn" href="#/planner">${esc(t("hero_plan"))}</a>
+            <a class="btn outline" href="#/museums">${esc(t("hero_explore"))}</a>
           </div>
           <dl class="counts">
-            <div><dt>Museums and temples</dt><dd data-count="${museums.length}">0</dd></div>
-            <div><dt>Artifacts</dt><dd data-count="${totalArt}">0</dd></div>
-            <div><dt>People</dt><dd data-count="${totalPeople}">0</dd></div>
+            <div><dt>${esc(t("cnt_museums"))}</dt><dd data-count="${museums.length}">0</dd></div>
+            <div><dt>${esc(t("cnt_artifacts"))}</dt><dd data-count="${totalArt}">0</dd></div>
+            <div><dt>${esc(t("cnt_people"))}</dt><dd data-count="${totalPeople}">0</dd></div>
           </dl>
         </div>
         <figure class="pylon">
@@ -477,21 +691,36 @@ async function pageLanding(page) {
       <div class="frieze" aria-hidden="true"></div>
     </section>
 
-    <section class="band ways-band">
+    <section class="plan-teaser">
+      <div class="band">
+        <div>
+          <h2>${esc(t("teaser_h2"))}</h2>
+          <p>${esc(t("teaser_p"))}</p>
+        </div>
+        <form class="quick" id="quick">
+          <div><label for="qb">${esc(t("teaser_budget"))}</label><input id="qb" type="number" min="1" placeholder="800" required></div>
+          <div><label for="qd">${esc(t("teaser_days"))}</label><input id="qd" type="number" min="1" max="30" value="4" required></div>
+          <div><label for="qt">${esc(t("teaser_trav"))}</label><input id="qt" type="number" min="1" max="20" value="2" required></div>
+          <button class="btn dark" type="submit">${esc(t("teaser_go"))}</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="band ways-band in-view">
       <div class="ways">
-        <a href="#/museums"><span class="glyph" aria-hidden="true">𓉐</span><h3>Explore museums</h3>
-          <p>Every site on one map, with its collection and the hotels nearby.</p><span class="go">See all ${museums.length} sites</span></a>
-        <a href="#/artifacts"><span class="glyph" aria-hidden="true">𓋹</span><h3>Meet the treasures</h3>
-          <p>Search the artifacts by dynasty or material, and see who they belonged to.</p><span class="go">Browse artifacts</span></a>
-        <a href="#/planner"><span class="glyph" aria-hidden="true">𓊛</span><h3>Plan on your budget</h3>
-          <p>Tell us how much you want to spend and for how many days. We'll plan each day and the hotels.</p><span class="go">Start planning</span></a>
+        <a href="#/museums"><span class="glyph" aria-hidden="true">𓉐</span><h3>${esc(t("ways_m_t"))}</h3>
+          <p>${esc(t("ways_m_p"))}</p><span class="go">${isAr ? `عرض جميع المواقع (${museums.length})` : `See all ${museums.length} sites`}</span></a>
+        <a href="#/artifacts"><span class="glyph" aria-hidden="true">𓋹</span><h3>${esc(t("ways_a_t"))}</h3>
+          <p>${esc(t("ways_a_p"))}</p><span class="go">${esc(t("ways_a_go"))}</span></a>
+        <a href="#/planner"><span class="glyph" aria-hidden="true">𓊛</span><h3>${esc(t("ways_p_t"))}</h3>
+          <p>${esc(t("ways_p_p"))}</p><span class="go">${esc(t("ways_p_go"))}</span></a>
       </div>
     </section>
 
     <section class="journey" id="journey">
       <div class="journey-head band">
-        <h2>Sail the Nile from north to south</h2>
-        <p>Scroll to travel from the Mediterranean to Abu Simbel, one city at a time.</p>
+        <h2>${esc(t("journey_h2"))}</h2>
+        <p>${esc(t("journey_p"))}</p>
       </div>
       <div class="journey-body">
         <div class="journey-map">${journeySVG(cities)}</div>
@@ -501,8 +730,8 @@ async function pageLanding(page) {
           ${media(c.museums[0].museum_name, "stop-media")}
               <div class="stop-text">
                 <h3>${esc(c.name)}</h3>
-                <p class="meta">${c.museums.length} ${c.museums.length === 1 ? "site" : "sites"} to visit</p>
-                <ul>${c.museums.map((m) => `<li><a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a><span>${fmt(m.artifact_count)} artifacts</span></li>`).join("")}</ul>
+                <p class="meta">${isAr ? `${c.museums.length} ${c.museums.length === 1 ? "موقع" : "مواقع"} للزيارة` : `${c.museums.length} ${c.museums.length === 1 ? "site" : "sites"} to visit`}</p>
+                <ul>${c.museums.map((m) => `<li><a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a><span>${fmt(m.artifact_count)} ${isAr ? "قطعة" : "artifacts"}</span></li>`).join("")}</ul>
               </div>
             </article>`).join("")}
         </div>
@@ -511,22 +740,7 @@ async function pageLanding(page) {
 
     <section class="spotlight" id="spotlight" hidden></section>
 
-    <section class="voices" id="voices" hidden></section>
-
-    <section class="plan-teaser">
-      <div class="band">
-        <div>
-          <h2>Where can your budget take you?</h2>
-          <p>Start with three numbers. You can pick museums on the next step.</p>
-        </div>
-        <form class="quick" id="quick">
-          <div><label for="qb">Budget (USD)</label><input id="qb" type="number" min="1" placeholder="800" required></div>
-          <div><label for="qd">Days</label><input id="qd" type="number" min="1" max="30" value="4" required></div>
-          <div><label for="qt">Travellers</label><input id="qt" type="number" min="1" max="20" value="2" required></div>
-          <button class="btn dark" type="submit">Plan my trip</button>
-        </form>
-      </div>
-    </section>`;
+    <section class="voices" id="voices" hidden></section>`;
 
   hydrate($app);
   $app.querySelectorAll("[data-count]").forEach(countUp);
@@ -553,67 +767,78 @@ async function pageLanding(page) {
   };
 
   const el = document.getElementById("spotlight");
-  try {
-    const arts = (await api("/artifacts")).filter((a) => a.about);
-    if (!el.isConnected) return;
-    if (!arts.length) throw new Error("No artifact stories yet");
-    const a = arts.find((x) => /mask of tutankhamun/i.test(x.artifact_name)) || arts[Math.floor(Math.random() * arts.length)];
-    const m = museums.find((x) => x.museum_id === a.museum_id);
-    const intro = a.about.split("\n")[0].split(/(?<=\.)\s+/).slice(0, 2).join(" ");
-    const facts = [["Dynasty", a.dynasty], ["Made of", a.material], ["Found at", a.findspot], ["Where to see it", m && m.museum_name]].filter(([, v]) => v);
-    el.innerHTML = `
-      <div class="band spot-grid">
-        ${media(a.artifact_name, "spot-media", a.sources, { src: a.photo_url })}
-        <div>
-          <p class="kicker">From the collection</p>
-          <h2>${esc(a.artifact_name)}</h2>
-          <p class="about">${esc(intro)}</p>
-          <dl class="spot-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-          <a class="btn" href="#/artifact/${a.artifact_id}">Read its full story</a>
-        </div>
-      </div>`;
-    el.hidden = false;
-    hydrate(el);
-  } catch { /* the landing page works without the spotlight */ }
+  const loadSpotlight = (async () => {
+    try {
+      const allArts = await artifactsReq;
+      const arts = (allArts || []).filter((a) => a.about);
+      if (!el.isConnected) return;
+      if (!arts.length) return;
+      const a = arts.find((x) => /mask of tutankhamun/i.test(x.artifact_name)) || arts[Math.floor(Math.random() * arts.length)];
+      const m = museums.find((x) => x.museum_id === a.museum_id);
+      const intro = a.about.split("\n")[0].split(/(?<=\.)\s+/).slice(0, 2).join(" ");
+      const facts = isAr
+        ? [["الأسرة", a.dynasty], ["المادة", a.material], ["مكان الاكتشاف", a.findspot], ["المتحف", m && m.museum_name]].filter(([, v]) => v)
+        : [["Dynasty", a.dynasty], ["Made of", a.material], ["Found at", a.findspot], ["Where to see it", m && m.museum_name]].filter(([, v]) => v);
+      el.innerHTML = `
+        <div class="band spot-grid">
+          ${media(a.artifact_name, "spot-media", a.sources, { src: a.photo_url })}
+          <div>
+            <p class="kicker">${esc(t("spot_kicker"))}</p>
+            <h2>${esc(a.artifact_name)}</h2>
+            <p class="about">${esc(intro)}</p>
+            <dl class="spot-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+            <a class="btn" href="#/artifact/${a.artifact_id}">${esc(t("spot_btn"))}</a>
+          </div>
+        </div>`;
+      el.hidden = false;
+      hydrate(el);
+    } catch { /* the landing page works without the spotlight */ }
+  })();
 
   // People whose portraits speak
   const voices = document.getElementById("voices");
-  try {
-    const speakers = (await api("/people")).filter(canTalk);
-    if (!voices?.isConnected || !speakers.length) return;
-    const famous = /tutankhamun|ramesses ii|nefertiti|cleopatra|hatshepsut|khufu|akhenaten|howard carter/i;
-    const picks = [...speakers.filter((p) => famous.test(personName(p))), ...speakers.filter((p) => !famous.test(personName(p)))].slice(0, 12);
-    voices.innerHTML = `
-      <div class="band">
-        <h2>Ask the pharaohs yourself</h2>
-        <p>${speakers.length === 1 ? "One person" : `${speakers.length} people`} from the collections ${speakers.length === 1 ? "answers" : "answer"} your questions out loud. Choose one to start a conversation.</p>
-        <div class="voice-row">${picks.map((p) => `
-          <a class="voice" href="#/person/${encodeURIComponent(p.person_id)}">
-            ${portrait(p, "voice-media")}
-            <span>${esc(personName(p))}</span>
-          </a>`).join("")}</div>
-        <a class="btn outline" href="#/people">Meet everyone</a>
-      </div>`;
-    voices.hidden = false;
-    hydrate(voices);
-  } catch { /* the landing page works without this section */ }
+  const loadVoices = (async () => {
+    try {
+      const allPeople = await peopleReq;
+      const speakers = (allPeople || []).filter(canTalk);
+      if (!voices?.isConnected || !speakers.length) return;
+      const famous = /tutankhamun|ramesses ii|nefertiti|cleopatra|hatshepsut|khufu|akhenaten|howard carter/i;
+      const picks = [...speakers.filter((p) => famous.test(personName(p))), ...speakers.filter((p) => !famous.test(personName(p)))].slice(0, 12);
+      voices.innerHTML = `
+        <div class="band">
+          <h2>${esc(t("voices_h2"))}</h2>
+          <p>${isAr ? `يمكن لـ ${speakers.length} شخصية من المجموعات الإجابة عن أسئلتك صوتياً. اختر إحداها لبدء الحوار.` : `${speakers.length === 1 ? "One person" : `${speakers.length} people`} from the collections ${speakers.length === 1 ? "answers" : "answer"} your questions out loud. Choose one to start a conversation.`}</p>
+          <div class="voice-row">${picks.map((p) => `
+            <a class="voice" href="#/person/${encodeURIComponent(p.person_id)}">
+              ${portrait(p, "voice-media")}
+              <span>${esc(personName(p))}</span>
+            </a>`).join("")}</div>
+          <a class="btn outline" href="#/people">${esc(t("voices_all"))}</a>
+        </div>`;
+      voices.hidden = false;
+      hydrate(voices);
+    } catch { /* the landing page works without this section */ }
+  })();
+
+  await Promise.all([loadSpotlight, loadVoices]);
 }
 
 /* ================================================================ museums */
 async function pageMuseums(page, params) {
-  $app.innerHTML = loading("Loading museums");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل المتاحف" : "Loading museums");
   const museums = await api("/museums");
   if (page !== activePage) return;
   const cities = uniq(museums.map((m) => m.city)).sort();
   let city = params.get("city") || "", q = "";
 
   $app.innerHTML = `
-    <header class="page-head"><h1>Museums and temples</h1><p>${museums.length} sites across Egypt. Choose one on the map or in the list.</p></header>
+    <header class="page-head"><h1>${esc(t("museums_h1"))}</h1><p>${isAr ? `${museums.length} موقعاً أثرياً ومتحفاً في مصر. اختر من الخريطة أو القائمة.` : `${museums.length} sites across Egypt. Choose one on the map or in the list.`}</p></header>
     <div id="map" class="map"></div>
     <div class="toolbar">
-      <input id="q" type="search" class="search" placeholder="Search museums" aria-label="Search museums">
+      <input id="q" type="search" class="search" placeholder="${esc(t("museums_search"))}" aria-label="${esc(t("museums_search"))}">
       <div class="chips" id="chips">
-        <button class="chip ${city ? "" : "on"}" data-city="">All cities</button>
+        <button class="chip ${city ? "" : "on"}" data-city="">${esc(t("all_cities"))}</button>
         ${cities.map((c) => `<button class="chip ${c === city ? "on" : ""}" data-city="${esc(c)}">${esc(c)}</button>`).join("")}
       </div>
     </div>
@@ -627,7 +852,7 @@ async function pageMuseums(page, params) {
   const render = () => {
     const items = museums.filter((m) => (!city || m.city === city) && (!q || `${m.museum_name} ${m.city} ${m.address}`.toLowerCase().includes(q)));
     const list = document.getElementById("list");
-    list.innerHTML = grid(items, museumCard, "No museums match your search. Try another name or choose All cities.");
+    list.innerHTML = grid(items, museumCard, isAr ? "لا توجد متاحف مطابقة للبحث. جرّب اسماً آخر أو اختر كل المدن." : "No museums match your search. Try another name or choose All cities.");
     hydrate(list);
   };
   document.getElementById("q").oninput = (e) => { q = e.target.value.toLowerCase(); render(); };
@@ -641,14 +866,15 @@ async function pageMuseums(page, params) {
 }
 
 async function pageMuseum(page, id) {
-  $app.innerHTML = loading("Loading museum");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل المتحف" : "Loading museum");
   const m = await api(`/museums/${encodeURIComponent(id)}`);
   if (page !== activePage) return;
   $app.innerHTML = `
     <section class="banner">
       ${media(m.museum_name, "banner-media", "", { src: m.photo_url })}
       <div class="banner-text container">
-        <a class="back light" href="#/museums">← All museums</a>
+        <a class="back light" href="#/museums">${esc(t("back_museums"))}</a>
         <h1>${esc(m.museum_name)}</h1>
         <p>${esc(uniq([m.city, m.governorate, m.country]).join(", "))}</p>
       </div>
@@ -656,23 +882,23 @@ async function pageMuseum(page, id) {
     <div class="container">
       <div class="museum-top">
         <div class="facts">
-          <div class="fact"><small>Address</small>${esc(m.address || "—")}</div>
-          <div class="fact"><small>Artifacts</small>${fmt(m.artifact_count)}</div>
-          <div class="fact"><small>People</small>${fmt(m.person_count)}</div>
+          <div class="fact"><small>${isAr ? "العنوان" : "Address"}</small>${esc(m.address || "—")}</div>
+          <div class="fact"><small>${esc(t("cnt_artifacts"))}</small>${fmt(m.artifact_count)}</div>
+          <div class="fact"><small>${esc(t("cnt_people"))}</small>${fmt(m.person_count)}</div>
           ${extraFacts(m, ["museum_name", "city", "governorate", "country", "address", "artifact_count", "person_count"])}
         </div>
-        <a class="btn" href="#/planner?museum=${encodeURIComponent(m.museum_id)}">Plan a trip here</a>
+        <a class="btn" href="#/planner?museum=${encodeURIComponent(m.museum_id)}">${isAr ? "خطط لرحلة إلى هنا" : "Plan a trip here"}</a>
       </div>
       <div id="map" class="map small"></div>
       <div class="tabs" id="tabs" role="tablist">
-        <button class="tab on" data-tab="artifacts" role="tab">Artifacts</button>
-        <button class="tab" data-tab="people" role="tab">People</button>
-        <button class="tab" data-tab="hotels" role="tab">Hotels nearby</button>
-        <button class="tab" data-tab="attractions" role="tab">Things to see nearby</button>
-        <button class="tab" data-tab="restaurants" role="tab">Where to eat</button>
+        <button class="tab on" data-tab="artifacts" role="tab">${esc(t("tab_artifacts"))}</button>
+        <button class="tab" data-tab="people" role="tab">${esc(t("tab_people"))}</button>
+        <button class="tab" data-tab="hotels" role="tab">${esc(t("tab_hotels"))}</button>
+        <button class="tab" data-tab="attractions" role="tab">${esc(t("tab_attractions"))}</button>
+        <button class="tab" data-tab="restaurants" role="tab">${esc(t("tab_restaurants"))}</button>
       </div>
       <div id="tabbody"></div>
-      ${guidePanel("Ask about this museum", `Tell me about ${m.museum_name}`)}
+      ${guidePanel(isAr ? "اسأل عن هذا المتحف" : "Ask about this museum", isAr ? `حدّثني عن ${m.museum_name}` : `Tell me about ${m.museum_name}`)}
     </div>`;
   $app.className = "";
   hydrate($app);
@@ -688,7 +914,8 @@ async function pageMuseum(page, id) {
     const pts = rows.filter((r) => r.latitude != null && r.longitude != null && r.latitude !== "" && r.longitude !== "")
       .map((r) => {
         const at = [Number(r.latitude), Number(r.longitude)];
-        L.circleMarker(at, { radius: 6, color: "#a5761f", weight: 2, fillOpacity: .85 }).addTo(nearby).bindPopup(esc(nameOf(r)));
+        L.circleMarker(at, { radius: 7, color: "#e0b45a", fillColor: "#c9962f", weight: 2, fillOpacity: .9 })
+          .addTo(nearby).bindTooltip(esc(nameOf(r)), { direction: "top" }).bindPopup(esc(nameOf(r)));
         return at;
       });
     if (m.latitude == null || m.latitude === "") return;
@@ -723,16 +950,17 @@ async function pageMuseum(page, id) {
 
 /* ================================================================ artifacts */
 async function pageArtifacts(page) {
-  $app.innerHTML = loading("Loading artifacts");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل الآثار" : "Loading artifacts");
   const [rows, byId] = await Promise.all([api("/artifacts"), museumsById()]);
   if (page !== activePage) return;
   const dynasties = uniq(rows.map((a) => a.dynasty)).sort();
   $app.innerHTML = `
-    <header class="page-head"><h1>Artifacts</h1><p>${rows.length} artifacts across Egypt's museums and temples.</p></header>
+    <header class="page-head"><h1>${esc(t("artifacts_h1"))}</h1><p>${isAr ? `${rows.length} قطعة أثرية في متاحف ومعابد مصر.` : `${rows.length} artifacts across Egypt's museums and temples.`}</p></header>
     <div class="toolbar">
-      <input id="q" type="search" class="search" placeholder="Search by name, material or findspot" aria-label="Search artifacts">
-      <select id="mus" aria-label="Museum"><option value="">All museums</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      <select id="dyn" aria-label="Dynasty"><option value="">All dynasties</option>${dynasties.map((d) => `<option>${esc(d)}</option>`).join("")}</select>
+      <input id="q" type="search" class="search" placeholder="${esc(t("artifacts_search"))}" aria-label="${esc(t("artifacts_search"))}">
+      <select id="mus" aria-label="${esc(t("nav_museums"))}"><option value="">${esc(t("all_museums"))}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
+      <select id="dyn" aria-label="${isAr ? "الأسرة" : "Dynasty"}"><option value="">${esc(t("all_dynasties"))}</option>${dynasties.map((d) => `<option>${esc(d)}</option>`).join("")}</select>
     </div>
     <div id="list"></div>`;
   const render = () => {
@@ -740,7 +968,7 @@ async function pageArtifacts(page) {
     const items = rows.filter((a) => (!mus || a.museum_id === mus) && (!dyn || a.dynasty === dyn) &&
       (!q || [a.artifact_name, a.artifact_type, a.material, a.findspot, a.dynasty].join(" ").toLowerCase().includes(q)));
     const list = document.getElementById("list");
-    list.innerHTML = grid(items, (a) => artifactCard(a, byId), "No artifacts match. Clear a filter to see more.");
+    list.innerHTML = grid(items, (a) => artifactCard(a, byId), isAr ? "لا توجد قطع أثرية مطابقة. امسح الفلتر لعرض المزيد." : "No artifacts match. Clear a filter to see more.");
     hydrate(list);
   };
   ["q", "mus", "dyn"].forEach((id) => (document.getElementById(id).oninput = render));
@@ -748,47 +976,49 @@ async function pageArtifacts(page) {
 }
 
 async function pageArtifact(page, id) {
-  $app.innerHTML = loading("Loading artifact");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل القطعة" : "Loading artifact");
   const [a, byId] = await Promise.all([api(`/artifacts/${id}`), museumsById()]);
   if (page !== activePage) return;
   const m = byId[a.museum_id];
   $app.innerHTML = `
-    <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/artifacts"}">← ${m ? esc(m.museum_name) : "All artifacts"}</a>
+    <a class="back" href="${m ? `#/museum/${encodeURIComponent(m.museum_id)}` : "#/artifacts"}">${m ? `${isAr ? "→" : "←"} ${esc(m.museum_name)}` : esc(t("back_artifacts"))}</a>
     <div class="artifact-layout">
       ${media(a.artifact_name, "artifact-media", a.sources, { src: a.photo_url })}
-      <div>
-        <p class="kicker">${esc(a.artifact_type || "Artifact")}</p>
+      <div class="artifact-info">
+        <p class="kicker">${esc(a.artifact_type || (isAr ? "قطعة أثرية" : "Artifact"))}</p>
         <h1>${esc(a.artifact_name)}</h1>
-        ${m ? `<p class="meta">On display at <a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a></p>` : ""}
+        ${m ? `<p class="meta">${isAr ? "معروضة في" : "On display at"} <a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a></p>` : ""}
         <div class="facts">${extraFacts(a, ["artifact_name", "artifact_type", "about"])}</div>
+        ${a.about ? `<div class="about prose">${esc(a.about)}</div>` : ""}
+        ${a.sources && a.sources !== "unknown" ? `<p class="source">${isAr ? "المصادر:" : "Sources:"} ${esc(a.sources)}</p>` : ""}
+        ${photoCredit(a)}
       </div>
     </div>
-    ${a.about ? `<div class="about prose">${esc(a.about)}</div>` : ""}
-    ${a.sources && a.sources !== "unknown" ? `<p class="source">Sources: ${esc(a.sources)}</p>` : ""}
-    ${photoCredit(a)}
-    ${guidePanel("Ask about this artifact", `What is ${a.artifact_name} made of?`)}
-    <h2 class="section">Related people</h2>
+    ${guidePanel(isAr ? "اسأل عن هذه القطعة الأثرية" : "Ask about this artifact", isAr ? `مم صُنع ${a.artifact_name}؟` : `What is ${a.artifact_name} made of?`)}
+    <h2 class="section">${isAr ? "شخصيات مرتبطة" : "Related people"}</h2>
     <div id="people">${loading()}</div>`;
   hydrate($app);
   wireGuide(page, { artifact_id: id });
   const el = document.getElementById("people");
   try {
     const people = await api(`/artifacts/${id}/people`);
-    if (el.isConnected) el.innerHTML = grid(people, (p) => personCard(p, byId), "No people are linked to this artifact yet.");
+    if (el.isConnected) el.innerHTML = grid(people, (p) => personCard(p, byId), isAr ? "لا توجد شخصيات مرتبطة بهذه القطعة بعد." : "No people are linked to this artifact yet.");
   } catch (e) { if (el.isConnected) el.innerHTML = errorBox(e); }
 }
 
 /* ================================================================ people */
 async function pagePeople(page) {
-  $app.innerHTML = loading("Loading people");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل الشخصيات" : "Loading people");
   const [rows, byId] = await Promise.all([api("/people"), museumsById()]);
   if (page !== activePage) return;
   $app.innerHTML = `
-    <header class="page-head"><h1>People</h1><p>${rows.length} kings, queens, officials and discoverers connected to the collections. ${rows.some(canTalk) ? "Open someone marked <b>Speaks</b> and ask them a question." : ""}</p></header>
+    <header class="page-head"><h1>${esc(t("people_h1"))}</h1><p>${isAr ? `${rows.length} من الملوك والملكات وكبار المسؤولين والمكتشفين المرتبطين بالمجموعات. ${rows.some(canTalk) ? "افتح أي شخصية تحمل علامة <b>تتحدث</b> واسألها مباشرة." : ""}` : `${rows.length} kings, queens, officials and discoverers connected to the collections. ${rows.some(canTalk) ? "Open someone marked <b>Speaks</b> and ask them a question." : ""}`}</p></header>
     <div class="toolbar">
-      <input id="q" type="search" class="search" placeholder="Search people" aria-label="Search people">
-      <select id="mus" aria-label="Museum"><option value="">All museums</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      ${rows.some(canTalk) ? '<label class="check"><input id="talk" type="checkbox"> Only people who speak</label>' : ""}
+      <input id="q" type="search" class="search" placeholder="${esc(t("people_search"))}" aria-label="${esc(t("people_search"))}">
+      <select id="mus" aria-label="${esc(t("nav_museums"))}"><option value="">${esc(t("all_museums"))}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
+      ${rows.some(canTalk) ? `<label class="check"><input id="talk" type="checkbox"> ${isAr ? "الشخصيات المتحدثة فقط" : "Only people who speak"}</label>` : ""}
     </div>
     <div id="list"></div>`;
   const render = () => {
@@ -798,7 +1028,7 @@ async function pagePeople(page) {
       (!q || [personName(p), personRole(p), p.dynasty, p.about].join(" ").toLowerCase().includes(q)))
       .sort((a, b) => personName(a).localeCompare(personName(b)));
     const list = document.getElementById("list");
-    list.innerHTML = grid(items, (p) => personCard(p, byId), "No people match. Clear the search to see everyone.");
+    list.innerHTML = grid(items, (p) => personCard(p, byId), isAr ? "لا توجد شخصيات مطابقة. امسح البحث لعرض الجميع." : "No people match. Clear the search to see everyone.");
     hydrate(list);
   };
   ["q", "mus", "talk"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
@@ -806,6 +1036,7 @@ async function pagePeople(page) {
 }
 
 async function pagePerson(page, id) {
+  const isAr = currentLang === "ar";
   $app.innerHTML = loading();
   const [p, byId] = await Promise.all([api(`/people/${id}`), museumsById()]);
   if (page !== activePage) return;
@@ -817,56 +1048,60 @@ async function pagePerson(page, id) {
   const tryFace = hasPhoto(p);   // every photo gets a chance: if a face is found, the person speaks
   const facts = extraFacts(p, ["person_name", "name", "full_name", "about", "biography", "description", "summary", "role", "title", "occupation"]);
   $app.innerHTML = `
-    <a class="back" href="#/people">← All people</a>
+    <a class="back" href="#/people">${esc(t("back_people"))}</a>
     <div class="person-layout">
       <figure class="person-figure">
         ${tryFace ? talkerMarkup(p) : portrait(p, "person-photo")}
-        <figcaption>${tryFace ? `<span data-talk-note>${talks ? "Animated portrait with a computer voice. " : "Computer voice. "}</span>` : ""}${photoCredit(p)}</figcaption>
+        <figcaption>${tryFace ? `<span data-talk-note>${talks ? (isAr ? "صورة متحركة بصوت رقمي. " : "Animated portrait with a computer voice. ") : (isAr ? "صوت رقمي. " : "Computer voice. ")}</span>` : ""}${photoCredit(p)}</figcaption>
       </figure>
-      <div>
-        ${tryFace ? `<p class="kicker" data-speaks-label${talks ? "" : " hidden"}>Speaks</p>` : ""}
+      <div class="person-info">
+        ${tryFace ? `<p class="kicker" data-speaks-label${talks ? "" : " hidden"}>${isAr ? "يتحدث" : "Speaks"}</p>` : ""}
         <h1>${esc(name)}</h1>
         <p class="meta">${[esc(personRole(p) || ""), ...links].filter(Boolean).join(" · ")}</p>
         ${facts ? `<div class="facts">${facts}</div>` : ""}
-        ${tryFace ? `<button class="btn" type="button" data-intro>${talks ? "Hear" : "Listen to"} ${esc(name)}</button>` : ""}
+        ${tryFace ? `<button class="btn" type="button" data-intro>${talks ? (isAr ? "استمع إلى" : "Hear") : (isAr ? "استمع إلى" : "Listen to")} ${esc(name)}</button>` : ""}
+        ${about ? `<div class="about prose">${esc(about)}</div>` : ""}
       </div>
     </div>
-    ${about ? `<div class="about prose">${esc(about)}</div>` : ""}
-    ${guidePanel(talks ? `Ask ${name} a question` : `Ask about ${name}`, `Tell me about ${name}`)}
-    <h2 class="section">Related artifacts</h2>
+    ${guidePanel(talks ? (isAr ? `اسأل ${name}` : `Ask ${name} a question`) : (isAr ? `اسأل عن ${name}` : `Ask about ${name}`), isAr ? `حدّثني عن ${name}` : `Tell me about ${name}`)}
+    <h2 class="section">${isAr ? "آثار مرتبطة" : "Related artifacts"}</h2>
     <div id="arts">${loading()}</div>`;
   hydrate($app);
   const talker = tryFace ? makeTalker($app.querySelector("[data-talker]"), p) : null;
   if (talker) {
     page.cleanups.push(talker.stop);
-    $app.querySelector("[data-intro]").onclick = () => talker.speak(introduction(p), "en");
+    $app.querySelector("[data-intro]").onclick = () => {
+      unlockAudio();
+      talker.speak(introduction(p), currentLang === "ar" ? "ar" : "en", p.persona_gender || "neutral", "person");
+    };
   }
-  wireGuide(page, { about: name }, talker);
+  wireGuide(page, { person_id: id, about: name, gender: p.persona_gender || "neutral" }, talker);
   const el = document.getElementById("arts");
   try {
     const arts = await api(`/people/${id}/artifacts`);
     if (!el.isConnected) return;
-    el.innerHTML = grid(arts, (a) => artifactCard(a, byId), "No artifacts are linked to this person yet.");
+    el.innerHTML = grid(arts, (a) => artifactCard(a, byId), isAr ? "لا توجد آثار مرتبطة بهذه الشخصية بعد." : "No artifacts are linked to this person yet.");
     hydrate(el);
   } catch (e) { if (el.isConnected) el.innerHTML = errorBox(e); }
 }
 
 /* ================================================================ hotels */
 async function pageHotels(page) {
-  $app.innerHTML = loading("Loading hotels");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل الفنادق" : "Loading hotels");
   const [allRows, byId] = await Promise.all([api("/hotels"), museumsById()]);
   if (page !== activePage) return;
   const rows = allRows.filter((h) => !h.museum_id || byId[h.museum_id]);   // hotels of sites still on the website
   const prices = rows.map(hotelPrice).filter((p) => p != null);
   const maxP = prices.length ? Math.ceil(Math.max(...prices) / 10) * 10 : 0;
   $app.innerHTML = `
-    <header class="page-head"><h1>Hotels</h1><p>Places to stay near each museum. Or <a href="#/planner">let the planner choose for you</a>.</p></header>
+    <header class="page-head"><h1>${esc(t("hotels_h1"))}</h1><p>${isAr ? `أماكن للإقامة بالقرب من كل متحف، أو <a href="#/planner">دع المخطط يختار لك الأنسب</a>.` : `Places to stay near each museum. Or <a href="#/planner">let the planner choose for you</a>.`}</p></header>
     <div class="toolbar">
-      <input id="q" type="search" class="search" placeholder="Search hotels" aria-label="Search hotels">
-      <select id="mus" aria-label="Near museum"><option value="">Near any museum</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      ${maxP ? `<label class="range-label">Up to <b id="maxv">${fmt(maxP)}</b> EGP a night
+      <input id="q" type="search" class="search" placeholder="${esc(t("hotels_search"))}" aria-label="${esc(t("hotels_search"))}">
+      <select id="mus" aria-label="${isAr ? "بالقرب من متحف" : "Near museum"}"><option value="">${isAr ? "قرب أي متحف" : "Near any museum"}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
+      ${maxP ? `<label class="range-label">${isAr ? `حتى <b id="maxv">${fmt(maxP)}</b> جنيه/ليلة` : `Up to <b id="maxv">${fmt(maxP)}</b> EGP a night`}
         <input id="max" type="range" min="0" max="${maxP}" step="5" value="${maxP}"></label>` : ""}
-      <select id="sort" aria-label="Sort"><option value="price">Cheapest first</option><option value="rating">Best rated first</option></select>
+      <select id="sort" aria-label="${isAr ? "الترتيب" : "Sort"}"><option value="price">${isAr ? "الأقل سعراً أولاً" : "Cheapest first"}</option><option value="rating">${isAr ? "الأعلى تقييماً أولاً" : "Best rated first"}</option></select>
     </div>
     <div id="list"></div>`;
   const render = () => {
@@ -879,7 +1114,7 @@ async function pageHotels(page) {
     items.sort(sort === "price" ? (a, b) => (hotelPrice(a) ?? 1e12) - (hotelPrice(b) ?? 1e12) : (a, b) => (Number(hotelRating(b)) || 0) - (Number(hotelRating(a)) || 0));
     const distinct = [...new Map(items.map((h) => [h.hotel_id, h])).values()];
     const list = document.getElementById("list");
-    list.innerHTML = grid(distinct, (h) => hotelCard(h, byId), "No hotels match. Raise the price limit or choose another museum.");
+    list.innerHTML = grid(distinct, (h) => hotelCard(h, byId), isAr ? "لا توجد فنادق مطابقة. ارفع حد السعر أو اختر متحفاً آخر." : "No hotels match. Raise the price limit or choose another museum.");
     hydrate(list);
   };
   ["q", "mus", "max", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
@@ -888,42 +1123,43 @@ async function pageHotels(page) {
 
 /* ================================================================ planner */
 async function pagePlanner(page, params) {
-  $app.innerHTML = loading("Loading planner");
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل المخطط" : "Loading planner");
   const museums = await api("/museums");
   if (page !== activePage) return;
   const pre = (params.get("museums") || params.get("museum") || "").split(",").filter(Boolean);
   const cities = citiesOf(museums);
 
   $app.innerHTML = `
-    <header class="page-head"><h1>Plan a trip</h1><p>Tell us your budget and how long you have. We'll plan which museums to see each day and where to stay.</p></header>
+    <header class="page-head"><h1>${esc(t("planner_h1"))}</h1><p>${esc(t("planner_p"))}</p></header>
     <div class="planner">
       <form class="panel form" id="form">
-        <label for="budget">Total budget</label>
+        <label for="budget">${isAr ? "إجمالي الميزانية" : "Total budget"}</label>
         <div class="budget-row">
           <input id="budget" type="number" min="1" step="1" required placeholder="800" value="${esc(params.get("budget") || 800)}">
-          <select id="currency" aria-label="Currency">${["USD", "EGP", "EUR"].map((c) => `<option ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
+          <select id="currency" aria-label="${isAr ? "العملة" : "Currency"}">${["USD", "EGP", "EUR"].map((c) => `<option ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
         </div>
-        <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="Budget slider">
+        <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="${isAr ? "شريط الميزانية" : "Budget slider"}">
         <div class="row2">
-          <div><label for="days">Days</label><div class="stepper" data-for="days"><button type="button" data-d="-1" aria-label="Fewer days">−</button><input id="days" type="number" min="1" max="30" value="${esc(params.get("days") || 4)}" required><button type="button" data-d="1" aria-label="More days">+</button></div></div>
-          <div><label for="travelers">Travellers</label><div class="stepper" data-for="travelers"><button type="button" data-d="-1" aria-label="Fewer travellers">−</button><input id="travelers" type="number" min="1" max="20" value="${esc(params.get("travelers") || 2)}" required><button type="button" data-d="1" aria-label="More travellers">+</button></div></div>
+          <div><label for="days">${esc(t("teaser_days"))}</label><div class="stepper" data-for="days"><button type="button" data-d="-1" aria-label="${isAr ? "أيام أقل" : "Fewer days"}">−</button><input id="days" type="number" min="1" max="30" value="${esc(params.get("days") || 4)}" required><button type="button" data-d="1" aria-label="${isAr ? "أيام أكثر" : "More days"}">+</button></div></div>
+          <div><label for="travelers">${esc(t("teaser_trav"))}</label><div class="stepper" data-for="travelers"><button type="button" data-d="-1" aria-label="${isAr ? "مسافرون أقل" : "Fewer travellers"}">−</button><input id="travelers" type="number" min="1" max="20" value="${esc(params.get("travelers") || 2)}" required><button type="button" data-d="1" aria-label="${isAr ? "مسافرون أكثر" : "More travellers"}">+</button></div></div>
         </div>
         <p class="hint" id="hint"></p>
-        <label>Museums to visit <span class="meta">(optional)</span></label>
+        <label>${isAr ? `المتاحف المراد زيارتها <span class="meta">(اختياري)</span>` : `Museums to visit <span class="meta">(optional)</span>`}</label>
         <div class="checklist">
           ${cities.map((c) => `<div class="city">${esc(c.name)}</div>
             ${c.museums.map((m) => `<label><input type="checkbox" value="${esc(m.museum_id)}" ${pre.includes(m.museum_id) ? "checked" : ""}> ${esc(m.museum_name)}</label>`).join("")}`).join("")}
         </div>
-        <label for="notes">Anything else? <span class="meta">(optional)</span></label>
-        <textarea id="notes" rows="3" maxlength="1200" placeholder="We love Tutankhamun, travelling with kids, prefer quiet hotels">${esc(params.get("notes") || "")}</textarea>
-        <button class="btn wide" id="go" type="submit">Plan my trip</button>
+        <label for="notes">${isAr ? `تفضيلات إضافية؟ <span class="meta">(اختياري)</span>` : `Anything else? <span class="meta">(optional)</span>`}</label>
+        <textarea id="notes" rows="3" maxlength="1200" placeholder="${isAr ? "نحب توت عنخ آمون، نسافر مع العائلة، نفضل فنادق هادئة" : "We love Tutankhamun, travelling with kids, prefer quiet hotels"}">${esc(params.get("notes") || "")}</textarea>
+        <button class="btn wide" id="go" type="submit">${esc(t("teaser_go"))}</button>
       </form>
       <section id="result" class="panel result" aria-live="polite">
         <div class="result-empty">
           <span class="glyph" aria-hidden="true">𓊛</span>
-          <h2>Your trip will appear here</h2>
-          <p>Set your budget and days, then choose <b>Plan my trip</b>.</p>
-          <p>Not sure which museums to pick? Leave them empty and the planner will choose a route from north to south.</p>
+          <h2>${isAr ? "سيظهر برنامج رحلتك هنا" : "Your trip will appear here"}</h2>
+          <p>${isAr ? `حدد ميزانيتك وعدد الأيام ثم اختر <b>${esc(t("teaser_go"))}</b>.` : `Set your budget and days, then choose <b>Plan my trip</b>.`}</p>
+          <p>${isAr ? "لست متأكداً أي المتاحف تختار؟ اتركها فارغة ليقترح المخطط مساراً من الشمال إلى الجنوب." : "Not sure which museums to pick? Leave them empty and the planner will choose a route from north to south."}</p>
         </div>
       </section>
     </div>`;
@@ -931,7 +1167,7 @@ async function pagePlanner(page, params) {
   const $ = (id) => document.getElementById(id);
   const hint = () => {
     const b = Number($("budget").value) || 0, d = Number($("days").value) || 1, t = Number($("travelers").value) || 1;
-    $("hint").textContent = b ? `That's about ${fmt(b / d / t)} ${$("currency").value} per person per day.` : "";
+    $("hint").textContent = b ? (isAr ? `أي نحو ${fmt(b / d / t)} ${$("currency").value} للفرد يومياً.` : `That's about ${fmt(b / d / t)} ${$("currency").value} per person per day.`) : "";
   };
   $("budget-range").oninput = (e) => { $("budget").value = e.target.value; hint(); };
   $("budget").oninput = (e) => { $("budget-range").value = e.target.value; hint(); };
@@ -956,55 +1192,431 @@ async function pagePlanner(page, params) {
     };
     map?.remove();
     map = null;
-    btn.disabled = true; btn.textContent = "Planning your trip…";
-    out.innerHTML = loading("Planning your journey", 1);
+    btn.disabled = true; btn.textContent = isAr ? "جاري تخطيط رحلتك…" : "Planning your trip…";
+    out.innerHTML = loading(isAr ? "جاري تخطيط رحلتك" : "Planning your journey", 1);
     try {
       const plan = await api("/planner", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body), signal: page.controller.signal,
       });
       if (page !== activePage) return;
-      out.innerHTML = renderPlan(plan, body);
-      map = wirePlan(out, plan, body, museums);
+      const packages = await ensureThreePackages(plan, body, museums);
+      if (page !== activePage) return;
+      out.innerHTML = renderPackagePicker(packages, body);
+      const detailEl = out.querySelector("#pkg-detail");
+
+      const choosePackage = (idx, scroll = true) => {
+        const chosen = packages[idx];
+        if (!chosen) return;
+        map?.remove();
+        map = null;
+        out.querySelectorAll(".pkg-card").forEach((card) => {
+          const on = Number(card.dataset.pkgIdx) === idx;
+          card.classList.toggle("selected", on);
+          const pickBtn = card.querySelector("[data-pick-pkg]");
+          if (pickBtn) pickBtn.textContent = on ? (isAr ? "تم الاختيار ✓" : "Selected ✓") : (isAr ? "اختر هذه الباقة واحجز" : "Choose & view booking links");
+        });
+        detailEl.innerHTML = `<div class="pkg-detail">${renderPlan(chosen, body)}</div>`;
+        map = wirePlan(detailEl, chosen, body, museums);
+        if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      out.querySelectorAll("[data-pkg-idx]").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
+          choosePackage(Number(card.dataset.pkgIdx), true);
+        });
+      });
+      const presetPkg = params.get("pkg");
+      if (presetPkg) {
+        const presetIdx = packages.findIndex((p) => p.id === presetPkg);
+        if (presetIdx >= 0) choosePackage(presetIdx, false);
+      }
       if (window.innerWidth < 920) out.scrollIntoView({ behavior: "smooth" });
     } catch (err) { if (page === activePage) out.innerHTML = errorBox(err); }
-    finally { btn.disabled = false; btn.textContent = "Plan my trip"; }
+    finally { btn.disabled = false; btn.textContent = t("teaser_go"); }
   };
   $("form").onsubmit = (e) => { e.preventDefault(); submit(); };
   if (params.get("go")) submit();
 }
 
+function haversineKm(a, b) {
+  const rad = (d) => d * Math.PI / 180;
+  const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]);
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 6371.0088 * 2 * Math.asin(Math.sqrt(Math.min(1, s)));
+}
+
+function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}) {
+  const seenH = new Set(), seenT = new Set(), seenP = new Set();
+  const hotels = [], tickets = [], places = [];
+  const days = (pkg.days || []).map((d) => {
+    const items = (d.items || []).map((it) => {
+      if (it.type !== "museum") return it;
+      const m = byMuseum[it.id] || {};
+      const city = it.city || m.city || d.city || "";
+      const lat = it.latitude ?? (m.latitude != null ? Number(m.latitude) : null);
+      const lon = it.longitude ?? (m.longitude != null ? Number(m.longitude) : null);
+      const tUrl = safeUrl(it.ticket_booking_url) || (it.id === "gem" ? "https://tickets.gem.eg/" : "https://egymonuments.com/");
+      const mUrl = safeUrl(it.maps_url) || (lat != null && lon != null
+        ? `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${it.name} ${city} Egypt`)}`);
+      if (it.id && !seenT.has(it.id)) {
+        seenT.add(it.id);
+        tickets.push({
+          day: d.day, city, museum_id: it.id, name: it.name,
+          ticket_cost: it.ticket_cost ?? null, booking_url: tUrl,
+          official_info_url: safeUrl(it.ticket_source_url), maps_url: mUrl,
+        });
+      }
+      return { ...it, city, latitude: lat, longitude: lon, ticket_booking_url: tUrl, maps_url: mUrl };
+    });
+    let hotel = d.hotel ? { ...d.hotel } : null;
+    if (hotel) {
+      const cat = hotelCatalogById[String(hotel.id)] || {};
+      const city = hotel.city || cat.city || d.city || "";
+      const direct = safeUrl(hotel.link) || safeUrl(cat.link);
+      const bUrl = (hotel.booking_is_direct ? safeUrl(hotel.booking_url) : null)
+        || direct
+        || safeUrl(hotel.booking_url)
+        || `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${hotel.name || ""} ${city} Egypt`.trim())}`;
+      const mUrl = safeUrl(hotel.maps_url) || (hotel.latitude != null && hotel.longitude != null
+        ? `https://www.google.com/maps/search/?api=1&query=${hotel.latitude},${hotel.longitude}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${hotel.name || ""} ${city} Egypt`)}`);
+      hotel = {
+        ...hotel,
+        city,
+        hotel_class: hotel.hotel_class ?? (Number(cat.hotel_class) || null),
+        catalog_price: hotel.catalog_price ?? (Number(cat.price_per_night) || null),
+        catalog_currency: hotel.catalog_currency || (cat.price_per_night ? (cat.currency || "EGP") : null),
+        booking_url: bUrl,
+        booking_is_direct: Boolean(hotel.booking_is_direct || direct),
+        maps_url: mUrl,
+      };
+      const hid = String(hotel.id || hotel.name);
+      if (!seenH.has(hid)) {
+        seenH.add(hid);
+        hotels.push({ day: d.day, city, ...hotel });
+      }
+    }
+    [["restaurant", d.restaurants || []], ["attraction", d.attractions || []]].forEach(([kind, list]) => {
+      list.slice(0, 2).forEach((pl) => {
+        if (!pl?.name || seenP.has(`${kind}:${pl.name}`)) return;
+        seenP.add(`${kind}:${pl.name}`);
+        const web = safeUrl(pl.website);
+        const mUrl = safeUrl(pl.maps_url) || (pl.latitude != null && pl.longitude != null
+          ? `https://www.google.com/maps/search/?api=1&query=${pl.latitude},${pl.longitude}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${pl.name} ${d.city || ""} Egypt`)}`);
+        places.push({
+          kind, day: d.day, city: d.city || "", name: pl.name, category: pl.category,
+          rating: pl.rating ?? null, website: web, booking_url: web || mUrl,
+          has_direct_website: Boolean(web), maps_url: mUrl,
+        });
+      });
+    });
+    return { ...d, items, hotel };
+  });
+  return { ...pkg, days, booking_links: pkg.booking_links?.hotels?.length ? {
+    hotels, tickets, places: (pkg.booking_links.places?.length ? pkg.booking_links.places : places),
+  } : { hotels, tickets, places } };
+}
+
+async function ensureThreePackages(plan, req, museums) {
+  const byMuseum = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
+  if (Array.isArray(plan.packages) && plan.packages.length >= 3) {
+    return plan.packages.map((pkg) => enrichPackageLinks(pkg, byMuseum));
+  }
+  const allHotels = await api("/hotels").catch(() => []);
+  const uniqHotels = [...new Map(allHotels.map((h) => [String(h.hotel_id), h])).values()];
+  const hotelById = Object.fromEntries(uniqHotels.map((h) => [String(h.hotel_id), h]));
+  const rooms = Math.ceil((Number(req.travelers) || 2) / 2);
+
+  const pickNearby = (m, mode, avoidIds) => {
+    const mCoords = m.latitude != null && m.longitude != null ? [Number(m.latitude), Number(m.longitude)] : null;
+    const pool = uniqHotels.filter((h) => {
+      if (h.latitude == null || h.longitude == null || !mCoords) return h.museum_id === m.museum_id;
+      return haversineKm(mCoords, [Number(h.latitude), Number(h.longitude)]) <= 12;
+    });
+    if (!pool.length) return null;
+    const scored = pool.map((h) => {
+      const dist = mCoords && h.latitude != null ? haversineKm(mCoords, [Number(h.latitude), Number(h.longitude)]) : (Number(h.distance_km) || 3);
+      const rating = Number(h.overall_rating) || 4.0;
+      const cls = Number(h.hotel_class) || 0;
+      const price = Number(h.price_per_night) || 3000;
+      const avoid = avoidIds.has(String(h.hotel_id)) && pool.length > 1 ? 0.6 : 0;
+      const score = mode === "saver"
+        ? rating - 0.12 * dist - 0.00025 * price - avoid
+        : rating + 0.35 * cls - 0.08 * dist + (safeUrl(h.link) ? 0.15 : 0) - avoid;
+      return { h, dist, score };
+    }).sort((a, b) => b.score - a.score);
+    const chosen = scored[0].h;
+    return {
+      id: chosen.hotel_id, name: chosen.name || chosen.hotel_name || "Hotel", city: chosen.city || m.city || "",
+      hotel_class: Number(chosen.hotel_class) || null, distance_km: Number(scored[0].dist.toFixed(2)),
+      latitude: Number(chosen.latitude), longitude: Number(chosen.longitude),
+      price_per_night: null, catalog_price: Number(chosen.price_per_night) || null,
+      catalog_currency: chosen.price_per_night ? (chosen.currency || "EGP") : null,
+      rooms, rating: Number(chosen.overall_rating) || null, link: chosen.link || null,
+    };
+  };
+
+  const balancedBase = enrichPackageLinks({
+    ...plan, id: plan.id || "balanced", tier: "balanced", recommended: true,
+    title: plan.title || "Balanced Signature Route", title_ar: plan.title_ar || "الباقة المتوازنة (الموصى بها)",
+    tagline: plan.tagline || "Curated highlights paired with top value-to-rating hotels within walking or short drive distance.",
+    tagline_ar: plan.tagline_ar || "أبرز المعالم السياحية مع فنادق متوازنة السعر والتقييم بالقرب من كل مزار.",
+  }, byMuseum, hotelById);
+
+  const usedBalancedHotels = new Set((balancedBase.days || []).map((d) => d.hotel && String(d.hotel.id)).filter(Boolean));
+  const balancedMuseums = new Set((balancedBase.days || []).map((d) => d.items?.[0]?.id).filter(Boolean));
+  const requested = (req.museum_ids || []).length > 0;
+  const flagshipIds = new Set(["gem", "giza_pyramids", "nmec", "karnak", "abu_simbel", "egyptian_museum"]);
+
+  const pickRoute = (mode) => {
+    if (requested) return (balancedBase.days || []).map((d) => byMuseum[d.items?.[0]?.id]).filter(Boolean);
+    const sorted = [...museums].sort((a, b) => {
+      if (mode === "premium") {
+        const df = (flagshipIds.has(b.museum_id) ? 1 : 0) - (flagshipIds.has(a.museum_id) ? 1 : 0);
+        if (df) return df;
+        const da = (balancedMuseums.has(a.museum_id) ? 1 : 0) - (balancedMuseums.has(b.museum_id) ? 1 : 0);
+        if (da) return da;
+      } else {
+        const da = (balancedMuseums.has(a.museum_id) ? 1 : 0) - (balancedMuseums.has(b.museum_id) ? 1 : 0);
+        if (da) return da;
+      }
+      return (Number(b.artifact_count) || 0) - (Number(a.artifact_count) || 0);
+    });
+    const out = [], seenCities = new Set();
+    for (const m of sorted) {
+      if (!seenCities.has(m.city)) { out.push(m); seenCities.add(m.city); }
+      if (out.length === Number(req.days || 3)) break;
+    }
+    for (const m of sorted) {
+      if (out.length >= Number(req.days || 3)) break;
+      if (!out.includes(m)) out.push(m);
+    }
+    return out.length ? out : (balancedBase.days || []).map((d) => byMuseum[d.items?.[0]?.id]).filter(Boolean);
+  };
+
+  const makeVariant = (mode, avoidH, title, titleAr, tagline, taglineAr) => {
+    const route = pickRoute(mode);
+    const days = Array.from({ length: Number(req.days || route.length || 1) }, (_, idx) => {
+      const m = route[Math.min(idx, route.length - 1)] || {};
+      const city = m.city || "Egypt";
+      const hotel = m.museum_id ? pickNearby(m, mode, avoidH) : null;
+      const baseMatch = (balancedBase.days || []).find((d) => d.items?.[0]?.id === m.museum_id);
+      return {
+        day: idx + 1, city, hotel,
+        items: [{ type: "museum", id: m.museum_id, name: m.museum_name || "Museum", city }],
+        restaurants: baseMatch?.restaurants || [], attractions: baseMatch?.attractions || [],
+      };
+    });
+    const cities = uniq(days.map((d) => d.city)).join(", ");
+    return enrichPackageLinks({
+      id: mode, tier: mode, recommended: false, title, title_ar: titleAr, tagline, tagline_ar: taglineAr,
+      source: plan.source || "hotel-regression", currency: req.currency, budget: req.budget,
+      summary: `${req.days}-day trip for ${req.travelers} through ${cities}.`,
+      estimated_hotel_cost: null, estimated_ticket_cost: null, remaining_budget: null,
+      days, notes: balancedBase.notes || [],
+    }, byMuseum, hotelById);
+  };
+
+  const saver = makeVariant(
+    "saver", usedBalancedHotels,
+    "Smart Saver Explorer", "باقة التوفير الذكية",
+    "Best-value stays and heritage stops that keep more of your budget free for food & transport.",
+    "فنادق اقتصادية ومواقع تراثية تمنحك أعلى قيمة وتترك الجزء الأكبر من ميزانيتك للتنقل والطعام."
+  );
+  const usedSaverHotels = new Set((saver.days || []).map((d) => d.hotel && String(d.hotel.id)).filter(Boolean));
+  const premium = makeVariant(
+    "premium", new Set([...usedBalancedHotels, ...usedSaverHotels]),
+    "Grand Curated Comfort", "الباقة المميزة والراحة",
+    "Flagship monuments paired with highest-rated, higher-class stays up to your comfort budget.",
+    "أيقونات مصر الكبرى مع أفضل الفنادق تقييماً وأعلى الدرجات المتاحة ضمن ميزانيتك."
+  );
+  return [saver, balancedBase, premium];
+}
+
+function guideHotelSummary(pkg, req) {
+  const cur = pkg.currency || req.currency;
+  if (pkg.estimated_hotel_cost != null) return `${fmt(pkg.estimated_hotel_cost)} ${esc(cur)}`;
+  const guideSum = (pkg.days || []).reduce((sum, d) => {
+    const p = Number(d.hotel?.catalog_price);
+    const rooms = Number(d.hotel?.rooms || 1);
+    return sum + (Number.isFinite(p) && p > 0 ? p * rooms : 0);
+  }, 0);
+  if (guideSum > 0) return `~${fmt(Math.round(guideSum))} EGP`;
+  return currentLang === "ar" ? "تحقق عبر الرابط" : "Check live rates";
+}
+
+function renderPackagePicker(packages, req) {
+  const isAr = currentLang === "ar";
+  const cur = req.currency || "USD";
+  const badgeLabel = (p) => {
+    if (p.tier === "saver") return isAr ? "اقتصادي" : "Smart Saver";
+    if (p.tier === "premium") return isAr ? "مميز" : "Grand Comfort";
+    return isAr ? "موصى به" : "Recommended";
+  };
+  const renderCard = (pkg, idx) => {
+    const title = isAr ? (pkg.title_ar || pkg.title || `باقة ${idx + 1}`) : (pkg.title || `Package ${idx + 1}`);
+    const tagline = isAr ? (pkg.tagline_ar || pkg.tagline || "") : (pkg.tagline || "");
+    const knownTix = pkg.estimated_ticket_cost != null
+      ? `${fmt(pkg.estimated_ticket_cost)} ${esc(cur)}`
+      : (() => {
+        const sum = (pkg.days || []).reduce((s, d) => s + (Number(d.items?.[0]?.ticket_cost) || 0), 0);
+        return sum > 0 ? `~${fmt(sum)}+ ${esc(cur)}` : (isAr ? "انظر البوابة" : "See portal");
+      })();
+    const stops = (pkg.days || []).slice(0, 4).map((d) => {
+      const site = d.items?.[0]?.name || d.city || "";
+      const stay = d.hotel ? d.hotel.name : (isAr ? "إقامة مرنة" : "Flexible stay");
+      const stars = d.hotel?.hotel_class ? ` (${"★".repeat(d.hotel.hotel_class)})` : (d.hotel?.rating ? ` (★${d.hotel.rating})` : "");
+      return `<li><strong>${esc(isAr ? `اليوم ${d.day}:` : `Day ${d.day}:`)} ${esc(site)}</strong><span>${esc(stay)}${esc(stars)}</span></li>`;
+    }).join("");
+    return `
+      <article class="pkg-card" data-pkg-idx="${idx}" data-tier="${esc(pkg.tier || "balanced")}">
+        <div class="pkg-head">
+          <span class="pkg-badge">${esc(badgeLabel(pkg))}</span>
+          <span class="meta">${esc(pkg.days?.length || req.days)} ${esc(isAr ? "أيام" : "days")}</span>
+        </div>
+        <h3>${esc(title)}</h3>
+        ${tagline ? `<p class="pkg-tagline">${esc(tagline)}</p>` : ""}
+        <div class="pkg-stats">
+          <div><span>${isAr ? "تقدير الفنادق" : "Hotels est."}</span><b>${guideHotelSummary(pkg, req)}</b></div>
+          <div><span>${isAr ? "التذاكر" : "Tickets est."}</span><b>${knownTix}</b></div>
+        </div>
+        <ul class="pkg-preview">${stops}</ul>
+        <button type="button" class="btn small wide" data-pick-pkg="${idx}">${isAr ? "اختر واحجز" : "Choose & view booking links"}</button>
+      </article>`;
+  };
+  return `
+    <div class="pkg-picker">
+      <h2>${isAr ? `اختر من بين ${packages.length} باقات مقترحة لرحلتك` : `Choose one of ${packages.length} planned trip packages`}</h2>
+      <p>${isAr ? "كل باقة تقترح مساراً وفنادق مختلفة تناسب ميزانيتك. اختر باقة لعرض روابط حجز الفنادق والتذاكر والبرنامج الكامل." : "Each package builds a different itinerary and stay tier for your budget. Select any package to unlock direct booking links and the full route."}</p>
+      <div class="pkg-grid">${packages.map(renderCard).join("")}</div>
+    </div>
+    <div id="pkg-detail">
+      <div class="pkg-prompt">
+        <b>${isAr ? "اختر إحدى الباقات الثلاث أعلاه للبدء" : "Pick one of the 3 packages above to get started"}</b>
+        <span>${isAr ? "بمجرد اختيار الباقة ستظهر لك روابط حجز الفندق، وحجز تذاكر المتاحف، والمطاعم والأنشطة القريبة مع خريطة المسار." : "Once you choose a package, booking links for your hotels, museum tickets, nearby dining, and route map will appear right here."}</span>
+      </div>
+    </div>`;
+}
+
+function renderBookingHub(plan, cur) {
+  const isAr = currentLang === "ar";
+  const links = plan.booking_links || {};
+  const hotels = links.hotels || [];
+  const tickets = links.tickets || [];
+  const places = links.places || [];
+  if (!hotels.length && !tickets.length && !places.length) return "";
+  const hotelRows = hotels.map((h) => {
+    const bUrl = safeUrl(h.booking_url);
+    const mUrl = safeUrl(h.maps_url);
+    const rateTxt = h.price_per_night != null
+      ? `${fmt(h.price_per_night)} ${cur}/${isAr ? "غرفة" : "night"}`
+      : (h.catalog_price != null ? `~${fmt(h.catalog_price)} ${esc(h.catalog_currency || "EGP")}/${isAr ? "ليلة" : "night"}` : (isAr ? "تحقق من السعر" : "Check rate"));
+    const stars = h.hotel_class ? `${"★".repeat(h.hotel_class)} · ` : (h.rating ? `★ ${h.rating} · ` : "");
+    return `
+      <div class="booking-item">
+        <div>
+          <strong>${esc(h.name)}</strong>
+          <div class="meta">${stars}${esc(h.city || "")} · ${esc(h.distance_km)} km · ${esc(rateTxt)}</div>
+        </div>
+        <div class="booking-links">
+          ${bUrl ? `<a class="btn small" href="${esc(bUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? (h.booking_is_direct ? "احجز الفندق ↗" : "ابحث واحجز ↗") : (h.booking_is_direct ? "Book hotel ↗" : "Find & book hotel ↗")}</a>` : ""}
+          ${mUrl ? `<a class="btn small ghost" href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الخريطة ↗" : "Map ↗"}</a>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+  const ticketRows = tickets.map((tk) => {
+    const tUrl = safeUrl(tk.booking_url);
+    const infoUrl = safeUrl(tk.official_info_url);
+    const priceTxt = tk.ticket_cost != null ? `${fmt(tk.ticket_cost)} ${cur}` : (isAr ? "انظر بوابة التذاكر" : "Check portal tariff");
+    return `
+      <div class="booking-item">
+        <div>
+          <strong>${esc(tk.name)}</strong>
+          <div class="meta">${isAr ? `اليوم ${tk.day}` : `Day ${tk.day}`} · ${esc(tk.city || "")} · ${esc(priceTxt)}</div>
+        </div>
+        <div class="booking-links">
+          ${tUrl ? `<a class="btn small" href="${esc(tUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "احجز التذكرة ↗" : "Book museum ticket ↗"}</a>` : ""}
+          ${infoUrl && infoUrl !== tUrl ? `<a class="btn small ghost" href="${esc(infoUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "مصدر الأسعار ↗" : "Official prices ↗"}</a>` : ""}
+          <a class="btn small ghost" href="#/museum/${encodeURIComponent(tk.museum_id)}">${isAr ? "دليل المتحف" : "Museum guide"}</a>
+        </div>
+      </div>`;
+  }).join("");
+  const placeRows = places.slice(0, 6).map((pl) => {
+    const pUrl = pl.has_direct_website ? safeUrl(pl.booking_url) : null;
+    const mUrl = safeUrl(pl.maps_url);
+    const kindTxt = pl.kind === "restaurant" ? (isAr ? "مطعم" : "Dining") : (isAr ? "نشاط" : "Activity");
+    return `
+      <div class="booking-item">
+        <div>
+          <strong>${esc(pl.name)}</strong>
+          <div class="meta">${esc(kindTxt)} · ${esc(pl.city || "")}${pl.rating ? ` · ★ ${esc(pl.rating)}` : ""}</div>
+        </div>
+        <div class="booking-links">
+          ${pUrl ? `<a class="btn small ghost" href="${esc(pUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الموقع / الحجز ↗" : "Website / Book ↗"}</a>` : ""}
+          ${mUrl ? `<a class="btn small ghost" href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الاتجاهات ↗" : "Directions ↗"}</a>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+  return `
+    <section class="booking-hub" aria-label="${isAr ? "روابط الحجز" : "Booking links"}">
+      <div>
+        <h3>${isAr ? "جاهز للحجز: روابط باقتك المختارة" : "Book your chosen trip"}</h3>
+        <p>${isAr ? "انتقل مباشرة إلى مواقع حجز الفنادق وبوابات التذاكر الرسمية والمواقع القريبة." : "Direct booking links for your paired hotels, official museum ticket portals, and nearby dining & activities."}</p>
+      </div>
+      <div class="booking-groups">
+        ${hotelRows ? `<div class="booking-group"><h4>${isAr ? "١. حجز الفنادق" : "1. Book your hotels"}</h4><div class="booking-list">${hotelRows}</div></div>` : ""}
+        ${ticketRows ? `<div class="booking-group"><h4>${isAr ? "٢. حجز تذاكر المتاحف والمعابد" : "2. Book museum & site tickets"}</h4><div class="booking-list">${ticketRows}</div></div>` : ""}
+        ${placeRows ? `<div class="booking-group"><h4>${isAr ? "٣. المطاعم والأنشطة القريبة" : "3. Nearby dining & experiences"}</h4><div class="booking-list">${placeRows}</div></div>` : ""}
+      </div>
+    </section>`;
+}
+
 function renderPlan(plan, req) {
+  const isAr = currentLang === "ar";
   const cur = plan.currency || req.currency;
   const budget = plan.budget ?? req.budget, hotels = plan.estimated_hotel_cost;
   const tickets = plan.estimated_ticket_cost, left = plan.remaining_budget;
   const pct = left != null ? (hotels + tickets) / budget * 100 : null;
-  const money = (value) => value == null ? "Estimate unavailable" : `${fmt(value)} ${esc(cur)}`;
+  const money = (value) => value == null ? (isAr ? "السعر عند الحجز" : "See booking link") : `${fmt(value)} ${esc(cur)}`;
+  const title = isAr ? (plan.title_ar || plan.title || "رحلتك") : (plan.title || "Your trip");
   return `
-    <div class="plan-head"><h2>Your trip</h2>${planActions()}</div>
+    <div class="plan-head"><h2>${esc(title)}</h2>${planActions()}</div>
     ${plan.summary ? `<p class="plan-summary">${esc(plan.summary)}</p>` : ""}
+    ${renderBookingHub(plan, cur)}
     <div class="budget-bar">
       ${pct != null ? `<div class="bar" role="img" aria-label="Hotels and tickets use ${Math.round(pct)} percent of the budget"><span class="hotels" style="--w:${Math.min(100, pct)}%"></span></div>` : ""}
       <div class="legend">
-        <span>Hotels <b>${money(hotels)}</b></span>
-        <span>Tickets <b>${money(tickets)}</b></span>
-        ${left != null ? `<span>${left < 0 ? "Over budget" : "Left for food and transport"} <b>${money(Math.abs(left))}</b></span>` : ""}
-        <span class="total">Budget <b>${money(budget)}</b></span>
+        <span>${isAr ? "الفنادق" : "Hotels"} <b>${hotels == null ? guideHotelSummary(plan, req) : money(hotels)}</b></span>
+        <span>${isAr ? "التذاكر" : "Tickets"} <b>${money(tickets)}</b></span>
+        ${left != null ? `<span>${left < 0 ? (isAr ? "تجاوز الميزانية" : "Over budget") : (isAr ? "متبقي للطعام والمواصلات" : "Left for food and transport")} <b>${money(Math.abs(left))}</b></span>` : ""}
+        <span class="total">${isAr ? "الميزانية" : "Budget"} <b>${money(budget)}</b></span>
       </div>
     </div>
     <div id="route-map" class="map route" hidden></div>
     <ol class="timeline">
       ${plan.days.map((d, i) => {
-        const h = d.hotel, link = h && hotelLink(h);
+        const h = d.hotel, link = h && (safeUrl(h.booking_url) || hotelLink(h));
         const hotel = h ? (link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(h.name)}</a>` : esc(h.name)) : "";
+        const mItem = d.items?.[0];
+        const tLink = mItem?.type === "museum" ? safeUrl(mItem.ticket_booking_url) : null;
         return `<li style="--i:${i}">
-          <div class="day">Day ${esc(d.day)}${d.city ? ` <span>in ${esc(d.city)}</span>` : ""}</div>
+          <div class="day">${isAr ? "اليوم" : "Day"} ${esc(d.day)}${d.city ? ` <span>${isAr ? "في" : "in"} ${esc(d.city)}</span>` : ""}</div>
           ${d.items.map((it) => it.type === "museum" ?
             `<div class="trip-pair">${hotel ? `<span>${hotel}</span><span aria-label="to">→</span>` : ""}<a href="#/museum/${encodeURIComponent(it.id)}">${esc(it.name)}</a></div>` :
             `<div class="trip-pair">${esc(it.name)}${hotel ? ` · ${hotel}` : ""}</div>`).join("")}
-          ${h ? `<div class="hotel-line">${esc(h.distance_km)} km to the museum · ${h.price_per_night == null ? "Rate unavailable" :
-            `${money(h.price_per_night)} per room, ${h.rooms} ${h.rooms === 1 ? "room" : "rooms"}`}</div>` :
-            '<p class="meta">No nearby stay found within the planning budget.</p>'}
+          ${h ? `<div class="hotel-line">${esc(h.distance_km)} km · ${h.price_per_night == null ? (h.catalog_price != null ? `~${fmt(h.catalog_price)} ${esc(h.catalog_currency || "EGP")}` : (isAr ? "تحقق عبر الرابط" : "Check live rate")) :
+            `${money(h.price_per_night)} / ${h.rooms} ${h.rooms === 1 ? (isAr ? "غرفة" : "room") : (isAr ? "غرف" : "rooms")}`}</div>` :
+            `<p class="meta">${isAr ? "لم يُعثر على فندق قريب ضمن الميزانية المقدرة." : "No nearby stay found within the planning budget."}</p>`}
+          <div class="day-book">
+            ${link ? `<a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${isAr ? "احجز الفندق ↗" : "Book hotel ↗"}</a>` : ""}
+            ${tLink ? `<a class="btn small ghost" href="${esc(tLink)}" target="_blank" rel="noopener noreferrer">${isAr ? "احجز التذكرة ↗" : "Book ticket ↗"}</a>` : ""}
+          </div>
+          ${d.restaurants?.length ? `<div class="meta">${isAr ? "مطاعم قريبة:" : "Nearby dining:"} ${d.restaurants.map((r) => esc(r.name)).join(", ")}</div>` : ""}
+          ${d.attractions?.length ? `<div class="meta">${isAr ? "أنشطة قريبة:" : "Nearby activities:"} ${d.attractions.map((a) => esc(a.name)).join(", ")}</div>` : ""}
         </li>`;
       }).join("")}
     </ol>
@@ -1012,18 +1624,19 @@ function renderPlan(plan, req) {
 }
 
 const planActions = () => `<div class="plan-actions">
-  <button class="btn small ghost" data-act="share" type="button">Share plan</button>
-  <button class="btn small ghost" data-act="print" type="button">Print plan</button></div>`;
+  <button class="btn small ghost" data-act="share" type="button">${currentLang === "ar" ? "مشاركة الخطة" : "Share plan"}</button>
+  <button class="btn small ghost" data-act="print" type="button">${currentLang === "ar" ? "طباعة" : "Print plan"}</button></div>`;
 
 function wirePlan(out, plan, req, museums) {
   const query = new URLSearchParams({ budget: req.budget, currency: req.currency, days: req.days, travelers: req.travelers, go: 1 });
   if (req.museum_ids.length) query.set("museums", req.museum_ids.join(","));
+  if (plan.id) query.set("pkg", plan.id);
   const link = `${location.origin}${location.pathname}#/planner?${query}`;
   out.querySelector("[data-act=print]").onclick = () => window.print();
   out.querySelector("[data-act=share]").onclick = async (e) => {
     try {
       if (navigator.share) await navigator.share({ title: "My Udjat trip", url: link });
-      else { await navigator.clipboard.writeText(link); e.target.textContent = "Link copied"; setTimeout(() => (e.target.textContent = "Share plan"), 2000); }
+      else { await navigator.clipboard.writeText(link); e.target.textContent = currentLang === "ar" ? "تم نسخ الرابط" : "Link copied"; setTimeout(() => (e.target.textContent = currentLang === "ar" ? "مشاركة الخطة" : "Share plan"), 2000); }
     } catch { /* user closed the share sheet */ }
   };
   if (!window.L) return null;
@@ -1037,16 +1650,24 @@ function wirePlan(out, plan, req, museums) {
   el.hidden = false;
   const map = baseMap(el);
   const points = [];
+  const museumPath = [];
   for (const { m, day, hotel } of stops) {
     const museum = [Number(m.latitude), Number(m.longitude)];
     points.push(museum);
-    L.marker(museum, { icon: pin(day) }).addTo(map).bindPopup(`<b>Day ${day}</b><br>${esc(m.museum_name)}`);
+    museumPath.push(museum);
+    L.marker(museum, { icon: pin(day) }).addTo(map)
+      .bindTooltip(`Day ${day}: ${esc(m.museum_name)}`, { direction: "top", offset: [0, -28] })
+      .bindPopup(`<b>Day ${day}</b><br>${esc(m.museum_name)}`);
     if (hotel) {
       const stay = [hotel.latitude, hotel.longitude];
       points.push(stay);
-      L.circleMarker(stay, { radius: 6, color: "#a5761f", fillOpacity: .8 }).addTo(map).bindPopup(esc(hotel.name));
-      L.polyline([stay, museum], { color: "#1f8a84", weight: 3, dashArray: "5 5" }).addTo(map);
+      L.circleMarker(stay, { radius: 6, color: "#e0b45a", fillColor: "#c9962f", fillOpacity: .9 })
+        .addTo(map).bindTooltip(esc(hotel.name), { direction: "top" }).bindPopup(esc(hotel.name));
+      L.polyline([stay, museum], { color: "#3fb8ae", weight: 3, dashArray: "5 5" }).addTo(map);
     }
+  }
+  if (museumPath.length > 1) {
+    L.polyline(museumPath, { color: "#c9962f", weight: 2.5, opacity: 0.75, dashArray: "8 6" }).addTo(map);
   }
   map.fitBounds(points, { padding: [30, 30], maxZoom: 13 });
   return map;
@@ -1058,13 +1679,173 @@ function wirePlan(out, plan, req, museums) {
    device) and moves the real lips, jaw, eyelids and eyebrows on a 3D-like face mesh (WebGL).
    If that is not possible (old browser, the photo's server blocks it, no face found), a simpler effect is used:
    the jaw drops at the mouth (from the face points, or the face box the avatar notebook found).
-   With "reduce motion" switched on, nothing moves by itself; the mouth only moves while the person speaks. */
-const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
+   Animations remain active across all devices so talking portraits always feel alive. */
 const hasSpeech = () => !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+
+let cachedVoices = [];
+function loadVoices() {
+  if (!hasSpeech()) return [];
+  cachedVoices = window.speechSynthesis.getVoices() || [];
+  return cachedVoices;
+}
+if (hasSpeech()) {
+  loadVoices();
+  window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
+}
+
+const VOICE_FEMALE = /female|woman|salma|sondos|laila|leila|rana|zira|sonia|libby|hazel|samantha|victoria|karen|serena|susan|aria|jenny|ava|emma|fiona|moira|tessa|natural.*female/i;
+const VOICE_MALE = /\bmale\b|\bman\b|shakir|hamed|naayf|tarik|george|ryan|david|mark|daniel|arthur|guy|andrew|brian|christopher|alex|oliver|natural.*male/i;
+const ROYAL_ORDINALS = {
+  I: "the First", II: "the Second", III: "the Third", IV: "the Fourth", V: "the Fifth",
+  VI: "the Sixth", VII: "the Seventh", VIII: "the Eighth", IX: "the Ninth", X: "the Tenth",
+  XI: "the Eleventh", XII: "the Twelfth", XIII: "the Thirteenth", XIV: "the Fourteenth", XV: "the Fifteenth",
+};
+const ROYAL_ROMAN_RE = new RegExp(
+  `\\b(Ramesses|Ramses|Amenhotep|Thutmose|Ptolemy|Seti|Ahmose|Amenemhat|Senusret|Mentuhotep|Nectanebo|Cleopatra|Hetepheres|Meresankh|Nitocris|Shepenupet|Amenirdis|Sobekemsaf|Pinedjem|Khufu|Pepi|Teti|Unas)\\s+(${Object.keys(ROYAL_ORDINALS).join("|")})\\b`,
+  "g"
+);
+const MONTHS_SPEECH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function detectScriptLang(text, hint = "en") {
+  if (/[\u0600-\u06ff]/.test(String(text || ""))) return "ar";
+  return hint === "ar" ? "ar" : "en";
+}
+
+function prepareSpeechText(text, language = "en") {
+  let clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  clean = clean.replace(/https?:\/\/\S+/g, "").replace(/[*_`#]+/g, "");
+  for (let i = 0; i < 2; i++) {
+    clean = clean.replace(/\((?:\([^()]*\)|[^()])*?(?:Ancient Egyptian:|Egyptian:|transcribed|alt\.|ꜣ|ˁ|ḥ|ḫ|ṯ|ỉ|š|ḏ|ẖ|t3wy|niswt|nswt)(?:\([^()]*\)|[^()])*?\)/gi, "");
+  }
+  clean = clean.replace(/\s+([.,!?;:])/g, "$1");
+  const lang = detectScriptLang(clean, language);
+  if (lang === "ar") {
+    return clean.replace(/\bEGP\b/gi, "جنيه مصري").replace(/\bUSD\b/gi, "دولار أمريكي").replace(/\bkm\b/gi, "كيلومتر").replace(/\s+/g, " ").trim();
+  }
+  return clean
+    .replace(ROYAL_ROMAN_RE, (_, name, num) => `${name} ${ROYAL_ORDINALS[num]}`)
+    .replace(/\bc\.\s*(\d)/g, "circa $1")
+    .replace(/\bfl\.\s*/g, "flourished ")
+    .replace(/\bBCE\b/g, "B C E")
+    .replace(/\bBC\b/g, "B C")
+    .replace(/\bCE\b/g, "C E")
+    .replace(/\bAD\b/g, "A D")
+    .replace(/\bEGP\s*(\d[\d,]*)/g, "$1 Egyptian pounds")
+    .replace(/(\d[\d,]*)\s*EGP\b/g, "$1 Egyptian pounds")
+    .replace(/\bUSD\s*(\d[\d,]*)/g, "$1 U S dollars")
+    .replace(/(\d[\d,]*)\s*km\b/g, "$1 kilometers")
+    .replace(/\b(KV|TT|QV)(\d+)\b/g, (_, pfx, num) => `${pfx.split("").join(" ")} ${num}`)
+    .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (full, y, m, d) => {
+      const mi = Number(m) - 1;
+      return mi >= 0 && mi < 12 ? `${MONTHS_SPEECH[mi]} ${Number(d)}, ${y}` : full;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function configureUtterance(utterance, text, language = "en", gender = "neutral") {
+  const lang = detectScriptLang(text, language);
+  const voices = cachedVoices.length ? cachedVoices : loadVoices();
+  const langPrefix = lang === "ar" ? "ar" : "en";
+  const matching = voices.filter((v) => String(v.lang || "").toLowerCase().startsWith(langPrefix));
+  const preferredLang = lang === "ar"
+    ? (v) => /ar-eg/i.test(v.lang)
+    : (v) => /en-gb/i.test(v.lang);
+  const genderPattern = gender === "female" ? VOICE_FEMALE : gender === "male" ? VOICE_MALE : null;
+
+  let chosen = null;
+  if (genderPattern) {
+    chosen = matching.find((v) => preferredLang(v) && genderPattern.test(v.name))
+      || matching.find((v) => genderPattern.test(v.name));
+  }
+  if (!chosen) {
+    chosen = matching.find(preferredLang) || matching[0] || null;
+  }
+  if (chosen) {
+    utterance.voice = chosen;
+    utterance.lang = chosen.lang;
+  } else {
+    utterance.lang = lang === "ar" ? "ar-EG" : "en-GB";
+  }
+  utterance.rate = lang === "ar" ? 0.96 : 0.95;
+  // Adjust pitch subtly only if no gender-matched voice exists for the requested persona
+  if (gender === "female" && (!chosen || !VOICE_FEMALE.test(chosen.name))) utterance.pitch = 1.12;
+  else if (gender === "male" && (!chosen || !VOICE_MALE.test(chosen.name))) utterance.pitch = 0.88;
+  else utterance.pitch = 1.0;
+}
+
+let activeAudio = null;
+let sharedAudioCtx = null;
+function unlockAudio() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  try {
+    sharedAudioCtx ||= new Ctx();
+    if (sharedAudioCtx.state === "suspended") {
+      sharedAudioCtx.resume().catch(() => {});
+    }
+    return sharedAudioCtx;
+  } catch {
+    return null;
+  }
+}
+function hasArabicVoice() {
+  const voices = cachedVoices.length ? cachedVoices : loadVoices();
+  return voices.some((v) => String(v.lang || "").toLowerCase().startsWith("ar"));
+}
+function stopActiveAudio() {
+  if (activeAudio) {
+    try { activeAudio.pause(); } catch { /* ignore */ }
+    if (activeAudio._blobUrl) URL.revokeObjectURL(activeAudio._blobUrl);
+    activeAudio = null;
+  }
+  window.speechSynthesis?.cancel();
+}
+
+async function fetchNeuralAudio(text, language = "auto", gender = "neutral", persona = "guide") {
+  const resolvedLang = detectScriptLang(text, language);
+  const payload = JSON.stringify({
+    text: String(text || "").slice(0, 2500),
+    language: resolvedLang === "ar" ? "ar" : language === "en" ? "en" : "auto",
+    gender: gender === "female" || gender === "male" ? gender : "neutral",
+    persona: persona === "person" ? "person" : "guide",
+  });
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`${API}/speak`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        signal: AbortSignal.timeout(18000),
+      });
+      if (res.status === 400 || res.status === 404) {
+        const err = new Error(`TTS ${res.status}`);
+        err.noRetry = true;
+        throw err;
+      }
+      if (!res.ok) throw new Error(`TTS ${res.status}`);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audio._blobUrl = url;
+      return audio;
+    } catch (err) {
+      lastErr = err;
+      if (err && err.noRetry) break;
+    }
+  }
+  throw lastErr || new Error("Neural TTS failed");
+}
 
 function introduction(p) {
   const role = personRole(p), dynasty = p.dynasty;
   const plainName = personName(p).replace(/\s*\(.*?\)\s*/g, " ").trim();
+  if (currentLang === "ar") {
+    const eraAr = dynasty && !String(role || "").includes(dynasty) ? `، من ${dynasty}` : "";
+    return `أنا ${plainName}${role ? `، ${role}` : ""}${eraAr}. اسألني عن حياتي وعصري والكنوز التي تروي قصتي.`;
+  }
   const era = dynasty && !String(role || "").includes(dynasty) ? (/dynasty/i.test(dynasty) ? `, of the ${dynasty}` : `, ${dynasty}`) : "";
   return `I am ${plainName}${role ? `, ${role}` : ""}${era}. Ask me about my life, my times and the treasures that tell my story.`;
 }
@@ -1377,6 +2158,7 @@ function makeTalker(el, p) {
   const face = box.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) && box[2] > 0.03 && box[3] > 0.03
     ? { x: box[0], y: box[1], w: box[2], h: box[3] } : null;
   let mesh = null, flatMouth = null, noFace = false, ready = false, speaking = false, frame = null, current = null, t = 0;
+  let audioAnalyser = null, audioBins = null;
   const showPoints = /[?&]points=1/.test(location.hash);   // add ?points=1 to the page address to see the face points
   // animation state: current values ease towards targets
   const m = { open: 0, widen: 0, blink: 0, brow: 0, yaw: 0, pitch: 0, smile: 0 };
@@ -1388,14 +2170,15 @@ function makeTalker(el, p) {
     img = await loadPhoto(p.photo_url);
     if (!img) { el.classList.add("none"); return; }
     ready = true; el.classList.add("loaded"); render();
+    if (face) animate();
     let checked = false, pts = null, usedPhoto = null;   // checked: the face finder really ran
     try {
       pts = img.crossOrigin ? await findFacePoints(img, face) : undefined;
       checked = pts !== undefined;
-      if (!pts && checked) {   // no face in the main photo: try this person's other photos
+      if (!pts && checked) {   // no face in the main photo: try a couple of this person's other photos
         const others = (await api(`/people/${encodeURIComponent(p.person_id)}/photos`).catch(() => []))
           .filter((o) => safeUrl(o.image_url) && o.image_url !== p.photo_url && !o.looks_like_remains && !NOT_PORTRAIT.test(o.image_url))
-          .slice(0, 6);
+          .slice(0, 2);
         for (const other of others) {
           const im = await loadPhoto(other.image_url);
           if (!im?.crossOrigin || !el.isConnected) continue;
@@ -1421,15 +2204,19 @@ function makeTalker(el, p) {
         render(); animate();
       }
     } catch { mesh = null; flatMouth = null; }
-    if (!mesh && !flatMouth) {   // no face found: the photo can't talk, so only the voice is offered (no "Speaks" label, no moving mouth)
-      noFace = true; el.classList.add("voice-only"); render();
-      if (checked) rememberTalk(p, false);   // don't remember a failure caused by a network problem
-      const page = el.closest(".person-layout");
-      page?.querySelector("[data-speaks-label]")?.remove();
-      const note = page?.querySelector("[data-talk-note]");
-      if (note) note.textContent = "Computer voice. ";
-      const button = page?.querySelector("[data-intro]");
-      if (button) button.textContent = `Listen to ${name}`;
+    if (!mesh && !flatMouth) {
+      if (checked || !face) {   // confirmed no face (or no saved face box): voice-only mode
+        noFace = true; el.classList.add("voice-only"); render();
+        if (checked) rememberTalk(p, false);
+        const page = el.closest(".person-layout");
+        page?.querySelector("[data-speaks-label]")?.remove();
+        const note = page?.querySelector("[data-talk-note]");
+        if (note) note.textContent = "Computer voice. ";
+        const button = page?.querySelector("[data-intro]");
+        if (button) button.textContent = `Listen to ${name}`;
+      } else {   // MediaPipe unavailable/blocked (e.g., CORS): still animate jaw using saved Databricks face box
+        animate();
+      }
     }
   })();
 
@@ -1483,9 +2270,10 @@ function makeTalker(el, p) {
     ctx.save();
     const g = flatMouth || (face && !noFace ? { cx: face.x + face.w / 2, half: face.w * 0.28, lip: face.w * 0.12,
       mouth: face.y + face.h * 0.76, chin: Math.min(1, face.y + face.h * 1.12), faceH: face.h } : null);
-    if (speaking && g) {
+    if (g) {
       const px = X(g.cx), py = Y(Math.min(1, g.chin + g.faceH * 0.3));
-      ctx.translate(px, py); ctx.rotate(m.yaw * 0.25); ctx.scale(1.03, 1.03); ctx.translate(-px, -py);
+      const breath = 1 + (speaking ? 0.028 : 0.008 * Math.sin(t * 1.5));
+      ctx.translate(px, py); ctx.rotate(m.yaw * (speaking ? 0.28 : 0.14)); ctx.scale(breath, breath); ctx.translate(-px, -py);
     }
     ctx.drawImage(img, ox, oy, iw * s, ih * s);
     if (g && m.open > 0.02) {
@@ -1507,13 +2295,21 @@ function makeTalker(el, p) {
   const ease = (key, target, k) => { m[key] += (target - m[key]) * k; };
   const loop = (now) => {
     t = now / 1000;
-    // "reduce motion" on the device: no idle movement, blinking or head turns, but the mouth still moves
-    // when the visitor asks the person to speak (that movement is the content they asked for)
-    const still = REDUCED_MOTION.matches;
     // mouth: follow the letters of the word being spoken; without word timings, a natural-looking babble
     let target = { o: 0, w: 0 };
     if (speaking) {
-      if (word && t - word.start < word.total + 0.12) {
+      if (audioAnalyser && audioBins) {
+        audioAnalyser.getByteFrequencyData(audioBins);
+        let energy = 0;
+        const limit = Math.min(28, audioBins.length);
+        for (let bi = 1; bi < limit; bi++) energy += audioBins[bi];
+        const ampAudio = Math.min(1, (energy / Math.max(1, limit - 1)) / 95);
+        target = {
+          o: ampAudio > 0.04 ? Math.min(1, 0.08 + ampAudio * 1.15) : 0.03,
+          w: Math.sin(t * 7.5) * 0.25 * ampAudio,
+        };
+        if (ampAudio > 0.45) pulse = Math.max(pulse, ampAudio * 0.7);
+      } else if (word && t - word.start < word.total + 0.12) {
         // the current letter, blending smoothly into the next one (as lips do between sounds)
         const at = t - word.start;
         let i = word.ends.findIndex((end) => at < end);
@@ -1529,52 +2325,84 @@ function makeTalker(el, p) {
     pulse *= 0.9;
     // mouths open fast and close a bit slower
     ease("open", target.o, target.o > m.open ? 0.45 : 0.3); ease("widen", target.w, 0.22);
-    ease("brow", still ? 0 : pulse * 0.8, 0.2);
-    ease("smile", !still && !speaking && t < smileUntil ? 0.7 : 0, 0.06);
-    // head: a slow, small turn (a little more while speaking)
-    const amp = still ? (speaking ? 0.25 : 0) : speaking ? 1 : 0.35;
+    ease("brow", pulse * 0.8, 0.2);
+    ease("smile", !speaking && t < smileUntil ? 0.7 : 0, 0.06);
+    // head: a slow, natural turn (more expressive while speaking)
+    const amp = speaking ? 1.15 : 0.5;
     ease("yaw", amp * (0.07 * Math.sin(t * 0.9) + 0.03 * Math.sin(t * 2.3)), 0.1);
     ease("pitch", amp * (0.04 * Math.sin(t * 1.3 + 1)), 0.1);
     // blinking every few seconds
-    if (!still && t > nextBlink && blinkStart < 0) blinkStart = t;
+    if (t > nextBlink && blinkStart < 0) blinkStart = t;
     if (blinkStart >= 0) {
       const b = (t - blinkStart) / 0.18;
       m.blink = b < 1 ? Math.sin(b * Math.PI) : 0;
       if (b >= 1) { blinkStart = -1; nextBlink = t + 2.5 + Math.random() * 4; }
     }
     render();
-    const keepGoing = (mesh && !still) || speaking || m.open > 0.01 || m.smile > 0.01;
+    const keepGoing = Boolean(mesh || flatMouth || (!noFace && face) || speaking || m.open > 0.01 || m.smile > 0.01);
     frame = keepGoing ? requestAnimationFrame(loop) : null;
   };
   const animate = () => { if (frame === null) frame = requestAnimationFrame(loop); };
   const done = (token) => {
     if (current !== token) return;
-    current = null; speaking = false; word = null; el.dataset.state = "idle"; status.textContent = "";
+    current = null; speaking = false; word = null; audioAnalyser = null; audioBins = null; el.dataset.state = "idle"; status.textContent = "";
     smileUntil = performance.now() / 1000 + 2.2; animate();
   };
 
   function stop() {
-    current = null; speaking = false; word = null; el.dataset.state = "idle"; status.textContent = "";
-    window.speechSynthesis?.cancel();
+    current = null; speaking = false; word = null; audioAnalyser = null; audioBins = null; el.dataset.state = "idle"; status.textContent = "";
+    stopActiveAudio();
   }
 
-  function speak(text, language = "en") {
-    if (!(hasSpeech())) {   // no voice on this device: the face still talks, timed to the text
-      stop();
-      const token = {}; current = token;
-      speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking (no sound in this browser)`; animate();
-      setTimeout(() => done(token), Math.min(30000, 600 + String(text).length * 70));
-      return;
-    }
+  async function speak(text, language = "en", gender = "neutral", persona = "person") {
+    const resolvedLang = detectScriptLang(text, language);
+    const cleanText = prepareSpeechText(text, resolvedLang) || String(text || "");
+    unlockAudio();
     stop();
     const token = {};
     current = token;
-    const rate = 0.95;
-    const pieces = speechPieces(text);
+    status.textContent = `Preparing ${name}'s voice…`;
+    try {
+      const audio = await fetchNeuralAudio(cleanText, resolvedLang, gender, persona);
+      if (current !== token) { URL.revokeObjectURL(audio._blobUrl); return; }
+      activeAudio = audio;
+      const ctx = unlockAudio();
+      if (ctx) {
+        try {
+          if (ctx.state === "suspended") await ctx.resume();
+          // Only route through MediaElementAudioSourceNode when AudioContext is actively running;
+          // a suspended AudioContext would mute the audio element completely.
+          if (ctx.state === "running") {
+            const src = ctx.createMediaElementSource(audio);
+            audioAnalyser = ctx.createAnalyser();
+            audioAnalyser.fftSize = 128;
+            audioBins = new Uint8Array(audioAnalyser.frequencyBinCount);
+            src.connect(audioAnalyser);
+            audioAnalyser.connect(ctx.destination);
+          }
+        } catch { audioAnalyser = null; audioBins = null; }
+      }
+      audio.onplay = () => {
+        if (current !== token) return;
+        speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
+      };
+      audio.onended = () => { stopActiveAudio(); done(token); };
+      audio.onerror = () => { stopActiveAudio(); done(token); };
+      await audio.play();
+      return;
+    } catch {
+      if (current !== token) return;
+    }
+    if (!hasSpeech() || (resolvedLang === "ar" && !hasArabicVoice())) {   // never pass Arabic to an English-only browser voice that drops Arabic script
+      speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
+      setTimeout(() => done(token), Math.min(30000, 600 + cleanText.length * 70));
+      return;
+    }
+    const rate = resolvedLang === "ar" ? 0.96 : 0.95;
+    const pieces = speechPieces(cleanText);
     pieces.forEach((piece, i) => {
       const u = new SpeechSynthesisUtterance(piece);
-      u.lang = language === "ar" ? "ar-EG" : "en-GB";
-      u.rate = rate;
+      configureUtterance(u, piece, resolvedLang, gender);
       u.onstart = () => {
         if (current !== token) return;
         speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
@@ -1584,12 +2412,11 @@ function makeTalker(el, p) {
         const from = e.charIndex || 0;
         const len = e.charLength || (piece.slice(from).search(/\s|$/));
         const letters = piece.slice(from, from + Math.max(1, len)).toLowerCase();
-        // vowels last longer than consonants; letters that make no sound of their own are short
         const weight = (c) => (/[aeiouyاوي]/i.test(c) ? 1.4 : /[hjk']/i.test(c) ? 0.5 : 0.85);
         const step = 1 / (13 * rate);
         let sum = 0; const ends = [...letters].map((c) => (sum += weight(c) * step));
         word = { letters, start: performance.now() / 1000, ends, total: sum };
-        pulse = /[A-Z]/.test(piece[from] || "") || letters.length > 7 ? 1 : 0.4;   // eyebrows lift on names and long words
+        pulse = /[A-Z]/.test(piece[from] || "") || letters.length > 7 ? 1 : 0.4;
       };
       u.onerror = () => done(token);
       if (i === pieces.length - 1) u.onend = () => done(token);
@@ -1604,15 +2431,16 @@ function makeTalker(el, p) {
 
 /* ================================================================ museum assistant */
 function guidePanel(title, example) {
+  const isAr = currentLang === "ar";
   return `<section class="panel guide" data-guide>
     <h2>${esc(title)}</h2>
-    <p>Ask in English or Arabic. Udjat answers from the museum catalog and shows its sources.</p>
+    <p>${esc(t("guide_hint"))}</p>
     <form class="guide-form">
-      <label class="sr-only" for="museum-question">Your question</label>
+      <label class="sr-only" for="museum-question">${isAr ? "سؤالك" : "Your question"}</label>
       <textarea id="museum-question" rows="3" maxlength="1200" placeholder="${esc(example)}" required></textarea>
       <div class="guide-actions">
-        <button class="btn small ghost" type="button" data-example="${esc(example)}">Use example</button>
-        <button class="btn" type="submit">Ask Udjat</button>
+        <button class="btn small ghost" type="button" data-example="${esc(example)}">${esc(t("guide_use_ex"))}</button>
+        <button class="btn" type="submit">${esc(t("guide_ask"))}</button>
       </div>
     </form>
     <div class="guide-answer" aria-live="polite"></div>
@@ -1622,7 +2450,7 @@ function guidePanel(title, example) {
 /* context.about = a person's name: added to questions like "What did you build?" so the catalog search finds them.
    talker = the person's talking portrait: answers are spoken by the portrait. */
 function wireGuide(page, context = {}, talker = null) {
-  const { about, ...request } = context;
+  const { about, gender, ...request } = context;
   const panel = $app.querySelector("[data-guide]");
   const form = panel.querySelector("form");
   const input = form.querySelector("textarea");
@@ -1633,14 +2461,26 @@ function wireGuide(page, context = {}, talker = null) {
     input.value = event.target.dataset.example;
     input.focus();
   };
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      unlockAudio();
+      if (!submit.disabled) {
+        if (typeof form.requestSubmit === "function") form.requestSubmit();
+        else submit.click();
+      }
+    }
+  });
   form.onsubmit = async (event) => {
     event.preventDefault();
     const question = input.value.trim();
     if (!question || submit.disabled) return;
+    unlockAudio();
     submit.disabled = true;
-    output.innerHTML = loading("Reading the museum records", 1);
+    output.innerHTML = loading(currentLang === "ar" ? "جاري البحث في سجلات المتحف" : "Reading the museum records", 1);
     try {
-      const asked = about && !question.toLowerCase().includes(about.toLowerCase())
+      const isSmalltalk = /^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|how\s+are\s+you(?:\s+doing|\s+today)?|how(?:'s|\s+is)\s+it\s+going|what(?:'s|\s+is)\s+up|thanks?(?:\s+you)?|bye|goodbye|مرحبا|اهلا|السلام\s+عليكم|ازيك|عامل\s+ايه|عامله\s+ايه|اخبارك|شكرا)[?!.,\s]*$/i.test(question);
+      const asked = (about && !request.person_id && !request.artifact_id && !request.museum_id && !isSmalltalk && !question.toLowerCase().includes(about.toLowerCase()))
         ? `${question} (${about})`.slice(0, 1200) : question;
       const reply = await api("/assistant", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -1652,24 +2492,43 @@ function wireGuide(page, context = {}, talker = null) {
       if (reply.status === "answer") {
         previousArtifact = citations.find((ref) => ref.doc_id.startsWith("artifact:"))?.doc_id.split(":")[1] ?? null;
       }
-      const canSpeak = reply.status === "answer" && (hasSpeech() || !!talker);   // a talking face works even without sound
-      output.innerHTML = `<p dir="auto" lang="${reply.language === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
-        ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${talker ? "Hear it again" : "Play answer"}</button>` : ""}
-        ${citations.length ? `<details><summary>Sources and evidence</summary><ul>${citations.map((ref) => {
+      const replyLang = detectScriptLang(reply.text, reply.language);
+      const spokenText = reply.speech_text || prepareSpeechText(reply.text, replyLang);
+      const voiceGender = reply.persona_gender || gender || "neutral";
+      const voicePersona = reply.persona || (request.person_id ? "person" : "guide");
+      const personaBadge = reply.persona_name && (reply.status === "answer" || reply.status === "greeting" || reply.status === "insufficient")
+        ? `<div class="meta">${voicePersona === "person" ? (currentLang === "ar" ? "يتحدث بصوت " : "Speaking as ") : ""}${esc(reply.persona_name)}</div>` : "";
+      const canSpeak = reply.status !== "blocked" && Boolean(spokenText);
+      output.innerHTML = `${personaBadge}<p dir="auto" lang="${replyLang === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
+        ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${esc(talker ? t("guide_hear_again") : t("guide_play"))}</button>` : ""}
+        ${citations.length ? `<details><summary>${esc(t("guide_sources"))}</summary><ul>${citations.map((ref) => {
           const links = (ref.sources || []).map(safeUrl).filter(Boolean);
           return `<li><b>${esc(ref.title)}</b><blockquote>${esc(ref.quote)}</blockquote>
-            ${links.map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>`).join(" · ")}</li>`;
+            ${links.map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${currentLang === "ar" ? `المصدر ${i + 1}` : `Source ${i + 1}`}</a>`).join(" · ")}</li>`;
         }).join("")}</ul></details>` : ""}`;
       if (canSpeak) {
-        const play = () => {
-          if (talker) return talker.speak(reply.text, reply.language);
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(reply.text);
-          utterance.lang = reply.language === "ar" ? "ar-EG" : "en-GB";
-          window.speechSynthesis.speak(utterance);
+        const play = async () => {
+          unlockAudio();
+          if (talker) return talker.speak(spokenText, replyLang, voiceGender, voicePersona);
+          stopActiveAudio();
+          try {
+            const audio = await fetchNeuralAudio(spokenText, replyLang, voiceGender, voicePersona);
+            if (page !== activePage) { URL.revokeObjectURL(audio._blobUrl); return; }
+            activeAudio = audio;
+            audio.onended = stopActiveAudio;
+            await audio.play();
+            return;
+          } catch { /* fall back to browser speech */ }
+          if (!hasSpeech() || (replyLang === "ar" && !hasArabicVoice())) return;
+          const pieces = speechPieces(spokenText);
+          pieces.forEach((piece) => {
+            const utterance = new SpeechSynthesisUtterance(piece);
+            configureUtterance(utterance, piece, replyLang, voiceGender);
+            window.speechSynthesis.speak(utterance);
+          });
         };
         output.querySelector("[data-speak]").onclick = play;
-        if (talker) play();   // the portrait answers straight away
+        play();
       }
     } catch (error) {
       if (page === activePage) output.innerHTML = errorBox(error);
@@ -1677,7 +2536,7 @@ function wireGuide(page, context = {}, talker = null) {
       submit.disabled = false;
     }
   };
-  page.cleanups.push(() => window.speechSynthesis?.cancel());
+  page.cleanups.push(stopActiveAudio);
 }
 
 /* ================================================================ face check (for the team)
@@ -1749,10 +2608,80 @@ async function pageFaceCheck(page) {
 }
 
 function pageCredits() {
-  $app.innerHTML = `<header class="page-head"><h1>Photo credits</h1>
-    <p>Each Wikimedia Commons file page lists its photographer and licence. Some collection images are selected from the corresponding Wikipedia article.</p></header>
+  const isAr = currentLang === "ar";
+  $app.innerHTML = `<header class="page-head"><h1>${esc(t("credits_h1"))}</h1>
+    <p>${isAr ? "تُظهر كل صفحة ملف على ويكيميديا كومنز اسم المصور والترخيص المعتمد. وبعض صور المقتنيات مختارة من مقالات ويكيبيديا المقابلة." : "Each Wikimedia Commons file page lists its photographer and licence. Some collection images are selected from the corresponding Wikipedia article."}</p></header>
     <ul class="credits-list">${Object.entries(photos).map(([name, photo]) =>
       `<li><a href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join("")}</ul>`;
+}
+
+function pagePrivacy() {
+  const isAr = currentLang === "ar";
+  $app.innerHTML = isAr
+    ? `<header class="page-head">
+        <h1>سياسة الخصوصية وحقوق الملكية الفكرية</h1>
+        <p>كيفية التعامل مع الصور والمحتوى التاريخي وبيانات المتصفح في منصة أوجات (Udjat).</p>
+      </header>
+      <div class="policy-grid">
+        <article class="panel policy-card">
+          <h2>١. حقوق النشر والصور الفوتوغرافية</h2>
+          <p>تُعرض صور المتاحف والقطع الأثرية والشخصيات التاريخية في هذا الموقع لأغراض تعليمية وتوثيقية غير تجارية فقط.</p>
+          <ul>
+            <li>تعتمد المنصة على صور منشورة عبر <strong>ويكيميديا كومنز (Wikimedia Commons)</strong> و<strong>ويكيبيديا</strong> بموجب تراخيص مشاع إبداعي مفتوحة (مثل CC BY وCC BY-SA) أو ضمن الملكية العامة (Public Domain).</li>
+            <li>يظهر رابط المصدر الأصلي والترخيص أسفل كل صورة وعلى صفحة <a href="#/credits">مصادر الصور</a> التي توثّق المصوّر وشروط إعادة الاستخدام.</li>
+            <li>لا يدّعي مشروع أوجات ملكية أي صورة أو مادة تاريخية محمية لطرف ثالث، وتبقى جميع الحقوق محفوظة لأصحابها الأصليين وفق تراخيصهم.</li>
+          </ul>
+        </article>
+        <article class="panel policy-card">
+          <h2>٢. الاستخدام المسموح وطلبات التصحيح أو الإزالة</h2>
+          <ul>
+            <li>عند إعادة استخدام أي صورة خارج المنصة، يجب الالتزام بشروط الترخيص الأصلي على صفحة ويكيميديا كومنز (مثل ذكر اسم المؤلف والترخيص بالمثل).</li>
+            <li>إذا كنت صاحب حق نشر وترى أن صورة أو نصاً معروضاً يحتاج لتحديث الإسناد أو التعديل أو الإزالة الفورية، يُرجى فتح بلاغ عبر <a href="https://github.com/HassanG04/depi_museum/issues" target="_blank" rel="noopener noreferrer">صفحة المشروع على GitHub</a> مع رابط المادة واسم الصفحة ليتم التعامل معه فوراً.</li>
+          </ul>
+        </article>
+        <article class="panel policy-card">
+          <h2>٣. الخصوصية والتخزين المحلي والميزات الصوتية</h2>
+          <ul>
+            <li><strong>بدون حسابات أو تتبع إعلاني:</strong> لا يتطلب الموقع تسجيل دخول ولا يستخدم ملفات تعريف ارتباط إعلانية أو تحليلات تتبع شخصية.</li>
+            <li><strong>التخزين المحلي:</strong> يحفظ المتصفح فقط تفضيلاتك في <code>localStorage</code> مثل المظهر (<code>udjat-theme</code>) واللغة (<code>udjat-lang</code>).</li>
+            <li><strong>تحريك الصور:</strong> يعمل رصد ملامح التماثيل والصور محلياً داخل متصفحك (MediaPipe FaceMesh) دون استخدام الكاميرا أو جمع أي بيانات حيوية للزوار.</li>
+            <li><strong>اسأل أوجات:</strong> تُعالج الأسئلة محلياً عبر مرشد القواعد والبحث أولاً، وتخضع لمرشح أمان قبل المعالجة؛ وعند تفعيل رمز <code>HF_TOKEN</code> تُرسل مقتطفات الاستعلام عبر واجهة Hugging Face لصياغة الإجابة فقط.</li>
+            <li><strong>مزوّدو الخدمة الخارجيون:</strong> تعتمد الخرائط والخطوط وأسعار الصرف على Esri وOpenStreetMap وGoogle Fonts وExchangeRate-API وفق سياسات الخصوصية الخاصة بكل مزود.</li>
+          </ul>
+        </article>
+      </div>`
+    : `<header class="page-head">
+        <h1>Privacy &amp; Copyright Policy</h1>
+        <p>How Udjat handles museum photography, copyrighted material, open licences, and visitor privacy.</p>
+      </header>
+      <div class="policy-grid">
+        <article class="panel policy-card">
+          <h2>1. Copyrighted Material &amp; Photographs</h2>
+          <p>Photographs of Egyptian museums, temples, artifacts, and historical figures on Udjat are presented strictly for non-commercial educational and cultural guidance.</p>
+          <ul>
+            <li>Visual media is sourced from <strong>Wikimedia Commons</strong> and <strong>Wikipedia</strong> under open Creative Commons licences (such as CC BY and CC BY-SA) or public domain dedications.</li>
+            <li>Every item retains its source link and licence note on its detail card and in the <a href="#/credits">Photo credits</a> directory documenting photographer attribution.</li>
+            <li>Udjat does not claim copyright ownership over third-party photographs or historical texts; original rights remain with the credited creators and institutions.</li>
+          </ul>
+        </article>
+        <article class="panel policy-card">
+          <h2>2. Attribution, Reuse &amp; Takedown Requests</h2>
+          <ul>
+            <li>Before reusing or redistributing any photograph outside Udjat, visitors must inspect and follow the licence terms (attribution / ShareAlike) listed on its linked Wikimedia Commons file page.</li>
+            <li>If you are a rights holder or institution and believe any photograph, caption, or citation requires updated attribution or removal, please open a notice on the <a href="https://github.com/HassanG04/depi_museum/issues" target="_blank" rel="noopener noreferrer">Udjat GitHub repository issues page</a> with the exact URL and item name for prompt review and removal.</li>
+          </ul>
+        </article>
+        <article class="panel policy-card">
+          <h2>3. Visitor Privacy, Camera &amp; Browser Storage</h2>
+          <ul>
+            <li><strong>No accounts or ad tracking:</strong> Udjat does not require registration and stores zero third-party advertising trackers.</li>
+            <li><strong>Local preferences:</strong> Only lightweight UI settings (<code>udjat-theme</code>, <code>udjat-lang</code>, and optional avatar cache metadata) are saved locally in your browser's <code>localStorage</code>.</li>
+            <li><strong>Portrait lip-sync &amp; face mesh:</strong> Landmark detection runs purely in-browser against curated static artwork images—it never opens your camera or processes visitor biometrics.</li>
+            <li><strong>Ask Udjat &amp; AI routing:</strong> Questions are safety-checked and answered primarily against the local museum catalog; when an optional <code>HF_TOKEN</code> is configured on the server, queries may be formatted via the Hugging Face Inference Router.</li>
+            <li><strong>External map &amp; media providers:</strong> Map tiles (Esri / OpenStreetMap), typography (Google Fonts), and exchange rates (ExchangeRate-API) follow their respective service policies.</li>
+          </ul>
+        </article>
+      </div>`;
 }
 
 /* ================================================================ router */
@@ -1789,12 +2718,13 @@ async function router() {
     else if (section === "hotels") await pageHotels(page);
     else if (section === "planner") await pagePlanner(page, params);
     else if (section === "guide") {
-      $app.innerHTML = `<header class="page-head"><h1>Museum guide</h1></header>
-        ${guidePanel("Ask Udjat", "What is the Dendera Zodiac?")}`;
+      $app.innerHTML = `<header class="page-head"><h1>${esc(t("guide_h1"))}</h1></header>
+        ${guidePanel(t("guide_title"), t("guide_example"))}`;
       wireGuide(page);
     } else if (section === "credits") pageCredits();
+    else if (section === "privacy") pagePrivacy();
     else if (section === "face-check") await pageFaceCheck(page);
-    else $app.innerHTML = '<h1>Page not found</h1><a class="btn" href="#/">Go to the home page</a>';
+    else $app.innerHTML = `<h1>${esc(t("not_found"))}</h1><a class="btn" href="#/">${esc(t("go_home"))}</a>`;
   } catch (error) {
     if (page !== activePage) return;
     $app.className = "container";
@@ -1809,6 +2739,13 @@ document.querySelector(".skip").addEventListener("click", (event) => {
 document.querySelector(".menu-btn").addEventListener("click", (event) => {
   event.currentTarget.setAttribute("aria-expanded", String(document.body.classList.toggle("menu-open")));
 });
+document.getElementById("lang-toggle")?.addEventListener("click", () => {
+  currentLang = currentLang === "ar" ? "en" : "ar";
+  try { localStorage.setItem(LANG_KEY, currentLang); } catch { /* storage is optional */ }
+  applyLanguage();
+  router();
+});
 window.addEventListener("hashchange", router);
 window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", window.scrollY > 10), { passive: true });
+applyLanguage();
 router();

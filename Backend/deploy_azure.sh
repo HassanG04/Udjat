@@ -16,13 +16,14 @@ fi
 
 package="$(mktemp -d)"
 trap 'rm -rf -- "$package"' EXIT
-mkdir -p "$package/build/Backend" "$package/build/src/udjat/assistant/data" "$package/build/Data/Hotels"
+mkdir -p "$package/build/Backend" "$package/build/src/udjat/assistant/data" "$package/build/Data/Hotels" "$package/build/Data/Gold"
 cp Backend/{app,catalog,trip_planner}.py "$package/build/Backend/"
 cp Backend/requirements.txt "$package/build/"
-cp src/udjat/{__init__,paths}.py "$package/build/src/udjat/"
-cp src/udjat/assistant/{__init__,demo_records,museum_chat}.py "$package/build/src/udjat/assistant/"
+cp src/udjat/{__init__,paths,data_optimization}.py "$package/build/src/udjat/"
+cp src/udjat/assistant/{__init__,demo_records,enhanced_nlp,museum_chat,nlp_trainer,security,tts}.py "$package/build/src/udjat/assistant/"
 cp src/udjat/assistant/data/udjat_gold_export.csv "$package/build/src/udjat/assistant/data/"
 cp Data/Hotels/*.csv "$package/build/Data/Hotels/"
+cp Data/Gold/*.csv "$package/build/Data/Gold/"
 printf '%s\n' "$revision" > "$package/build/release.txt"
 if command -v zip >/dev/null; then
   (cd "$package/build" && zip -qr "$package/backend.zip" .)

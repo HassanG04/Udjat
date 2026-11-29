@@ -1,0 +1,128 @@
+person_id,artifact_id,museum_id,relationship_type,confidence,note,updated_at
+24,6,gem,named_after,high,The artifact is named after Ramesses II,2026-11-25T00:46:04.570Z
+12,8,gem,named_after,high,The artifact is named after Tutankhamun,2026-11-25T00:46:04.570Z
+12,10,gem,named_after,high,The artifact is named after Tutankhamun,2026-11-25T00:46:04.570Z
+12,1,gem,named_after,high,The artifact is named after Tutankhamun,2026-11-25T00:46:04.570Z
+22,12,gem,named_after,high,The artifact is named after Khufu,2026-11-25T00:46:04.570Z
+12,11,gem,found_in_tomb_of,high,"Found in: Tomb of Tutankhamun (KV62), Valley of the Kings (reported)",2026-11-25T00:46:04.570Z
+12,7,gem,found_in_tomb_of,high,"Found in: Treasury, Tomb of Tutankhamun (KV62), Valley of the Kings",2026-11-25T00:46:04.570Z
+12,4,gem,found_in_tomb_of,high,"Found in: Antechamber, Tomb of Tutankhamun (KV62), Valley of the Kings",2026-11-25T00:46:04.570Z
+12,2,gem,made_during_reign_of,high,Dated: Reign of Tutankhamun (c. 1332–1323 BC),2026-11-25T00:46:04.570Z
+24,5,gem,made_during_reign_of,high,Dated: Reign of Ramesses II (c. 1279–1213 BC),2026-11-25T00:46:04.570Z
+81,5,gem,not_sure,low,Menkaure is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+44,5,gem,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+22,3,gem,not_sure,low,Khufu is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+7,1,gem,not_sure,low,Amenhotep III is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+11,7,gem,not_sure,low,Thutmose IV is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+21,5,gem,not_sure,low,Khafre is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+2,2,gem,not_sure,low,Horemheb is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+44,7,gem,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+40,5,gem,not_sure,low,Mentuhotep II is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+2,7,gem,not_sure,low,Horemheb is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+77,9,gem,not_sure,low,Ptolemy III is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+8,10,gem,not_sure,low,Nefertiti is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+8,11,gem,not_sure,low,Nefertiti is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+44,11,gem,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+44,2,gem,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+1,2,gem,not_sure,low,Ankhesenamun is only mentioned in the artifacts description,2026-11-25T00:46:04.570Z
+53,100,luxor_temple,named_after,high,The artifact is named after Alexander the Great,2026-11-25T00:52:47.668Z
+24,105,luxor_temple,named_after,high,The artifact is named after Ramesses II,2026-11-25T00:52:47.668Z
+7,101,luxor_temple,named_after,high,The artifact is named after Amenhotep III,2026-11-25T00:52:47.668Z
+7,102,luxor_temple,named_after,high,The artifact is named after Amenhotep III,2026-11-25T00:52:47.668Z
+7,107,luxor_temple,found_at_site_of,high,"Found in: Beneath the Sun Court of Amenhotep III, Luxor Temple",2026-11-25T00:52:47.668Z
+24,102,luxor_temple,found_at_site_of,high,"Found in: Between the Court of Ramesses II and the Sun Court, Luxor Temple",2026-11-25T00:52:47.668Z
+24,99,luxor_temple,made_during_reign_of,high,Dated: Reign of Ramesses II (c. 1250 BC),2026-11-25T00:52:47.668Z
+24,103,luxor_temple,made_during_reign_of,high,Dated: Reign of Ramesses II (1279–1213 BC),2026-11-25T00:52:47.668Z
+3,104,luxor_temple,not_sure,low,"Dated: Begun in the New Kingdom, completed under Nectanebo I (380–362 BC)",2026-11-25T00:52:47.668Z
+24,106,luxor_temple,made_during_reign_of,high,Dated: Reign of Ramesses II (c. 1250 BC),2026-11-25T00:52:47.668Z
+7,100,luxor_temple,not_sure,low,Amenhotep III is only mentioned in the artifacts description,2026-11-25T00:52:47.668Z
+2,107,luxor_temple,not_sure,low,Horemheb is only mentioned in the artifacts description,2026-11-25T00:52:47.668Z
+2,102,luxor_temple,not_sure,low,Horemheb is only mentioned in the artifacts description,2026-11-25T00:52:47.668Z
+5,107,luxor_temple,not_sure,low,Thutmose III is only mentioned in the artifacts description,2026-11-25T00:52:47.668Z
+12,102,luxor_temple,not_sure,low,Tutankhamun is only mentioned in the artifacts description,2026-11-25T00:52:47.668Z
+12,107,luxor_temple,not_sure,low,Tutankhamun is only mentioned in the artifacts description,2026-11-25T00:52:47.668Z
+49,95,karnak,named_after,high,The artifact is named after Senusret I,2026-11-25T00:51:27.362Z
+5,91,karnak,named_after,high,The artifact is named after Thutmose III,2026-11-25T00:51:27.362Z
+20,90,karnak,named_after,high,The artifact is named after Hatshepsut,2026-11-25T00:51:27.362Z
+20,93,karnak,named_after,high,The artifact is named after Hatshepsut,2026-11-25T00:51:27.362Z
+4,97,karnak,named_after,high,The artifact is named after Thutmose I,2026-11-25T00:51:27.362Z
+5,92,karnak,made_during_reign_of,high,Dated: Reign of Thutmose III (1479–1425 BC),2026-11-25T00:51:27.362Z
+3,96,karnak,made_during_reign_of,high,Dated: Reign of Nectanebo I (380–362 BC),2026-11-25T00:51:27.362Z
+7,89,karnak,made_during_reign_of,high,Dated: Reign of Amenhotep III (c. 1390–1352 BC),2026-11-25T00:51:27.362Z
+24,94,karnak,made_during_reign_of,high,Dated: Reign of Seti I to reign of Ramesses II (c. 1290–1213 BC),2026-11-25T00:51:27.362Z
+47,94,karnak,made_during_reign_of,high,Dated: Reign of Seti I to reign of Ramesses II (c. 1290–1213 BC),2026-11-25T00:51:27.362Z
+20,98,karnak,made_during_reign_of,high,Dated: Reign of Hatshepsut and Thutmose III (c. 1479–1425 BC),2026-11-25T00:51:27.362Z
+5,98,karnak,made_during_reign_of,high,Dated: Reign of Hatshepsut and Thutmose III (c. 1479–1425 BC),2026-11-25T00:51:27.362Z
+20,88,karnak,not_sure,low,Dated: Restored under Hatshepsut (c. 1479–1458 BC),2026-11-25T00:51:27.362Z
+5,87,karnak,not_sure,low,Thutmose III is only mentioned in the artifacts description,2026-11-25T00:51:27.362Z
+11,87,karnak,not_sure,low,Thutmose IV is only mentioned in the artifacts description,2026-11-25T00:51:27.362Z
+34,87,karnak,not_sure,low,Amenhotep I is only mentioned in the artifacts description,2026-11-25T00:51:27.362Z
+7,95,karnak,not_sure,low,Amenhotep III is only mentioned in the artifacts description,2026-11-25T00:51:27.362Z
+49,89,karnak,not_sure,low,Senusret I is only mentioned in the artifacts description,2026-11-25T00:51:27.362Z
+81,77,giza_pyramids,named_after,high,The artifact is named after Menkaure,2026-11-25T00:47:25.770Z
+27,78,giza_pyramids,named_after,high,The artifact is named after Meresankh III,2026-11-25T00:47:25.770Z
+11,86,giza_pyramids,named_after,high,The artifact is named after Thutmose IV,2026-11-25T00:47:25.770Z
+21,79,giza_pyramids,named_after,high,The artifact is named after Khafre,2026-11-25T00:47:25.770Z
+22,80,giza_pyramids,named_after,high,The artifact is named after Khufu,2026-11-25T00:47:25.770Z
+19,75,giza_pyramids,named_after,high,The artifact is named after Hetepheres I,2026-11-25T00:47:25.770Z
+21,84,giza_pyramids,named_after,high,The artifact is named after Khafre,2026-11-25T00:47:25.770Z
+22,72,giza_pyramids,named_after,high,The artifact is named after Khufu,2026-11-25T00:47:25.770Z
+80,73,giza_pyramids,named_after,high,The artifact is named after Hemiunu,2026-11-25T00:47:25.770Z
+22,81,giza_pyramids,found_at_site_of,high,Found in: Inside the Great Pyramid of Khufu,2026-11-25T00:47:25.770Z
+22,83,giza_pyramids,found_at_site_of,high,Found in: Inside the Great Pyramid of Khufu,2026-11-25T00:47:25.770Z
+22,74,giza_pyramids,found_at_site_of,high,"Found in: Above the Grand Gallery, Great Pyramid of Khufu",2026-11-25T00:47:25.770Z
+22,85,giza_pyramids,found_at_site_of,high,"Found in: Above the King's Chamber, Great Pyramid of Khufu",2026-11-25T00:47:25.770Z
+21,76,giza_pyramids,made_during_reign_of,high,"Dated: Reign of Khafre (c. 2558–2532 BC), attribution debated",2026-11-25T00:47:25.770Z
+22,79,giza_pyramids,not_sure,low,Khufu is only mentioned in the artifacts description,2026-11-25T00:47:25.770Z
+22,76,giza_pyramids,not_sure,low,Khufu is only mentioned in the artifacts description,2026-11-25T00:47:25.770Z
+22,75,giza_pyramids,not_sure,low,Khufu is only mentioned in the artifacts description,2026-11-25T00:47:25.770Z
+22,78,giza_pyramids,not_sure,low,Khufu is only mentioned in the artifacts description,2026-11-25T00:47:25.770Z
+21,78,giza_pyramids,not_sure,low,Khafre is only mentioned in the artifacts description,2026-11-25T00:47:25.770Z
+74,64,dendera,named_after,high,The artifact is named after Caesarion,2026-11-25T00:41:44.982Z
+75,64,dendera,named_after,high,The artifact is named after Cleopatra VII,2026-11-25T00:41:44.982Z
+72,60,dendera,named_after,high,The artifact is named after Domitian,2026-11-25T00:41:44.982Z
+73,60,dendera,named_after,high,The artifact is named after Trajan,2026-11-25T00:41:44.982Z
+79,63,dendera,made_during_reign_of,high,Dated: Reign of Ptolemy XII Auletes (80–51 BC),2026-11-25T00:41:44.982Z
+79,62,dendera,not_sure,low,"Dated: Begun July 54 BC under Ptolemy XII Auletes, completed under Tiberius",2026-11-25T00:41:44.982Z
+76,62,dendera,not_sure,low,"Dated: Begun July 54 BC under Ptolemy XII Auletes, completed under Tiberius",2026-11-25T00:41:44.982Z
+76,61,dendera,made_during_reign_of,high,"Dated: Reign of Tiberius, dedicated November 34 AD",2026-11-25T00:41:44.982Z
+71,62,dendera,not_sure,low,"Dated: Begun July 54 BC under Ptolemy XII Auletes, completed under Tiberius",2026-11-25T00:41:44.982Z
+71,63,dendera,made_during_reign_of,high,Dated: Reign of Ptolemy XII Auletes (80–51 BC),2026-11-25T00:41:44.982Z
+73,58,dendera,made_during_reign_of,high,Dated: Reigns of Trajan and Marcus Aurelius (2nd century AD),2026-11-25T00:41:44.982Z
+37,56,dendera,not_sure,low,Nectanebo II is only mentioned in the artifacts description,2026-11-25T00:41:44.982Z
+3,56,dendera,not_sure,low,Nectanebo I is only mentioned in the artifacts description,2026-11-25T00:41:44.982Z
+40,54,deir_el_bahari,named_after,high,The artifact is named after Mentuhotep II,2026-11-25T00:40:12.727Z
+70,55,deir_el_bahari,named_after,high,The artifact is named after Pinedjem II,2026-11-25T00:40:12.727Z
+20,53,deir_el_bahari,named_after,high,The artifact is named after Hatshepsut,2026-11-25T00:40:12.727Z
+69,47,deir_el_bahari,named_after,high,The artifact is named after Senenmut,2026-11-25T00:40:12.727Z
+20,48,deir_el_bahari,named_after,high,The artifact is named after Hatshepsut,2026-11-25T00:40:12.727Z
+20,49,deir_el_bahari,named_after,high,The artifact is named after Hatshepsut,2026-11-25T00:40:12.727Z
+5,51,deir_el_bahari,named_after,high,The artifact is named after Thutmose III,2026-11-25T00:40:12.727Z
+20,46,deir_el_bahari,found_at_site_of,high,"Found in: Second terrace, Mortuary Temple of Hatshepsut",2026-11-25T00:40:12.727Z
+20,52,deir_el_bahari,found_at_site_of,high,"Found in: North end of the second terrace, Mortuary Temple of Hatshepsut",2026-11-25T00:40:12.727Z
+20,50,deir_el_bahari,found_at_site_of,high,"Found in: South end of the second terrace, Mortuary Temple of Hatshepsut",2026-11-25T00:40:12.727Z
+5,53,deir_el_bahari,not_sure,low,Thutmose III is only mentioned in the artifacts description,2026-11-25T00:40:12.727Z
+40,53,deir_el_bahari,not_sure,low,Mentuhotep II is only mentioned in the artifacts description,2026-11-25T00:40:12.727Z
+20,54,deir_el_bahari,not_sure,low,Hatshepsut is only mentioned in the artifacts description,2026-11-25T00:40:12.727Z
+23,21,egyptian_museum,named_after,high,The artifact is named after Merneptah,2026-11-25T00:44:33.708Z
+7,37,egyptian_museum,not_sure,low,Amenhotep III is only mentioned in the artifacts description,2026-11-25T00:44:33.708Z
+44,37,egyptian_museum,not_sure,low,Akhenaten is only mentioned in the artifacts description,2026-11-25T00:44:33.708Z
+7,21,egyptian_museum,not_sure,low,Amenhotep III is only mentioned in the artifacts description,2026-11-25T00:44:33.708Z
+12,37,egyptian_museum,not_sure,low,Tutankhamun is only mentioned in the artifacts description,2026-11-25T00:44:33.708Z
+35,21,egyptian_museum,not_sure,low,Ramesses III is only mentioned in the artifacts description,2026-11-25T00:44:33.708Z
+56,37,egyptian_museum,not_sure,low,Tiye is only mentioned in the artifacts description,2026-11-25T00:44:33.708Z
+24,21,egyptian_museum,not_sure,low,Ramesses II is only mentioned in the artifacts description,2026-11-25T00:44:33.708Z
+59,21,egyptian_museum,not_sure,low,Ramesses VI is only mentioned in the artifacts description,2026-11-25T00:44:33.708Z
+37,69,edfu,named_after,high,The artifact is named after Nectanebo II,2026-11-25T00:43:11.730Z
+77,71,edfu,made_during_reign_of,high,"Dated: Reign of Ptolemy III (begun 23 August 237 BC), completed 57 BC under Ptolemy XII",2026-11-25T00:43:11.730Z
+79,71,edfu,made_during_reign_of,high,"Dated: Reign of Ptolemy III (begun 23 August 237 BC), completed 57 BC under Ptolemy XII",2026-11-25T00:43:11.730Z
+79,65,edfu,made_during_reign_of,high,Dated: Reign of Ptolemy XII (finished by 57 BC),2026-11-25T00:43:11.730Z
+78,67,edfu,made_during_reign_of,high,Dated: Reign of Ptolemy VIII (2nd century BC),2026-11-25T00:43:11.730Z
+24,41,abu_simbel,named_after,high,The artifact is named after Ramesses II,2026-11-25T00:37:09.677Z
+24,45,abu_simbel,named_after,high,The artifact is named after Ramesses II,2026-11-25T00:37:09.677Z
+24,43,abu_simbel,named_after,high,The artifact is named after Ramesses II,2026-11-25T00:37:09.677Z
+68,40,abu_simbel,named_after,high,The artifact is named after Nefertari,2026-11-25T00:37:09.677Z
+24,42,abu_simbel,made_during_reign_of,high,Dated: Reign of Ramesses II (c. 1264–1244 BC),2026-11-25T00:37:09.677Z
+24,40,abu_simbel,made_during_reign_of,high,Dated: Reign of Ramesses II (c. 1264–1244 BC),2026-11-25T00:37:09.677Z
+24,44,abu_simbel,made_during_reign_of,high,Dated: Reign of Ramesses II (c. 1264–1244 BC),2026-11-25T00:37:09.677Z
+3,38,graeco_roman,made_during_reign_of,high,Dated: reign of Nectanebo I,2026-11-25T00:48:45.391Z

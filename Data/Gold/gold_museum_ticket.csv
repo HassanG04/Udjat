@@ -1,0 +1,15 @@
+museum_id,currency,egyptian_adult,egyptian_student,foreign_adult,foreign_student,price_note,price_source_url,last_checked
+abu_simbel,EGP,30,10,750,375,One ticket covers both temples (Ramesses II and Nefertari). Prices from the Ministry list of Nov 2024,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-11-24
+coptic,EGP,20,10,280,140,,https://egymonuments.gov.eg/en/museums/the-coptic-museum,2026-11-23
+deir_el_bahari,EGP,40,20,440,220,Prices from the Ministry list of Nov 2024,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-11-25
+dendera,EGP,20,10,300,150,Prices from the Ministry list of Nov 2024,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-11-24
+edfu,EGP,40,20,550,275,Prices from the Ministry list of Nov 2024,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-11-25
+egyptian_museum,EGP,30,10,550,275,,https://egymonuments.gov.eg/museums/egyptian-museum,2026-11-23
+gem,EGP,220,110,1830,920,"Prices from 1 Nov 2026. Foreign residents of Egypt: adult 920, student 460. Egyptian children and seniors 60+: 110",https://www.egypttoday.com/Article/4/150275/Grand-Egyptian-Museum-Announces-New-Ticket-Prices-Starting-November-1,2026-11-23
+giza_pyramids,EGP,60,30,700,350,"General entry to the plateau. Extra tickets: inside the Great Pyramid (Egyptian 100/50, foreign 1000/500), Khafre and Menkaure pyramids (30/10, 280/140), Tomb of Meresankh III (20/5, 200/100). Prices from the Ministry list of Nov 2024",https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-11-24
+graeco_roman,EGP,40,20,400,200,Free for Egyptian seniors 60+ and children under 6,https://egymonuments.gov.eg/museums/graeco-roman-museum/,2026-11-23
+islamic_art,EGP,20,10,340,170,,https://egymonuments.gov.eg/en/museums/museum-of-islamic-art,2026-11-23
+karnak,EGP,40,20,600,300,"Temple of Mut is a separate ticket (Egyptian 10/5, foreign 200/100). Sound and Light show is extra. Egyptian prices from the Ministry list of Nov 2024",https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-11-24
+luxor_temple,EGP,40,20,500,250,Open until 8 pm. Prices from the Ministry list of Nov 2024,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-11-24
+nmec,EGP,90,45,550,300,Children under 6 free. A price increase is planned from 1 Apr 2027 (amounts not yet announced),https://www.egyptindependent.com/?p=2835018,2026-11-23
+nubia,EGP,30,10,400,200,Free for Egyptian seniors 60+ and children under 6,https://egymonuments.gov.eg/museums/nubia-museum/,2026-11-23

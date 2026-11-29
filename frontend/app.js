@@ -146,9 +146,40 @@ function hydrate(root = document) {
     el.dataset.seen = "1";
     imgObserver ? imgObserver.observe(el) : fillImage(el);
   });
+  staggerCards(root);
+  hydrateReveal(root);
 }
 
 /* ================================================================ motion helpers */
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* Scroll-triggered reveal: elements with .in-view get .visible when they enter the viewport */
+const revealObserver = "IntersectionObserver" in window && !REDUCED.matches
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -60px 0px", threshold: 0.08 })
+  : null;
+
+function hydrateReveal(root = document) {
+  if (!revealObserver) {
+    // Reduced motion or no IntersectionObserver: show everything immediately
+    root.querySelectorAll(".in-view:not(.visible)").forEach((el) => el.classList.add("visible"));
+    return;
+  }
+  root.querySelectorAll(".in-view:not(.visible)").forEach((el) => revealObserver.observe(el));
+}
+
+/* Assign staggered --i index to cards for cascading entrance animation */
+function staggerCards(root = document) {
+  root.querySelectorAll(".grid").forEach((grid) => {
+    [...grid.querySelectorAll(".card")].forEach((card, i) => {
+      card.style.setProperty("--i", String(Math.min(i, 12)));  // cap at 12 to avoid long delays
+    });
+  });
+}
+
 function countUp(el) {
   const target = Number(el.dataset.count) || 0;
   if (!target) { el.textContent = fmt(target); return; }
@@ -480,7 +511,7 @@ async function pageLanding(page) {
       <div class="frieze" aria-hidden="true"></div>
     </section>
 
-    <section class="band ways-band">
+    <section class="band ways-band in-view">
       <div class="ways">
         <a href="#/museums"><span class="glyph" aria-hidden="true">𓉐</span><h3>Explore museums</h3>
           <p>Every site on one map, with its collection and the hotels nearby.</p><span class="go">See all ${museums.length} sites</span></a>
@@ -516,7 +547,7 @@ async function pageLanding(page) {
 
     <section class="voices" id="voices" hidden></section>
 
-    <section class="plan-teaser">
+    <section class="plan-teaser in-view">
       <div class="band">
         <div>
           <h2>Where can your budget take you?</h2>
@@ -576,6 +607,7 @@ async function pageLanding(page) {
         </div>
       </div>`;
     el.hidden = false;
+    el.classList.add("in-view");
     hydrate(el);
   } catch { /* the landing page works without the spotlight */ }
 
@@ -598,6 +630,7 @@ async function pageLanding(page) {
         <a class="btn outline" href="#/people">Meet everyone</a>
       </div>`;
     voices.hidden = false;
+    voices.classList.add("in-view");
     hydrate(voices);
   } catch { /* the landing page works without this section */ }
 }

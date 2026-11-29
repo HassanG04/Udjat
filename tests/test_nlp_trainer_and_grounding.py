@@ -124,7 +124,7 @@ class TrainedNLPGroundingTests(unittest.TestCase):
         self.assertIn("hasArabicVoice()", js_text)
         self.assertIn('<div class="person-info">', js_text)
         self.assertIn('<div class="artifact-info">', js_text)
-        self.assertIn('app.js?v=3', html_text)
+        self.assertIn('app.js?v=4', html_text)
         self.assertIn('.person-info .prose', css_text)
 
 

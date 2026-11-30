@@ -689,11 +689,14 @@ function startJourney(section, cities) {
   const refit = () => { zoom = -1; place(current); follow(); };
   phone.addEventListener?.("change", refit);
   window.addEventListener("resize", refit, { passive: true });
-  const tick = () => {
-    current += (target - current) * (phone.matches ? 0.16 : 0.09);
-    if (Math.abs(target - current) < 0.5) current = target;
+  let lastT = 0;
+  const tick = (now) => {
+    const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
+    lastT = now;
+    current += (target - current) * (1 - Math.exp(-dt * 14));   // quick, smooth glide
+    if (Math.abs(target - current) < 0.3) current = target;
     place(current);
-    frame = current !== target ? requestAnimationFrame(tick) : null;
+    if (current !== target) frame = requestAnimationFrame(tick); else { frame = null; lastT = 0; }
   };
   const steps = [...section.querySelectorAll(".stop")];
   const dots = [...svg.querySelectorAll(".jdot")];
@@ -703,7 +706,6 @@ function startJourney(section, cities) {
       d.classList.toggle("active", j === i);
       d.setAttribute("aria-pressed", String(j === i));
     });
-    if (!phone.matches) target = stopsAt[i];   // phones: the river follows the scroll smoothly (see follow)
     if (frame === null) frame = requestAnimationFrame(tick);
   };
   dots.forEach((dot, i) => {
@@ -718,9 +720,9 @@ function startJourney(section, cities) {
   });
   /* Phones: the glowing dot moves with the scroll, gliding between cities instead of jumping from one to the next */
   function follow() {
-    if (!phone.matches || !steps.length) return;
-    const top = mapBox.getBoundingClientRect().bottom;
-    const line = top + (window.innerHeight - top) * 0.4;
+    if (!steps.length) return;
+    const top = phone.matches ? mapBox.getBoundingClientRect().bottom : 0;
+    const line = phone.matches ? top + (window.innerHeight - top) * 0.4 : window.innerHeight * 0.5;
     const centers = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
     let next = stopsAt[0];
     if (line >= centers[centers.length - 1]) next = stopsAt[stopsAt.length - 1];
@@ -827,21 +829,6 @@ async function pageLanding(page) {
 
   const isAr = currentLang === "ar";
   document.getElementById("landing-rest").innerHTML = `
-    <section class="plan-teaser">
-      <div class="band">
-        <div>
-          <h2>${esc(t("teaser_h2"))}</h2>
-          <p>${esc(t("teaser_p"))}</p>
-        </div>
-        <form class="quick" id="quick">
-          <div><label for="qb">${esc(t("teaser_budget"))}</label><input id="qb" type="number" min="1" placeholder="800" required></div>
-          <div><label for="qd">${esc(t("teaser_days"))}</label><input id="qd" type="number" min="1" max="30" value="4" required></div>
-          <div><label for="qt">${esc(t("teaser_trav"))}</label><input id="qt" type="number" min="1" max="20" value="2" required></div>
-          <button class="btn dark" type="submit">${esc(t("teaser_go"))}</button>
-        </form>
-      </div>
-    </section>
-
     <section class="band ways-band in-view">
       <div class="ways">
         <a href="#/museums"><span class="glyph" aria-hidden="true">𓉐</span><h3>${esc(t("ways_m_t"))}</h3>
@@ -881,11 +868,7 @@ async function pageLanding(page) {
   hydrate($app);
   page.cleanups.push(startJourney(document.getElementById("journey"), cities));
 
-  document.getElementById("quick").onsubmit = (e) => {
-    e.preventDefault();
-    const v = (id) => encodeURIComponent(document.getElementById(id).value);
-    location.hash = `#/planner?budget=${v("qb")}&days=${v("qd")}&travelers=${v("qt")}&go=1`;
-  };
+
 
   const el = document.getElementById("spotlight");
   const loadSpotlight = (async () => {
@@ -1089,7 +1072,15 @@ async function pageArtifacts(page) {
     const items = rows.filter((a) => (!mus || a.museum_id === mus) && (!dyn || a.dynasty === dyn) &&
       (!q || [a.artifact_name, a.artifact_type, a.material, a.findspot, a.dynasty].join(" ").toLowerCase().includes(q)));
     const list = document.getElementById("list");
-    list.innerHTML = grid(items, (a) => artifactCard(a, byId), isAr ? "لا توجد قطع أثرية مطابقة. امسح الفلتر لعرض المزيد." : "No artifacts match. Clear a filter to see more.");
+    const empty = isAr ? "لا توجد قطع أثرية مطابقة. امسح الفلتر لعرض المزيد." : "No artifacts match. Clear a filter to see more.";
+    if (!items.length) { list.innerHTML = grid(items, (a) => artifactCard(a, byId), empty); return; }
+    // grouped by dynasty, in order (numbered dynasties first, then the rest A-Z, unknown last)
+    const unknown = isAr ? "أسرة غير معروفة" : "Dynasty unknown";
+    const groups = {};
+    items.forEach((a) => { const d = (a.dynasty && a.dynasty !== "unknown") ? a.dynasty : unknown; (groups[d] = groups[d] || []).push(a); });
+    const num = (d) => { const m = String(d).match(/\d+/); return m ? Number(m[0]) : Infinity; };
+    const order = Object.keys(groups).sort((x, y) => (x === unknown) - (y === unknown) || num(x) - num(y) || x.localeCompare(y));
+    list.innerHTML = order.map((d) => `<section class="cat-group"><h2 class="cat-head">${esc(d)} <span>${groups[d].length}</span></h2>${grid(groups[d], (a) => artifactCard(a, byId))}</section>`).join("");
     hydrate(list);
   };
   ["q", "mus", "dyn"].forEach((id) => (document.getElementById(id).oninput = render));
@@ -1149,7 +1140,18 @@ async function pagePeople(page) {
       (!q || [personName(p), personRole(p), p.dynasty, p.about].join(" ").toLowerCase().includes(q)))
       .sort((a, b) => personName(a).localeCompare(personName(b)));
     const list = document.getElementById("list");
-    list.innerHTML = grid(items, (p) => personCard(p, byId), isAr ? "لا توجد شخصيات مطابقة. امسح البحث لعرض الجميع." : "No people match. Clear the search to see everyone.");
+    const empty = isAr ? "لا توجد شخصيات مطابقة. امسح البحث لعرض الجميع." : "No people match. Clear the search to see everyone.";
+    if (!items.length) { list.innerHTML = grid(items, (p) => personCard(p, byId), empty); return; }
+    // grouped by museum (someone linked to two museums appears under both)
+    const other = isAr ? "متاحف أخرى" : "Other museums";
+    const groups = {};
+    items.forEach((p) => {
+      const ids = museumIds(p).filter((k) => byId[k] && (!mus || k === mus));
+      (ids.length ? ids : [""]).forEach((k) => { (groups[k] = groups[k] || []).push(p); });
+    });
+    const name = (k) => (k ? byId[k].museum_name : other);
+    const order = Object.keys(groups).sort((x, y) => (x === "") - (y === "") || name(x).localeCompare(name(y)));
+    list.innerHTML = order.map((k) => `<section class="cat-group"><h2 class="cat-head">${k ? `<a href="#/museum/${encodeURIComponent(k)}">${esc(name(k))}</a>` : esc(name(k))} <span>${groups[k].length}</span></h2>${grid(groups[k], (p) => personCard(p, byId))}</section>`).join("");
     hydrate(list);
   };
   ["q", "mus", "talk"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));

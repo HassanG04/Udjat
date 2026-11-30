@@ -840,7 +840,7 @@ body[data-page="home"].scrolled .topbar { background: rgba(13,13,13, .92); -webk
 .vhero .sand { position: absolute; top: 0; left: 0; inset: 0; z-index: 2; pointer-events: none; }
 /* shown instead of the sand when the visitor prefers less motion */
 .still-title { position: absolute; z-index: 3; left: 0; right: 0; top: 42%; transform: translateY(-50%); margin: 0 auto; max-width: 90vw; text-align: center; pointer-events: none;
-  font: 400 clamp(2.5rem, 6.8vw, 7.5rem)/1.08 var(--display); color: #D4B478; text-shadow: 0 2px 18px rgba(0,0,0,.35); letter-spacing: .05em; }
+  font: 600 clamp(2.5rem, 6.8vw, 7.5rem)/1.08 "Cormorant Garamond", Georgia, serif; color: #D4B478; text-shadow: 0 2px 18px rgba(0,0,0,.35); letter-spacing: .05em; }
 .still-title.logo::before { content: "𓂀"; font-family: var(--glyphs); margin-inline-end: .32em; }
 html[lang="ar"] .still-title { font-family: "Cairo", var(--body); letter-spacing: 0; }
 
@@ -939,3 +939,37 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
 .wz-nav .btn { min-width: 8rem; }
 .wz-nav #go { margin-inline-start: auto; }
 @media (max-width: 600px) { .wz-dots button em { display: none; } }
+/* navigation tabs: ancient divider. Small gold diamonds sit between the tabs; under the hovered or current tab
+   an ornamental line (gold rule, diamond in the middle) draws itself outward from the centre */
+.nav a { position: relative; }
+.nav a:not(.nav-cta):hover, .nav a:not(.nav-cta).active { background: none; color: #fff; }
+.nav a:not(.nav-cta)::after {
+  content: ""; position: absolute; left: 14%; right: 14%; bottom: -1px; height: 9px; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, var(--ochre)) left center / calc(50% - 7px) 1px no-repeat,
+    linear-gradient(90deg, var(--ochre), transparent) right center / calc(50% - 7px) 1px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5 5 10 0 5z' fill='%23D4B478'/%3E%3Cpath d='M5 2.6L7.4 5 5 7.4 2.6 5z' fill='%230D0D0D'/%3E%3C/svg%3E") center / 9px 9px no-repeat;
+  transform: scaleX(0); opacity: 0; transform-origin: center;
+  transition: transform .55s var(--ease-out-expo), opacity .3s ease;
+}
+.nav a:not(.nav-cta):hover::after, .nav a:not(.nav-cta).active::after, .nav a:not(.nav-cta):focus-visible::after { transform: scaleX(1); opacity: 1; }
+.nav a:not(.nav-cta).active::after { animation: divider-glint 3.2s ease-in-out .6s infinite; }
+@keyframes divider-glint { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 3px rgba(212,180,120,.85)); } }
+/* the small diamonds between tabs: they appear one after another when the page opens, and turn when a neighbour is hovered */
+.nav a:not(.nav-cta) + a:not(.nav-cta)::before {
+  content: ""; position: absolute; left: -3.5px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  background: var(--ochre-dark); border: 1px solid var(--ochre); transform: rotate(45deg) scale(0);
+  animation: divider-in .5s var(--ease-spring) forwards; transition: transform .45s var(--ease-spring), background .3s;
+}
+.nav a:nth-child(2)::before { animation-delay: .15s; } .nav a:nth-child(3)::before { animation-delay: .25s; }
+.nav a:nth-child(4)::before { animation-delay: .35s; } .nav a:nth-child(5)::before { animation-delay: .45s; }
+@keyframes divider-in { to { transform: rotate(45deg) scale(1); } }
+.nav a:not(.nav-cta):hover::before, .nav a:not(.nav-cta):hover + a:not(.nav-cta)::before { animation: none; transform: rotate(225deg) scale(1.15); background: var(--ochre); }
+@media (max-width: 800px) {
+  .nav a:not(.nav-cta)::before { display: none; }
+  .nav a:not(.nav-cta)::after { left: .85rem; right: auto; width: 8rem; transform-origin: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav a::before, .nav a::after { animation: none !important; transition: none !important; }
+  .nav a:not(.nav-cta) + a:not(.nav-cta)::before { transform: rotate(45deg) scale(1); }
+}

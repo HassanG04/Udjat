@@ -667,7 +667,7 @@ function startJourney(section, cities) {
      Sliding a finished picture is much smoother on phones than redrawing the map every frame. */
   let zoom = 0;
   const camera = (pt) => {
-    if (!phone.matches) {
+    if (true) {   // the whole Nile is shown on every screen (no close-up on phones)
       if (zoom) { svg.style.width = svg.style.height = svg.style.transform = ""; zoom = 0; }
       return;
     }
@@ -693,7 +693,7 @@ function startJourney(section, cities) {
   const tick = (now) => {
     const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
     lastT = now;
-    current += (target - current) * (1 - Math.exp(-dt * 14));   // quick, smooth glide
+    current += (target - current) * (1 - Math.exp(-dt * (phone.matches ? 24 : 14)));   // quick, smooth glide (snappier on phones)
     if (Math.abs(target - current) < 0.3) current = target;
     place(current);
     if (current !== target) frame = requestAnimationFrame(tick); else { frame = null; lastT = 0; }

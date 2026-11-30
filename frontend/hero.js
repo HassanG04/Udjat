@@ -178,11 +178,11 @@
       entries = TIMELINE.map((e, idx) => {
         const title = ar ? e.ar : e.en;
         let size = Math.max(40, Math.min(small ? W * 0.12 : W * 0.068, 120));
-        let font = `${ar ? 400 : 600} ${size}px ${titleFont}`;
+        let font = `${ar ? "400" : "italic 500"} ${size}px ${titleFont}`;
         const maxW = W * (small ? 0.88 : 0.8);
         let ls = lines(title, maxW, font);
         const widest = Math.max(...ls.map((l) => ctx.measureText(l).width));
-        if (widest > maxW) { size *= maxW / widest; font = `${ar ? 400 : 600} ${size}px ${titleFont}`; ls = lines(title, maxW * 1.01, font); }
+        if (widest > maxW) { size *= maxW / widest; font = `${ar ? "400" : "italic 500"} ${size}px ${titleFont}`; ls = lines(title, maxW * 1.01, font); }
         const cy = H * TITLE_Y, cx = W / 2;
 
         // what to draw: the title's lines, or for the logo the eye next to the word
@@ -394,7 +394,7 @@
     // build once now, and again when the fonts arrive so the grains follow the real letter shapes
     build(); schedule(); syncPlay();
     const fontsReady = document.fonts && document.fonts.load ? Promise.all([
-      document.fonts.load(`${ar ? 400 : 600} 80px ${titleFont}`, ar ? "أوجات" : "Udjat"),
+      document.fonts.load(`${ar ? "400" : "italic 500"} 80px ${titleFont}`, ar ? "أوجات" : "Udjat"),
       document.fonts.load(`400 80px ${eyeFamily}`, EYE),
     ]).catch(() => {}) : Promise.resolve();
     fontsReady.then(() => { if (alive) { build(); lastDrawEmpty = false; } });

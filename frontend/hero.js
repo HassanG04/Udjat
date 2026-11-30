@@ -106,10 +106,10 @@
       video.addEventListener("playing", () => {
         started = true;
         if (stallStart) { stalled += performance.now() - stallStart; stallStart = 0; }
-        if (stalled > 2500 || stalls >= 4) stepDown();
+        if (stalled > 4000 || stalls >= 5) stepDown();
       });
       // a copy that hasn't even started after 6 s is too heavy for this connection
-      const startCheck = setTimeout(() => { if (alive && visible && !userPaused && video.readyState < 3 && !fallbackClock) stepDown(); }, 6000);
+      const startCheck = setTimeout(() => { if (alive && visible && !userPaused && video.readyState < 3 && !fallbackClock) stepDown(); }, 9000);
       video.addEventListener("playing", () => clearTimeout(startCheck), { once: true });
       // if the phone refused to autoplay, the first tap on the hero starts the film
       root.addEventListener("pointerdown", () => { if (root.classList.contains("blocked")) tryPlay(); });
@@ -166,13 +166,13 @@
       const r = root.getBoundingClientRect();
       W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
       // as sharp as the screen allows, within a sensible canvas size (about one 4K screen)
-      DPR = Math.min(window.devicePixelRatio || 1, 3);
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
       if (W * H * DPR * DPR > 8.3e6) DPR = Math.max(1, Math.sqrt(8.3e6 / (W * H)));
       canvas.width = W * DPR; canvas.height = H * DPR;
       canvas.style.width = W + "px"; canvas.style.height = H + "px";
       const small = W < 760;
       const weak = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-      const cap = Math.round((small ? 2400 : 5200) * (weak ? 0.6 : 1) * quality);
+      const cap = Math.round((small ? 4200 : 9500) * (weak ? 0.55 : 1) * quality);
       let maxHalf = 0;
 
       entries = TIMELINE.map((e, idx) => {
@@ -221,14 +221,16 @@
         const top = Math.max(0, Math.floor(cy - size * 2)), bottom = Math.min(H, Math.ceil(cy + size * 2));
         const data = mc.getImageData(0, top, W, bottom - top).data;
         const pts = [];
-        const step = small ? 2 : 2;
+        const rand = seeded(idx + 1);
+        const step = small ? 1.6 : 1.4;                     // dense sampling, jittered so the grains don't sit on a grid
         let minX = W, maxX = 0;
         for (let y = 0; y < bottom - top; y += step) {
           for (let x = 0; x < W; x += step) {
-            if (data[(y * W + x) * 4 + 3] > 128) { pts.push(x, y + top); if (x < minX) minX = x; if (x > maxX) maxX = x; }
+            const px = Math.min(W - 1, x + rand() * step), py = Math.min(bottom - top - 1, y + rand() * step);
+            const a = data[((py | 0) * W + (px | 0)) * 4 + 3];
+            if (a > 60 && rand() < a / 255) { pts.push(px, py + top); if (px < minX) minX = px; if (px > maxX) maxX = px; }
           }
         }
-        const rand = seeded(idx + 1);
         let n = pts.length / 2;
         const order = Array.from({ length: n }, (_, i) => i);
         for (let i = n - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
@@ -274,7 +276,7 @@
       if (lastStamp && stamp && !lastDrawEmpty) {
         const dt = stamp - lastStamp;
         slowFrames = dt > 34 && dt < 250 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
-        if (slowFrames > 40 && quality > 0.35) { quality *= 0.6; slowFrames = 0; build(); }
+        if (slowFrames > 60 && quality > 0.35) { quality *= 0.6; slowFrames = 0; build(); }
       }
       lastStamp = stamp || 0;
       const t = clock();
@@ -310,10 +312,12 @@
       schedule();
     }
 
+    const ALPHAS = [0.3, 0.55, 0.8, 1];
+    const BATCH = Array.from({ length: 16 }, () => []);
     function drawEntry(x, t) {
       const { e, P, buckets, solid, boxTop } = x;
       const tau = t - e.start, blowAt = e.end - BLOW;
-      const size = W < 760 ? 1.25 : 1.45;
+      const base = W < 760 ? 1.05 : 1.15;                    // fine grains (css px), each a little different
 
       // the solid letters settle in once most of the sand has arrived, and go as the wind takes them
       const fill = smooth(FORM * 0.7, FORM + 0.2, tau) * (1 - smooth(blowAt, blowAt + 0.35, t));
@@ -322,14 +326,14 @@
         ctx.globalAlpha = fill * 0.95; ctx.drawImage(solid, 0, boxTop * DPR);
         ctx.restore();
       }
-      const holdAlpha = 1 - fill * 0.55;          // grains stay visible as texture over the letters
+      const holdAlpha = 1 - fill * 0.55;                    // grains stay visible as texture over the letters
+      for (const b of BATCH) b.length = 0;
       buckets.forEach((list, ci) => {
-        ctx.fillStyle = COLOURS[ci];
-        let lastA = -1;
         for (let j = 0; j < list.length; j++) {
           const o = list[j] * 9;
-          let px, py, a, s = size;
+          let px, py, a;
           const sw = P[o + 8];
+          let s = base * (0.65 + sw * 0.75);
           if (t < blowAt) {
             const p = clamp01((tau - P[o + 4]) / P[o + 5]);
             if (p <= 0) continue;
@@ -346,13 +350,20 @@
             px = P[o] + rr * (W * 0.16 + sw * W * 0.12) + Math.sin(r * 7 + sw * 20) * 5 * r;
             py = P[o + 1] - Math.pow(r, 1.3) * (18 + sw * 70) + Math.sin(r * 5 + sw * 12) * 7 * r;
             a = (r > 0 ? 1 - r : 1) * (r > 0 ? 1 : holdAlpha);
-            s = size * (1 - r * 0.45);
+            s *= 1 - r * 0.45;
           }
-          if (a <= 0.02) continue;
-          if (a !== lastA) { ctx.globalAlpha = a; lastA = a; }
-          ctx.fillRect(px, py, s, s);
+          const ai = a > 0.88 ? 3 : a > 0.65 ? 2 : a > 0.4 ? 1 : a > 0.1 ? 0 : -1;
+          if (ai < 0) continue;
+          BATCH[ci * 4 + ai].push(px, py, s);
         }
       });
+      for (let ci = 0; ci < COLOURS.length; ci++) for (let ai = 0; ai < 4; ai++) {
+        const b = BATCH[ci * 4 + ai]; if (!b.length) continue;
+        ctx.globalAlpha = ALPHAS[ai]; ctx.fillStyle = COLOURS[ci]; ctx.beginPath();
+        for (let k = 0; k < b.length; k += 3) ctx.rect(b[k], b[k + 1], b[k + 2], b[k + 2]);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
     }
 
     function schedule() { if (alive && visible && !raf) raf = requestAnimationFrame(frame); }

@@ -144,9 +144,43 @@ const hotelBookingUrl = (hotel, city = "") =>
 const ticketPortalUrl = (museumId) => museumId === "gem" ? "https://tickets.gem.eg/" : "https://egymonuments.com/";
 const placeId = (row, kind) => row?.id || row?.[`${kind}_id`] || row?.place_id || null;
 
+/* Catalog data (museums, artifacts, people, hotels...) is kept in the browser after the first visit.
+   Pages open instantly from that copy, and a fresh copy is fetched in the background for next time. */
+const STORE = "udjat-cache-v1:";
+const STORE_MAX_AGE = 7 * 24 * 3600 * 1000;
+const fromStore = (path) => {
+  try {
+    const hit = JSON.parse(localStorage.getItem(STORE + path) || "null");
+    return hit && Date.now() - hit.at < STORE_MAX_AGE ? hit.data : null;
+  } catch { return null; }
+};
+const toStore = (path, data) => {
+  try { localStorage.setItem(STORE + path, JSON.stringify({ at: Date.now(), data })); }
+  catch { /* storage full or blocked: the site still works, just without the saved copy */ }
+};
+const storable = (path) => /^\/(museums|artifacts|people|hotels|restaurants|attractions)(\/|$|\?)/.test(path);
+
 function api(path, opts) {
   if (!opts && cache.has(path)) return cache.get(path);
-  const pending = fetch(API + path, opts).then(async (res) => {
+  if (!opts && storable(path)) {
+    const saved = fromStore(path);
+    if (saved) {
+      const ready = Promise.resolve(saved);
+      cache.set(path, ready);
+      fetchApi(path).then((fresh) => { toStore(path, fresh); cache.set(path, Promise.resolve(fresh)); }).catch(() => {});
+      return ready;
+    }
+  }
+  const pending = fetchApi(path, opts);
+  if (!opts) {
+    cache.set(path, pending);
+    pending.then((data) => { if (storable(path)) toStore(path, data); }, () => cache.delete(path));
+  }
+  return pending;
+}
+
+function fetchApi(path, opts) {
+  return fetch(API + path, opts).then(async (res) => {
     const data = await res.json().catch(() => null);
     if (!res.ok || data == null) {
       const detail = data?.detail;
@@ -155,12 +189,11 @@ function api(path, opts) {
     }
     return data;
   });
-  if (!opts) {
-    cache.set(path, pending);
-    pending.catch(() => cache.delete(path));
-  }
-  return pending;
 }
+
+// once the first page is up, quietly load the main lists so the other pages open at once
+const warmUp = () => ["/museums", "/artifacts", "/people", "/hotels"].forEach((p, i) => setTimeout(() => api(p).catch(() => {}), 400 * i));
+if ("requestIdleCallback" in window) requestIdleCallback(warmUp, { timeout: 4000 }); else setTimeout(warmUp, 2500);
 
 const loading = (msg = "Loading", size = 3) =>
   `<div class="loading" role="status">
@@ -1281,7 +1314,19 @@ async function pageHotels(page) {
     items.sort(sort === "price" ? (a, b) => (hotelPrice(a) ?? 1e12) - (hotelPrice(b) ?? 1e12) : (a, b) => (Number(hotelRating(b)) || 0) - (Number(hotelRating(a)) || 0));
     const distinct = [...new Map(items.map((h) => [h.hotel_id, h])).values()];
     const list = document.getElementById("list");
-    list.innerHTML = grid(distinct, (h) => hotelCard(h, byId), isAr ? "لا توجد فنادق مطابقة. ارفع حد السعر أو اختر متحفاً آخر." : "No hotels match. Raise the price limit or choose another museum.");
+    const empty = isAr ? "لا توجد فنادق مطابقة. ارفع حد السعر أو اختر متحفاً آخر." : "No hotels match. Raise the price limit or choose another museum.";
+    if (!distinct.length) { list.innerHTML = grid(distinct, (h) => hotelCard(h, byId), empty); return; }
+    // grouped by region (city), from north to south, keeping the chosen sort inside each region
+    const other = isAr ? "مناطق أخرى" : "Other areas";
+    const groups = {}, lat = {};
+    distinct.forEach((h) => {
+      const r = h.city || byId[h.museum_id || h.nearest_museum_id]?.city || other;
+      (groups[r] = groups[r] || []).push(h);
+      const y = Number(h.latitude);
+      if (Number.isFinite(y)) lat[r] = Math.max(lat[r] ?? -90, y);
+    });
+    const order = Object.keys(groups).sort((x, y) => (x === other) - (y === other) || (lat[y] ?? -90) - (lat[x] ?? -90));
+    list.innerHTML = order.map((r) => `<section class="cat-group"><h2 class="cat-head">${esc(r)} <span>${groups[r].length}</span></h2>${grid(groups[r], (h) => hotelCard(h, byId))}</section>`).join("");
     hydrate(list);
   };
   ["q", "mus", "max", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));

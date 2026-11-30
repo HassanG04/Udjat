@@ -387,6 +387,17 @@ const personCard = (p, museumsById = {}) => `
     </div>
   </a>`;
 
+/* a tall portrait tile for the swipeable rows on the People page */
+const personTile = (p) => `
+  <a class="tile" href="#/person/${encodeURIComponent(p.person_id)}">
+    ${portrait(p, "tile-media")}
+    <span class="tile-body">
+      <b>${esc(personName(p))}</b>
+      ${personRole(p) ? `<span class="tile-role">${esc(personRole(p))}</span>` : ""}
+      ${canTalk(p) ? `<span class="tag talks">${currentLang === "ar" ? "تتحدث" : "Speaks"}</span>` : ""}
+    </span>
+  </a>`;
+
 const yes = (v) => v === true || v === "true" || v === 1 || v === "1";
 const km = (v) => (v == null || v === "" || isNaN(v) ? null : `${Number(v).toLocaleString(undefined, { maximumFractionDigits: 1 })} km`);
 
@@ -1166,7 +1177,25 @@ async function pagePeople(page) {
     });
     const name = (k) => (k ? byId[k].museum_name : other);
     const order = Object.keys(groups).sort((x, y) => (x === "") - (y === "") || name(x).localeCompare(name(y)));
-    list.innerHTML = order.map((k) => `<section class="cat-group"><h2 class="cat-head">${k ? `<a href="#/museum/${encodeURIComponent(k)}">${esc(name(k))}</a>` : esc(name(k))} <span>${groups[k].length}</span></h2>${grid(groups[k], (p) => personCard(p, byId))}</section>`).join("");
+    // one row per museum that you swipe sideways (arrow buttons on computers)
+    list.innerHTML = order.map((k) => `<section class="cat-group"><h2 class="cat-head">${k ? `<a href="#/museum/${encodeURIComponent(k)}">${esc(name(k))}</a>` : esc(name(k))} <span>${groups[k].length}</span></h2>
+      <div class="shelf-wrap">
+        <button type="button" class="shelf-btn prev" aria-label="${isAr ? "السابق" : "Previous"}">‹</button>
+        <div class="shelf">${groups[k].map(personTile).join("")}</div>
+        <button type="button" class="shelf-btn next" aria-label="${isAr ? "التالي" : "Next"}">›</button>
+      </div></section>`).join("");
+    const dir = document.documentElement.dir === "rtl" ? -1 : 1;
+    list.querySelectorAll(".shelf-wrap").forEach((w) => {
+      const shelf = w.querySelector(".shelf"), prev = w.querySelector(".prev"), next = w.querySelector(".next");
+      const update = () => {
+        const max = shelf.scrollWidth - shelf.clientWidth, at = Math.abs(shelf.scrollLeft);
+        prev.hidden = at < 4; next.hidden = at > max - 4;
+      };
+      prev.onclick = () => shelf.scrollBy({ left: -dir * shelf.clientWidth * 0.85, behavior: "smooth" });
+      next.onclick = () => shelf.scrollBy({ left: dir * shelf.clientWidth * 0.85, behavior: "smooth" });
+      shelf.addEventListener("scroll", update, { passive: true });
+      update();
+    });
     hydrate(list);
   };
   ["q", "mus", "talk"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));

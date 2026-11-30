@@ -859,33 +859,19 @@ html[lang="ar"] .still-title { font-family: "Cairo", var(--body); letter-spacing
 .explore-menu b { font-weight: 600; }
 .explore-menu span { color: var(--dim); font-size: .85rem; line-height: 1.3; }
 
-/* the small card at the bottom left with a line about Udjat */
-.service { position: absolute; z-index: 4; left: 0; bottom: clamp(4.5rem, 12vh, 7.5rem); display: flex; align-items: center; gap: .9rem; max-width: min(30rem, calc(100vw - 1.5rem));
-  padding: .75rem 1.3rem .75rem clamp(1rem, 3vw, 2.5rem); background: rgba(11,22,49,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+/* the small card at the bottom left with a line about Udjat: hero.js gives it the height, place and width
+   of the band where the video's own labels were, and sets --fs / --eye to fit that height */
+.service { position: absolute; z-index: 4; left: 0; top: 75%; height: 98px; display: flex; align-items: center; gap: .9rem; box-sizing: border-box;
+  padding: 0 1rem 0 clamp(.8rem, 2vw, 1.6rem); overflow: hidden; transition: width .6s var(--ease); background: rgba(11,22,49,.78);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-left: 3px solid var(--ochre); border-radius: 0 16px 16px 0; box-shadow: 0 18px 40px -22px rgba(0,0,0,.8); }
-.service .eye { font: 1.5rem/1 var(--glyphs); color: var(--ochre); flex: none; }
-.service p { margin: 0; font: 400 clamp(1rem, 1.3vw, 1.15rem)/1.3 var(--display); color: #f1e4c4; transition: opacity .45s ease; }
+.service .eye { font: var(--eye, 1.5rem)/1 var(--glyphs); color: var(--ochre); flex: none; }
+.service p { margin: 0; font: 400 var(--fs, 1.1rem)/1.22 var(--display); color: #f1e4c4; transition: opacity .45s ease; }
 .service p.swap { opacity: 0; }
-html[dir="rtl"] .service { left: auto; right: 0; border-left: 0; border-right: 3px solid var(--ochre); border-radius: 16px 0 0 16px; padding: .75rem clamp(1rem, 3vw, 2.5rem) .75rem 1.3rem; }
+html[dir="rtl"] .service { left: auto; right: 0; border-left: 0; border-right: 3px solid var(--ochre); border-radius: 16px 0 0 16px; padding: 0 clamp(.8rem, 2vw, 1.6rem) 0 1rem; }
 html[dir="rtl"] .service p { font-family: "Cairo", var(--body); }
 
-/* play / pause and one segment per place */
-.vhero-controls { position: absolute; z-index: 5; left: 50%; bottom: clamp(1.2rem, 4vh, 2.2rem); transform: translateX(-50%); display: flex; align-items: center; gap: .9rem; width: min(34rem, 88vw); }
-.hero-play { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(11,22,49,.5); color: var(--paper); cursor: pointer; transition: background .2s; }
-.hero-play:hover { background: rgba(255,255,255,.12); }
-.hero-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.hero-play .i-play { fill: currentColor; stroke-width: 1.5; }
-.hero-play .i-play, .hero-play.paused .i-pause { display: none; }
-.hero-play.paused .i-play { display: block; }
-.hero-bar { flex: 1; display: flex; gap: 6px; }
-.hero-bar .seg { position: relative; flex: 1; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
-.hero-bar .seg::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: rgba(255,255,255,.28); }
-.hero-bar .seg i { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: var(--ochre); transform-origin: left; transform: scaleX(0); }
-html[dir="rtl"] .hero-bar .seg i { transform-origin: right; }
-
 @media (max-width: 760px) {
-  .service { bottom: 5rem; padding-block: .6rem; }
-  .service .eye { font-size: 1.2rem; }
   .explore-menu { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .vhero .sand { display: none; } }
@@ -893,7 +879,6 @@ html[dir="rtl"] .hero-bar .seg i { transform-origin: right; }
 @media (max-height: 520px) and (orientation: landscape) {
   .vhero { min-height: 0; }
   .service { display: none; }
-  .vhero-controls { bottom: .8rem; }
 }
 /* no hover on touch screens: keep the buttons still when tapped */
 @media (hover: none) { .hero-actions .btn:hover { transform: none; } }

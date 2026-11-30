@@ -44,8 +44,6 @@
     const service = root.querySelector(".service");
     const serviceText = service.querySelector("p");
     const actions = root.querySelector(".hero-actions");
-    const bar = root.querySelector(".hero-bar");
-    const playBtn = root.querySelector(".hero-play");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = navigator.connection && navigator.connection.saveData;
     const titleFont = ar ? '"Cairo", "Segoe UI", sans-serif' : 'Marcellus, Georgia, serif';
@@ -55,30 +53,8 @@
     let quality = 1;                                          // drops if the device can't keep up
     let fallbackClock = saveData, t0 = performance.now();   // used when the video can't play
 
-    /* ---------- segments in the bottom bar: jump to any place */
-    bar.innerHTML = TIMELINE.map((e, i) =>
-      `<button type="button" class="seg" data-i="${i}" aria-label="${ar ? e.ar : e.en}"><i></i></button>`).join("");
-    const segs = [...bar.querySelectorAll(".seg")];
-    bar.addEventListener("click", (ev) => {
-      const b = ev.target.closest(".seg"); if (!b) return;
-      const s = TIMELINE[+b.dataset.i].start;
-      if (fallbackClock) { t0 = performance.now() - s * 1000; if (frozenAt !== null) frozenAt = s; schedule(); } else video.currentTime = s;
-    });
-    let frozenAt = null;                                      // pause also works when the video couldn't load
-    playBtn.addEventListener("click", () => {
-      if (fallbackClock && root.classList.contains("blocked")) { userPaused = false; tryPlay(); return; }
-      if (fallbackClock) {
-        if (frozenAt === null) { frozenAt = clock(); userPaused = true; } else { t0 = performance.now() - frozenAt * 1000; frozenAt = null; userPaused = false; }
-        syncPlay(); schedule(); return;
-      }
-      if (video.paused) { userPaused = false; tryPlay(); } else { userPaused = true; video.pause(); }
-    });
-    const syncPlay = () => {
-      const paused = fallbackClock ? (frozenAt !== null || root.classList.contains("blocked")) : video.paused;
-      playBtn.classList.toggle("paused", paused);
-      playBtn.setAttribute("aria-label", paused ? (ar ? "تشغيل الفيديو" : "Play video") : (ar ? "إيقاف الفيديو مؤقتاً" : "Pause video"));
-    };
-    video.addEventListener("play", syncPlay); video.addEventListener("pause", syncPlay);
+    const syncPlay = () => {};
+    let frozenAt = null;
     // whenever the film really is playing, the titles follow the film
     video.addEventListener("playing", () => {
       if (fallbackClock && !video.error && root.classList.contains("blocked")) { fallbackClock = false; root.classList.remove("blocked"); syncPlay(); }
@@ -106,6 +82,46 @@
       video.addEventListener("error", noVideo);
       video.src = phone ? (video.dataset.srcMobile || video.dataset.src) : video.dataset.src;
       tryPlay();
+      // if the phone refused to autoplay, the first tap on the hero starts the film
+      root.addEventListener("pointerdown", () => { if (root.classList.contains("blocked")) tryPlay(); });
+      video.addEventListener("loadedmetadata", () => { placeService(); lastW = -1; });
+    }
+
+    /* ---------- the service card: where the video's own labels were (x 0-505, y 520-598 in the 1280x720 film),
+       mapped through object-fit: cover; its width follows that band scene by scene */
+    const BLUR = [
+      { from: 0,    to: 5.4,  w: 0 },
+      { from: 5.4,  to: 11.8, w: 376 },
+      { from: 11.8, to: 18.2, w: 302 },
+      { from: 18.2, to: 21.8, w: 352 },
+      { from: 21.8, to: 24.1, w: 480 },   // the Sphinx from the side: the smudge reaches further right here
+      { from: 24.1, to: 30.4, w: 410 },   // the Sphinx's face: a small blue blot at x 350-362
+      { from: 30.4, to: 36.7, w: 502 },
+      { from: 36.7, to: 43.4, w: 378 },
+      { from: 43.4, to: 49.6, w: 324 },
+      { from: 49.6, to: 63.0, w: 308 },
+      { from: 63.0, to: 999,  w: 0 },
+    ];
+    const BAND_TOP = 520, BAND_BOTTOM = 598;
+    let geo = null, lastW = -1;
+    function placeService() {
+      const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
+      const sc = Math.max(W / vw, H / vh), offX = (W - vw * sc) / 2, offY = (H - vh * sc) / 2;
+      const fx = vw / 1280, fy = vh / 720;
+      const top = offY + BAND_TOP * fy * sc, h = (BAND_BOTTOM - BAND_TOP) * fy * sc;
+      geo = { offX, sc: sc * fx };
+      service.style.top = Math.round(top) + "px";
+      service.style.height = Math.round(h) + "px";
+      service.style.setProperty("--fs", Math.max(11, Math.min(19, h * 0.21)).toFixed(1) + "px");
+      service.style.setProperty("--eye", Math.max(16, Math.min(28, h * 0.32)).toFixed(1) + "px");
+      lastW = -1;
+    }
+    function widthAt(t) {
+      if (!geo) return;
+      const b = BLUR.find((x) => t >= x.from && t < x.to) || { w: 0 };
+      const minW = W < 760 ? 250 : 300;
+      const w = Math.round(Math.min(W - 12, Math.max(minW, geo.offX + b.w * geo.sc + 6)));
+      if (w !== lastW) { lastW = w; service.style.width = w + "px"; }
     }
 
     /* ---------- build the grains for every title */
@@ -212,6 +228,7 @@
         return { e, title, P, buckets, solid, boxTop, n };
       });
 
+      placeService();
       // Plan a trip / Explore sit right under the titles, same place for every title (room for the tallest)
       actions.style.top = Math.round(H * TITLE_Y + maxHalf + (W < 760 ? 44 : 34)) + "px";
     }
@@ -244,12 +261,8 @@
         const token = ++swapToken;                 // only the latest change wins after quick jumps
         serviceText.classList.add("swap");
         setTimeout(() => { if (token !== swapToken) return; serviceText.textContent = q; serviceText.classList.remove("swap"); }, serviceText.textContent ? 450 : 0);
-        segs.forEach((s, i) => s.classList.toggle("on", i === cur));
       }
-      segs.forEach((s, i) => {
-        const a = TIMELINE[i].start, b = i + 1 < TIMELINE.length ? TIMELINE[i + 1].start : DURATION;
-        s.firstChild.style.transform = `scaleX(${clamp01((t - a) / (b - a)).toFixed(3)})`;
-      });
+      widthAt(t);
 
       if (reduce) {
         const e = TIMELINE[cur];

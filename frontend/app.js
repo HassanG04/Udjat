@@ -777,10 +777,6 @@ function videoHeroHTML() {
         </div>
       </div>
       <aside class="service" aria-live="polite"><span class="eye" aria-hidden="true">𓂀</span><p></p></aside>
-      <div class="vhero-controls">
-        <button type="button" class="hero-play" aria-label="${isAr ? "إيقاف الفيديو مؤقتاً" : "Pause video"}"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
-        <div class="hero-bar" role="group" aria-label="${isAr ? "انتقل إلى مكان" : "Jump to a place"}"></div>
-      </div>
     </section>`;
 }
 

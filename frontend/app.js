@@ -706,7 +706,7 @@ function startJourney(section, cities) {
       d.classList.toggle("active", j === i);
       d.setAttribute("aria-pressed", String(j === i));
     });
-    target = stopsAt[i];
+    if (!phone.matches) target = stopsAt[i];   // phones: the river moves with the finger (see follow)
     if (frame === null) frame = requestAnimationFrame(tick);
   };
   dots.forEach((dot, i) => {
@@ -721,10 +721,9 @@ function startJourney(section, cities) {
   });
   /* Phones: the glowing dot moves with the scroll, gliding between cities instead of jumping from one to the next */
   function follow() {
-    return;   // the river now glides to each city as it becomes active (see activate)
-    if (!steps.length) return;
-    const top = phone.matches ? mapBox.getBoundingClientRect().bottom : 0;
-    const line = phone.matches ? top + (window.innerHeight - top) * 0.4 : window.innerHeight * 0.5;
+    // phones: the river is tied to the scroll, so it moves the instant the finger does (no waiting for a card)
+    if (!phone.matches || !steps.length) return;
+    const line = mapBox.getBoundingClientRect().bottom + 110;   // just below the map strip, where the card is read
     const centers = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
     let next = stopsAt[0];
     if (line >= centers[centers.length - 1]) next = stopsAt[stopsAt.length - 1];

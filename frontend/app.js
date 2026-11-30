@@ -712,7 +712,7 @@ function startJourney(section, cities) {
   dots.forEach((dot, i) => {
     const jump = () => {
       activate(i);
-      steps[i].scrollIntoView({ behavior: "smooth", block: "center" });
+      steps[i].scrollIntoView({ behavior: "smooth", block: phone.matches ? "start" : "center" });
     };
     dot.addEventListener("click", jump);
     dot.addEventListener("keydown", (event) => {
@@ -741,12 +741,26 @@ function startJourney(section, cities) {
   place(current);
   if (steps.length) activate(0);
   follow();
-  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
-  }, { rootMargin: "-45% 0px -45% 0px" }) : null;
-  steps.forEach((step) => io?.observe(step));
+  /* the active city is the card in the reading zone: the middle of the screen on computers,
+     and just below the map strip on phones (the strip covers the top of the screen there) */
+  let io = null;
+  const watch = () => {
+    io?.disconnect();
+    if (!("IntersectionObserver" in window)) return;
+    const strip = phone.matches ? Math.round(mapBox.getBoundingClientRect().height + 64) : 0;
+    const margin = phone.matches ? `-${strip + 20}px 0px -${Math.max(0, window.innerHeight - strip - 140)}px 0px` : "-45% 0px -45% 0px";
+    io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
+    }, { rootMargin: margin });
+    steps.forEach((step) => io.observe(step));
+  };
+  watch();
+  phone.addEventListener?.("change", watch);
+  let wt = 0; const onResizeWatch = () => { clearTimeout(wt); wt = setTimeout(watch, 200); };
+  window.addEventListener("resize", onResizeWatch, { passive: true });
   return () => {
     io?.disconnect(); if (frame !== null) cancelAnimationFrame(frame);
+    phone.removeEventListener?.("change", watch); window.removeEventListener("resize", onResizeWatch); clearTimeout(wt);
     phone.removeEventListener?.("change", refit); window.removeEventListener("resize", refit);
     window.removeEventListener("scroll", follow);
   };

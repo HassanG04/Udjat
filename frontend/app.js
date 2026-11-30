@@ -1026,6 +1026,7 @@ async function pageMuseums(page, params) {
     render(); redraw();
   };
   render();
+  addChatDock(page);
 }
 
 async function pageMuseum(page, id) {
@@ -1144,6 +1145,7 @@ async function pageArtifacts(page) {
   };
   ["q", "mus", "dyn"].forEach((id) => (document.getElementById(id).oninput = render));
   render();
+  addChatDock(page);
 }
 
 async function pageArtifact(page, id) {
@@ -1233,6 +1235,7 @@ async function pagePeople(page) {
   };
   ["q", "mus", "talk"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
   render();
+  addChatDock(page);
 }
 
 async function pagePerson(page, id) {
@@ -1666,8 +1669,63 @@ async function pagePlanner(page, params) {
     } catch (err) { if (page === activePage) out.innerHTML = errorBox(err); }
     finally { btn.disabled = false; btn.textContent = t("teaser_go"); }
   };
-  $("form").onsubmit = (e) => { e.preventDefault(); submit(); };
-  if (params.get("go")) submit();
+  /* ---------- one step per screen, with Back (and step dots) to change anything */
+  const form = $("form"), result = $("result");
+  const advPanel = $("adv-panel"), primary = form.querySelector(".planner-primary-actions");
+  const first = document.createElement("section");
+  first.className = "adv-sec wz-step";
+  first.innerHTML = `<h3>${isAr ? "الميزانية" : "Budget"}</h3>`;
+  [...form.children].filter((el) => el !== advPanel && el !== primary).forEach((el) => first.appendChild(el));
+  const steps = [first, ...advPanel.querySelectorAll(".adv-sec")];
+  const names = isAr ? ["الميزانية", "الأيام", "المتاحف", "المطاعم", "الأنشطة", "رحلتك"] : ["Budget", "Days", "Museums", "Dining", "Activities", "Your trip"];
+  const prevArrow = isAr ? "→" : "←", nextArrow = isAr ? "←" : "→";
+  const head = document.createElement("div");
+  head.className = "wz-head";
+  head.innerHTML = `<button type="button" class="wz-back" id="wz-back" aria-label="${isAr ? "رجوع" : "Back"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <ol class="wz-dots">${names.map((n, i) => `<li><button type="button" data-i="${i}"><span>${i + 1}</span><em>${esc(n)}</em></button></li>`).join("")}</ol>`;
+  const nav = document.createElement("div");
+  nav.className = "wz-nav";
+  nav.innerHTML = `<button type="button" class="btn ghost" id="wz-prev">${prevArrow} ${isAr ? "رجوع" : "Back"}</button><button type="button" class="btn" id="wz-next">${isAr ? "التالي" : "Next"} ${nextArrow}</button>`;
+  form.prepend(head);
+  steps.forEach((st) => { st.classList.add("wz-step"); form.insertBefore(st, primary); });
+  form.insertBefore(nav, primary);
+  nav.appendChild($("go"));
+  primary.hidden = true; advPanel.hidden = true;
+  form.after(result);                                       // results get their own screen, under the step dots
+  let at = 0, reached = 0, planned = false;
+  const show = (i) => {
+    at = i; reached = Math.max(reached, i);
+    const res = i >= steps.length;
+    steps.forEach((st, j) => { st.hidden = j !== i; });
+    nav.hidden = res; result.hidden = !res;
+    $("wz-back").style.visibility = i === 0 ? "hidden" : "visible";
+    $("wz-prev").hidden = i === 0;
+    $("wz-next").hidden = i === steps.length - 1;
+    $("go").hidden = i !== steps.length - 1;
+    head.querySelectorAll("[data-i]").forEach((b) => {
+      const j = Number(b.dataset.i);
+      b.classList.toggle("on", j === i); b.classList.toggle("done", j < i);
+      b.disabled = j > reached && !(j === steps.length && planned);
+      j === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current");
+    });
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const valid = (i) => [...steps[i].querySelectorAll("input,select,textarea")].every((el) => el.checkValidity() || (el.reportValidity(), false));
+  $("wz-next").onclick = () => { if (valid(at)) show(at + 1); };
+  $("wz-prev").onclick = () => show(Math.max(0, at - 1));
+  $("wz-back").onclick = () => show(Math.max(0, at - 1));
+  head.querySelector(".wz-dots").onclick = (e) => {
+    const b = e.target.closest("[data-i]");
+    if (b && !b.disabled) show(Number(b.dataset.i));
+  };
+  const plan = () => { planned = true; show(steps.length); submit(); };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    if (at < steps.length - 1) { if (valid(at)) show(at + 1); return; }   // Enter on an early step goes to the next step
+    plan();
+  };
+  show(0);
+  if (params.get("go")) plan();
 }
 
 function haversineKm(a, b) {
@@ -3002,6 +3060,31 @@ function makeTalker(el, p) {
 }
 
 /* ================================================================ museum assistant */
+/* A chat button in the corner that opens the Ask Udjat guide in a small window (Museums, Artifacts, People). */
+function addChatDock(page) {
+  if ($app.querySelector("[data-guide]")) return;          // the page already has the guide in it
+  const isAr = currentLang === "ar";
+  $app.insertAdjacentHTML("beforeend", `
+    <button type="button" class="chat-fab" id="chat-fab" aria-expanded="false" aria-controls="chat-dock" aria-label="${esc(t("nav_guide"))}" title="${esc(t("nav_guide"))}">
+      <svg class="i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="chat-dock" id="chat-dock" role="dialog" aria-label="${esc(t("nav_guide"))}" hidden>
+      ${guidePanel(t("guide_title"), t("guide_example"))}
+    </div>`);
+  wireGuide(page);
+  const fab = document.getElementById("chat-fab"), dock = document.getElementById("chat-dock");
+  const setOpen = (open) => {
+    dock.hidden = !open; fab.classList.toggle("open", open); fab.setAttribute("aria-expanded", String(open));
+    fab.setAttribute("aria-label", open ? (isAr ? "إغلاق" : "Close") : t("nav_guide"));
+    if (open) dock.querySelector("textarea")?.focus();
+  };
+  fab.onclick = () => setOpen(dock.hidden);
+  const onKey = (e) => { if (e.key === "Escape" && !dock.hidden) { setOpen(false); fab.focus(); } };
+  document.addEventListener("keydown", onKey);
+  page.cleanups.push(() => document.removeEventListener("keydown", onKey));
+}
+
 function guidePanel(title, example) {
   const isAr = currentLang === "ar";
   return `<section class="panel guide" data-guide>

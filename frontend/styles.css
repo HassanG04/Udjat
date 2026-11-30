@@ -257,17 +257,19 @@ input[type=range] { accent-color: var(--faience); width: 100%; }
 .stop li a:hover { color: var(--ochre); text-decoration: underline; }
 .stop li span { color: var(--dim); font-size: .88rem; white-space: nowrap; }
 @media (max-width: 860px) {
-  .journey-body { grid-template-columns: 1fr; }
-  .journey-map { position: sticky; top: 64px; height: 36vh; z-index: 2; background: linear-gradient(180deg, var(--night) 80%, transparent); justify-content: center; }
-  /* the whole Nile fits in its strip on phones */
-  .journey-map { height: 50vh; min-height: 300px; max-height: 470px; overflow: hidden; background: var(--night); box-shadow: 0 16px 18px -8px var(--night); display: flex; justify-content: center; align-items: center; }
-  .journey-map svg { position: static; width: auto; height: 100%; max-height: 100%; max-width: 100%; transform: none !important; }
-  .journey .sea-label { font-size: 18px; }
-  .journey .jdot text { font-size: 19px !important; }
-  /* lighter drawing on phones so the map moves smoothly */
+  /* phones: the whole Nile stays in view in a narrow column on the left; the museums scroll beside it, never under it */
+  .journey-body { grid-template-columns: 36% 1fr; gap: .8rem; padding: 0 .7rem 2rem; }
+  .journey-map { position: sticky; top: 76px; height: calc(100vh - 96px); height: calc(100svh - 96px); display: flex; align-items: flex-start; justify-content: center; overflow: visible; background: none; box-shadow: none; z-index: 1; }
+  .journey-map svg { position: static; width: 100%; height: auto; max-height: 100%; transform: none !important; overflow: visible; }
+  .journey .sea-label { display: none; }
   .journey .river.travelled { filter: none; }
+  .journey .river.ghost, .journey .river.travelled { stroke-width: 9; }
   .journey .nile-beacon circle { filter: none; stroke: var(--ochre); stroke-width: 3; }
-  .journey-steps { gap: 2.5rem; padding-top: 1.2rem; }
+  .journey .jdot circle.jdot-core { stroke-width: 4; }
+  /* the city cards carry the names; the map shows the gold dot of the current city */
+  .journey .jdot text, .journey .jdot-lead, .journey .jdot-spot { display: none; }
+  .journey .jdot circle.jdot-core, .journey .jdot circle.jdot-halo { r: 9; }
+  .journey-steps { gap: 1.6rem; padding-top: .4rem; min-width: 0; }
 }
 
 /* spotlight */

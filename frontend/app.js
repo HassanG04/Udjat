@@ -693,7 +693,7 @@ function startJourney(section, cities) {
   const tick = (now) => {
     const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
     lastT = now;
-    current += (target - current) * (1 - Math.exp(-dt * (phone.matches ? 24 : 14)));   // quick, smooth glide (snappier on phones)
+    current += (target - current) * (1 - Math.exp(-dt * (phone.matches ? 9 : 8)));   // quick, smooth glide (snappier on phones)
     if (Math.abs(target - current) < 0.3) current = target;
     place(current);
     if (current !== target) frame = requestAnimationFrame(tick); else { frame = null; lastT = 0; }
@@ -706,6 +706,7 @@ function startJourney(section, cities) {
       d.classList.toggle("active", j === i);
       d.setAttribute("aria-pressed", String(j === i));
     });
+    target = stopsAt[i];
     if (frame === null) frame = requestAnimationFrame(tick);
   };
   dots.forEach((dot, i) => {
@@ -720,6 +721,7 @@ function startJourney(section, cities) {
   });
   /* Phones: the glowing dot moves with the scroll, gliding between cities instead of jumping from one to the next */
   function follow() {
+    return;   // the river now glides to each city as it becomes active (see activate)
     if (!steps.length) return;
     const top = phone.matches ? mapBox.getBoundingClientRect().bottom : 0;
     const line = phone.matches ? top + (window.innerHeight - top) * 0.4 : window.innerHeight * 0.5;

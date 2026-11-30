@@ -577,7 +577,7 @@ function citiesOf(museums) {
    pushed apart so every circle can be seen and tapped; a thin line links a moved circle to its real place. */
 function journeyLayout(cities, g = nileGeometry()) {
   const { W, X, Y } = g;
-  const MIN = 19;   // smallest gap between two circles (map units)
+  const MIN = 16;   // smallest gap between two circles (map units): close together, not touching (circles are 14 wide)
   const pts = cities.map((c) => ({ c, tx: X(c.lon), ty: Y(c.lat), x: X(c.lon), y: Y(c.lat) }));
   for (let round = 0; round < 120; round++) {
     for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {

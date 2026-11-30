@@ -60,14 +60,23 @@
       if (fallbackClock && !video.error && root.classList.contains("blocked")) { fallbackClock = false; root.classList.remove("blocked"); syncPlay(); }
     });
 
-    // phones and slow connections get the light copy; computers get the sharper one
+    /* three copies of the film, all 720p:
+         hq       near-lossless, for computers and tablets on a good connection
+         standard a little lighter, for slower connections (and the step down if hq stalls)
+         mobile   for phones and slow connections
+       If the film keeps stopping to buffer, the page steps down to the next copy at the same moment. */
     const conn = navigator.connection || {};
+    // the browser's speed figure is only a rough early guess, so only a clear 2G/3G reading counts;
+    // real trouble is caught below by watching for buffering
     const slow = /(^|-)2g$|^3g$/.test(conn.effectiveType || "");
-    const phone = Math.min(screen.width || 9999, screen.height || 9999) < 768 || slow;
+    const phone = Math.min(screen.width || 9999, screen.height || 9999) < 600;   // phones are under 600 px on their short side
+    const LADDER = [video.dataset.srcHq, video.dataset.src, video.dataset.srcMobile].filter(Boolean);
+    let rung = phone || slow ? LADDER.length - 1 : 0;
+    rung = Math.min(rung, LADDER.length - 1);
     video.muted = true; video.defaultMuted = true;            // muted + inline is what lets iOS and Android autoplay
     video.playsInline = true; video.setAttribute("playsinline", ""); video.setAttribute("webkit-playsinline", "");
     video.loop = true;
-    video.preload = phone ? "metadata" : "auto";
+    video.preload = "auto";
     const noVideo = () => { fallbackClock = true; root.classList.add("no-video"); syncPlay(); };
     // play() returns nothing on old browsers and a promise on new ones; if autoplay is refused
     // (iPhone low-power mode, some Android data savers) the poster stays and the sand titles keep running
@@ -80,8 +89,28 @@
     if (saveData) noVideo();
     else {
       video.addEventListener("error", noVideo);
-      video.src = phone ? (video.dataset.srcMobile || video.dataset.src) : video.dataset.src;
+      video.src = LADDER[rung];
       tryPlay();
+      // step down to a lighter copy if this one keeps stalling
+      let stallStart = 0, stalled = 0, stalls = 0;
+      const stepDown = () => {
+        if (rung >= LADDER.length - 1) return;
+        const at = video.currentTime;
+        rung++; stalled = 0; stalls = 0; stallStart = 0; started = false;
+        video.src = LADDER[rung];
+        video.addEventListener("loadedmetadata", () => { try { video.currentTime = at; } catch { /* ignore */ } }, { once: true });
+        tryPlay();
+      };
+      let started = false;                                  // the first load isn't a stall
+      video.addEventListener("waiting", () => { if (started && !video.seeking && !userPaused) { stallStart = performance.now(); stalls++; } });
+      video.addEventListener("playing", () => {
+        started = true;
+        if (stallStart) { stalled += performance.now() - stallStart; stallStart = 0; }
+        if (stalled > 2500 || stalls >= 4) stepDown();
+      });
+      // a copy that hasn't even started after 6 s is too heavy for this connection
+      const startCheck = setTimeout(() => { if (alive && visible && !userPaused && video.readyState < 3 && !fallbackClock) stepDown(); }, 6000);
+      video.addEventListener("playing", () => clearTimeout(startCheck), { once: true });
       // if the phone refused to autoplay, the first tap on the hero starts the film
       root.addEventListener("pointerdown", () => { if (root.classList.contains("blocked")) tryPlay(); });
       video.addEventListener("loadedmetadata", () => { placeService(); lastW = -1; });
@@ -89,18 +118,14 @@
 
     /* ---------- the service card: where the video's own labels were (x 0-505, y 520-598 in the 1280x720 film),
        mapped through object-fit: cover; its width follows that band scene by scene */
+    // one width per place (the widest band during that place), so the card changes only with the title
     const BLUR = [
-      { from: 0,    to: 5.4,  w: 0 },
-      { from: 5.4,  to: 11.8, w: 376 },
-      { from: 11.8, to: 18.2, w: 302 },
-      { from: 18.2, to: 21.8, w: 352 },
-      { from: 21.8, to: 24.1, w: 480 },   // the Sphinx from the side: the smudge reaches further right here
-      { from: 24.1, to: 30.4, w: 410 },   // the Sphinx's face: a small blue blot at x 350-362
-      { from: 30.4, to: 36.7, w: 502 },
-      { from: 36.7, to: 43.4, w: 378 },
-      { from: 43.4, to: 49.6, w: 324 },
-      { from: 49.6, to: 63.0, w: 308 },
-      { from: 63.0, to: 999,  w: 0 },
+      { from: 0,  to: 7,   w: 376 },   // Udjat
+      { from: 7,  to: 19,  w: 376 },   // The Pyramids
+      { from: 19, to: 31,  w: 502 },   // The Sphinx (covers the smudge and the blue blot)
+      { from: 31, to: 38,  w: 502 },   // The Valley of the Kings
+      { from: 38, to: 50,  w: 378 },   // Karnak
+      { from: 50, to: 999, w: 308 },   // Abu Simbel
     ];
     const BAND_TOP = 520, BAND_BOTTOM = 598;
     let geo = null, lastW = -1;
@@ -140,7 +165,9 @@
     function build() {
       const r = root.getBoundingClientRect();
       W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      // as sharp as the screen allows, within a sensible canvas size (about one 4K screen)
+      DPR = Math.min(window.devicePixelRatio || 1, 3);
+      if (W * H * DPR * DPR > 8.3e6) DPR = Math.max(1, Math.sqrt(8.3e6 / (W * H)));
       canvas.width = W * DPR; canvas.height = H * DPR;
       canvas.style.width = W + "px"; canvas.style.height = H + "px";
       const small = W < 760;

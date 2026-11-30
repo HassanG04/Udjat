@@ -693,7 +693,7 @@ function startJourney(section, cities) {
   const tick = (now) => {
     const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
     lastT = now;
-    current += (target - current) * (1 - Math.exp(-dt * (phone.matches ? 9 : 8)));   // quick, smooth glide (snappier on phones)
+    current += (target - current) * (1 - Math.exp(-dt * (phone.matches ? 22 : 18)));   // quick, smooth glide (snappier on phones)
     if (Math.abs(target - current) < 0.3) current = target;
     place(current);
     if (current !== target) frame = requestAnimationFrame(tick); else { frame = null; lastT = 0; }

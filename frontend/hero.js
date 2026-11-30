@@ -1,0 +1,363 @@
+/* Udjat video hero
+   The Egypt film plays full screen. At each place, golden sand drifts in, forms the place's name,
+   holds, then blows away. Everything is drawn from video.currentTime, so pausing, seeking and
+   looping always stay in sync. */
+(() => {
+  /* ================================================================== editable timeline
+     start: when the sand starts forming the title (seconds into egypt_video.mp4)
+     end:   when the last grain has blown away (just before the next title)
+     quote: the line in the small card at the bottom left (changes with each title)       */
+  const TIMELINE = [
+    { logo: true, en: "Udjat", ar: "أوجات", start: 0.3, end: 6.9,
+      quote: { en: "Your guide to Egypt's museums and temples.", ar: "دليلك إلى متاحف مصر ومعابدها." } },
+    { en: "The Pyramids", ar: "الأهرامات", start: 7, end: 18.9,
+      quote: { en: "Plan your trip, with hotels close to every site.", ar: "خطط لرحلتك مع فنادق قريبة من كل موقع." } },
+    { en: "The Sphinx", ar: "أبو الهول", start: 19, end: 30.9,
+      quote: { en: "Ask Udjat anything, any time of day.", ar: "اسأل أوجات أي شيء، في أي وقت." } },
+    { en: "The Valley of the Kings", ar: "وادي الملوك", start: 31, end: 37.9,
+      quote: { en: "Meet the kings and queens behind the treasures.", ar: "تعرّف على الملوك والملكات أصحاب الكنوز." } },
+    { en: "Karnak", ar: "الكرنك", start: 38, end: 49.9,
+      quote: { en: "Explore the artifacts of every temple.", ar: "استكشف قطع كل معبد." } },
+    { en: "Abu Simbel", ar: "أبو سمبل", start: 50, end: 65.7,          // the video ends at 65.9 s, then loops
+      quote: { en: "From Giza to Abu Simbel, one journey, one guide.", ar: "من الجيزة إلى أبو سمبل: رحلة واحدة ودليل واحد." } },
+  ];
+  const DURATION = 65.88;
+  const FORM = 1.2;          // seconds for the sand to build a title
+  const BLOW = 1.3;          // seconds for it to blow away
+  const TITLE_Y = 0.42;      // the title's centre, as a share of the hero's height
+  const COLOURS = ["#f6dc96", "#e9c46e", "#d9aa4c", "#c4902f"];   // bright gold to old gold
+  const EYE = "\u{13080}";
+
+  const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  const smooth = (a, b, x) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+  function seeded(n) {                       // same grains every time, so seeking looks identical
+    let s = n * 2654435761 >>> 0;
+    return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  function mount(root, { lang = "en" } = {}) {
+    const ar = lang === "ar";
+    const video = root.querySelector("video");
+    const canvas = root.querySelector(".sand");
+    const ctx = canvas.getContext("2d");
+    const still = root.querySelector(".still-title");
+    const service = root.querySelector(".service");
+    const serviceText = service.querySelector("p");
+    const actions = root.querySelector(".hero-actions");
+    const bar = root.querySelector(".hero-bar");
+    const playBtn = root.querySelector(".hero-play");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const titleFont = ar ? '"Cairo", "Segoe UI", sans-serif' : 'Marcellus, Georgia, serif';
+    const eyeFamily = '"Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", sans-serif';
+
+    let W = 0, H = 0, DPR = 1, entries = [], raf = 0, alive = true, visible = true, userPaused = false;
+    let quality = 1;                                          // drops if the device can't keep up
+    let fallbackClock = saveData, t0 = performance.now();   // used when the video can't play
+
+    /* ---------- segments in the bottom bar: jump to any place */
+    bar.innerHTML = TIMELINE.map((e, i) =>
+      `<button type="button" class="seg" data-i="${i}" aria-label="${ar ? e.ar : e.en}"><i></i></button>`).join("");
+    const segs = [...bar.querySelectorAll(".seg")];
+    bar.addEventListener("click", (ev) => {
+      const b = ev.target.closest(".seg"); if (!b) return;
+      const s = TIMELINE[+b.dataset.i].start;
+      if (fallbackClock) { t0 = performance.now() - s * 1000; if (frozenAt !== null) frozenAt = s; schedule(); } else video.currentTime = s;
+    });
+    let frozenAt = null;                                      // pause also works when the video couldn't load
+    playBtn.addEventListener("click", () => {
+      if (fallbackClock && root.classList.contains("blocked")) { userPaused = false; tryPlay(); return; }
+      if (fallbackClock) {
+        if (frozenAt === null) { frozenAt = clock(); userPaused = true; } else { t0 = performance.now() - frozenAt * 1000; frozenAt = null; userPaused = false; }
+        syncPlay(); schedule(); return;
+      }
+      if (video.paused) { userPaused = false; tryPlay(); } else { userPaused = true; video.pause(); }
+    });
+    const syncPlay = () => {
+      const paused = fallbackClock ? (frozenAt !== null || root.classList.contains("blocked")) : video.paused;
+      playBtn.classList.toggle("paused", paused);
+      playBtn.setAttribute("aria-label", paused ? (ar ? "تشغيل الفيديو" : "Play video") : (ar ? "إيقاف الفيديو مؤقتاً" : "Pause video"));
+    };
+    video.addEventListener("play", syncPlay); video.addEventListener("pause", syncPlay);
+    // whenever the film really is playing, the titles follow the film
+    video.addEventListener("playing", () => {
+      if (fallbackClock && !video.error && root.classList.contains("blocked")) { fallbackClock = false; root.classList.remove("blocked"); syncPlay(); }
+    });
+
+    // phones and slow connections get the light copy; computers get the sharper one
+    const conn = navigator.connection || {};
+    const slow = /(^|-)2g$|^3g$/.test(conn.effectiveType || "");
+    const phone = Math.min(screen.width || 9999, screen.height || 9999) < 768 || slow;
+    video.muted = true; video.defaultMuted = true;            // muted + inline is what lets iOS and Android autoplay
+    video.playsInline = true; video.setAttribute("playsinline", ""); video.setAttribute("webkit-playsinline", "");
+    video.loop = true;
+    video.preload = phone ? "metadata" : "auto";
+    const noVideo = () => { fallbackClock = true; root.classList.add("no-video"); syncPlay(); };
+    // play() returns nothing on old browsers and a promise on new ones; if autoplay is refused
+    // (iPhone low-power mode, some Android data savers) the poster stays and the sand titles keep running
+    const tryPlay = () => {
+      let r;
+      try { r = video.play(); } catch { r = null; }
+      if (r && r.then) r.then(() => { if (fallbackClock && !video.error) { video.currentTime = clock(); fallbackClock = false; root.classList.remove("blocked"); } syncPlay(); })
+        .catch(() => { if (!fallbackClock) { t0 = performance.now() - (video.currentTime || 0) * 1000; fallbackClock = true; root.classList.add("blocked"); } syncPlay(); });
+    };
+    if (saveData) noVideo();
+    else {
+      video.addEventListener("error", noVideo);
+      video.src = phone ? (video.dataset.srcMobile || video.dataset.src) : video.dataset.src;
+      tryPlay();
+    }
+
+    /* ---------- build the grains for every title */
+    function lines(text, maxW, font) {
+      ctx.font = font;
+      const words = text.split(" "), out = [];
+      let cur = "";
+      for (const w of words) {
+        const next = cur ? cur + " " + w : w;
+        if (cur && ctx.measureText(next).width > maxW) { out.push(cur); cur = w; } else cur = next;
+      }
+      if (cur) out.push(cur);
+      return out;
+    }
+
+    function build() {
+      const r = root.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * DPR; canvas.height = H * DPR;
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      const small = W < 760;
+      const weak = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+      const cap = Math.round((small ? 2400 : 5200) * (weak ? 0.6 : 1) * quality);
+      let maxHalf = 0;
+
+      entries = TIMELINE.map((e, idx) => {
+        const title = ar ? e.ar : e.en;
+        let size = Math.max(40, Math.min(small ? W * 0.12 : W * 0.068, 120));
+        let font = `400 ${size}px ${titleFont}`;
+        const maxW = W * (small ? 0.88 : 0.8);
+        let ls = lines(title, maxW, font);
+        const widest = Math.max(...ls.map((l) => ctx.measureText(l).width));
+        if (widest > maxW) { size *= maxW / widest; font = `400 ${size}px ${titleFont}`; ls = lines(title, maxW * 1.01, font); }
+        const cy = H * TITLE_Y, cx = W / 2;
+
+        // what to draw: the title's lines, or for the logo the eye next to the word
+        let parts;
+        if (e.logo) {
+          const eyeFont = `400 ${size * 1.05}px ${eyeFamily}`;
+          ctx.font = eyeFont; const eyeW = ctx.measureText(EYE).width;
+          ctx.font = font; const wordW = ctx.measureText(title).width;
+          const gap = size * 0.32, x0 = cx - (eyeW + gap + wordW) / 2;
+          const eyeX = x0 + eyeW / 2, wordX = x0 + eyeW + gap + wordW / 2;
+          parts = [{ text: EYE, font: eyeFont, x: ar ? 2 * cx - eyeX : eyeX, y: cy }, { text: title, font, x: ar ? 2 * cx - wordX : wordX, y: cy }];
+        } else {
+          parts = ls.map((l, i) => ({ text: l, font, x: cx, y: cy + (i - (ls.length - 1) / 2) * size * 1.08 }));
+          maxHalf = Math.max(maxHalf, (ls.length * size * 1.08) / 2);
+        }
+
+        // the finished letters, in gold, drawn once at full resolution
+        const boxTop = Math.max(0, Math.floor(cy - size * (ls.length * 0.6 + 0.9)));
+        const boxH = Math.min(H, Math.ceil(cy + size * (ls.length * 0.6 + 0.9))) - boxTop;
+        const solid = document.createElement("canvas");
+        solid.width = W * DPR; solid.height = Math.max(1, boxH * DPR);
+        const sc = solid.getContext("2d");
+        sc.scale(DPR, DPR); sc.translate(0, -boxTop); sc.textAlign = "center"; sc.textBaseline = "middle"; sc.direction = ar ? "rtl" : "ltr";
+        const g = sc.createLinearGradient(0, cy - size * 0.8, 0, cy + size * 0.8 * Math.max(1, ls.length));
+        g.addColorStop(0, "#f7dc93"); g.addColorStop(0.55, "#e2b456"); g.addColorStop(1, "#c8962f");
+        sc.fillStyle = g;
+        sc.shadowColor = "rgba(0,0,0,.35)"; sc.shadowBlur = 18; sc.shadowOffsetY = 2;
+        parts.forEach((q) => { sc.font = q.font; sc.fillText(q.text, q.x, q.y); });
+
+        // sample the letters into grain targets
+        const m = document.createElement("canvas");
+        m.width = W; m.height = H;
+        const mc = m.getContext("2d", { willReadFrequently: true });
+        mc.textAlign = "center"; mc.textBaseline = "middle"; mc.direction = ar ? "rtl" : "ltr"; mc.fillStyle = "#fff";
+        parts.forEach((q) => { mc.font = q.font; mc.fillText(q.text, q.x, q.y); });
+        const top = Math.max(0, Math.floor(cy - size * 2)), bottom = Math.min(H, Math.ceil(cy + size * 2));
+        const data = mc.getImageData(0, top, W, bottom - top).data;
+        const pts = [];
+        const step = small ? 2 : 2;
+        let minX = W, maxX = 0;
+        for (let y = 0; y < bottom - top; y += step) {
+          for (let x = 0; x < W; x += step) {
+            if (data[(y * W + x) * 4 + 3] > 128) { pts.push(x, y + top); if (x < minX) minX = x; if (x > maxX) maxX = x; }
+          }
+        }
+        const rand = seeded(idx + 1);
+        let n = pts.length / 2;
+        const order = Array.from({ length: n }, (_, i) => i);
+        for (let i = n - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+        n = Math.min(n, cap);
+
+        // stride 9: tx, ty, sx, sy, arrive delay, flight, release delay, life, sway/seed
+        const P = new Float32Array(n * 9);
+        const buckets = COLOURS.map(() => []);
+        const span = Math.max(1, maxX - minX);
+        for (let k = 0; k < n; k++) {
+          const i = order[k], tx = pts[i * 2], ty = pts[i * 2 + 1];
+          const u = (tx - minX) / span;                         // 0 at the left of the title, 1 at the right
+          const o = k * 9;
+          P[o] = tx; P[o + 1] = ty;
+          P[o + 2] = tx - (0.22 + rand() * 0.4) * W;            // drifts in from the left, carried by the wind
+          P[o + 3] = ty + (rand() - 0.5) * H * 0.38;
+          P[o + 4] = u * 0.4 + rand() * 0.15;                  // arrive delay (all in within FORM)
+          P[o + 5] = 0.5 + rand() * 0.15;                      // flight time
+          P[o + 6] = 0.05 + u * 0.6 + rand() * 0.15;           // release delay when blowing away (all gone within BLOW)
+          P[o + 7] = 0.35 + rand() * 0.15;                     // life once released
+          P[o + 8] = rand();
+          buckets[Math.floor(rand() * COLOURS.length)].push(k);
+        }
+        return { e, title, P, buckets, solid, boxTop, n };
+      });
+
+      // Plan a trip / Explore sit right under the titles, same place for every title (room for the tallest)
+      actions.style.top = Math.round(H * TITLE_Y + maxHalf + (W < 760 ? 44 : 34)) + "px";
+    }
+
+    /* ---------- draw one frame for time t */
+    let lastCur = -2, lastDrawEmpty = false, swapToken = 0;
+    function clock() {
+      if (fallbackClock) return frozenAt !== null ? frozenAt : ((performance.now() - t0) / 1000) % DURATION;
+      return video.currentTime || 0;
+    }
+
+    let slowFrames = 0, lastStamp = 0;
+    function frame(stamp) {
+      raf = 0;
+      if (!alive) return;
+      if (lastStamp && stamp && !lastDrawEmpty) {
+        const dt = stamp - lastStamp;
+        slowFrames = dt > 34 && dt < 250 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames > 40 && quality > 0.35) { quality *= 0.6; slowFrames = 0; build(); }
+      }
+      lastStamp = stamp || 0;
+      const t = clock();
+
+      // which place we're at, for the card, the bar and the still title
+      let cur = -1;
+      for (let i = 0; i < TIMELINE.length; i++) if (t >= TIMELINE[i].start - 0.05) cur = i;
+      if (cur !== lastCur) {
+        lastCur = cur;
+        const q = TIMELINE[Math.max(0, cur)].quote[ar ? "ar" : "en"];
+        const token = ++swapToken;                 // only the latest change wins after quick jumps
+        serviceText.classList.add("swap");
+        setTimeout(() => { if (token !== swapToken) return; serviceText.textContent = q; serviceText.classList.remove("swap"); }, serviceText.textContent ? 450 : 0);
+        segs.forEach((s, i) => s.classList.toggle("on", i === cur));
+      }
+      segs.forEach((s, i) => {
+        const a = TIMELINE[i].start, b = i + 1 < TIMELINE.length ? TIMELINE[i + 1].start : DURATION;
+        s.firstChild.style.transform = `scaleX(${clamp01((t - a) / (b - a)).toFixed(3)})`;
+      });
+
+      if (reduce) {
+        const e = TIMELINE[cur];
+        const on = e && t < e.end;
+        still.textContent = on ? (ar ? e.ar : e.en) : "";
+        still.classList.toggle("logo", !!(on && e.logo));
+      } else {
+        const active = entries.filter((x) => t >= x.e.start && t <= x.e.end);
+        if (active.length || !lastDrawEmpty) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          active.forEach((x) => drawEntry(x, t));
+          ctx.globalAlpha = 1;
+          lastDrawEmpty = !active.length;
+        }
+      }
+      schedule();
+    }
+
+    function drawEntry(x, t) {
+      const { e, P, buckets, solid, boxTop } = x;
+      const tau = t - e.start, blowAt = e.end - BLOW;
+      const size = W < 760 ? 1.25 : 1.45;
+
+      // the solid letters settle in once most of the sand has arrived, and go as the wind takes them
+      const fill = smooth(FORM * 0.7, FORM + 0.2, tau) * (1 - smooth(blowAt, blowAt + 0.35, t));
+      if (fill > 0.01) {
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = fill * 0.95; ctx.drawImage(solid, 0, boxTop * DPR);
+        ctx.restore();
+      }
+      const holdAlpha = 1 - fill * 0.55;          // grains stay visible as texture over the letters
+      buckets.forEach((list, ci) => {
+        ctx.fillStyle = COLOURS[ci];
+        let lastA = -1;
+        for (let j = 0; j < list.length; j++) {
+          const o = list[j] * 9;
+          let px, py, a, s = size;
+          const sw = P[o + 8];
+          if (t < blowAt) {
+            const p = clamp01((tau - P[o + 4]) / P[o + 5]);
+            if (p <= 0) continue;
+            const q = 1 - (1 - p) * (1 - p) * (1 - p);
+            const sway = (sw - 0.5) * 90 * Math.sin(p * Math.PI);
+            px = P[o + 2] + (P[o] - P[o + 2]) * q;
+            py = P[o + 3] + (P[o + 1] - P[o + 3]) * q + sway;
+            a = Math.min(1, p * 2.2) * (p >= 1 ? holdAlpha : 1);
+            if (p >= 1) { px += Math.sin(t * 2.3 + sw * 40) * 0.25; py += Math.cos(t * 1.9 + sw * 30) * 0.25; }
+          } else {
+            const r = clamp01((t - blowAt - P[o + 6]) / P[o + 7]);
+            if (r >= 1) continue;
+            const rr = Math.pow(r, 1.5);
+            px = P[o] + rr * (W * 0.16 + sw * W * 0.12) + Math.sin(r * 7 + sw * 20) * 5 * r;
+            py = P[o + 1] - Math.pow(r, 1.3) * (18 + sw * 70) + Math.sin(r * 5 + sw * 12) * 7 * r;
+            a = (r > 0 ? 1 - r : 1) * (r > 0 ? 1 : holdAlpha);
+            s = size * (1 - r * 0.45);
+          }
+          if (a <= 0.02) continue;
+          if (a !== lastA) { ctx.globalAlpha = a; lastA = a; }
+          ctx.fillRect(px, py, s, s);
+        }
+      });
+    }
+
+    function schedule() { if (alive && visible && !raf) raf = requestAnimationFrame(frame); }
+
+    /* ---------- keep it light: stop when the hero is off screen or the tab is hidden */
+    const setVisible = (v) => {
+      visible = v && !document.hidden;
+      if (visible) { if (!userPaused && !fallbackClock) tryPlay(); schedule(); }
+      else if (!fallbackClock) video.pause();
+    };
+    let onScreen = true;
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; setVisible(onScreen); }, { threshold: 0.05 }) : null;
+    if (io) io.observe(root);
+    const onVis = () => setVisible(onScreen);
+    document.addEventListener("visibilitychange", onVis);
+
+    let rt = 0;
+    const onResize = () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        const r = root.getBoundingClientRect();
+        if (Math.round(r.width) === W && Math.abs(r.height - H) < H * 0.2) return;
+        build(); lastDrawEmpty = false; schedule();
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
+
+    // build once now, and again when the fonts arrive so the grains follow the real letter shapes
+    build(); schedule(); syncPlay();
+    const fontsReady = document.fonts && document.fonts.load ? Promise.all([
+      document.fonts.load(`400 80px ${titleFont}`, ar ? "أوجات" : "Udjat"),
+      document.fonts.load(`400 80px ${eyeFamily}`, EYE),
+    ]).catch(() => {}) : Promise.resolve();
+    fontsReady.then(() => { if (alive) { build(); lastDrawEmpty = false; } });
+
+    return function destroy() {
+      alive = false;
+      if (raf) cancelAnimationFrame(raf);
+      if (io) io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("resize", onResize);
+      clearTimeout(rt);
+      video.pause(); video.removeAttribute("src"); video.load();
+    };
+  }
+
+  window.UdjatHero = { mount, TIMELINE };
+})();

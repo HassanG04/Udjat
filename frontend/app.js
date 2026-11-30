@@ -749,49 +749,88 @@ function startJourney(section, cities) {
 }
 
 /* ================================================================ landing page */
+/* The video hero at the top of the landing page (the film and sand titles live in hero.js). */
+function videoHeroHTML() {
+  const isAr = currentLang === "ar";
+  const sub = isAr
+    ? { museums: "كل المواقع على خريطة واحدة", artifacts: "الكنوز وأصحابها", people: "الملوك والملكات والكتبة", hotels: "أماكن للإقامة بالقرب منها", guide: "اسأل المرشد المتحفي أي شيء" }
+    : { museums: "Every site on one map", artifacts: "The treasures and who owned them", people: "Kings, queens and scribes", hotels: "Places to stay nearby", guide: "Ask the museum guide anything" };
+  const item = (href, key, icon, wide = false) => `<li${wide ? ' class="wide"' : ""}><a href="#/${href}" role="menuitem">${icon}<b>${esc(t(key))}</b><span>${esc(sub[href])}</span></a></li>`;
+  return `
+    <section class="vhero" aria-label="${isAr ? "رحلة مصورة عبر مصر" : "A film journey through Egypt"}">
+      <video class="vhero-film" data-src="egypt_hero.mp4" data-src-mobile="egypt_hero_mobile.mp4" poster="egypt_poster.jpg" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+      <div class="vhero-shade" aria-hidden="true"></div>
+      <canvas class="sand" aria-hidden="true"></canvas>
+      <p class="still-title" aria-hidden="true"></p>
+      <h1 class="sr-only">${esc(t("hero_h1"))}</h1>
+      <div class="hero-actions">
+        <a class="btn" href="#/planner">${esc(t("hero_plan"))}</a>
+        <div class="explore-wrap">
+          <button type="button" class="btn outline" id="explore" aria-haspopup="true" aria-expanded="false" aria-controls="explore-menu">${isAr ? "استكشف" : "Explore"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="explore-menu" id="explore-menu" role="menu" hidden>
+            ${item("museums", "nav_museums", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg>')}
+            ${item("artifacts", "nav_artifacts", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 0 1 0 8 4 4 0 0 1 0-8zM12 11v10M7 15h10"/></svg>')}
+            ${item("people", "nav_people", '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>')}
+            ${item("hotels", "nav_hotels", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V8M3 14h18v6M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>')}
+            ${item("guide", "nav_guide", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>', true)}
+          </ul>
+        </div>
+      </div>
+      <aside class="service" aria-live="polite"><span class="eye" aria-hidden="true">𓂀</span><p></p></aside>
+      <div class="vhero-controls">
+        <button type="button" class="hero-play" aria-label="${isAr ? "إيقاف الفيديو مؤقتاً" : "Pause video"}"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+        <div class="hero-bar" role="group" aria-label="${isAr ? "انتقل إلى مكان" : "Jump to a place"}"></div>
+      </div>
+    </section>`;
+}
+
+function wireVideoHero(page) {
+  const hero = $app.querySelector(".vhero");
+  if (!hero) return;
+  if (window.UdjatHero) page.cleanups.push(window.UdjatHero.mount(hero, { lang: currentLang }));
+  // Explore opens the menu of sections; Esc or a click outside closes it, arrow keys move between them
+  const btn = hero.querySelector("#explore"), menu = hero.querySelector("#explore-menu");
+  const links = [...menu.querySelectorAll("a")];
+  const setOpen = (open, focusFirst = false) => {
+    menu.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+    if (open && focusFirst) links[0].focus();
+  };
+  btn.addEventListener("click", () => setOpen(menu.hidden, false));
+  btn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true, true); } });
+  menu.addEventListener("keydown", (e) => {
+    const i = links.indexOf(document.activeElement);
+    if (e.key === "Escape") { setOpen(false); btn.focus(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+  });
+  const outside = (e) => { if (!menu.hidden && !e.target.closest(".explore-wrap")) setOpen(false); };
+  const esc = (e) => { if (e.key === "Escape" && !menu.hidden) { setOpen(false); btn.focus(); } };
+  document.addEventListener("click", outside);
+  document.addEventListener("keydown", esc);
+  page.cleanups.push(() => { document.removeEventListener("click", outside); document.removeEventListener("keydown", esc); });
+}
+
 async function pageLanding(page) {
-  $app.innerHTML = `<section class="hero"><div class="hero-inner">${loading()}</div></section>`;
+  $app.innerHTML = `${videoHeroHTML()}<div id="landing-rest">${loading()}</div>`;
+  wireVideoHero(page);
   // Start all landing fetches concurrently instead of waiting sequentially across 3 waterfalls.
   const museumsReq = api("/museums");
   const artifactsReq = api("/artifacts").catch(() => null);
   const peopleReq = api("/people").catch(() => null);
-  const museums = await museumsReq;
+  let museums;
+  try {
+    museums = await museumsReq;
+  } catch (error) {
+    if (page !== activePage) return;
+    const rest = document.getElementById("landing-rest");
+    if (rest) rest.innerHTML = `<div class="container">${errorBox(error)}</div>`;
+    return;
+  }
   if (page !== activePage) return;
   const cities = citiesOf(museums);
-  const totalArt = museums.reduce((s, m) => s + (Number(m.artifact_count) || 0), 0);
-  const totalPeople = museums.reduce((s, m) => s + (Number(m.person_count) || 0), 0);
-  const heroSites = ["abu_simbel", "karnak", "giza_pyramids", "gem", "deir_el_bahari"]
-    .map((id) => museums.find((m) => m.museum_id === id)).filter(Boolean);
-  if (heroSites.length < 3) heroSites.push(...museums.slice(0, 4));
 
   const isAr = currentLang === "ar";
-  $app.innerHTML = `
-    <section class="hero">
-      <div class="stars" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-text">
-          <h1>${esc(t("hero_h1"))}</h1>
-          <p class="lede">${esc(t("hero_lede"))}</p>
-          <div class="actions">
-            <a class="btn" href="#/planner">${esc(t("hero_plan"))}</a>
-            <a class="btn outline" href="#/museums">${esc(t("hero_explore"))}</a>
-          </div>
-          <dl class="counts">
-            <div><dt>${esc(t("cnt_museums"))}</dt><dd data-count="${museums.length}">0</dd></div>
-            <div><dt>${esc(t("cnt_artifacts"))}</dt><dd data-count="${totalArt}">0</dd></div>
-            <div><dt>${esc(t("cnt_people"))}</dt><dd data-count="${totalPeople}">0</dd></div>
-          </dl>
-        </div>
-        <figure class="pylon">
-          <div class="pylon-frame">
-        ${heroSites.slice(0, 5).map((m, i) => `<a class="slide ${i === 0 ? "on" : ""}" href="#/museum/${encodeURIComponent(m.museum_id)}" tabindex="${i === 0 ? 0 : -1}" aria-label="${esc(m.museum_name)}">${media(m.museum_name)}</a>`).join("")}
-          </div>
-          <figcaption id="slide-cap"><a href="#/museum/${encodeURIComponent(heroSites[0].museum_id)}">${esc(heroSites[0].museum_name)}</a>, ${esc(heroSites[0].city || "")}</figcaption>
-        </figure>
-      </div>
-      <div class="frieze" aria-hidden="true"></div>
-    </section>
-
+  document.getElementById("landing-rest").innerHTML = `
     <section class="plan-teaser">
       <div class="band">
         <div>
@@ -844,22 +883,7 @@ async function pageLanding(page) {
     <section class="voices" id="voices" hidden></section>`;
 
   hydrate($app);
-  $app.querySelectorAll("[data-count]").forEach(countUp);
   page.cleanups.push(startJourney(document.getElementById("journey"), cities));
-
-  // Only the active slide is focusable.
-  const slides = [...$app.querySelectorAll(".slide")], cap = document.getElementById("slide-cap");
-  if (slides.length > 1) {
-    let i = 0;
-    const timer = setInterval(() => {
-      slides[i].classList.remove("on"); slides[i].tabIndex = -1;
-      i = (i + 1) % slides.length;
-      slides[i].classList.add("on"); slides[i].tabIndex = 0;
-      const m = heroSites[i];
-      cap.innerHTML = `<a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a>, ${esc(m.city || "")}`;
-    }, 5500);
-    page.cleanups.push(() => clearInterval(timer));
-  }
 
   document.getElementById("quick").onsubmit = (e) => {
     e.preventDefault();

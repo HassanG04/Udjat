@@ -1048,3 +1048,33 @@ body { background: var(--rows-page, none) 0 0 / 480px 192px, var(--stone); }
 /* no diamonds between the navigation tabs */
 .nav a:not(.nav-cta) + a:not(.nav-cta)::before { display: none; }
 @media print { body { background: #fff; } }
+
+/* ---------------------------------------------------------------- the Nile section: gold hieroglyph rows, a sweeping sheen and twinkling sparkles */
+.journey { position: relative; isolation: isolate; }  /* no overflow:hidden: it would stop the map from staying in place while you scroll */
+.journey > * { position: relative; z-index: 1; }
+.journey::before, .journey::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+/* the pattern, a few fixed glints, and a band of light passing over the gold */
+.journey::before {
+  background:
+    linear-gradient(115deg, transparent 35%, rgba(255,232,160,.13) 47%, rgba(255,246,215,.22) 50%, rgba(255,232,160,.13) 53%, transparent 65%) 0 0 / 300% 100% no-repeat,
+    radial-gradient(circle, rgba(255,244,200,.9) 0 1px, rgba(240,200,90,.35) 2px, transparent 3.5px) 40px 60px / 230px 190px,
+    radial-gradient(circle, rgba(255,244,200,.8) 0 .8px, rgba(240,200,90,.3) 1.8px, transparent 3px) 150px 10px / 170px 260px,
+    var(--rows-nile, none) 0 0 / 480px 192px;
+  animation: nile-sheen 9s ease-in-out infinite;
+}
+/* sparkles that twinkle on and off */
+.journey::after {
+  background:
+    radial-gradient(circle, #FFF6D6 0 1.2px, rgba(255,214,110,.55) 2.4px, transparent 5px) 0 0 / 260px 210px,
+    radial-gradient(circle, #FFF6D6 0 1px, rgba(255,214,110,.5) 2px, transparent 4.5px) 120px 90px / 310px 240px,
+    radial-gradient(circle, #FFFFFF 0 .9px, rgba(255,226,150,.5) 1.8px, transparent 4px) 70px 170px / 190px 280px;
+  filter: drop-shadow(0 0 3px rgba(255,210,100,.8));
+  animation: nile-twinkle 3.2s ease-in-out infinite alternate, nile-drift 40s linear infinite;
+}
+@keyframes nile-sheen { 0% { background-position: 120% 0, 40px 60px, 150px 10px, 0 0; } 60%, 100% { background-position: -20% 0, 40px 60px, 150px 10px, 0 0; } }
+@keyframes nile-twinkle { 0% { opacity: .25; } 40% { opacity: 1; } 70% { opacity: .45; } 100% { opacity: .9; } }
+@keyframes nile-drift { to { background-position: 0 -210px, 120px -150px, 70px -110px; } }
+/* the river itself glows and glints */
+.journey .river.travelled { filter: drop-shadow(0 0 4px rgba(240,200,90,.85)) drop-shadow(0 0 12px rgba(212,175,55,.45)); }
+.journey .river.flow { stroke: rgba(255,246,210,.85); }
+@media (prefers-reduced-motion: reduce) { .journey::before, .journey::after { animation: none; } }

@@ -64,6 +64,7 @@
     draw();
     drawRows("--rows-light", "rgba(212,175,55,.2)", "rgba(212,175,55,.32)", 9);   // chat window
     drawRows("--rows-page", "rgba(150,112,40,.2)", "rgba(196,154,46,.4)", 4);     // page background: bronze-gold glyphs, gold lines
+    drawRows("--rows-nile", "rgba(236,196,92,.17)", "rgba(222,184,70,.38)", 12);  // the Nile section: gold on the dark background
   }
   drawAll();
   // this runs in <head> before the font stylesheet, so redraw once the hieroglyph font has arrived

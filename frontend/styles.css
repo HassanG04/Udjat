@@ -986,3 +986,58 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
   .hero-actions .explore-menu { top: calc(100% + .6rem); }
 }
 .vhero:has(.explore-menu:not([hidden])) .service { opacity: 0; pointer-events: none; transition: opacity .2s; }
+
+/* ---------------------------------------------------------------- golden hieroglyph frame (frame.js) */
+:root { --sf-w: 30px; --sf-corner: 72px; }
+.site-frame { position: fixed; inset: 0; z-index: 1100; pointer-events: none; }
+.sf-strip {
+  position: absolute; top: 0; bottom: 0; width: var(--sf-w); overflow: hidden;
+  background: #12100c var(--sf-tile, none) 0 0 / 100% var(--sf-tile-h, 600px) repeat-y;
+  box-shadow: 0 0 28px 4px rgba(0,0,0,.65);
+  animation: sf-drift 90s linear infinite;
+}
+.sf-left  { left: 0;  border-right: 1px solid transparent; border-image: linear-gradient(180deg, #7a5a16, #f6dc8a 30%, #b8871f 55%, #f6dc8a 80%, #7a5a16) 1; }
+.sf-right { right: 0; border-left: 1px solid transparent;  border-image: linear-gradient(180deg, #7a5a16, #f6dc8a 30%, #b8871f 55%, #f6dc8a 80%, #7a5a16) 1; animation-direction: reverse; }
+/* light sweeping down the gold, like a torch passing */
+.sf-strip::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 45vh; top: -45vh;
+  background: linear-gradient(180deg, transparent, rgba(255,236,170,.10) 30%, rgba(255,246,210,.55) 50%, rgba(255,236,170,.10) 70%, transparent);
+  mix-blend-mode: screen; animation: sf-shine 7s cubic-bezier(.45,0,.25,1) infinite;
+}
+.sf-right::after { animation-delay: 3.5s; }
+/* cinematic edge vignette */
+.site-frame::before {
+  content: ""; position: absolute; inset: 0;
+  box-shadow: inset 0 0 120px 10px rgba(0,0,0,.35);
+}
+/* gilded corner pieces */
+.sf-corner {
+  position: absolute; width: var(--sf-corner); height: var(--sf-corner);
+  border-top: 3px solid #d9ae3c; border-left: 3px solid #d9ae3c;
+  filter: drop-shadow(0 0 6px rgba(240,200,90,.55)) drop-shadow(0 0 18px rgba(212,160,40,.35));
+  animation: sf-gleam 5s ease-in-out infinite;
+}
+.sf-corner::before { /* inner second line */
+  content: ""; position: absolute; top: 6px; left: 6px; width: 62%; height: 62%;
+  border-top: 1px solid #f6dc8a; border-left: 1px solid #f6dc8a;
+}
+.sf-corner::after { /* gold lozenge */
+  content: ""; position: absolute; top: -7px; left: -7px; width: 11px; height: 11px; transform: rotate(45deg);
+  background: linear-gradient(135deg, #fff2b8, #d9ae3c 50%, #8a6418); box-shadow: 0 0 10px rgba(255,220,120,.8);
+}
+.sf-corner.tl { top: 8px; left: 8px; }
+.sf-corner.tr { top: 8px; right: 8px; transform: scaleX(-1); animation-delay: 1.25s; }
+.sf-corner.bl { bottom: 8px; left: 8px; transform: scaleY(-1); animation-delay: 3.75s; }
+.sf-corner.br { bottom: 8px; right: 8px; transform: scale(-1); animation-delay: 2.5s; }
+@keyframes sf-drift { to { background-position: 0 calc(var(--sf-tile-h, 600px) * -1); } }
+@keyframes sf-shine { 0% { top: -45vh; } 70%, 100% { top: 100vh; } }
+@keyframes sf-gleam { 0%, 100% { filter: drop-shadow(0 0 4px rgba(240,200,90,.4)) drop-shadow(0 0 12px rgba(212,160,40,.2)); }
+                      50%      { filter: drop-shadow(0 0 8px rgba(255,225,130,.85)) drop-shadow(0 0 26px rgba(230,180,60,.5)); } }
+/* keep page content and the chat button clear of the side columns */
+body { padding-inline: var(--sf-w); }
+.chat-fab { right: calc(var(--sf-w) + clamp(.75rem, 2vw, 1.5rem)); }
+.chat-dock { right: calc(var(--sf-w) + clamp(.75rem, 2vw, 1.5rem)); }
+html[dir="rtl"] .chat-fab, html[dir="rtl"] .chat-dock { right: auto; left: calc(var(--sf-w) + clamp(.75rem, 2vw, 1.5rem)); }
+@media (max-width: 760px) { :root { --sf-w: 14px; --sf-corner: 40px; } .sf-corner::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sf-strip, .sf-strip::after, .sf-corner { animation: none; } }
+@media print { .site-frame { display: none; } body { padding-inline: 0; } }

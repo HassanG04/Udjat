@@ -996,3 +996,16 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
 .ways > a:hover, a.card:hover { border-color: var(--gold); box-shadow: 0 24px 48px -24px rgba(13,13,13,.5), 0 0 0 1px var(--emerald), 0 0 22px -6px rgba(212,175,55,.55); }
 .tile:hover { box-shadow: inset 0 0 0 1px var(--gold), 0 18px 32px -18px rgba(0,0,0,.7); }
 .pylon::before { background: linear-gradient(180deg, var(--emerald-bright), var(--emerald) 55%, rgba(11,110,79,.25)); filter: drop-shadow(0 0 18px rgba(18,147,106,.35)); }
+
+/* ---------------------------------------------------------------- navigation links in the middle of the top bar */
+@media (min-width: 801px) {
+  .nav { gap: 1rem; margin-inline: auto; }
+  .nav a.nav-cta { margin-left: 0; }
+}
+@media (min-width: 1100px) {
+  .topbar .nav { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+}
+/* the diamonds between the tabs: royal green stones, sitting in the middle of the wider gaps */
+.nav a:not(.nav-cta) + a:not(.nav-cta)::before { background: var(--emerald); border-color: var(--emerald-bright); box-shadow: 0 0 6px rgba(18,147,106,.55); }
+.nav a:not(.nav-cta):hover::before, .nav a:not(.nav-cta):hover + a:not(.nav-cta)::before { background: var(--emerald-bright); border-color: var(--emerald-bright); }
+@media (min-width: 801px) { .nav a:not(.nav-cta) + a:not(.nav-cta)::before { left: calc(-.5rem - 4px); } }

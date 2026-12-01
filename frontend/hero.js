@@ -25,7 +25,7 @@
   const FORM = 1.2;          // seconds for the sand to build a title
   const BLOW = 1.3;          // seconds for it to blow away
   const TITLE_Y = 0.42;      // the title's centre, as a share of the hero's height
-  const COLOURS = ["#FFF4D0", "#E6C35C", "#D4AF37", "#9C7A1C"];   // bright gold to old gold
+  const COLOURS = ["#F4E9D7", "#E2C893", "#D4B478", "#A9864F"];   // bright gold to old gold
   const EYE = "\u{13080}";
 
   const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -207,7 +207,7 @@
         const sc = solid.getContext("2d");
         sc.scale(DPR, DPR); sc.translate(0, -boxTop); sc.textAlign = "center"; sc.textBaseline = "middle"; sc.direction = ar ? "rtl" : "ltr";
         const g = sc.createLinearGradient(0, cy - size * 0.8, 0, cy + size * 0.8 * Math.max(1, ls.length));
-        g.addColorStop(0, "#FFF4D0"); g.addColorStop(0.55, "#D4AF37"); g.addColorStop(1, "#9C7A1C");
+        g.addColorStop(0, "#F4E9D7"); g.addColorStop(0.55, "#D4B478"); g.addColorStop(1, "#80603C");
         sc.fillStyle = g;
         sc.shadowColor = "rgba(0,0,0,.35)"; sc.shadowBlur = 18; sc.shadowOffsetY = 2;
         parts.forEach((q) => { sc.font = q.font; sc.fillText(q.text, q.x, q.y); });

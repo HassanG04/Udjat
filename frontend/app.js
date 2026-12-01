@@ -675,7 +675,7 @@ function journeySVG(cities) {
   const mainD = g.path(NILE_MAIN);
   return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Nile with the cities that have museums">
     <defs>
-      <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FB7BD"/><stop offset="1" stop-color="#123F66"/></linearGradient>
+      <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4B478"/><stop offset="1" stop-color="#80603C"/></linearGradient>
     </defs>
     <path class="sea" d="${coast}"></path>
     <text class="sea-label" x="${W - 18}" y="24" text-anchor="end">Mediterranean Sea</text>
@@ -1078,7 +1078,7 @@ async function pageMuseum(page, id) {
     const pts = rows.filter((r) => r.latitude != null && r.longitude != null && r.latitude !== "" && r.longitude !== "")
       .map((r) => {
         const at = [Number(r.latitude), Number(r.longitude)];
-        L.circleMarker(at, { radius: 7, color: "#D4AF37", fillColor: "#D4AF37", weight: 2, fillOpacity: .9 })
+        L.circleMarker(at, { radius: 7, color: "#D4B478", fillColor: "#D4B478", weight: 2, fillOpacity: .9 })
           .addTo(nearby).bindTooltip(esc(nameOf(r)), { direction: "top" }).bindPopup(esc(nameOf(r)));
         return at;
       });
@@ -2291,13 +2291,13 @@ function wirePlan(out, plan, req, museums) {
     if (hotel) {
       const stay = [hotel.latitude, hotel.longitude];
       points.push(stay);
-      L.circleMarker(stay, { radius: 6, color: "#D4AF37", fillColor: "#D4AF37", fillOpacity: .9 })
+      L.circleMarker(stay, { radius: 6, color: "#D4B478", fillColor: "#D4B478", fillOpacity: .9 })
         .addTo(map).bindTooltip(esc(hotel.name), { direction: "top" }).bindPopup(esc(hotel.name));
-      L.polyline([stay, museum], { color: "#D4AF37", weight: 3, dashArray: "5 5" }).addTo(map);
+      L.polyline([stay, museum], { color: "#D4B478", weight: 3, dashArray: "5 5" }).addTo(map);
     }
   }
   if (museumPath.length > 1) {
-    L.polyline(museumPath, { color: "#D4AF37", weight: 2.5, opacity: 0.75, dashArray: "8 6" }).addTo(map);
+    L.polyline(museumPath, { color: "#D4B478", weight: 2.5, opacity: 0.75, dashArray: "8 6" }).addTo(map);
   }
   map.fitBounds(points, { padding: [30, 30], maxZoom: 13 });
   return map;

@@ -43,7 +43,7 @@
       var top = row * ROW, mid = top + ROW / 2 + 3;
       // gold rule between rows
       var lineY = top + 1.5;
-      if (faint) { g.fillStyle = "rgba(212,175,55,.22)"; g.fillRect(0, lineY - 1, W, 2); }
+      if (faint) { g.fillStyle = "rgba(212,175,55,.38)"; g.fillRect(0, lineY - 1, W, 2); }
       else {
         var lg = g.createLinearGradient(0, lineY - 2, 0, lineY + 2);
         lg.addColorStop(0, "#7E5E14"); lg.addColorStop(.5, "#F6DC8A"); lg.addColorStop(1, "#8C6A18");
@@ -53,7 +53,7 @@
       while (x < W - 10) {
         var ch = GLYPHS[Math.floor(rnd() * GLYPHS.length)], w = g.measureText(ch).width || size;
         if (x + w > W - 2) break;
-        if (faint) { g.fillStyle = "rgba(212,175,55,.12)"; g.fillText(ch, x, mid); }
+        if (faint) { g.fillStyle = "rgba(160,125,30,.24)"; g.fillText(ch, x, mid); }
         else {
           g.fillStyle = "rgba(4,20,40,.75)"; g.fillText(ch, x + 1.2, mid + 1.6);   // carved shadow
           g.fillStyle = "rgba(140,190,230,.35)"; g.fillText(ch, x - .8, mid - .8); // stone lip

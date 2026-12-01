@@ -997,14 +997,14 @@ body {
     var(--stone);
   background-attachment: fixed;
 }
-/* glass-mosaic strip under the top bar */
+/* golden line under the top bar */
 .topbar::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 5px; pointer-events: none;
-  background: var(--pat-mosaic, linear-gradient(90deg, #16808C, #D4AF37)) 0 0 / 120px 120px;
-  box-shadow: 0 1px 0 rgba(212,175,55,.7), 0 4px 14px -4px rgba(0,0,0,.45); transition: opacity .4s;
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(212,175,55,0), #B8901F 12%, #F6DC8A 50%, #B8901F 88%, rgba(212,175,55,0));
+  box-shadow: 0 0 10px rgba(240,200,90,.45); transition: opacity .4s;
 }
 body[data-page="home"]:not(.scrolled) .topbar::after { opacity: 0; }
-/* footer: carved lapis wall of gold hieroglyphs, topped with a mosaic band */
+/* footer: carved lapis wall of gold hieroglyphs, topped with a golden line */
 .footer {
   background:
     linear-gradient(180deg, rgba(6,26,38,.35), rgba(6,26,38,.82) 65%),
@@ -1012,9 +1012,9 @@ body[data-page="home"]:not(.scrolled) .topbar::after { opacity: 0; }
     #1C4F86;
 }
 .footer::before {
-  height: 8px;
-  background: var(--pat-mosaic, linear-gradient(90deg, #16808C, #D4AF37)) 0 0 / 120px 120px;
-  box-shadow: 0 1px 0 #D4AF37, 0 -1px 0 #D4AF37;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(212,175,55,0), #B8901F 12%, #F6DC8A 50%, #B8901F 88%, rgba(212,175,55,0));
+  box-shadow: 0 0 10px rgba(240,200,90,.45);
 }
 .footer nav a, .footer p { text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 /* "plan your trip" band: the gold-sun mosaic */
@@ -1027,11 +1027,11 @@ body[data-page="home"]:not(.scrolled) .topbar::after { opacity: 0; }
 /* photo placeholders: lapis hieroglyph wall until the picture loads */
 .media { background: var(--pat-rows, none) 0 0 / 360px 162px, linear-gradient(150deg, #0B2738, #123F66); }
 .media::before { opacity: 1; background: linear-gradient(150deg, rgba(6,26,38,.25), rgba(6,26,38,.7)); background-size: auto; }
-/* page titles get a small mosaic bar */
+/* page titles get a short golden line */
 .page-head > h1::after, h2.section::after {
-  content: ""; display: block; width: 110px; height: 6px; margin-top: .7rem; border-radius: 3px;
-  background: var(--pat-mosaic, linear-gradient(90deg, #16808C, #D4AF37)) 0 0 / 90px 90px;
-  box-shadow: 0 0 0 1px rgba(212,175,55,.65), 0 0 12px -2px rgba(212,175,55,.5);
+  content: ""; display: block; width: 120px; height: 2px; margin-top: .7rem;
+  background: linear-gradient(90deg, #B8901F, #F6DC8A 45%, #D4AF37 70%, rgba(212,175,55,0));
+  box-shadow: 0 0 8px rgba(240,200,90,.4);
 }
 html[dir="rtl"] .page-head > h1::after, html[dir="rtl"] h2.section::after { margin-inline-start: 0; }
 /* cards and panels: a thin gold edge and a turquoise glow on hover */

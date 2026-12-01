@@ -1010,16 +1010,8 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
 .nav a:not(.nav-cta):hover::before, .nav a:not(.nav-cta):hover + a:not(.nav-cta)::before { background: var(--emerald-bright); border-color: var(--emerald-bright); }
 @media (min-width: 801px) { .nav a:not(.nav-cta) + a:not(.nav-cta)::before { left: calc(-.5rem - 4px); } }
 
-/* ---------------------------------------------------------------- top bar: lapis band of gilded hieroglyphs (band.js) */
-.topbar, body.scrolled .topbar,
-body[data-page="home"] .topbar, body[data-page="home"].scrolled .topbar {
-  background:
-    linear-gradient(180deg, rgba(8,24,44,.28), rgba(8,24,44,.5)),
-    var(--band, none) 0 0 / auto 100% repeat-x,
-    #2A6496;
-  border-bottom: 0;
-  box-shadow: 0 6px 24px -10px rgba(0,0,0,.6);
-}
-.topbar .brand, .topbar .nav a { text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 0 12px rgba(8,24,44,.9); }
-.topbar .nav a:not(.nav-cta) { color: #fff; }
-.topbar .lang-toggle, .topbar .theme-toggle { background: rgba(8,24,44,.55); }
+/* ---------------------------------------------------------------- top bar: gold hieroglyph pattern over the bar's own colour (band.js) */
+.topbar { background: var(--band, none) 0 0 / auto 100% repeat-x, rgba(13,13,13,.78); border-bottom: 0; }
+body.scrolled .topbar, body[data-page="home"].scrolled .topbar { background: var(--band, none) 0 0 / auto 100% repeat-x, rgba(13,13,13,.92); }
+body[data-page="home"] .topbar { background: var(--band, none) 0 0 / auto 100% repeat-x, linear-gradient(rgba(8,8,8,.55), rgba(8,8,8,0)); }
+.topbar .brand, .topbar .nav a { text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.8); }

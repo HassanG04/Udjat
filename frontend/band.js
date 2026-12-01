@@ -1,4 +1,4 @@
-/* Top bar pattern: a lapis-blue band of gilded hieroglyphs between two gold lines.
+/* Top bar pattern: a row of gilded hieroglyphs between two gold lines, on a transparent background.
    Drawn on a canvas with the site's hieroglyph font and given to the CSS as --band. */
 (function () {
   "use strict";
@@ -12,15 +12,7 @@
     var c = document.createElement("canvas"); c.width = W * dpr; c.height = H * dpr;
     var g = c.getContext("2d"); g.scale(dpr, dpr);
 
-    // mottled lapis stone
-    g.fillStyle = "#2A6496"; g.fillRect(0, 0, W, H);
-    for (var i = 0; i < 160; i++) {
-      var x = rnd() * W, y = rnd() * H, r = 6 + rnd() * 24, tone = rnd() < .5 ? "18,62,110" : "70,140,190";
-      var m = g.createRadialGradient(x, y, 0, x, y, r);
-      m.addColorStop(0, "rgba(" + tone + "," + (.25 + rnd() * .3) + ")"); m.addColorStop(1, "rgba(" + tone + ",0)");
-      g.fillStyle = m; g.fillRect(x - r, y - r, r * 2, r * 2);
-    }
-    for (var k = 0; k < W * H / 8; k++) { g.fillStyle = "rgba(255,255,255," + rnd() * .05 + ")"; g.fillRect(rnd() * W, rnd() * H, 1, 1); }
+    // no background: only the gold lines and hieroglyphs are drawn, the bar keeps its own colour
 
     // gold lines along the top and bottom
     function rule(y) {
@@ -39,8 +31,7 @@
       if (x0 + w > W - 4) break;
       var gold = g.createLinearGradient(0, mid - size / 2, 0, mid + size / 2);
       gold.addColorStop(0, "#FFF1B0"); gold.addColorStop(.4, "#E2B740"); gold.addColorStop(.7, "#A9801F"); gold.addColorStop(1, "#F2CF63");
-      g.fillStyle = "rgba(6,24,48,.75)"; g.fillText(ch, x0 + 1.3, mid + 1.7);    // carved shadow
-      g.fillStyle = "rgba(150,200,240,.35)"; g.fillText(ch, x0 - .8, mid - .8);  // stone lip
+      g.fillStyle = "rgba(0,0,0,.6)"; g.fillText(ch, x0 + 1.2, mid + 1.6);       // carved shadow
       g.fillStyle = gold; g.fillText(ch, x0, mid);                               // gold leaf
       x0 += w + 7 + rnd() * 5;
     }

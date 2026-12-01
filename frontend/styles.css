@@ -1139,3 +1139,17 @@ body::before { opacity: .7; }
 :root[data-theme="dark"] .tk b, :root[data-theme="dark"] .ticket-head { color: #E6C35C; }
 .ticket-note { font-size: .88rem; color: var(--muted); margin: 0 0 .8rem; }
 .ticket-note a { color: var(--faience); }
+
+/* ---------------------------------------------------------------- footer: gold hieroglyph rows, with the moving light passing over them */
+.footer { background: linear-gradient(180deg, rgba(13,13,13,.55), rgba(13,13,13,.25) 50%, rgba(13,13,13,.6)), var(--rows-nile, none) 0 0 / 480px 192px, var(--night); isolation: isolate; }
+.footer-inner { position: relative; z-index: 1; }
+.footer::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .6;
+  background: var(--rows-nile-glow, none) 0 0 / 480px 192px;
+  -webkit-mask: linear-gradient(105deg, transparent 38%, rgba(0,0,0,.6) 46%, #000 50%, rgba(0,0,0,.6) 54%, transparent 62%) 0 0 / 300% 100% no-repeat;
+          mask: linear-gradient(105deg, transparent 38%, rgba(0,0,0,.6) 46%, #000 50%, rgba(0,0,0,.6) 54%, transparent 62%) 0 0 / 300% 100% no-repeat;
+  animation: light-sweep 11s ease-in-out infinite;
+}
+.footer nav a, .footer p { text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+@media (prefers-reduced-motion: reduce) { .footer::after { display: none; } }
+@media print { .footer::after { display: none; } }

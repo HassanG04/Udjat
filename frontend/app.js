@@ -366,6 +366,40 @@ function countUp(el) {
 }
 
 /* ================================================================ cards */
+/* ticket prices (tickets.js, from the Gold layer) and the small icons used with prices */
+const TICKET_ICON = '<svg class="i-ticket" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path d="M15 6.5v11" stroke-dasharray="1.6 2.2"/></svg>';
+const NIGHT_ICON = '<svg class="i-night" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.2 6.2 0 0 0 10.1 10.1z"/><path d="M17 3.5v3M15.5 5h3"/></svg>';
+const ticketsFor = (id) => (window.UDJAT_TICKETS || {})[id] || null;
+const ticketTag = (m) => {
+  const tk = ticketsFor(m.museum_id);
+  if (!tk || tk.egyptian_adult == null) return "";
+  const hi = tk.foreign_adult != null && tk.foreign_adult !== tk.egyptian_adult ? ` – ${fmt(tk.foreign_adult)}` : "";
+  return `<span class="tag ticket-tag">${TICKET_ICON}${fmt(tk.egyptian_adult)}${hi} ${esc(tk.currency || "EGP")}</span>`;
+};
+const ticketBlock = (m, isAr) => {
+  const tk = ticketsFor(m.museum_id), portal = safeUrl(m.ticket_booking_url) || ticketPortalUrl(m.museum_id);
+  const head = `<div class="ticket-head">${TICKET_ICON}<h2>${isAr ? "أسعار التذاكر" : "Tickets"}</h2></div>`;
+  const book = portal ? `<a class="btn small" href="${esc(portal)}" target="_blank" rel="noopener noreferrer">${isAr ? "احجز التذاكر ↗" : "Book tickets ↗"}</a>` : "";
+  if (!tk) {
+    return `<section class="ticket-card">${head}<p class="ticket-note">${isAr ? "أسعار التذاكر لهذا الموقع غير موجودة في بياناتنا بعد. راجع السعر الرسمي على بوابة التذاكر." : "Ticket prices for this site are not in our data yet. See the official price on the ticket portal."}</p>${book}</section>`;
+  }
+  const cur = esc(tk.currency || "EGP");
+  const cell = (label, v) => v == null ? "" : `<div class="tk"><small>${label}</small><b>${fmt(v)}</b><span>${cur}</span></div>`;
+  const src = safeUrl(tk.source);
+  return `<section class="ticket-card">${head}
+    <div class="ticket-grid">
+      ${cell(isAr ? "مصري · بالغ" : "Egyptian · Adult", tk.egyptian_adult)}
+      ${cell(isAr ? "مصري · طالب" : "Egyptian · Student", tk.egyptian_student)}
+      ${cell(isAr ? "أجنبي · بالغ" : "Foreign · Adult", tk.foreign_adult)}
+      ${cell(isAr ? "أجنبي · طالب" : "Foreign · Student", tk.foreign_student)}
+    </div>
+    <p class="ticket-note">${tk.note ? `${esc(tk.note)}. ` : ""}${src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${isAr ? "قائمة الأسعار الرسمية ↗" : "Official price list ↗"}</a>` : ""}${tk.checked ? ` · ${isAr ? "آخر مراجعة" : "Checked"} ${esc(tk.checked)}` : ""}</p>
+    ${book}
+  </section>`;
+};
+const priceBadge = (price, cur, isAr = currentLang === "ar") =>
+  `<span class="price-badge">${NIGHT_ICON}<span class="pb-amount">${fmt(price)}</span><span class="pb-unit">${esc(cur || "EGP")}<small>${isAr ? "لليلة" : "per night"}</small></span></span>`;
+
 const museumCard = (m) => `
   <a class="card has-media" href="#/museum/${encodeURIComponent(m.museum_id)}">
     ${media(m.museum_name, "card-media", "", { src: m.photo_url })}
@@ -375,6 +409,7 @@ const museumCard = (m) => `
       <div class="tags">
         <span class="tag accent">${fmt(m.artifact_count)} artifacts</span>
         <span class="tag">${fmt(m.person_count)} people</span>
+        ${ticketTag(m)}
       </div>
     </div>
   </a>`;
@@ -458,7 +493,7 @@ const hotelCard = (h, museumsById = {}) => {
       ${km(h.distance_km) ? `<div class="meta">${km(h.distance_km)} from the museum</div>` : ""}
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       <div class="hotel-bottom">
-        ${price != null ? `<span><span class="price">${fmt(price)}</span><span class="meta"> ${esc(h.currency || "EGP")} a night</span></span>` : `<span class="meta">Price not available</span>`}
+        ${price != null ? priceBadge(price, h.currency) : `<span class="meta">Price not available</span>`}
         <span class="booking-links">
           <a class="btn small ghost" href="#/hotel/${encodeURIComponent(h.hotel_id)}">Hotel page</a>
           ${link ? `<a class="btn small" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Book hotel ↗</a>` : ""}
@@ -1052,6 +1087,7 @@ async function pageMuseum(page, id) {
         </div>
         <a class="btn" href="#/planner?museum=${encodeURIComponent(m.museum_id)}">${isAr ? "خطط لرحلة إلى هنا" : "Plan a trip here"}</a>
       </div>
+      ${ticketBlock(m, isAr)}
       <div id="map" class="map small"></div>
       <div class="tabs" id="tabs" role="tablist">
         <button class="tab on" data-tab="artifacts" role="tab">${esc(t("tab_artifacts"))}</button>
@@ -1288,35 +1324,50 @@ async function pagePerson(page, id) {
 }
 
 /* ================================================================ hotels */
+const BUDGET_RANGES = [
+  { lo: 0, hi: Infinity, en: "Any", ar: "الكل" },
+  { lo: 0, hi: 1500, en: "Under 1,500", ar: "أقل من 1,500" },
+  { lo: 1500, hi: 3000, en: "1,500 – 3,000", ar: "1,500 – 3,000" },
+  { lo: 3000, hi: 5000, en: "3,000 – 5,000", ar: "3,000 – 5,000" },
+  { lo: 5000, hi: 10000, en: "5,000 – 10,000", ar: "5,000 – 10,000" },
+  { lo: 10000, hi: Infinity, en: "10,000 +", ar: "أكثر من 10,000" },
+];
 async function pageHotels(page) {
   const isAr = currentLang === "ar";
   $app.innerHTML = loading(isAr ? "جاري تحميل الفنادق" : "Loading hotels");
   const [allRows, byId] = await Promise.all([api("/hotels"), museumsById()]);
   if (page !== activePage) return;
   const rows = allRows.filter((h) => !h.museum_id || byId[h.museum_id]);   // hotels of sites still on the website
-  const prices = rows.map(hotelPrice).filter((p) => p != null);
-  const maxP = prices.length ? Math.ceil(Math.max(...prices) / 10) * 10 : 0;
   $app.innerHTML = `
     <header class="page-head"><h1>${esc(t("hotels_h1"))}</h1><p>${isAr ? `أماكن للإقامة بالقرب من كل متحف، أو <a href="#/planner">دع المخطط يختار لك الأنسب</a>.` : `Places to stay near each museum. Or <a href="#/planner">let the planner choose for you</a>.`}</p></header>
     <div class="toolbar">
       <input id="q" type="search" class="search" placeholder="${esc(t("hotels_search"))}" aria-label="${esc(t("hotels_search"))}">
       <select id="mus" aria-label="${isAr ? "بالقرب من متحف" : "Near museum"}"><option value="">${isAr ? "قرب أي متحف" : "Near any museum"}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      ${maxP ? `<label class="range-label">${isAr ? `حتى <b id="maxv">${fmt(maxP)}</b> جنيه/ليلة` : `Up to <b id="maxv">${fmt(maxP)}</b> EGP a night`}
-        <input id="max" type="range" min="0" max="${maxP}" step="5" value="${maxP}"></label>` : ""}
+      <label class="budget-input">${NIGHT_ICON}<span class="bi-label">${isAr ? "ميزانيتك" : "Your budget"}</span>
+        <input id="budget" type="number" min="0" step="100" inputmode="numeric" placeholder="${isAr ? "مثلاً 3000" : "e.g. 3000"}" aria-label="${isAr ? "ميزانيتك لليلة بالجنيه" : "Your budget per night in EGP"}">
+        <span class="bi-unit">${isAr ? "جنيه / ليلة" : "EGP / night"}</span></label>
       <select id="sort" aria-label="${isAr ? "الترتيب" : "Sort"}"><option value="price">${isAr ? "الأقل سعراً أولاً" : "Cheapest first"}</option><option value="rating">${isAr ? "الأعلى تقييماً أولاً" : "Best rated first"}</option></select>
+    </div>
+    <div class="budget-chips" role="group" aria-label="${isAr ? "نطاق السعر" : "Price range"}">
+      <span class="bc-label">${isAr ? "نطاق السعر لليلة:" : "Price range per night:"}</span>
+      ${BUDGET_RANGES.map((r, i) => `<button type="button" class="chip${i === 0 ? " on" : ""}" data-lo="${r.lo}" data-hi="${r.hi}" aria-pressed="${i === 0}">${esc(isAr ? r.ar : r.en)}</button>`).join("")}
     </div>
     <div id="list"></div>`;
   const render = () => {
     const q = document.getElementById("q").value.toLowerCase(), mus = document.getElementById("mus").value;
-    const max = Number(document.getElementById("max")?.value ?? Infinity), sort = document.getElementById("sort").value;
-    const label = document.getElementById("maxv");
-    if (label) label.textContent = fmt(max);
-    const items = rows.filter((h) => (!mus || h.museum_id === mus) && (hotelPrice(h) ?? 0) <= max &&
+    const budget = Number(document.getElementById("budget").value) || 0, sort = document.getElementById("sort").value;
+    const on = document.querySelector(".budget-chips .chip.on"), lo = Number(on?.dataset.lo) || 0, hi = Number(on?.dataset.hi) || Infinity;
+    const priceOk = (h) => {
+      const p = hotelPrice(h);
+      if (!budget && !lo && hi === Infinity) return true;            // no budget chosen: show every hotel
+      return p != null && (!budget || p <= budget) && p >= lo && p < hi;
+    };
+    const items = rows.filter((h) => (!mus || h.museum_id === mus) && priceOk(h) &&
       (!q || Object.values(h).join(" ").toLowerCase().includes(q)));
     items.sort(sort === "price" ? (a, b) => (hotelPrice(a) ?? 1e12) - (hotelPrice(b) ?? 1e12) : (a, b) => (Number(hotelRating(b)) || 0) - (Number(hotelRating(a)) || 0));
     const distinct = [...new Map(items.map((h) => [h.hotel_id, h])).values()];
     const list = document.getElementById("list");
-    const empty = isAr ? "لا توجد فنادق مطابقة. ارفع حد السعر أو اختر متحفاً آخر." : "No hotels match. Raise the price limit or choose another museum.";
+    const empty = isAr ? "لا توجد فنادق مطابقة. ارفع ميزانيتك أو اختر نطاقاً آخر أو متحفاً آخر." : "No hotels match. Raise your budget, pick another price range or choose another museum.";
     if (!distinct.length) { list.innerHTML = grid(distinct, (h) => hotelCard(h, byId), empty); return; }
     // grouped by region (city), from north to south, keeping the chosen sort inside each region
     const other = isAr ? "مناطق أخرى" : "Other areas";
@@ -1331,7 +1382,12 @@ async function pageHotels(page) {
     list.innerHTML = order.map((r) => `<section class="cat-group"><h2 class="cat-head">${esc(r)} <span>${groups[r].length}</span></h2>${grid(groups[r], (h) => hotelCard(h, byId))}</section>`).join("");
     hydrate(list);
   };
-  ["q", "mus", "max", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
+  ["q", "mus", "budget", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
+  const chips = [...document.querySelectorAll(".budget-chips .chip")];
+  chips.forEach((c) => c.addEventListener("click", () => {
+    chips.forEach((o) => { o.classList.toggle("on", o === c); o.setAttribute("aria-pressed", String(o === c)); });
+    render();
+  }));
   render();
 }
 
@@ -1361,7 +1417,7 @@ async function pageHotel(page, id) {
         <div class="facts">
           <div class="fact"><small>${isAr ? "التقييم" : "Guest rating"}</small>${rating ? `★ ${esc(rating)}` : "—"}</div>
           <div class="fact"><small>${isAr ? "النجوم" : "Class"}</small>${Number(h.hotel_class) > 0 ? "★".repeat(Math.round(Number(h.hotel_class))) : "—"}</div>
-          <div class="fact"><small>${isAr ? "السعر التقريبي" : "Nightly rate"}</small>${price != null ? `${fmt(price)} ${esc(h.currency || "EGP")}` : (isAr ? "انظر موقع الحجز" : "Check live rate")}</div>
+          <div class="fact"><small>${isAr ? "السعر التقريبي" : "Nightly rate"}</small>${price != null ? priceBadge(price, h.currency, isAr) : (isAr ? "انظر موقع الحجز" : "Check live rate")}</div>
           <div class="fact"><small>${isAr ? "المرافق" : "Amenities"}</small>${[yes(h.has_breakfast) && (isAr ? "إفطار" : "Breakfast"), yes(h.has_restaurant) && (isAr ? "مطعم" : "Restaurant")].filter(Boolean).join(" · ") || "—"}</div>
         </div>
         <div class="booking-links">

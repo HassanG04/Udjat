@@ -66,9 +66,9 @@
     drawRows("--rows-page", "rgba(150,112,40,.2)", "rgba(196,154,46,.4)", 4);     // page background: bronze-gold glyphs, gold lines
     drawRows("--rows-nile", "rgba(236,196,92,.17)", "rgba(222,184,70,.38)", 12);  // the Nile section: gold on the dark background
     // brighter copies of the same rows (same seed, so they line up exactly): shown only where the moving light falls
-    drawRows("--rows-page-glow", "rgba(214,168,52,.75)", "rgba(240,204,96,.95)", 4);
-    drawRows("--rows-light-glow", "rgba(255,226,140,.6)", "rgba(255,230,150,.85)", 9);
-    drawRows("--rows-nile-glow", "rgba(255,228,140,.75)", "rgba(255,232,150,.95)", 12);
+    drawRows("--rows-page-glow", "rgba(200,158,52,.34)", "rgba(226,190,90,.55)", 4);
+    drawRows("--rows-light-glow", "rgba(255,226,140,.3)", "rgba(255,230,150,.48)", 9);
+    drawRows("--rows-nile-glow", "rgba(255,228,140,.3)", "rgba(255,232,150,.5)", 12);
   }
   drawAll();
   // this runs in <head> before the font stylesheet, so redraw once the hieroglyph font has arrived

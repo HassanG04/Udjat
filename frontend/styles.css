@@ -1083,3 +1083,59 @@ body::before {
 
 /* ---------------------------------------------------------------- sand that bursts from a button when it is pressed (band.js) */
 .sand-grain { position: fixed; z-index: 3000; pointer-events: none; border-radius: 50%; will-change: transform, opacity; }
+
+/* the moving light stays gentle, so it never washes over the cards or the Nile map */
+body::before { opacity: .7; }
+.journey::after { opacity: .6; }
+
+/* ---------------------------------------------------------------- prices: hotel price badge, budget box and ranges, museum tickets */
+.i-night, .i-ticket { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.price-badge {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .32rem .8rem .32rem .55rem; border-radius: 999px;
+  background: linear-gradient(135deg, rgba(212,175,55,.16), rgba(212,175,55,.04)); border: 1px solid rgba(201,162,39,.55);
+  color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+.price-badge .i-night { color: #B8901F; width: 1.25rem; height: 1.25rem; }
+.pb-amount { font: 600 1.3rem/1 var(--display); letter-spacing: .02em; color: #A57E14; font-variant-numeric: lining-nums tabular-nums; }
+.pb-unit { display: flex; flex-direction: column; font-size: .7rem; line-height: 1.05; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pb-unit small { font-size: .66rem; font-weight: 500; letter-spacing: .04em; text-transform: none; }
+:root[data-theme="dark"] .pb-amount, :root[data-theme="dark"] .price-badge .i-night { color: #E6C35C; }
+.fact .price-badge { margin-top: .25rem; }
+
+.budget-input {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .25rem .4rem .25rem .8rem; border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.6); background: var(--field, #fff); color: var(--ink);
+}
+.budget-input .i-night { color: #B8901F; }
+.budget-input .bi-label { font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.budget-input input { width: 7.5rem; border: 0; background: transparent; padding: .45rem .3rem; font: 600 1.05rem var(--body); color: var(--ink); outline: none; }
+.budget-input:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,.25); }
+.budget-input .bi-unit { font-size: .78rem; color: var(--muted); white-space: nowrap; padding-inline-end: .4rem; }
+.budget-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: -.4rem 0 1.4rem; }
+.budget-chips .bc-label { font-size: .88rem; color: var(--muted); margin-inline-end: .2rem; }
+.budget-chips .chip.on { background: var(--gold); border-color: var(--gold); color: #0D0D0D; }
+
+.ticket-tag { display: inline-flex; align-items: center; gap: .3rem; border-color: rgba(201,162,39,.6); color: #8C6A12; font-weight: 600; }
+:root[data-theme="dark"] .ticket-tag { color: #E6C35C; }
+.ticket-card {
+  position: relative; margin: 0 0 1.4rem; padding: 1.2rem 1.4rem 1.3rem; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(212,175,55,.12), rgba(212,175,55,.03)), var(--paper);
+  border: 1px solid rgba(201,162,39,.6);
+}
+.ticket-card::before, .ticket-card::after { /* ticket-stub notches */
+  content: ""; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%;
+  background: var(--stone); border: 1px solid rgba(201,162,39,.6);
+}
+.ticket-card::before { left: -10px; clip-path: inset(0 0 0 50%); }
+.ticket-card::after { right: -10px; clip-path: inset(0 50% 0 0); }
+.ticket-head { display: flex; align-items: center; gap: .55rem; color: #A57E14; margin-bottom: .8rem; }
+.ticket-head .i-ticket { width: 1.6rem; height: 1.6rem; }
+.ticket-head h2 { margin: 0; font-size: 1.5rem; color: var(--ink); }
+.ticket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .7rem; margin-bottom: .8rem; }
+.tk { display: grid; gap: .1rem; padding: .7rem .9rem; border-radius: 12px; background: var(--field, #fff); border: 1px dashed rgba(201,162,39,.55); }
+.tk small { font-size: .78rem; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+.tk b { font: 600 1.55rem/1.1 var(--display); color: #A57E14; font-variant-numeric: lining-nums; }
+.tk span { font-size: .72rem; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+:root[data-theme="dark"] .tk b, :root[data-theme="dark"] .ticket-head { color: #E6C35C; }
+.ticket-note { font-size: .88rem; color: var(--muted); margin: 0 0 .8rem; }
+.ticket-note a { color: var(--faience); }

@@ -1153,3 +1153,10 @@ body::before { opacity: .7; }
 .footer nav a, .footer p { text-shadow: 0 1px 3px rgba(0,0,0,.8); }
 @media (prefers-reduced-motion: reduce) { .footer::after { display: none; } }
 @media print { .footer::after { display: none; } }
+
+/* ---------------------------------------------------------------- the Nile map in blue: the sea, the river and both of its branches */
+.journey .sea { fill: #143F66; }
+.journey .sea-label { fill: #8EC3E8; }
+.journey .river.ghost { stroke: rgba(70,160,225,.4); }
+.journey .river.flow { stroke: rgba(205,236,255,.8); }
+.journey .river.flow.thin { stroke-width: 1.8; }

@@ -710,7 +710,7 @@ function journeySVG(cities) {
   const mainD = g.path(NILE_MAIN);
   return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Nile with the cities that have museums">
     <defs>
-      <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4AF37"/><stop offset="1" stop-color="#80603C"/></linearGradient>
+      <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BC0F5"/><stop offset="1" stop-color="#1E6FB8"/></linearGradient>
     </defs>
     <path class="sea" d="${coast}"></path>
     <text class="sea-label" x="${W - 18}" y="24" text-anchor="end">Mediterranean Sea</text>
@@ -718,6 +718,7 @@ function journeySVG(cities) {
     <path class="river ghost thin" d="${g.path(NILE_DAMIETTA)}"></path>
     <path class="river travelled" id="travelled" d="${mainD}"></path>
     <path class="river flow" d="${mainD}"></path>
+    <path class="river flow thin" d="${g.path(NILE_DAMIETTA)}"></path>
     ${dots}
     <g class="nile-beacon" id="nile-beacon"><circle cx="0" cy="0" r="6"></circle></g>
   </svg>`;

@@ -108,7 +108,7 @@ function applyLanguage() {
   });
   const fNav = document.querySelector("[data-footer-nav]");
   if (fNav) {
-    const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_guide", "nav_planner", "nav_privacy"];
+    const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_planner", "nav_privacy"];
     [...fNav.querySelectorAll("a")].forEach((a, idx) => { if (fMap[idx]) a.textContent = t(fMap[idx]); });
   }
   const fTag = document.querySelector("[data-footer-tagline]");
@@ -3065,7 +3065,7 @@ function addChatDock(page) {
   const isAr = currentLang === "ar";
   $app.insertAdjacentHTML("beforeend", `
     <button type="button" class="chat-fab" id="chat-fab" aria-expanded="false" aria-controls="chat-dock" aria-label="${esc(t("nav_guide"))}" title="${esc(t("nav_guide"))}">
-      <svg class="i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+      <svg class="i-chat i-pharaoh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c-3.4 0-5.3 2-5.7 4.9L4.6 16.6l3.3 1.5M12 2.4c3.4 0 5.3 2 5.7 4.9l1.7 9.3-3.3 1.5"/><path d="M9 9.6c0-1.9 1.3-3 3-3s3 1.1 3 3v2.2c0 2-1.3 3.4-3 3.4s-3-1.4-3-3.4z"/><path d="M8.9 7.3h6.2"/><path d="M12 2.4v2.2"/><path d="M11 15.2h2v3.4l-1 1.4-1-1.4z"/><path d="M6.1 10.6l2.2.7M5.6 13.3l2.5.8M17.9 10.6l-2.2.7M18.4 13.3l-2.5.8"/><path d="M4.6 16.6c2 2.9 4.6 4.3 7.4 4.3s5.4-1.4 7.4-4.3"/></svg>
       <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <div class="chat-dock" id="chat-dock" role="dialog" aria-label="${esc(t("nav_guide"))}" hidden>

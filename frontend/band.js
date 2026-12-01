@@ -40,10 +40,30 @@
     document.documentElement.style.setProperty("--band", 'url("' + c.toDataURL("image/png") + '")');
   }
 
-  draw();
+  // light-gold rows of hieroglyphs with gold lines between them, for the chat window's background
+  function drawRows() {
+    var W = 480, ROW = 64, H = ROW * 3, size = 30, dpr = Math.min(window.devicePixelRatio || 1, 2), rnd = rand(9);
+    var c = document.createElement("canvas"); c.width = W * dpr; c.height = H * dpr;
+    var g = c.getContext("2d"); g.scale(dpr, dpr);
+    g.font = size + "px " + FONT; g.textBaseline = "middle";
+    for (var row = 0; row < 3; row++) {
+      var top = row * ROW, mid = top + ROW / 2 + 2;
+      g.fillStyle = "rgba(212,175,55,.32)"; g.fillRect(0, top, W, 1.5);
+      var x = 4;
+      while (true) {
+        var ch = GLYPHS[Math.floor(rnd() * GLYPHS.length)], w = g.measureText(ch).width || size;
+        if (x + w > W - 2) break;
+        g.fillStyle = "rgba(212,175,55,.2)"; g.fillText(ch, x, mid);
+        x += w + 6 + rnd() * 4;
+      }
+    }
+    document.documentElement.style.setProperty("--rows-light", 'url("' + c.toDataURL("image/png") + '")');
+  }
+
+  draw(); drawRows();
   // this runs in <head> before the font stylesheet, so redraw once the hieroglyph font has arrived
   window.addEventListener("load", function () {
     if (!document.fonts || !document.fonts.load) return;
-    document.fonts.load('40px "Noto Sans Egyptian Hieroglyphs"', GLYPHS.join("")).then(function (f) { if (f && f.length) draw(); }, function () {});
+    document.fonts.load('40px "Noto Sans Egyptian Hieroglyphs"', GLYPHS.join("")).then(function (f) { if (f && f.length) { draw(); drawRows(); } }, function () {});
   });
 })();

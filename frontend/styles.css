@@ -1041,3 +1041,10 @@ body[data-page="home"] .topbar { background: var(--band, none) 0 0 / auto 100% r
     var(--paper);
   border-color: rgba(212,175,55,.55);
 }
+
+/* ---------------------------------------------------------------- page background: rows of hieroglyphs in bronze-gold, gold lines between the rows */
+body { background: var(--rows-page, none) 0 0 / 480px 192px, var(--stone); }
+:root[data-theme="dark"] body { background: var(--rows-light, none) 0 0 / 480px 192px, var(--stone); }
+/* no diamonds between the navigation tabs */
+.nav a:not(.nav-cta) + a:not(.nav-cta)::before { display: none; }
+@media print { body { background: #fff; } }

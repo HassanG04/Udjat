@@ -1009,3 +1009,31 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
 .nav a:not(.nav-cta) + a:not(.nav-cta)::before { background: var(--emerald); border-color: var(--emerald-bright); box-shadow: 0 0 6px rgba(18,147,106,.55); }
 .nav a:not(.nav-cta):hover::before, .nav a:not(.nav-cta):hover + a:not(.nav-cta)::before { background: var(--emerald-bright); border-color: var(--emerald-bright); }
 @media (min-width: 801px) { .nav a:not(.nav-cta) + a:not(.nav-cta)::before { left: calc(-.5rem - 4px); } }
+
+/* ---------------------------------------------------------------- royal green corner ornaments (one in each corner of the screen) */
+.corner-ornaments { position: fixed; inset: 0; z-index: 1100; pointer-events: none; }
+.co {
+  position: absolute; width: 64px; height: 64px;
+  border-top: 3px solid var(--emerald); border-left: 3px solid var(--emerald);
+  animation: co-gleam 5s ease-in-out infinite;
+}
+.co::before { /* inner second line */
+  content: ""; position: absolute; top: 6px; left: 6px; width: 62%; height: 62%;
+  border-top: 1px solid var(--emerald-bright); border-left: 1px solid var(--emerald-bright);
+}
+.co::after { /* polished green stone */
+  content: ""; position: absolute; top: -7px; left: -7px; width: 11px; height: 11px; transform: rotate(45deg);
+  background: linear-gradient(135deg, #8FE3C0, var(--emerald-bright) 40%, var(--emerald) 70%, #06402E);
+  box-shadow: 0 0 8px rgba(18,147,106,.8);
+}
+.co.tl { top: 8px; left: 8px; }
+.co.tr { top: 8px; right: 8px; transform: scaleX(-1); animation-delay: 1.25s; }
+.co.bl { bottom: 8px; left: 8px; transform: scaleY(-1); animation-delay: 3.75s; }
+.co.br { bottom: 8px; right: 8px; transform: scale(-1); animation-delay: 2.5s; }
+@keyframes co-gleam {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(18,147,106,.45)) drop-shadow(0 0 10px rgba(11,110,79,.25)); }
+  50%      { filter: drop-shadow(0 0 7px rgba(60,199,149,.85)) drop-shadow(0 0 22px rgba(18,147,106,.5)); }
+}
+@media (max-width: 760px) { .co { width: 38px; height: 38px; } .co::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .co { animation: none; } }
+@media print { .corner-ornaments { display: none; } }

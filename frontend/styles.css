@@ -8,6 +8,8 @@
   --faience-soft: #F1E5CF;
   --ochre: #D4B478;
   --ochre-dark: #80603C;
+  --gold: #C9A227;        /* buttons */
+  --gold-hover: #DDB73A;
   --stone: #F4E9D7;
   --paper: #FBF6EC;
   --ink: #1D1A16;
@@ -77,7 +79,7 @@ body.scrolled .topbar { border-bottom-color: rgba(212,180,120, .35); background:
 
 /* ---------------------------------------------------------------- buttons & inputs */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 0; background: var(--ochre); color: var(--night);
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 0; background: var(--gold); color: var(--night);
   padding: .8rem 1.35rem; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
   transition: background .2s, transform .25s var(--ease-spring), box-shadow .3s var(--ease);
   position: relative; overflow: hidden;
@@ -88,7 +90,7 @@ body.scrolled .topbar { border-bottom-color: rgba(212,180,120, .35); background:
   opacity: 0; transition: opacity .4s;
 }
 .btn:hover::after { opacity: 1; }
-.btn:hover { background: #E2C893; transform: translateY(-2px); box-shadow: 0 10px 28px -10px rgba(212,180,120,.7); }
+.btn:hover { background: var(--gold-hover); transform: translateY(-2px); box-shadow: 0 10px 28px -10px rgba(201,162,39,.7); }
 .btn:active { transform: translateY(0) scale(.97); }
 .btn.outline { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
 .btn.outline:hover { box-shadow: inset 0 0 0 1.5px #fff, 0 8px 24px -8px rgba(255,255,255,.12); background: rgba(255,255,255,.06); }
@@ -905,15 +907,15 @@ html[dir="rtl"] .service p { font-family: "Cairo", var(--body); }
 .tile-role { font-size: .82rem; color: var(--dim); line-height: 1.3; }
 .tile .tag { align-self: flex-start; margin-top: .3rem; }
 .shelf-btn { position: absolute; top: calc(50% - 30px); z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(212,180,120,.6); background: rgba(13,13,13,.88); color: var(--ochre); font: 1.6rem/1 var(--display); cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 18px -8px rgba(0,0,0,.7); }
-.shelf-btn:hover { background: var(--ochre); color: var(--night); }
+.shelf-btn:hover { background: var(--gold); color: var(--night); }
 .shelf-btn.prev { inset-inline-start: -14px; }
 .shelf-btn.next { inset-inline-end: -14px; }
 html[dir="rtl"] .shelf-btn { transform: scaleX(-1); }
 @media (hover: none), (max-width: 760px) { .shelf-btn { display: none !important; } }
 /* chat button (Museums, Artifacts, People) */
 .chat-fab { position: fixed; z-index: 900; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer;
-  background: var(--ochre); color: var(--night); display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(0,0,0,.55); transition: transform .25s var(--ease-spring), background .2s; }
-.chat-fab:hover { background: #E2C893; transform: translateY(-2px) scale(1.04); }
+  background: var(--gold); color: var(--night); display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(0,0,0,.55); transition: transform .25s var(--ease-spring), background .2s; }
+.chat-fab:hover { background: var(--gold-hover); transform: translateY(-2px) scale(1.04); }
 .chat-fab svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; grid-area: 1 / 1; transition: opacity .2s, transform .25s var(--ease); }
 .chat-fab .i-close, .chat-fab.open .i-chat { opacity: 0; transform: rotate(-45deg) scale(.6); }
 .chat-fab.open .i-close { opacity: 1; transform: none; }
@@ -935,7 +937,7 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
 .wz-dots button span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; font-weight: 600; border: 2px solid var(--line); background: var(--paper); }
 .wz-dots button em { font-style: normal; font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .wz-dots button.done span { background: var(--faience); border-color: var(--faience); color: #fff; }
-.wz-dots button.on span { background: var(--ochre); border-color: var(--ochre); color: var(--night); }
+.wz-dots button.on span { background: var(--gold); border-color: var(--gold); color: var(--night); }
 .wz-dots button.on em { color: var(--ink); font-weight: 600; }
 .wz-dots button:disabled { cursor: default; opacity: .55; }
 .wz-step { animation: reveal .35s var(--ease-out-expo) both; }

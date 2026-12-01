@@ -20,7 +20,9 @@
       lg.addColorStop(0, "#7E5E14"); lg.addColorStop(.5, "#F6DC8A"); lg.addColorStop(1, "#8C6A18");
       g.fillStyle = lg; g.fillRect(0, y - 2, W, 4);
     }
+    g.globalAlpha = .55;                 // keep the pattern soft behind the logo and tabs
     rule(3); rule(H - 3);
+    g.globalAlpha = .32;
 
     // one row of carved, gilded hieroglyphs
     var size = 40, mid = H / 2 + 2;

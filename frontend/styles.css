@@ -1067,26 +1067,26 @@ body::before {
   75%  { -webkit-mask-position: 55% -10%;  mask-position: 55% -10%; }
   100% { -webkit-mask-position: -20% 10%;  mask-position: -20% 10%; }
 }
-/* the Nile section: its own gold pattern, with a beam of light sweeping across it */
-.journey { position: relative; isolation: isolate; }  /* no overflow:hidden: it would stop the map from staying in place while you scroll */
-.journey > * { position: relative; z-index: 1; }
-.journey::before, .journey::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.journey::before { background: var(--rows-nile, none) 0 0 / 480px 192px; }
-.journey::after {
-  background: var(--rows-nile-glow, none) 0 0 / 480px 192px;
+/* the "Mask of Tutankhamun" spotlight: hieroglyph rows behind it, with a beam of light sweeping across them */
+.spotlight { position: relative; isolation: isolate; background: var(--rows-page, none) 0 0 / 480px 192px, var(--paper); }
+:root[data-theme="dark"] .spotlight { background: var(--rows-light, none) 0 0 / 480px 192px, var(--paper); }
+.spotlight > * { position: relative; z-index: 1; }
+.spotlight::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .7;
+  background: var(--rows-page-glow, none) 0 0 / 480px 192px;
   -webkit-mask: linear-gradient(105deg, transparent 38%, rgba(0,0,0,.6) 46%, #000 50%, rgba(0,0,0,.6) 54%, transparent 62%) 0 0 / 300% 100% no-repeat;
           mask: linear-gradient(105deg, transparent 38%, rgba(0,0,0,.6) 46%, #000 50%, rgba(0,0,0,.6) 54%, transparent 62%) 0 0 / 300% 100% no-repeat;
   animation: light-sweep 11s ease-in-out infinite;
 }
+:root[data-theme="dark"] .spotlight::after { background-image: var(--rows-light-glow, none); }
 @keyframes light-sweep { 0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } 100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
-@media (prefers-reduced-motion: reduce) { body::before, .journey::after { animation: none; display: none; } }
+@media (prefers-reduced-motion: reduce) { body::before, .spotlight::after { animation: none; display: none; } }
 
 /* ---------------------------------------------------------------- sand that bursts from a button when it is pressed (band.js) */
 .sand-grain { position: fixed; z-index: 3000; pointer-events: none; border-radius: 50%; will-change: transform, opacity; }
 
 /* the moving light stays gentle, so it never washes over the cards or the Nile map */
 body::before { opacity: .7; }
-.journey::after { opacity: .6; }
 
 /* ---------------------------------------------------------------- prices: hotel price badge, budget box and ranges, museum tickets */
 .i-night, .i-ticket { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

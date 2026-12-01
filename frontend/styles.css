@@ -987,7 +987,7 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
   .hero-actions .explore-wrap { position: static; }
   .hero-actions .explore-menu { top: calc(100% + .6rem); }
 }
-.vhero:has(.explore-menu:not([hidden])) .service { opacity: 0; pointer-events: none; transition: opacity .2s; }
+
 
 /* ---------------------------------------------------------------- royal green frame lines (like the green stones in Egyptian jewellery) */
 :root[data-theme="dark"] { --emerald: #1FA77A; --emerald-bright: #3CC795; }
@@ -1002,12 +1002,8 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
   .nav { gap: 1rem; margin-inline: auto; }
   .nav a.nav-cta { margin-left: 0; }
 }
-@media (min-width: 1100px) {
-  .topbar .nav { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-}
-/* the diamonds between the tabs: royal green stones, sitting in the middle of the wider gaps */
-.nav a:not(.nav-cta) + a:not(.nav-cta)::before { background: var(--emerald); border-color: var(--emerald-bright); box-shadow: 0 0 6px rgba(18,147,106,.55); }
-.nav a:not(.nav-cta):hover::before, .nav a:not(.nav-cta):hover + a:not(.nav-cta)::before { background: var(--emerald-bright); border-color: var(--emerald-bright); }
+
+/* the gold diamonds between the tabs sit in the middle of the wider gaps */
 @media (min-width: 801px) { .nav a:not(.nav-cta) + a:not(.nav-cta)::before { left: calc(-.5rem - 4px); } }
 
 /* ---------------------------------------------------------------- top bar: gold hieroglyph pattern over the bar's own colour (band.js) */
@@ -1015,3 +1011,23 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
 body.scrolled .topbar, body[data-page="home"].scrolled .topbar { background: var(--band, none) 0 0 / auto 100% repeat-x, rgba(13,13,13,.92); }
 body[data-page="home"] .topbar { background: var(--band, none) 0 0 / auto 100% repeat-x, linear-gradient(rgba(8,8,8,.55), rgba(8,8,8,0)); }
 .topbar .brand, .topbar .nav a { text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.8); }
+
+/* ---------------------------------------------------------------- top bar: "Ask Udjat" and "Plan a trip" beside the AR button */
+.top-link, .top-cta { display: none; }
+@media (min-width: 801px) {
+  .nav .nav-cta, .nav .nav-small-only { display: none; }
+  .top-cta, .top-link {
+    display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; border-radius: 999px;
+    padding: .5rem 1.05rem; margin-inline-end: .6rem; font: 600 .95rem/1.2 var(--body); letter-spacing: .01em;
+    text-shadow: none; -webkit-font-smoothing: antialiased; transition: background .2s, color .2s, border-color .2s, box-shadow .25s;
+  }
+  .top-cta { background: var(--gold); color: #0D0D0D; box-shadow: 0 2px 10px -3px rgba(201,162,39,.65); }
+  .top-cta:hover, .top-cta.active { background: var(--gold-hover); box-shadow: 0 4px 16px -4px rgba(221,183,58,.8); }
+  .top-link { color: #fff; font-weight: 500; border: 1px solid rgba(212,175,55,.65); background: rgba(13,13,13,.5); }
+  .top-link:hover, .top-link.active { border-color: var(--ochre); color: var(--ochre); }
+}
+@media (min-width: 801px) and (max-width: 1099px) { .top-link { display: none; } .nav { gap: .5rem; } }
+/* links centred in the bar without a transform, so the text stays sharp */
+@media (min-width: 1300px) {
+  .topbar .nav { position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto; width: max-content; height: max-content; }
+}

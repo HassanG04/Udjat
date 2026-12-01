@@ -833,7 +833,6 @@ function videoHeroHTML() {
             ${item("artifacts", "nav_artifacts", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 0 1 0 8 4 4 0 0 1 0-8zM12 11v10M7 15h10"/></svg>')}
             ${item("people", "nav_people", '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>')}
             ${item("hotels", "nav_hotels", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V8M3 14h18v6M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>')}
-            ${item("guide", "nav_guide", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>', true)}
           </ul>
         </div>
       </div>

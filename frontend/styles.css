@@ -1916,3 +1916,8 @@ body[data-page="home"] .top-cta { display: none; }
 .personalize-toggle input[type="checkbox"] { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; padding: 0; align-self: center; accent-color: #8C6A12; }
 .personalize-toggle span { flex: 1 1 auto; line-height: 1.4; }
 .personalize-toggle a { flex: none; margin-inline-start: 1rem; }
+/* the planner form makes its labels "block", which pushed the checkbox above the text; this keeps them on one line */
+.form > label#personalize-wrap, #personalize-wrap { display: flex; flex-wrap: nowrap; align-items: center; gap: .65rem; margin: .85rem 0 0; font-weight: 600; }
+#personalize-wrap input[type="checkbox"] { display: block; flex: none; width: 1.15rem; height: 1.15rem; margin: 0; position: static; vertical-align: middle; }
+#personalize-wrap span { flex: 1 1 auto; min-width: 0; }
+#personalize-wrap a { flex: none; margin-inline-start: auto; padding-inline-start: 1rem; }

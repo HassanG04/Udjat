@@ -1097,7 +1097,7 @@ body::before {
 @media (prefers-reduced-motion: reduce) { body::before, .spotlight::after { animation: none; display: none; } }
 
 /* ---------------------------------------------------------------- sand that bursts from a button when it is pressed (band.js) */
-.sand-grain { position: fixed; z-index: 3000; pointer-events: none; border-radius: 50%; will-change: transform, opacity; }
+
 
 /* the moving light stays gentle, so it never washes over the cards or the Nile map */
 body::before { opacity: .7; }
@@ -1843,3 +1843,24 @@ body[data-page="home"]:not(.scrolled) .topbar .theme-moon {
 .hotels-weather { max-width: 640px; margin: 0 0 1.6rem; }
 /* no "Plan a trip" button in the top bar on the landing page (the hero has its own) */
 body[data-page="home"] .top-cta { display: none; }
+
+/* ---------------------------------------------------------------- visit grades in the site's own colours: gold, sand, bronze and carnelian */
+.grade { border: 1px solid transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.grade.g4 { background: linear-gradient(135deg, #B8901F, #E6C35C 55%, #F6DC8A); color: #2A1F06; border-color: #B8901F; }   /* Excellent: bright gold */
+.grade.g3 { background: #EFE2BF; color: #6B5313; border-color: rgba(184,144,31,.55); }                                   /* Good: pale sand */
+.grade.g2 { background: linear-gradient(135deg, #A8743A, #C99556); color: #FFF6E4; border-color: #8C5E2A; }              /* Fair: bronze */
+.grade.g1 { background: linear-gradient(135deg, #6E2E22, #8F3F2C); color: #F6E3D8; border-color: #5A251B; }              /* Not ideal: carnelian */
+:root[data-theme="dark"] .grade.g3 { background: rgba(230,195,92,.16); color: #E6C35C; border-color: rgba(230,195,92,.5); }
+
+/* ---------------------------------------------------------------- sound on/off button in the top bar */
+.sound-toggle {
+  display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; margin-inline-end: .5rem;
+  background: transparent; border: 1px solid #5A4A36; border-radius: 999px; cursor: pointer; color: var(--moon);
+  transition: border-color .3s, transform .3s var(--ease-spring), background .3s, color .2s;
+}
+.sound-toggle:hover { border-color: var(--ochre); color: var(--ochre); background: rgba(212,175,55,.08); transform: translateY(-1px); }
+.sound-toggle svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sound-toggle .mute { display: none; }
+.sound-toggle.off .waves { display: none; }
+.sound-toggle.off .mute { display: inline; }
+.sound-toggle.off { color: var(--dim, #A8977C); }

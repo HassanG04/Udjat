@@ -264,6 +264,7 @@
 
     /* ---------- draw one frame for time t */
     let lastCur = -2, lastDrawEmpty = false, swapToken = 0;
+    let lastSandKey = null;
     function clock() {
       if (fallbackClock) return frozenAt !== null ? frozenAt : ((performance.now() - t0) / 1000) % DURATION;
       return video.currentTime || 0;
@@ -292,6 +293,16 @@
         setTimeout(() => { if (token !== swapToken) return; serviceText.textContent = q; serviceText.classList.remove("swap"); }, serviceText.textContent ? 450 : 0);
       }
       widthAt(t);
+      // sand sound cues: tell the page when the sand starts to form a title or to blow away (sound.js listens)
+      {
+        const e = TIMELINE[cur];
+        const ph = !e || t >= e.end ? "" : t < e.start + FORM ? "form" : t >= e.end - BLOW ? "blow" : "hold";
+        const key = cur + ph;
+        if (key !== lastSandKey) {
+          if ((ph === "form" || ph === "blow") && lastSandKey !== null) window.dispatchEvent(new CustomEvent("udjat:sand", { detail: { phase: ph, seconds: ph === "form" ? FORM : BLOW } }));
+          lastSandKey = key;
+        }
+      }
 
       if (reduce) {
         const e = TIMELINE[cur];

@@ -77,29 +77,4 @@
     document.fonts.load('40px "Noto Sans Egyptian Hieroglyphs"', GLYPHS.join("")).then(function (f) { if (f && f.length) drawAll(); }, function () {});
   });
 
-  // pressing any button throws up a little burst of sand
-  var SAND = ["#E9CF95", "#D8B46A", "#C89B4E", "#F3E0B0", "#B98A3E"];
-  var TABS = '.tab, .tabs, .chip, .adv-chip, .budget-chips, .wz-dots, .nav, [role="tab"], [role="tablist"]';
-  var BUTTONS = 'button, .btn, .top-cta, .nav-cta, .chat-fab, [role="button"], input[type="submit"], input[type="button"]';
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(BUTTONS);
-    if (b && b.closest(TABS)) return;   // no sand on tabs and filter chips
-    if (!b || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var x = e.clientX, y = e.clientY;
-    if (!x && !y) { var r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }   // keyboard press
-    for (var i = 0; i < 22; i++) {
-      var d = document.createElement("span"), size = 2 + Math.random() * 3.5;
-      d.className = "sand-grain";
-      d.style.cssText = "left:" + (x - size / 2) + "px;top:" + (y - size / 2) + "px;width:" + size + "px;height:" + size + "px;background:" + SAND[i % SAND.length];
-      document.body.appendChild(d);
-      var a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3, v = 30 + Math.random() * 60;
-      var dx = Math.cos(a) * v, dy = Math.sin(a) * v, fall = 50 + Math.random() * 60;
-      var anim = d.animate([
-        { transform: "translate(0,0)", opacity: 1 },
-        { transform: "translate(" + dx * .8 + "px," + dy * .8 + "px)", opacity: 1, offset: .35 },
-        { transform: "translate(" + dx * 1.2 + "px," + (dy + fall) + "px)", opacity: 0 }
-      ], { duration: 650 + Math.random() * 500, easing: "cubic-bezier(.2,.6,.4,1)" });
-      anim.onfinish = (function (el) { return function () { el.remove(); }; })(d);
-    }
-  }, true);
 })();

@@ -1,7 +1,7 @@
 /* Udjat sound
    - background music for the whole site: "Ancient Ambient" by SamuelFJohanns (Pixabay), file: ancient-ambient.mp3
    - a soft sand whoosh when the golden sand forms a title on the landing film, and when it blows away
-   - a qanun pluck for buttons (tabs, chips and the weather day tiles stay silent)
+   - a felt piano note for buttons: on press, and softer when the mouse moves onto them (tabs, chips and the weather day tiles stay silent)
    - weather sounds on the weather cards: softly for today's weather when a card appears, and for each day you point at or press
    Browsers only allow sound after the visitor clicks or presses a key, so the music starts then, fading in gently.
    The speaker button in the top bar turns all sound on or off; the choice is remembered. */
@@ -84,23 +84,38 @@
     src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(master);
     src.start(t); src.stop(t + dur + 0.05);
   }
-  /* ---------- qanun pluck for buttons */
-  function qanun() {
+  /* ---------- felt piano for buttons: a soft note when a button is pressed, a quieter one when the mouse moves onto it.
+     Each note comes from a calm five-note scale, so several buttons in a row sound like a small melody. */
+  var SCALE = [261.63, 293.66, 329.63, 392.0, 440.0], noteIdx = 0, verb = null, lastHover = null, lastHoverAt = 0;
+  function reverb() {
+    if (verb || !ctx) return verb;
+    var c = ctx.createConvolver(), len = Math.round(ctx.sampleRate * 1.6), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    c.buffer = ir; verb = ctx.createGain(); verb.gain.value = 0.25; c.connect(verb); verb.connect(ctx.destination); verb.input = c;
+    return verb;
+  }
+  function felt(level) {
     if (!on || !ctx || ctx.state !== "running") return;
-    var t = ctx.currentTime, f = 587.33;
-    [[f, "sawtooth", 0.042, 0.45, true], [f * 2, "sine", 0.03, 0.35], [f * 3, "sine", 0.012, 0.2]].forEach(function (p) {
-      var o = ctx.createOscillator(), g = ctx.createGain(), n = o;
-      o.type = p[1]; o.frequency.value = p[0];
-      if (p[4]) { var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200; o.connect(lp); n = lp; }
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[2], t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + p[3]);
-      n.connect(g); g.connect(master); o.start(t); o.stop(t + p[3] + 0.05);
+    var t = ctx.currentTime + 0.005, f = SCALE[noteIdx++ % SCALE.length], out = ctx.createGain(), r = reverb();
+    out.gain.value = level; out.connect(master); if (r) out.connect(r.input);
+    [[1, 0.06, 0.9], [2, 0.015, 0.5], [3, 0.004, 0.3]].forEach(function (p) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      o.type = "sine"; o.frequency.value = f * p[0]; lp.type = "lowpass"; lp.frequency.value = 1400;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[1], t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.012 + p[2]);
+      o.connect(lp); lp.connect(g); g.connect(out); o.start(t); o.stop(t + p[2] + 0.06);
     });
   }
   var BUTTONS = 'button, .btn, .top-cta, .nav-cta, .chat-fab, [role="button"], input[type="submit"], input[type="button"]';
   var SILENT = '.tab, .tabs, .chip, .adv-chip, .budget-chips, .wz-dots, .nav, .wx-day, [role="tab"], .sound-toggle';
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(BUTTONS);
-    if (b && !b.closest(SILENT)) qanun();
+  var buttonOf = function (el) { var b = el && el.closest && el.closest(BUTTONS); return b && !b.closest(SILENT) ? b : null; };
+  document.addEventListener("click", function (e) { if (buttonOf(e.target)) felt(1); }, true);
+  document.addEventListener("pointerover", function (e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;            // touch screens: no hover sound
+    var b = buttonOf(e.target);
+    if (!b) { lastHover = null; return; }
+    if (b === lastHover || Date.now() - lastHoverAt < 90) return;      // once per button, never a rapid stream
+    lastHover = b; lastHoverAt = Date.now();
+    felt(0.45);
   }, true);
 
   /* ---------- weather sounds (about 3 seconds each) */

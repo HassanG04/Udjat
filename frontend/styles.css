@@ -1295,3 +1295,13 @@ body::before { opacity: .7; }
   background: linear-gradient(90deg, rgba(212,175,55,0), #B8901F 15%, #F6DC8A 50%, #B8901F 85%, rgba(212,175,55,0));
   box-shadow: 0 0 8px rgba(240,200,90,.35);
 }
+
+/* ---------------------------------------------------------------- calmer patterns behind the three home boxes and the Mask of Tutankhamun */
+/* the boxes' section is narrower than the screen, so the calming tint is a full-width layer behind it */
+.ways-band { isolation: isolate; }
+.ways-band::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--stone) 62%, transparent); }
+.spotlight { background: linear-gradient(color-mix(in srgb, var(--paper) 62%, transparent), color-mix(in srgb, var(--paper) 62%, transparent)), var(--rows-page, none) 0 0 / 480px 192px, var(--paper); }
+:root[data-theme="dark"] .spotlight { background: linear-gradient(color-mix(in srgb, var(--paper) 62%, transparent), color-mix(in srgb, var(--paper) 62%, transparent)), var(--rows-light, none) 0 0 / 480px 192px, var(--paper); }
+.spotlight::after { opacity: .3; }
+#landing-rest { overflow-x: clip; }  /* keeps the full-width tint from adding a sideways scrollbar */

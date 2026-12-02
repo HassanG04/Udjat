@@ -1032,6 +1032,29 @@ function activityGroups(rows, isAr) {
     `<section class="cat-group activity-group"><h2 class="cat-head"><span class="glyph" aria-hidden="true">${g.icon}</span> ${esc(isAr ? g.ar : g.en)} <span>${by[g.key].length}</span></h2>${grid(by[g.key], (p) => placeCard(p, "attraction"))}</section>`).join("");
 }
 
+/* restaurants grouped by kind of food */
+const DINING_GROUPS = [
+  { key: "egyptian", en: "Egyptian & Arab", ar: "مصري وعربي", icon: "𓎛" },
+  { key: "seafood", en: "Seafood", ar: "مأكولات بحرية", icon: "𓆛" },
+  { key: "grill", en: "Grill & BBQ", ar: "مشويات", icon: "𓊮" },
+  { key: "italian", en: "Italian & pizza", ar: "إيطالي وبيتزا", icon: "𓌉" },
+  { key: "world", en: "International", ar: "مطاعم عالمية", icon: "𓇳" },
+  { key: "cafe", en: "Cafés & desserts", ar: "مقاهٍ وحلويات", icon: "𓏌" },
+  { key: "fast", en: "Quick bites", ar: "وجبات سريعة", icon: "𓂻" },
+  { key: "general", en: "Restaurants", ar: "مطاعم متنوعة", icon: "𓉐" },
+];
+const diningGroupOf = (r) => {
+  const t = `${r.cuisine_type || ""} ${r.category || ""}`.toLowerCase();
+  if (/egyptian|arab|lebanese|nubian|koshari|oriental/.test(t)) return "egyptian";
+  if (/seafood|fish/.test(t)) return "seafood";
+  if (/grill|bbq|barbecue|meat|chicken/.test(t)) return "grill";
+  if (/italian|pizza/.test(t)) return "italian";
+  if (/cafe|café|coffee|dessert|bakery/.test(t)) return "cafe";
+  if (/fast food/.test(t)) return "fast";
+  if (/french|western|american|fusion|chinese|mediterranean|eclectic|asian|indian|haute|fine dining/.test(t)) return "world";
+  return "general";
+};
+
 /* attractions and restaurants near a museum (kind = "attraction" | "restaurant") */
 const placeCard = (p, kind) => {
   const name = first(p, [`${kind}_name`, "name"]) || "Place";
@@ -2206,7 +2229,7 @@ async function pagePlanner(page, params) {
 
             <section class="adv-sec">
               <h3>${isAr ? "الأنشطة وملاحظات إضافية" : "Activities & Notes"}</h3>
-              <div class="checklist" id="attr-checklist" style="max-height:130px"><span class="meta">${isAr ? "جاري تحميل الأنشطة…" : "Loading activities…"}</span></div>
+              <div class="checklist" id="attr-checklist"><span class="meta">${isAr ? "جاري تحميل الأنشطة…" : "Loading activities…"}</span></div>
               <label for="notes">${isAr ? "تفضيلات أخرى؟" : "Anything else?"}</label>
               <textarea id="notes" rows="2" maxlength="1200" placeholder="${isAr ? "نحب توت عنخ آمون، نسافر مع العائلة، نفضل فنادق هادئة" : "We love Tutankhamun, travelling with kids, prefer quiet hotels"}">${esc(params.get("notes") || "")}</textarea>
             </section>
@@ -2252,17 +2275,22 @@ async function pagePlanner(page, params) {
   };
   extrasReq.then(([, rests, attrs]) => {
     if (page !== activePage) return;
-    const uniqR = [...new Map((rests || []).filter((r) => r.restaurant_id && r.name).map((r) => [String(r.restaurant_id), r])).values()]
-      .sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)).slice(0, 40);
+    // both lists are grouped by kind, each group sorted by rating
+    const groupedList = (rows, groups, groupOf, item) => {
+      const by = {};
+      rows.forEach((r) => (by[groupOf(r)] ||= []).push(r));
+      return groups.filter((g) => by[g.key]).map((g) => `<div class="cl-group"><h4 class="cl-head"><span class="glyph" aria-hidden="true">${g.icon}</span>${esc(isAr ? g.ar : g.en)} <small>${by[g.key].length}</small></h4>${by[g.key].map(item).join("")}</div>`).join("");
+    };
+    const byRating = (a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0);
+    const uniqR = [...new Map((rests || []).filter((r) => r.restaurant_id && r.name).map((r) => [String(r.restaurant_id), r])).values()].sort(byRating);
     const rBox = $("rest-checklist");
     if (rBox) rBox.innerHTML = uniqR.length
-      ? uniqR.map((r) => `<label><input type="checkbox" value="${esc(r.restaurant_id)}"> ${esc(r.name)} <span class="meta">(${esc(r.city || "")}${r.rating ? ` ★${r.rating}` : ""})</span></label>`).join("")
+      ? groupedList(uniqR, DINING_GROUPS, diningGroupOf, (r) => `<label><input type="checkbox" value="${esc(r.restaurant_id)}"> ${esc(r.name)} <span class="meta">(${esc(r.city || "")}${r.rating ? ` ★${r.rating}` : ""})</span></label>`)
       : `<span class="meta">${isAr ? "لا توجد مطاعم إضافية." : "Default dining picks will be paired automatically."}</span>`;
-    const uniqA = [...new Map((attrs || []).filter((a) => a.attraction_id && a.name).map((a) => [String(a.attraction_id), a])).values()]
-      .sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)).slice(0, 40);
+    const uniqA = [...new Map((attrs || []).filter((a) => a.attraction_id && a.name).map((a) => [String(a.attraction_id), a])).values()].sort(byRating);
     const aBox = $("attr-checklist");
     if (aBox) aBox.innerHTML = uniqA.length
-      ? uniqA.map((a) => `<label><input type="checkbox" value="${esc(a.attraction_id)}"> ${esc(a.name)} <span class="meta">(${esc(a.city || "")})</span></label>`).join("")
+      ? groupedList(uniqA, ACTIVITY_GROUPS, activityGroupOf, (a) => `<label><input type="checkbox" value="${esc(a.attraction_id)}"> ${esc(a.name)} <span class="meta">(${esc(a.city || "")})</span></label>`)
       : `<span class="meta">${isAr ? "سيتم اختيار أبرز الأنشطة القريبة تلقائياً." : "Nearby highlights will be paired automatically."}</span>`;
   });
 

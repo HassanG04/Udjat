@@ -1921,3 +1921,15 @@ body[data-page="home"] .top-cta { display: none; }
 #personalize-wrap input[type="checkbox"] { display: block; flex: none; width: 1.15rem; height: 1.15rem; margin: 0; position: static; vertical-align: middle; }
 #personalize-wrap span { flex: 1 1 auto; min-width: 0; }
 #personalize-wrap a { flex: none; margin-inline-start: auto; padding-inline-start: 1rem; }
+
+/* ---------------------------------------------------------------- planner: restaurants and activities grouped by kind */
+#rest-checklist, #attr-checklist { max-height: 320px; }
+.cl-group + .cl-group { margin-top: .7rem; }
+.cl-head { position: sticky; top: -1px; z-index: 1; display: flex; align-items: center; gap: .45rem; margin: 0 0 .25rem; padding: .35rem .2rem;
+  font: 600 .8rem/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: #8C6A12; background: var(--paper); border-bottom: 1px solid rgba(201,162,39,.35); }
+.cl-head .glyph { font: 1.1rem/1 var(--glyphs); color: var(--ochre); text-transform: none; }
+.cl-head small { margin-inline-start: auto; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+:root[data-theme="dark"] .cl-head { color: #E6C35C; }
+
+/* the wizard's Next button sits on the right, even on the first step where there is no Back button */
+.wz-nav #wz-next { margin-inline-start: auto; }

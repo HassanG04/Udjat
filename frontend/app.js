@@ -1401,6 +1401,39 @@ const BUDGET_RANGES = [
   { lo: 5000, hi: 10000, en: "5,000 – 10,000", ar: "5,000 – 10,000" },
   { lo: 10000, hi: Infinity, en: "10,000 +", ar: "أكثر من 10,000" },
 ];
+/* today's weather for each city on the Hotels page: one Open-Meteo request for all the cities */
+const cityWxCache = {};
+async function cityWeather(list, groups, isAr) {
+  const where = {};
+  Object.entries(groups).forEach(([city, hs]) => {
+    const pts = hs.map((h) => [Number(h.latitude), Number(h.longitude)]).filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && (a || b));
+    if (pts.length) where[city] = [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+  });
+  const need = Object.keys(where).filter((c) => !(c in cityWxCache));
+  if (need.length) {
+    try {
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + need.map((c) => where[c][0].toFixed(3)).join(",") +
+        "&longitude=" + need.map((c) => where[c][1].toFixed(3)).join(",") + "&current=temperature_2m,weather_code&timezone=Africa%2FCairo";
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+      const res = await fetch(url, { signal: ctl.signal });
+      clearTimeout(timer);
+      if (res.ok) {
+        const d = await res.json(), arr = Array.isArray(d) ? d : [d];
+        need.forEach((c, i) => { if (arr[i]?.current) cityWxCache[c] = arr[i].current; });
+      }
+    } catch { /* no weather: the list works without it */ }
+  }
+  if (!list.isConnected) return;
+  list.querySelectorAll(".wx-chip").forEach((chip) => {
+    const now = cityWxCache[chip.dataset.city];
+    if (!now) return;
+    const [kind, en, ar] = wxInfo(now.weather_code);
+    chip.innerHTML = `${wxIcon(kind)}${Math.round(now.temperature_2m)}°`;
+    chip.title = `${isAr ? ar : en} · ${isAr ? "الآن" : "now"}`;
+    chip.hidden = false;
+  });
+}
+
 async function pageHotels(page) {
   const isAr = currentLang === "ar";
   $app.innerHTML = loading(isAr ? "جاري تحميل الفنادق" : "Loading hotels");
@@ -1448,7 +1481,8 @@ async function pageHotels(page) {
       if (Number.isFinite(y)) lat[r] = Math.max(lat[r] ?? -90, y);
     });
     const order = Object.keys(groups).sort((x, y) => (x === other) - (y === other) || (lat[y] ?? -90) - (lat[x] ?? -90));
-    list.innerHTML = order.map((r) => `<section class="cat-group"><h2 class="cat-head">${esc(r)} <span>${groups[r].length}</span></h2>${grid(groups[r], (h) => hotelCard(h, byId))}</section>`).join("");
+    list.innerHTML = order.map((r) => `<section class="cat-group"><h2 class="cat-head">${esc(r)} <span>${groups[r].length}</span><em class="wx-chip" data-city="${esc(r)}" hidden></em></h2>${grid(groups[r], (h) => hotelCard(h, byId))}</section>`).join("");
+    cityWeather(list, groups, isAr);
     hydrate(list);
   };
   ["q", "mus", "budget", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
@@ -1496,8 +1530,10 @@ async function pageHotel(page, id) {
         ${nearMuseums.length ? `<div class="tags" style="margin-top:1rem">${nearMuseums.map((m) => `<a class="tag accent" href="#/museum/${encodeURIComponent(m.museum_id)}">${isAr ? "قريب من:" : "Near"} ${esc(m.museum_name)}</a>`).join("")}</div>` : ""}
       </div>
     </div>
+    <section class="ticket-card weather-card hotel-weather" id="weather" hidden aria-live="polite"></section>
     ${h.latitude != null && h.longitude != null ? '<div id="map" class="map small"></div>' : ""}`;
   hydrate($app);
+  loadWeather(document.getElementById("weather"), { latitude: h.latitude, longitude: h.longitude, city: h.city, museum_name: hotelName(h) }, isAr);
   if (h.latitude != null && h.longitude != null && window.L) {
     const map = baseMap(document.getElementById("map"));
     page.cleanups.push(() => map?.remove());

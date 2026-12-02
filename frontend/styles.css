@@ -1179,3 +1179,9 @@ body::before { opacity: .7; }
 .wx-credit { margin: .2rem 0 0; font-size: .75rem; }
 .wx-credit a { color: var(--muted); }
 :root[data-theme="dark"] .wx-temp, :root[data-theme="dark"] .wx-days .i-wx { color: #E6C35C; }
+/* weather on the Hotels pages */
+.hotel-weather { margin: 1.6rem 0 1.4rem; max-width: 620px; }
+.wx-chip { display: inline-flex; align-items: center; gap: .3rem; margin-inline-start: .7rem; padding: .15rem .6rem; border-radius: 999px; vertical-align: middle;
+  font: 600 .95rem/1.2 var(--body); font-style: normal; color: #8C6A12; background: rgba(212,175,55,.12); border: 1px solid rgba(201,162,39,.5); }
+.wx-chip .i-wx { width: 1.1rem; height: 1.1rem; }
+:root[data-theme="dark"] .wx-chip { color: #E6C35C; }

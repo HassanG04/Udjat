@@ -1864,3 +1864,18 @@ body[data-page="home"] .top-cta { display: none; }
 .sound-toggle.off .waves { display: none; }
 .sound-toggle.off .mute { display: inline; }
 .sound-toggle.off { color: var(--dim, #A8977C); }
+
+/* ---------------------------------------------------------------- weather animations always on: every day tile shows its own animated sky */
+.wx-days .wx-fx { opacity: 1; }
+.wx-days .wx-day { color: #FBF6EC; border-style: solid; border-color: rgba(212,175,55,.45); background: linear-gradient(155deg, #273B56 0%, #44566C 62%, #5C4E32 100%); }
+.wx-days .wx-day span, .wx-days .wx-day small { color: #DCE6F2; }
+.wx-days .wx-day b { color: #FBF6EC; }
+.wx-days .wx-day .i-wx { color: #F6DC8A; }
+.wx-days .wx-day[data-kind="clear"] { background: linear-gradient(155deg, #2C3E57 0%, #5B4A27 100%); }
+.wx-days .wx-day[data-kind="partly"] { background: linear-gradient(155deg, #273B56 0%, #44566C 62%, #5C4E32 100%); }
+.wx-days .wx-day[data-kind="cloud"] { background: linear-gradient(160deg, #1E2B3C 0%, #34475F 100%); }
+.wx-days .wx-day[data-kind="rain"] { background: linear-gradient(160deg, #152233 0%, #273C56 100%); }
+.wx-days .wx-day[data-kind="storm"] { background: linear-gradient(160deg, #151829 0%, #2C2944 100%); }
+.wx-days .wx-day[data-kind="fog"] { background: linear-gradient(160deg, #283038 0%, #46505B 100%); }
+.wx-days .wx-day[data-kind="snow"] { background: linear-gradient(160deg, #1A2F42 0%, #314C66 100%); }
+@media (prefers-reduced-motion: reduce) { .wx-days .wx-fx *, .wx-backdrop * { animation: none !important; } }

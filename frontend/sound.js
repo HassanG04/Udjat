@@ -1,6 +1,8 @@
 /* Udjat sound
    - background music for the whole site: "Ancient Ambient" by SamuelFJohanns (Pixabay), file: ancient-ambient.mp3
    - a soft sand whoosh when the golden sand forms a title on the landing film, and when it blows away
+   - a qanun pluck for buttons (tabs, chips and the weather day tiles stay silent)
+   - weather sounds on the weather cards: softly for today's weather when a card appears, and for each day you point at or press
    Browsers only allow sound after the visitor clicks or presses a key, so the music starts then, fading in gently.
    The speaker button in the top bar turns all sound on or off; the choice is remembered. */
 (function () {
@@ -82,6 +84,86 @@
     src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(master);
     src.start(t); src.stop(t + dur + 0.05);
   }
+  /* ---------- qanun pluck for buttons */
+  function qanun() {
+    if (!on || !ctx || ctx.state !== "running") return;
+    var t = ctx.currentTime, f = 587.33;
+    [[f, "sawtooth", 0.042, 0.45, true], [f * 2, "sine", 0.03, 0.35], [f * 3, "sine", 0.012, 0.2]].forEach(function (p) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), n = o;
+      o.type = p[1]; o.frequency.value = p[0];
+      if (p[4]) { var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200; o.connect(lp); n = lp; }
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[2], t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + p[3]);
+      n.connect(g); g.connect(master); o.start(t); o.stop(t + p[3] + 0.05);
+    });
+  }
+  var BUTTONS = 'button, .btn, .top-cta, .nav-cta, .chat-fab, [role="button"], input[type="submit"], input[type="button"]';
+  var SILENT = '.tab, .tabs, .chip, .adv-chip, .budget-chips, .wz-dots, .nav, .wx-day, [role="tab"], .sound-toggle';
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(BUTTONS);
+    if (b && !b.closest(SILENT)) qanun();
+  }, true);
+
+  /* ---------- weather sounds (about 3 seconds each) */
+  var wxBus = null, wxLastQuiet = 0, wxDuckTimer = 0;
+  function bed(bus, t, dur, filters, lvl, lfoRate, lfoDepth) {
+    var s = ctx.createBufferSource(); s.buffer = noise; s.loop = true;
+    var n = s; filters.forEach(function (f) { n.connect(f); n = f; });
+    var g = ctx.createGain(); g.gain.value = lvl;
+    if (lfoRate) { var l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = lfoRate; lg.gain.value = lvl * lfoDepth; l.connect(lg); lg.connect(g.gain); l.start(t); l.stop(t + dur); }
+    n.connect(g); g.connect(bus); s.start(t); s.stop(t + dur);
+  }
+  function fl(type, f, q) { var b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; }
+  function ping(bus, t, f, lvl, dec) {
+    var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(lvl, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + dec + 0.02);
+  }
+  function drops(bus, t, dur, n, lvl) { for (var i = 0; i < n; i++) ping(bus, t + Math.random() * dur, 1500 + Math.random() * 2800, lvl * (0.5 + Math.random() * 0.5), 0.03 + Math.random() * 0.03); }
+  function bird(bus, t, f) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.35, t + 0.06); o.frequency.exponentialRampToValueAtTime(f * 1.1, t + 0.12);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.025, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.16);
+  }
+  function cicadas(bus, t, dur, lvl) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), am = ctx.createOscillator(), amg = ctx.createGain(), b = fl("bandpass", 5200, 6);
+    o.type = "sawtooth"; o.frequency.value = 4800; am.frequency.value = 22; amg.gain.value = lvl; g.gain.value = lvl;
+    am.connect(amg); amg.connect(g.gain); o.connect(b); b.connect(g); g.connect(bus);
+    o.start(t); am.start(t); o.stop(t + dur); am.stop(t + dur);
+  }
+  function thunder(bus, t) {
+    var s = ctx.createBufferSource(), l = fl("lowpass", 160), g = ctx.createGain(); s.buffer = noise;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.15); g.gain.exponentialRampToValueAtTime(0.2, t + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+    s.connect(l); l.connect(g); g.connect(bus); s.start(t); s.stop(t + 2.3);
+  }
+  var WX = {
+    clear: function (b, t, d) { bed(b, t, d, [fl("lowpass", 500, 0.7)], 0.12, 0.3, 0.5); [0.5, 0.62, 1.6, 2.3, 2.4].forEach(function (x, i) { bird(b, t + x, 2400 + i * 180); }); },
+    hot: function (b, t, d) { bed(b, t, d, [fl("highpass", 500), fl("bandpass", 1100, 0.6)], 0.1, 0.4, 0.5); cicadas(b, t, d, 0.012); },
+    partly: function (b, t, d) { bed(b, t, d, [fl("lowpass", 700, 0.8)], 0.14, 0.25, 0.7); },
+    cloud: function (b, t, d) { bed(b, t, d, [fl("lowpass", 300, 0.8)], 0.22, 0.15, 0.4); },
+    fog: function (b, t, d) { bed(b, t, d, [fl("lowpass", 180, 0.5)], 0.25, 0.1, 0.3); ping(b, t + 0.6, 110, 0.03, 2.4); },
+    rain: function (b, t, d) { bed(b, t, d, [fl("highpass", 900), fl("lowpass", 6500)], 0.07); drops(b, t, d - 0.4, 60, 0.015); },
+    storm: function (b, t, d) { bed(b, t, d, [fl("highpass", 700), fl("lowpass", 5500)], 0.08); drops(b, t, d - 0.4, 70, 0.015); thunder(b, t + 0.9); },
+    snow: function (b, t, d) { bed(b, t, d, [fl("bandpass", 1500, 0.5)], 0.03, 0.2, 0.5); for (var i = 0; i < 9; i++) ping(b, t + 0.3 + Math.random() * 2.5, 3000 + Math.random() * 2500, 0.008, 0.6); },
+  };
+  function weather(kind, hot, quiet) {
+    if (!on || !ctx || ctx.state !== "running" || document.hidden) return;
+    if (quiet) { if (Date.now() - wxLastQuiet < 20000) return; wxLastQuiet = Date.now(); }   // the "card appeared" sound at most every 20 s
+    var play = WX[kind === "clear" && hot ? "hot" : kind] || WX.partly;
+    var t = ctx.currentTime + 0.03, dur = kind === "storm" ? 4.2 : 3.2;
+    if (wxBus) { var old = wxBus; old.gain.cancelScheduledValues(t); old.gain.setTargetAtTime(0, t, 0.12); }   // crossfade from the previous day
+    var bus = wxBus = ctx.createGain(), peak = quiet ? 0.5 : 1;
+    bus.gain.setValueAtTime(0.0001, t); bus.gain.exponentialRampToValueAtTime(peak, t + 0.4);
+    bus.gain.setValueAtTime(peak, t + dur - 0.8); bus.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    bus.connect(master);
+    play(bus, t, dur);
+    if (music && !music.paused) {                                                                  // music steps back while the weather plays
+      clearTimeout(wxDuckTimer); fadeTo(MUSIC_VOLUME * 0.4, 300);
+      wxDuckTimer = setTimeout(function () { if (music && !music.paused) fadeTo(ducked ? MUSIC_VOLUME * 0.3 : MUSIC_VOLUME, 900); }, dur * 1000);
+    }
+  }
+  window.addEventListener("udjat:weather", function (e) { var d = e.detail || {}; weather(d.kind, d.hot, d.quiet); });
+
   document.addEventListener("pointerdown", unlock, true);
   document.addEventListener("keydown", unlock, true);
   window.addEventListener("udjat:sand", function (e) { sand(e.detail && e.detail.phase, e.detail && e.detail.seconds); });

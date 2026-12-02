@@ -639,9 +639,15 @@ function wireWeatherCard(card, isAr) {
   if (!list || !nowEl || !backdrop) return;
   const baseNow = nowEl.innerHTML;
   const baseIcon = head?.querySelector(".i-wx")?.outerHTML || "";
-  let lockedIdx = null;
+  const baseKind = list.querySelector(".wx-day")?.dataset.kind || "partly";   // today's weather: the card always shows its sky
+  card.dataset.fx = baseKind;
+  backdrop.innerHTML = wxSceneHTML(baseKind);
+  const sound = (kind, li, quiet) => window.dispatchEvent(new CustomEvent("udjat:weather", { detail: { kind, hot: Number(li?.dataset.max) >= 36, quiet } }));
+  sound(baseKind, list.querySelector(".wx-day"), true);                        // a soft sound of today's weather when the card appears
+  let lockedIdx = null, lastSoundIdx = null;
   const showDay = (li) => {
     const kind = li.dataset.kind || "partly";
+    if (li.dataset.idx !== lastSoundIdx) { lastSoundIdx = li.dataset.idx; sound(kind, li, false); }
     const meta = [
       `${isAr ? "أعلى/أدنى" : "High/low"} ${li.dataset.max}° / ${li.dataset.min}°`,
       li.dataset.rain !== "" ? `${isAr ? "مطر" : "Rain"} ${li.dataset.rain}%` : "",
@@ -664,8 +670,9 @@ function wireWeatherCard(card, isAr) {
     nowEl.innerHTML = baseNow;
     const headIcon = head?.querySelector(".i-wx");
     if (headIcon && baseIcon) headIcon.outerHTML = baseIcon;
-    delete card.dataset.fx;
-    backdrop.innerHTML = "";
+    card.dataset.fx = baseKind;
+    backdrop.innerHTML = wxSceneHTML(baseKind);
+    lastSoundIdx = null;
     list.querySelectorAll(".wx-day").forEach((el) => {
       el.classList.remove("is-active");
       el.setAttribute("aria-pressed", "false");

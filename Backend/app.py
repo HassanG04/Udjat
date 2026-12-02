@@ -14,7 +14,9 @@ from typing import Literal
 from urllib.request import urlopen
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
@@ -25,14 +27,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+load_dotenv()
+
 from catalog import Catalog, DatabaseUnavailable
+from accounts import current_user, ranking, save_trip, router as account_routes
 from trip_planner import HotelRegressor, build_trip, number
 from udjat.assistant.enhanced_nlp import HFRouterGenerator, SmartMuseumAssistant
 from udjat.assistant.museum_chat import FILES, build_knowledge
 from udjat.assistant.security import HFPromptGuard
 from udjat.assistant.tts import synthesize_speech
 
-load_dotenv()
 LOG = logging.getLogger(__name__)
 catalog = Catalog(ROOT)
 DEFAULT_ORIGINS = (
@@ -60,13 +64,23 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Udjat Museum API", lifespan=lifespan)
+app.include_router(account_routes)
 app.add_middleware(GZipMiddleware, minimum_size=500)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Content-Type", "Authorization"],
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    if request.url.path.startswith("/auth/"):
+        # Default validation details can contain the raw password or entire request body.
+        errors = [{"loc": err["loc"], "msg": err["msg"]} for err in exc.errors()]
+        return JSONResponse(status_code=422, content={"detail": errors})
+    return await request_validation_exception_handler(request, exc)
 
 
 @app.exception_handler(DatabaseUnavailable)
@@ -222,6 +236,10 @@ def currency_rates(day):
 
 @app.post("/planner")
 def planner(req: PlanRequest):
+    return plan_for(req, museums())
+
+
+def plan_for(req, candidates, *, strict_radius=False):
     tickets = {row["museum_id"]: row for row in catalog.read("museum_ticket")}
     rate = 1 if req.currency == "EGP" else None
     if rate is None and not catalog.snapshot:
@@ -230,11 +248,54 @@ def planner(req: PlanRequest):
         # Offline/snapshot fallback keeps USD and EUR trip comparisons working when live FX is offline.
         rate = {"USD": 0.02, "EUR": 0.0185}.get(req.currency)
     return build_trip(
-        req, museums(), tickets, hotel_model(getattr(catalog, "version", 0)),
+        req, candidates, tickets, hotel_model(getattr(catalog, "version", 0)),
         catalog.prices(), rate,
         restaurants=catalog.places("restaurant"),
         attractions=catalog.places("attraction"),
+        strict_radius=strict_radius,
     )
+
+
+@app.post("/me/planner")
+def personal_planner(req: PlanRequest, user=Depends(current_user)):
+    forecast = ranking(user["user_id"])
+    by_id = {m["museum_id"]: m for m in museums()}
+    if set(req.museum_ids) - by_id.keys():
+        raise HTTPException(422, "One or more requested museums are unavailable.")
+    model = hotel_model(getattr(catalog, "version", 0))
+    candidates = []
+    for entry in forecast["destinations"]:
+        museum = by_id.get(entry["museum_id"])
+        if not museum or (req.cities and museum.get("city") not in req.cities):
+            continue
+        if req.museum_ids and museum["museum_id"] not in req.museum_ids:
+            continue
+        if model.nearby(museum):
+            candidates.append(museum)
+    if not candidates:
+        raise HTTPException(422, "No matching destinations have a hotel within 10 km.")
+    selected = [m["museum_id"] for m in candidates[:req.days]]
+    plan = plan_for(req.model_copy(update={"museum_ids": selected, "cities": []}),
+                    candidates, strict_radius=True)
+    suitable = [p for p in plan["packages"] if p["days"] and all(d["hotel"] for d in p["days"])]
+    if not suitable:
+        raise HTTPException(422, "No matching itinerary has eligible nearby hotels for this budget.")
+    primary = next((p for p in suitable if p["recommended"]), suitable[0])
+    return {**primary, "packages": suitable, "personalization": forecast["source"],
+            "model_status": forecast.get("model_status"), "model_id": forecast.get("model_id")}
+
+
+class SavedPlanRequest(PlanRequest):
+    title: str = Field(default="My museum trip", min_length=1, max_length=120)
+
+
+@app.post("/me/trips", status_code=201)
+def create_personal_trip(req: SavedPlanRequest, user=Depends(current_user)):
+    title = req.title.strip()
+    if not title:
+        raise HTTPException(422, "Trip title cannot be blank.")
+    plan = personal_planner(req, user)
+    return save_trip(user, title, req.model_dump(exclude={"title"}), plan)
 
 
 class AssistantRequest(BaseModel):
@@ -322,7 +383,7 @@ _CACHEABLE_PREFIXES = ("/museums", "/artifacts", "/people", "/hotels", "/restaur
 async def cache_policy(request: Request, call_next):
     response = await call_next(request)
     path = request.url.path
-    if path.startswith("/site"):
+    if path.startswith(("/site", "/me", "/auth/", "/admin/")):
         response.headers["Cache-Control"] = "no-store"
     elif request.method == "GET" and response.status_code == 200 and path.startswith(_CACHEABLE_PREFIXES):
         response.headers.setdefault("Cache-Control", "public, max-age=300, stale-while-revalidate=600")

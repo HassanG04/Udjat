@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ab2c0000000000000006",
+  "position": {
+    "x": 650,
+    "y": 195,
+    "width": 300,
+    "height": 155,
+    "z": 6,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model health"
+                    }
+                  },
+                  "Property": "Mean reciprocal rank"
+                }
+              },
+              "queryRef": "Model health.Mean reciprocal rank"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mean reciprocal rank'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

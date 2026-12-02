@@ -1,0 +1,380 @@
+{
+  "name": "Udjat",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Activity",
+        "columns": [
+          {
+            "name": "UTC day",
+            "sourceColumn": "activity_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Registrations",
+            "sourceColumn": "signups",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Event count",
+            "sourceColumn": "events",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Wishlist count",
+            "sourceColumn": "wishlists",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Like count",
+            "sourceColumn": "likes",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Visit count",
+            "sourceColumn": "visits",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Daily active users",
+            "sourceColumn": "active_users",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sign-ups",
+            "expression": "SUM('Activity'[Registrations])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Engagements",
+            "expression": "SUM('Activity'[Event count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Wishlist adds",
+            "expression": "SUM('Activity'[Wishlist count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Likes",
+            "expression": "SUM('Activity'[Like count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Recorded visits",
+            "expression": "SUM('Activity'[Visit count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Active on day",
+            "expression": "MAX('Activity'[Daily active users])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Activity",
+            "mode": "directQuery",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(\"dbc-89f0da35-de32.cloud.databricks.com\", \"/sql/1.0/warehouses/e0a262c7b2326a0d\", [Catalog=\"udjat\"]),",
+                "    Catalog = Source{[Name=\"udjat\", Kind=\"Database\"]}[Data],",
+                "    Analytics = Catalog{[Name=\"analytics\", Kind=\"Schema\"]}[Data],",
+                "    View = Analytics{[Name=\"daily_activity\"]}[Data]",
+                "in",
+                "    View"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Forecast",
+        "columns": [
+          {
+            "name": "Museum",
+            "sourceColumn": "museum_name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "sourceColumn": "city",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Interest",
+            "sourceColumn": "interest",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Modeled count",
+            "sourceColumn": "modeled_travelers",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Share",
+            "sourceColumn": "forecast_share",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Model status",
+            "sourceColumn": "model_status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "liking_travelers",
+            "sourceColumn": "liking_travelers",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wishing_travelers",
+            "sourceColumn": "wishing_travelers",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "visiting_travelers",
+            "sourceColumn": "visiting_travelers",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Expected share",
+            "expression": "SUM('Forecast'[Share])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Modeled travelers",
+            "expression": "MAX('Forecast'[Modeled count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Liked",
+            "expression": "SUM('Forecast'[liking_travelers])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Wishlisted",
+            "expression": "SUM('Forecast'[wishing_travelers])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Visited",
+            "expression": "SUM('Forecast'[visiting_travelers])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Forecast",
+            "mode": "directQuery",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(\"dbc-89f0da35-de32.cloud.databricks.com\", \"/sql/1.0/warehouses/e0a262c7b2326a0d\", [Catalog=\"udjat\"]),",
+                "    Catalog = Source{[Name=\"udjat\", Kind=\"Database\"]}[Data],",
+                "    Analytics = Catalog{[Name=\"analytics\", Kind=\"Schema\"]}[Data],",
+                "    View = Analytics{[Name=\"interest_forecast\"]}[Data]",
+                "in",
+                "    View"
+              ]
+            }
+          }
+        ],
+        "description": "Relative destination affinity from the latest complete model snapshot, with a rules fallback. Not bookings or calibrated visit probabilities."
+      },
+      {
+        "name": "Model health",
+        "columns": [
+          {
+            "name": "Status",
+            "sourceColumn": "status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Trained epoch",
+            "sourceColumn": "trained_at",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Training rows",
+            "sourceColumn": "training_rows",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Validation rows",
+            "sourceColumn": "validation_rows",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Hit rate",
+            "sourceColumn": "hit_rate_at_3",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Baseline hit rate",
+            "sourceColumn": "baseline_hit_rate_at_3",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MRR",
+            "sourceColumn": "mrr",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Travelers",
+            "sourceColumn": "modeled_travelers",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Training status",
+            "expression": "SELECTEDVALUE('Model health'[Status], \"Not trained\")",
+            "formatString": ""
+          },
+          {
+            "name": "Training examples",
+            "expression": "COALESCE(MAX('Model health'[Training rows]), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Validation examples",
+            "expression": "COALESCE(MAX('Model health'[Validation rows]), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Held-out hit rate at 3",
+            "expression": "MAX('Model health'[Hit rate])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Popularity baseline at 3",
+            "expression": "MAX('Model health'[Baseline hit rate])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Mean reciprocal rank",
+            "expression": "MAX('Model health'[MRR])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Model snapshot travelers",
+            "expression": "COALESCE(MAX('Model health'[Travelers]), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Trained at UTC",
+            "expression": "VAR t = MAX('Model health'[Trained epoch]) RETURN IF(NOT ISBLANK(t), DATE(1970,1,1) + DIVIDE(t,86400))",
+            "formatString": "yyyy-MM-dd HH:mm"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Model health",
+            "mode": "directQuery",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(\"dbc-89f0da35-de32.cloud.databricks.com\", \"/sql/1.0/warehouses/e0a262c7b2326a0d\", [Catalog=\"udjat\"]),",
+                "    Catalog = Source{[Name=\"udjat\", Kind=\"Database\"]}[Data],",
+                "    Analytics = Catalog{[Name=\"analytics\", Kind=\"Schema\"]}[Data],",
+                "    View = Analytics{[Name=\"model_health\"]}[Data]",
+                "in",
+                "    View"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Trips",
+        "columns": [
+          {
+            "name": "UTC day",
+            "sourceColumn": "activity_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Trip count",
+            "sourceColumn": "saved_trips",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Planners",
+            "sourceColumn": "trip_planners",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Saved trips",
+            "expression": "SUM('Trips'[Trip count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Peak daily planners",
+            "expression": "MAX('Trips'[Planners])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Trips",
+            "mode": "directQuery",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(\"dbc-89f0da35-de32.cloud.databricks.com\", \"/sql/1.0/warehouses/e0a262c7b2326a0d\", [Catalog=\"udjat\"]),",
+                "    Catalog = Source{[Name=\"udjat\", Kind=\"Database\"]}[Data],",
+                "    Analytics = Catalog{[Name=\"analytics\", Kind=\"Schema\"]}[Data],",
+                "    View = Analytics{[Name=\"trip_activity\"]}[Data]",
+                "in",
+                "    View"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

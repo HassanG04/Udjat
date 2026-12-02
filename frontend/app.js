@@ -17,7 +17,7 @@ const I18N = {
     skip: "Skip to content",
     nav_museums: "Museums", nav_artifacts: "Artifacts", nav_people: "People",
     nav_hotels: "Hotels", nav_guide: "Ask Udjat", nav_planner: "Plan a trip", nav_weather: "Weather",
-    nav_privacy: "Privacy & Copyright",
+    nav_privacy: "Privacy & Copyright", nav_admin: "Admin", nav_login: "Sign in / Register", nav_account: "My Trips",
     lang_btn: "AR", lang_label: "Switch language to Arabic",
     footer_tag: "The udjat, the Eye of Horus, was worn for protection on every journey. We built this one for yours.",
     hero_h1: "Follow the Nile through seven thousand years.",
@@ -53,7 +53,7 @@ const I18N = {
     skip: "تخطي إلى المحتوى",
     nav_museums: "المتاحف", nav_artifacts: "الآثار", nav_people: "الشخصيات",
     nav_hotels: "الفنادق", nav_guide: "اسأل أوجات", nav_planner: "خطط لرحلتك", nav_weather: "الطقس",
-    nav_privacy: "الخصوصية وحقوق النشر",
+    nav_privacy: "الخصوصية وحقوق النشر", nav_admin: "الإدارة", nav_login: "دخول / تسجيل", nav_account: "رحلاتي",
     lang_btn: "EN", lang_label: "التبديل إلى الإنجليزية",
     footer_tag: "كانت عين حورس (أوجات) تُحمل للحماية في كل رحلة، وقد صممنا هذا الدليل لرحلتك في مصر.",
     hero_h1: "اتبع النيل عبر سبعة آلاف عام من الحضارة.",
@@ -118,11 +118,12 @@ function applyLanguage() {
   }
   const skip = document.querySelector(".skip");
   if (skip) skip.textContent = t("skip");
-  const navMap = { museums: "nav_museums", artifacts: "nav_artifacts", people: "nav_people", hotels: "nav_hotels", guide: "nav_guide", planner: "nav_planner", weather: "nav_weather" };
+  const navMap = { museums: "nav_museums", artifacts: "nav_artifacts", people: "nav_people", hotels: "nav_hotels", guide: "nav_guide", planner: "nav_planner", weather: "nav_weather", admin: "nav_admin" };
   document.querySelectorAll("[data-nav]").forEach((a) => {
     const k = navMap[a.dataset.nav];
     if (k) a.textContent = t(k);
   });
+  if (typeof syncAuthUI === "function") syncAuthUI();
   const fNav = document.querySelector("[data-footer-nav]");
   if (fNav) {
     const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_planner", "nav_privacy"];
@@ -178,8 +179,9 @@ const toStore = (path, data) => {
 const storable = (path) => /^\/(museums|artifacts|people|hotels|restaurants|attractions)(\/|$|\?)/.test(path);
 
 function api(path, opts) {
-  if (!opts && cache.has(path)) return cache.get(path);
-  if (!opts && storable(path)) {
+  const cacheable = !opts && !/^\/(me|admin|auth)(\/|$|\?)/.test(path);
+  if (cacheable && cache.has(path)) return cache.get(path);
+  if (cacheable && storable(path)) {
     const saved = fromStore(path);
     if (saved) {
       const ready = Promise.resolve(saved);
@@ -189,23 +191,183 @@ function api(path, opts) {
     }
   }
   const pending = fetchApi(path, opts);
-  if (!opts) {
+  if (cacheable) {
     cache.set(path, pending);
     pending.then((data) => { if (storable(path)) toStore(path, data); }, () => cache.delete(path));
   }
   return pending;
 }
 
-function fetchApi(path, opts) {
-  return fetch(API + path, opts).then(async (res) => {
+const AUTH_KEY = "udjat-auth-v1";
+function getSession() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+    if (!raw || typeof raw.access_token !== "string" || !raw.user) return null;
+    if (raw.expires_at && Number(raw.expires_at) <= Date.now()) {
+      localStorage.removeItem(AUTH_KEY);
+      return null;
+    }
+    return raw;
+  } catch { return null; }
+}
+function setSession(payload) {
+  const expiresAt = Date.now() + Math.max(60, Number(payload?.expires_in) || 7 * 86400) * 1000;
+  const session = { access_token: payload.access_token, expires_at: expiresAt, user: payload.user };
+  try { localStorage.setItem(AUTH_KEY, JSON.stringify(session)); } catch { /* storage optional */ }
+  syncAuthUI();
+  syncTopbarHeight();
+  return session;
+}
+function clearSession() {
+  try { localStorage.removeItem(AUTH_KEY); } catch { /* storage optional */ }
+  syncAuthUI();
+  syncTopbarHeight();
+}
+function syncAuthUI() {
+  const s = getSession();
+  const user = s?.user || null;
+  const isAdmin = user?.role === "admin";
+  const topBtn = document.getElementById("top-auth-btn");
+  const topLabel = document.getElementById("top-auth-label");
+  const navAuth = document.getElementById("nav-auth-link");
+  const topAdmin = document.getElementById("top-admin-link");
+  const navAdmin = document.getElementById("nav-admin-link");
+  const isAr = currentLang === "ar";
+  if (topAdmin) { topAdmin.hidden = !isAdmin; topAdmin.textContent = t("nav_admin"); }
+  if (navAdmin) { navAdmin.hidden = !isAdmin; navAdmin.textContent = t("nav_admin"); }
+  if (topBtn && topLabel) {
+    if (user) {
+      topBtn.href = "#/account";
+      topBtn.classList.add("signed-in");
+      topLabel.textContent = user.fname || user.username || t("nav_account");
+      topBtn.setAttribute("aria-label", isAr ? `حسابي: ${user.username}` : `Account: ${user.username}`);
+    } else {
+      topBtn.href = "#/login";
+      topBtn.classList.remove("signed-in");
+      topLabel.textContent = t("nav_login");
+      topBtn.setAttribute("aria-label", t("nav_login"));
+    }
+  }
+  if (navAuth) {
+    navAuth.href = user ? "#/account" : "#/login";
+    navAuth.textContent = user ? `${t("nav_account")} (${user.username})` : t("nav_login");
+  }
+}
+
+const needsAuth = (path) => /^\/(me|admin|auth\/logout)(\/|$|\?)/.test(path);
+
+function authHeaders(path, baseHeaders = {}, forceAuth = false) {
+  const headers = { ...baseHeaders };
+  if (forceAuth || needsAuth(path)) {
+    const token = getSession()?.access_token;
+    if (token && !headers.Authorization) headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+function parseErrorDetail(data, status) {
+  const detail = data?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail) && detail.length) {
+    const firstErr = detail[0];
+    const loc = Array.isArray(firstErr?.loc) ? firstErr.loc.filter((x) => x !== "body").join(".") : "";
+    const msg = typeof firstErr?.msg === "string" ? firstErr.msg : "";
+    if (msg) return loc ? `${pretty(loc)}: ${msg}` : msg;
+    return "Please check the values you entered and try again.";
+  }
+  return `The server returned error ${status}. Try again in a moment.`;
+}
+
+const wrapNetworkError = (err) => {
+  if (err?.name === "AbortError") throw err;
+  throw new Error(currentLang === "ar"
+    ? "تعذّر الاتصال بخادم أوجات حالياً. يرجى المحاولة مرة أخرى بعد لحظات."
+    : "Cannot reach the Udjat API right now. Please try again in a moment.");
+};
+
+function fetchApi(path, opts = {}) {
+  const { auth, ...fetchOpts } = opts || {};
+  const headers = authHeaders(path, fetchOpts.headers || {}, Boolean(auth));
+  return fetch(API + path, { ...fetchOpts, headers }).catch(wrapNetworkError).then(async (res) => {
+    if (res.status === 204) return null;
     const data = await res.json().catch(() => null);
     if (!res.ok || data == null) {
-      const detail = data?.detail;
-      throw new Error(typeof detail === "string" ? detail : Array.isArray(detail) ?
-        "Please check the values you entered and try again." : `The server returned error ${res.status}. Try again in a moment.`);
+      if (res.status === 401 && (auth || needsAuth(path))) clearSession();
+      const err = new Error(parseErrorDetail(data, res.status));
+      err.status = res.status;
+      throw err;
     }
     return data;
   });
+}
+
+async function fetchAuthText(path) {
+  const headers = authHeaders(path, {}, true);
+  const res = await fetch(API + path, { headers }).catch(wrapNetworkError);
+  if (!res.ok) {
+    if (res.status === 401) clearSession();
+    const errPayload = await res.json().catch(() => null);
+    const err = new Error(parseErrorDetail(errPayload, res.status));
+    err.status = res.status;
+    throw err;
+  }
+  return res.text();
+}
+
+function newUuid() {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
+async function sendHistorySignal(museumId, action, eventId = newUuid()) {
+  if (!getSession()?.access_token) return null;
+  return fetchApi("/me/history", {
+    method: "POST",
+    auth: true,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ event_id: eventId, museum_id: museumId, action }),
+  });
+}
+
+function parseCsv(text) {
+  const clean = String(text || "").replace(/^\ufeff/, "").trim();
+  if (!clean) return [];
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQuotes) {
+      if (ch === '"' && clean[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') inQuotes = false;
+      else cell += ch;
+    } else if (ch === '"') inQuotes = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  row.push(cell); rows.push(row);
+  const [header, ...body] = rows;
+  if (!header?.length) return [];
+  return body.filter((r) => r.length && r.some((v) => v !== ""))
+    .map((r) => Object.fromEntries(header.map((k, idx) => [k.trim(), r[idx] ?? ""])));
+}
+
+async function hydrateSession() {
+  const s = getSession();
+  if (!s) return null;
+  try {
+    const user = await fetchApi("/me", { auth: true });
+    const next = { ...s, user };
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify(next)); } catch { /* optional */ }
+    syncAuthUI();
+    return user;
+  } catch (e) {
+    if (e.status === 401) clearSession();
+    return null;
+  }
 }
 
 // once the first page is up, quietly load the main lists so the other pages open at once
@@ -441,6 +603,93 @@ const wxInfo = (code) => {
   return ["partly", "Mixed", "متقلب"];
 };
 const wxIcon = (kind) => `<svg class="i-wx" viewBox="0 0 24 24" aria-hidden="true">${WX_ICONS[kind] || WX_ICONS.partly}</svg>`;
+const wxSceneHTML = (kind) => {
+  const sun = kind === "clear" || kind === "partly" ? '<span class="wx-sun-glow"></span>' : "";
+  const clouds = kind === "partly" || kind === "cloud" || kind === "rain" || kind === "storm"
+    ? '<span class="wx-cloud c1"></span><span class="wx-cloud c2"></span>'
+    : "";
+  const precip = kind === "rain" || kind === "storm"
+    ? '<span class="wx-drops"><i></i><i></i><i></i><i></i><i></i></span>'
+    : (kind === "snow" ? '<span class="wx-flakes"><i></i><i></i><i></i><i></i><i></i></span>' : "");
+  const extra = kind === "fog"
+    ? '<span class="wx-mist m1"></span><span class="wx-mist m2"></span>'
+    : (kind === "storm" ? '<span class="wx-bolt"></span>' : "");
+  return `${sun}${clouds}${precip}${extra}`;
+};
+const wxDaysHTML = (d, dayName, isAr, maxDays = d.time.length) => d.time.slice(0, maxDays).map((t, i) => {
+  const [k, e, a] = wxInfo(d.weather_code[i]);
+  const r = Math.round;
+  const label = i === 0 ? (isAr ? "اليوم" : "Today") : dayName.format(new Date(t + "T12:00:00"));
+  const cond = isAr ? a : e;
+  const uv = d.uv_index_max?.[i];
+  const rain = d.precipitation_probability_max?.[i];
+  const wind = d.wind_speed_10m_max?.[i];
+  return `<li class="wx-day" tabindex="0" role="button" aria-pressed="false" data-idx="${i}" data-kind="${k}"
+    data-label="${esc(label)}" data-cond="${esc(cond)}" data-max="${r(d.temperature_2m_max[i])}" data-min="${r(d.temperature_2m_min[i])}"
+    data-uv="${uv != null ? r(uv) : ""}" data-rain="${rain != null ? r(rain) : ""}" data-wind="${wind != null ? r(wind) : ""}"
+    title="${esc(cond)}"><div class="wx-fx" aria-hidden="true">${wxSceneHTML(k)}</div>
+    <span class="wx-d-name">${esc(label)}</span>${wxIcon(k)}<b>${r(d.temperature_2m_max[i])}°</b><small>${r(d.temperature_2m_min[i])}°</small></li>`;
+}).join("");
+
+function wireWeatherCard(card, isAr) {
+  const list = card?.querySelector(".wx-days");
+  const nowEl = card?.querySelector(".wx-now");
+  const head = card?.querySelector(".ticket-head");
+  const backdrop = card?.querySelector(".wx-backdrop");
+  if (!list || !nowEl || !backdrop) return;
+  const baseNow = nowEl.innerHTML;
+  const baseIcon = head?.querySelector(".i-wx")?.outerHTML || "";
+  let lockedIdx = null;
+  const showDay = (li) => {
+    const kind = li.dataset.kind || "partly";
+    const meta = [
+      `${isAr ? "أعلى/أدنى" : "High/low"} ${li.dataset.max}° / ${li.dataset.min}°`,
+      li.dataset.rain !== "" ? `${isAr ? "مطر" : "Rain"} ${li.dataset.rain}%` : "",
+      li.dataset.uv !== "" ? `${isAr ? "الأشعة" : "UV"} ${li.dataset.uv}` : "",
+      li.dataset.wind !== "" ? `${isAr ? "الرياح" : "Wind"} ${li.dataset.wind} ${isAr ? "كم/س" : "km/h"}` : "",
+    ].filter(Boolean).join(" · ");
+    nowEl.innerHTML = `<b class="wx-temp">${esc(li.dataset.max)}°</b><div><strong>${esc(li.dataset.label)} · ${esc(li.dataset.cond)}</strong><span>${esc(meta)}</span></div>`;
+    const headIcon = head?.querySelector(".i-wx");
+    if (headIcon) headIcon.outerHTML = wxIcon(kind);
+    card.dataset.fx = kind;
+    backdrop.innerHTML = wxSceneHTML(kind);
+    list.querySelectorAll(".wx-day").forEach((el) => {
+      const on = el === li;
+      el.classList.toggle("is-active", on);
+      el.setAttribute("aria-pressed", String(on && lockedIdx === li.dataset.idx));
+    });
+  };
+  const reset = () => {
+    lockedIdx = null;
+    nowEl.innerHTML = baseNow;
+    const headIcon = head?.querySelector(".i-wx");
+    if (headIcon && baseIcon) headIcon.outerHTML = baseIcon;
+    delete card.dataset.fx;
+    backdrop.innerHTML = "";
+    list.querySelectorAll(".wx-day").forEach((el) => {
+      el.classList.remove("is-active");
+      el.setAttribute("aria-pressed", "false");
+    });
+  };
+  list.querySelectorAll(".wx-day").forEach((li) => {
+    li.addEventListener("mouseenter", () => { if (lockedIdx == null) showDay(li); });
+    li.addEventListener("focus", () => showDay(li));
+    li.addEventListener("click", () => {
+      if (lockedIdx === li.dataset.idx) reset();
+      else { lockedIdx = li.dataset.idx; showDay(li); }
+    });
+    li.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); }
+      else if (e.key === "Escape") reset();
+    });
+  });
+  list.addEventListener("mouseleave", () => {
+    if (lockedIdx == null && !list.contains(document.activeElement)) reset();
+  });
+  card.addEventListener("focusout", (e) => {
+    if (lockedIdx == null && !card.contains(e.relatedTarget)) reset();
+  });
+}
 
 /* Which sites are mostly outdoors (temples, tombs, pyramids) and which are indoor museums */
 const OUTDOOR_SITES = new Set(["abu_simbel", "deir_el_bahari", "dendera", "edfu", "giza_pyramids", "karnak", "luxor_temple", "saqqara", "valley_of_the_kings"]);
@@ -519,10 +768,7 @@ async function pageWeather(page) {
     const w = data[ci]; if (!w?.current || !w?.daily) return "";
     const now = w.current, d = w.daily;
     const [kind, en, ar] = wxInfo(now.weather_code);
-    const days = d.time.map((t, i) => {
-      const [k, e, a] = wxInfo(d.weather_code[i]);
-      return `<li title="${esc(isAr ? a : e)}"><span>${i === 0 ? (isAr ? "اليوم" : "Today") : esc(dayName.format(new Date(t + "T12:00:00")))}</span>${wxIcon(k)}<b>${r(d.temperature_2m_max[i])}°</b><small>${r(d.temperature_2m_min[i])}°</small></li>`;
-    }).join("");
+    const days = wxDaysHTML(d, dayName, isAr, 7);
     const sites = c.sites.map((m) => {
       const g = visitGrade(m.museum_id, d.temperature_2m_max[0], d.weather_code[0], d.uv_index_max[0]);
       picks.push({ m, g, max: d.temperature_2m_max[0], city: c.name });
@@ -536,8 +782,9 @@ async function pageWeather(page) {
         <span class="tag">${isOutdoor(m.museum_id) ? (isAr ? "في الهواء الطلق" : "Open-air") : (isAr ? "داخلي" : "Indoor")}</span>
         ${gradeBadge(g, isAr)}<p>${esc(gradeTip(m.museum_id, g, isAr))}</p>${best}</li>`;
     }).join("");
-    return `<section class="ticket-card wx-city">
-      <div class="ticket-head">${wxIcon(kind)}<h2>${esc(c.name)}</h2></div>
+    return `<section class="ticket-card wx-city weather-card">
+      <div class="wx-backdrop" aria-hidden="true"></div>
+      <div class="ticket-head">${wxIcon(kind)}<h2>${esc(cityLabel(c.name))}</h2></div>
       <div class="wx-now"><b class="wx-temp">${r(now.temperature_2m)}°</b>
         <div><strong>${esc(isAr ? ar : en)}</strong><span>${isAr ? "الإحساس" : "Feels like"} ${r(now.apparent_temperature)}° · ${isAr ? "أعلى/أدنى" : "High/low"} ${r(d.temperature_2m_max[0])}° / ${r(d.temperature_2m_min[0])}°</span></div></div>
       <dl class="wx-details">
@@ -554,13 +801,14 @@ async function pageWeather(page) {
     </section>`;
   }).join("");
   picks.sort((a, b) => b.g - a.g || a.max - b.max);
-  const top = picks.slice(0, 4).map((p) => `<a class="wx-pick" href="#/museum/${encodeURIComponent(p.m.museum_id)}">${gradeBadge(p.g, isAr)}<b>${esc(p.m.museum_name)}</b><span>${esc(p.city)} · ${r(p.max)}°</span></a>`).join("");
+  const top = picks.slice(0, 4).map((p) => `<a class="wx-pick" href="#/museum/${encodeURIComponent(p.m.museum_id)}">${gradeBadge(p.g, isAr)}<b>${esc(p.m.museum_name)}</b><span>${esc(cityLabel(p.city))} · ${r(p.max)}°</span></a>`).join("");
   $app.innerHTML = head + `
     <section class="wx-top"><h2>${isAr ? "أفضل الأماكن للزيارة اليوم" : "Best places to visit today"}</h2><div class="wx-picks">${top}</div>
       <p class="wx-legend">${gradeBadge(4, isAr)} ${gradeBadge(3, isAr)} ${gradeBadge(2, isAr)} ${gradeBadge(1, isAr)}
         <span>${isAr ? "التقييم يعتمد على حرارة اليوم والشمس والمطر، وعلى كون الموقع مفتوحاً أو داخلياً." : "Grades use today's high temperature, sun and rain, and whether the site is open-air or indoors."}</span></p></section>
     <div class="wx-cities">${cards}</div>
     <p class="wx-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">${isAr ? "بيانات الطقس من Open-Meteo.com" : "Weather data by Open-Meteo.com"}</a></p>`;
+  $app.querySelectorAll(".wx-city").forEach((card) => wireWeatherCard(card, isAr));
 }
 
 /* planner: mark the package that suits the coming days' weather best */
@@ -603,7 +851,7 @@ async function loadWeather(el, m, isAr) {
   if (!el || m.latitude === "" || m.latitude == null || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
     "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m" +
-    "&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max&timezone=Africa%2FCairo&forecast_days=5";
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,wind_speed_10m_max&timezone=Africa%2FCairo&forecast_days=5";
   try {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
     const res = await fetch(url, { signal: ctl.signal });
@@ -614,17 +862,15 @@ async function loadWeather(el, m, isAr) {
     const r = Math.round, now = d.current, day = d.daily;
     const [kind, en, ar] = wxInfo(now.weather_code);
     const dayName = new Intl.DateTimeFormat(isAr ? "ar-EG" : "en-GB", { weekday: "short", timeZone: "Africa/Cairo" });
-    const days = day.time.map((t, i) => {
-      const [k, e, a] = wxInfo(day.weather_code[i]);
-      return `<li title="${esc(isAr ? a : e)}"><span>${i === 0 ? (isAr ? "اليوم" : "Today") : esc(dayName.format(new Date(t + "T12:00:00")))}</span>${wxIcon(k)}<b>${r(day.temperature_2m_max[i])}°</b><small>${r(day.temperature_2m_min[i])}°</small></li>`;
-    }).join("");
+    const days = wxDaysHTML(day, dayName, isAr, 5);
     const maxToday = day.temperature_2m_max[0], uv = day.uv_index_max[0];
     const tips = [
       maxToday >= 38 && (isAr ? "حر شديد اليوم: زر المواقع المفتوحة في الصباح الباكر واحمل الماء." : "Very hot today: visit open-air sites early in the morning and carry water."),
       uv >= 8 && (isAr ? "الأشعة فوق البنفسجية مرتفعة جداً: قبعة وواقي شمس." : "Very high UV: bring a hat and sunscreen."),
     ].filter(Boolean);
     el.innerHTML = `
-      <div class="ticket-head">${wxIcon(kind)}<h2>${isAr ? "الطقس في " : "Weather in "}${esc(m.city || m.museum_name)}</h2></div>
+      <div class="wx-backdrop" aria-hidden="true"></div>
+      <div class="ticket-head">${wxIcon(kind)}<h2>${isAr ? "الطقس في " : "Weather in "}${esc(cityLabel(m.city || m.museum_name))}</h2></div>
       <div class="wx-now">
         <b class="wx-temp">${r(now.temperature_2m)}°</b>
         <div><strong>${esc(isAr ? ar : en)}</strong>
@@ -634,6 +880,7 @@ async function loadWeather(el, m, isAr) {
       ${tips.map((x) => `<p class="wx-tip">${esc(x)}</p>`).join("")}
       <p class="wx-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">${isAr ? "بيانات الطقس من Open-Meteo.com" : "Weather data by Open-Meteo.com"}</a></p>`;
     el.hidden = false;
+    wireWeatherCard(el, isAr);
   } catch { /* no weather: the page works without it */ }
 }
 
@@ -981,14 +1228,14 @@ function journeySVG(cities) {
     <defs>
       <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DC8A"/><stop offset="1" stop-color="#B8901F"/></linearGradient>
       <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0.06" stop-color="#143F66" stop-opacity="0"/>
-        <stop offset="0.28" stop-color="#143F66" stop-opacity="1"/>
-        <stop offset="0.72" stop-color="#143F66" stop-opacity="1"/>
-        <stop offset="0.94" stop-color="#143F66" stop-opacity="0"/>
+        <stop offset="0.06" style="stop-color:var(--sea-fill, #143F66);stop-opacity:0"/>
+        <stop offset="0.22" style="stop-color:var(--sea-fill, #143F66);stop-opacity:1"/>
+        <stop offset="0.86" style="stop-color:var(--sea-fill, #143F66);stop-opacity:1"/>
+        <stop offset="0.98" style="stop-color:var(--sea-fill, #143F66);stop-opacity:0"/>
       </linearGradient>
     </defs>
     <path class="sea" d="${coast}"></path>
-    <text class="sea-label" x="${W - 22}" y="22" text-anchor="end">${esc(seaLabel)}</text>
+    <text class="sea-label" x="${Math.round(W * 0.66)}" y="21" text-anchor="middle">${esc(seaLabel)}</text>
     <path class="river ghost" d="${mainD}"></path>
     <path class="river ghost thin" d="${g.path(NILE_DAMIETTA)}"></path>
     <path class="river travelled" id="travelled" d="${mainD}"></path>
@@ -1357,7 +1604,15 @@ async function pageMuseum(page, id) {
           <div class="fact"><small>${esc(t("cnt_people"))}</small>${fmt(m.person_count)}</div>
           ${extraFacts(m, ["museum_name", "city", "governorate", "country", "address", "artifact_count", "person_count"])}
         </div>
-        <a class="btn" href="#/planner?museum=${encodeURIComponent(m.museum_id)}">${isAr ? "خطط لرحلة إلى هنا" : "Plan a trip here"}</a>
+        <div class="museum-top-actions">
+          <a class="btn" href="#/planner?museum=${encodeURIComponent(m.museum_id)}">${isAr ? "خطط لرحلة إلى هنا" : "Plan a trip here"}</a>
+          <div class="museum-signals" id="museum-signals">
+            <button type="button" class="sig-btn" data-sig="like">♡ ${isAr ? "إعجاب" : "Like"}</button>
+            <button type="button" class="sig-btn" data-sig="wishlist">☆ ${isAr ? "قائمة الرغبات" : "Wishlist"}</button>
+            <button type="button" class="sig-btn" data-sig="visit">✓ ${isAr ? "تمت الزيارة" : "Visited"}</button>
+          </div>
+          <p class="sig-note meta" id="sig-note" hidden></p>
+        </div>
       </div>
       <div class="museum-info-cards">
         ${ticketBlock(m, isAr)}
@@ -1376,6 +1631,7 @@ async function pageMuseum(page, id) {
     </div>`;
   $app.className = "";
   hydrate($app);
+  wireMuseumSignals(page, m.museum_id, isAr);
   const map = drawMap(document.getElementById("map"), [m], 14);
   loadWeather(document.getElementById("weather"), m, isAr);
   page.cleanups.push(() => map?.remove());
@@ -1824,6 +2080,9 @@ async function pagePlanner(page, params) {
         </div>
         <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="${isAr ? "شريط الميزانية" : "Budget slider"}">
         <p class="hint" id="hint"></p>
+        ${getSession()?.access_token
+          ? `<label class="check personalize-toggle" id="personalize-wrap"><input id="use-personal" type="checkbox" ${params.get("personal") !== "0" ? "checked" : ""}><span>${isAr ? "تخصيص الرحلات حسب سجلي واهتماماتي المحفوظة" : "Personalize using my saved interests & history"}</span><a href="#/account">${isAr ? "إدارة الاهتمامات" : "Edit interests"}</a></label>`
+          : `<p class="meta personalize-hint"><a href="#/login?next=planner">${isAr ? "سجّل الدخول" : "Sign in"}</a> ${isAr ? "لتخصيص الرحلات وحفظ خططك في قائمة السفر." : "to personalize routes from your history and save trips to your playlist."}</p>`}
 
         <div class="planner-primary-actions">
           <button class="btn" id="go" type="submit">${esc(t("teaser_go"))}</button>
@@ -1968,21 +2227,44 @@ async function pagePlanner(page, params) {
     map = null;
     btn.disabled = true; btn.textContent = isAr ? "جاري تخطيط رحلتك…" : "Planning your trip…";
     out.innerHTML = loading(isAr ? "جاري تجهيز ٣ باقات مريحة" : "Building your 3 comfortable packages", 3);
+    const usePersonal = Boolean(getSession()?.access_token && $("use-personal")?.checked);
     try {
-      const [plan, extras] = await Promise.all([
-        api("/planner", {
+      const plannerCall = async () => {
+        if (usePersonal) {
+          try {
+            return await api("/me/planner", {
+              method: "POST", auth: true, headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body), signal: page.controller.signal,
+            });
+          } catch (err) {
+            if (err.status === 422 && body.museum_ids?.length) {
+              return api("/planner", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body), signal: page.controller.signal,
+              });
+            }
+            throw err;
+          }
+        }
+        return api("/planner", {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body), signal: page.controller.signal,
-        }),
-        extrasReq,
-      ]);
+        });
+      };
+      const [plan, extras] = await Promise.all([plannerCall(), extrasReq]);
       if (page !== activePage) return;
       const [allHotels, allRestaurants, allAttractions] = extras;
       const byMuseum = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
       const packages = await ensureThreePackages(plan, body, museums, allHotels, allRestaurants, allAttractions);
       if (page !== activePage) return;
 
-      out.innerHTML = renderPackagePicker(packages, body, byMuseum, allHotels);
+      const srcLabel = plan.personalization ? (({
+        learned_history: isAr ? "مخصص بتوقع الذكاء الاصطناعي وسجل تفاعلاتك" : "Personalized by interest forecasting model + history",
+        history: isAr ? "مخصص من سجل زياراتك وتفاعلاتك" : "Personalized from your interaction history",
+        preferences: isAr ? "مخصص من المدن والاهتمامات المحفوظة" : "Personalized from your saved interests",
+        catalog: isAr ? "ترتيب الدليل العام" : "Catalog ranking",
+      })[plan.personalization] || plan.personalization) : "";
+      out.innerHTML = `${srcLabel ? `<div class="personalize-banner">✦ ${esc(srcLabel)}</div>` : ""}${renderPackagePicker(packages, body, byMuseum, allHotels)}`;
       hydrate(out);
       labelPackagesForWeather(out, packages, byMuseum);
       slideTimers = startPackageSlideshows(out);
@@ -2564,7 +2846,7 @@ function renderBookingHub(plan, cur) {
     </section>`;
 }
 
-function renderPlan(plan, req) {
+function renderPlan(plan, req, opts = {}) {
   const isAr = currentLang === "ar";
   const cur = plan.currency || req.currency;
   const budget = plan.budget ?? req.budget, hotels = plan.estimated_hotel_cost;
@@ -2573,7 +2855,12 @@ function renderPlan(plan, req) {
   const money = (value) => value == null ? (isAr ? "السعر عند الحجز" : "See booking link") : `${fmt(value)} ${esc(cur)}`;
   const title = isAr ? (plan.title_ar || plan.title || "رحلتك") : (plan.title || "Your trip");
   return `
-    <div class="plan-head"><h2>${esc(title)}</h2>${planActions()}</div>
+    <div class="plan-head"><h2>${esc(title)}</h2>${planActions(opts)}</div>
+    ${opts.readonlySaved ? "" : `<form class="save-trip-bar" id="save-trip-form" hidden>
+      <input type="text" id="save-trip-title" maxlength="120" required value="${esc(title)}" aria-label="${isAr ? "اسم الرحلة" : "Trip playlist title"}">
+      <button class="btn small" type="submit">${isAr ? "تأكيد الحفظ" : "Save trip"}</button>
+      <span class="meta" id="save-trip-msg"></span>
+    </form>`}
     ${plan.summary ? `<p class="plan-summary">${esc(plan.summary)}</p>` : ""}
     ${renderBookingHub(plan, cur)}
     <div class="budget-bar">
@@ -2622,15 +2909,65 @@ function renderPlan(plan, req) {
     ${plan.notes?.length ? `<div class="notes"><ul>${plan.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}`;
 }
 
-const planActions = () => `<div class="plan-actions">
+const planActions = (opts = {}) => `<div class="plan-actions">
+  ${opts.readonlySaved ? "" : `<button class="btn small" data-act="save-trip" type="button">${currentLang === "ar" ? "حفظ في رحلاتي" : "Save to my trips"}</button>`}
   <button class="btn small ghost" data-act="share" type="button">${currentLang === "ar" ? "مشاركة الخطة" : "Share plan"}</button>
   <button class="btn small ghost" data-act="print" type="button">${currentLang === "ar" ? "طباعة" : "Print plan"}</button></div>`;
 
 function wirePlan(out, plan, req, museums) {
   const query = new URLSearchParams({ budget: req.budget, currency: req.currency, days: req.days, travelers: req.travelers, go: 1 });
-  if (req.museum_ids.length) query.set("museums", req.museum_ids.join(","));
+  if (req.museum_ids?.length) query.set("museums", req.museum_ids.join(","));
   if (plan.id) query.set("pkg", plan.id);
   const link = `${location.origin}${location.pathname}#/planner?${query}`;
+  const saveTrigger = out.querySelector("[data-act=save-trip]");
+  const saveForm = out.querySelector("#save-trip-form");
+  if (saveTrigger && saveForm) {
+    saveTrigger.onclick = () => {
+      if (!getSession()?.access_token) {
+        location.hash = "#/login?next=planner";
+        return;
+      }
+      saveForm.hidden = !saveForm.hidden;
+      if (!saveForm.hidden) out.querySelector("#save-trip-title")?.focus();
+    };
+    saveForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const titleInput = out.querySelector("#save-trip-title");
+      const msg = out.querySelector("#save-trip-msg");
+      const submitBtn = saveForm.querySelector("button[type=submit]");
+      const title = (titleInput?.value || "").trim();
+      if (!title) return;
+      submitBtn.disabled = true;
+      msg.textContent = currentLang === "ar" ? "جاري الحفظ…" : "Saving…";
+      try {
+        await api("/me/trips", {
+          method: "POST", auth: true, headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            budget: Number(req.budget) || 800,
+            currency: req.currency || "USD",
+            days: Math.max(1, (plan.days || []).length || Number(req.days) || 1),
+            travelers: Number(req.travelers) || 2,
+            museum_ids: uniq((plan.days || []).flatMap((d) => (d.items || []).filter((it) => it.type === "museum").map((it) => it.id))) || req.museum_ids || [],
+            cities: req.cities || [],
+            notes: req.notes || "",
+            allow_multi_hotel: Boolean(req.allow_multi_hotel),
+            restaurant_ids: req.restaurant_ids || [],
+            dining_styles: req.dining_styles || [],
+            attraction_ids: req.attraction_ids || [],
+            title,
+          }),
+        });
+        saveTrigger.textContent = currentLang === "ar" ? "تم الحفظ ✓" : "Saved ✓";
+        msg.innerHTML = currentLang === "ar"
+          ? `تمت الإضافة لقائمتك · <a href="#/account">عرض رحلاتي →</a>`
+          : `Added to your playlist · <a href="#/account">Open My Trips →</a>`;
+      } catch (err) {
+        msg.textContent = err.message || "Could not save trip.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    };
+  }
   out.querySelector("[data-act=print]").onclick = () => window.print();
   out.querySelector("[data-act=share]").onclick = async (e) => {
     try {
@@ -3687,7 +4024,7 @@ function pagePrivacy() {
         <article class="panel policy-card">
           <h2>٣. الخصوصية والتخزين المحلي والميزات الصوتية</h2>
           <ul>
-            <li><strong>بدون حسابات أو تتبع إعلاني:</strong> لا يتطلب الموقع تسجيل دخول ولا يستخدم ملفات تعريف ارتباط إعلانية أو تحليلات تتبع شخصية.</li>
+            <li><strong>حسابات اختيارية وبدون تتبع إعلاني:</strong> إنشاء الحساب اختياري لحفظ قوائم رحلاتك وتخصيص المسارات؛ تبقى رموز الجلسة داخل متصفحك فقط ولا تُستخدم أي ملفات تعريف أو تحليلات تتبع إعلانية.</li>
             <li><strong>التخزين المحلي:</strong> يحفظ المتصفح فقط تفضيلاتك في <code>localStorage</code> مثل المظهر (<code>udjat-theme</code>) واللغة (<code>udjat-lang</code>).</li>
             <li><strong>تحريك الصور:</strong> يعمل رصد ملامح التماثيل والصور محلياً داخل متصفحك (MediaPipe FaceMesh) دون استخدام الكاميرا أو جمع أي بيانات حيوية للزوار.</li>
             <li><strong>اسأل أوجات:</strong> تُعالج الأسئلة محلياً عبر مرشد القواعد والبحث أولاً، وتخضع لمرشح أمان قبل المعالجة؛ وعند تفعيل رمز <code>HF_TOKEN</code> تُرسل مقتطفات الاستعلام عبر واجهة Hugging Face لصياغة الإجابة فقط.</li>
@@ -3719,7 +4056,7 @@ function pagePrivacy() {
         <article class="panel policy-card">
           <h2>3. Visitor Privacy, Camera &amp; Browser Storage</h2>
           <ul>
-            <li><strong>No accounts or ad tracking:</strong> Udjat does not require registration and stores zero third-party advertising trackers.</li>
+            <li><strong>Optional accounts &amp; zero ad tracking:</strong> Creating a traveler account is optional for saved trip playlists and personalized itineraries; bearer tokens stay in your browser and zero third-party advertising trackers are used.</li>
             <li><strong>Local preferences:</strong> Only lightweight UI settings (<code>udjat-theme</code>, <code>udjat-lang</code>, and optional avatar cache metadata) are saved locally in your browser's <code>localStorage</code>.</li>
             <li><strong>Portrait lip-sync &amp; face mesh:</strong> Landmark detection runs purely in-browser against curated static artwork images—it never opens your camera or processes visitor biometrics.</li>
             <li><strong>Ask Udjat &amp; AI routing:</strong> Questions are safety-checked and answered primarily against the local museum catalog; when an optional <code>HF_TOKEN</code> is configured on the server, queries may be formatted via the Hugging Face Inference Router.</li>
@@ -3727,6 +4064,821 @@ function pagePrivacy() {
           </ul>
         </article>
       </div>`;
+}
+
+/* ================================================================ accounts, playlists & admin analytics */
+function wireMuseumSignals(page, museumId, isAr) {
+  const wrap = document.getElementById("museum-signals");
+  const note = document.getElementById("sig-note");
+  if (!wrap) return;
+  const session = getSession();
+  const uuids = {};
+  if (session?.access_token) {
+    sendHistorySignal(museumId, "view").catch(() => {});
+    api("/me/history?limit=100", { auth: true }).then((rows) => {
+      if (page !== activePage || !Array.isArray(rows)) return;
+      const seen = new Set(rows.filter((r) => r.museum_id === museumId).map((r) => r.action));
+      wrap.querySelectorAll("[data-sig]").forEach((btn) => btn.classList.toggle("on", seen.has(btn.dataset.sig)));
+    }).catch(() => {});
+  }
+  wrap.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-sig]");
+    if (!btn) return;
+    const act = btn.dataset.sig;
+    if (!getSession()?.access_token) {
+      if (note) {
+        note.hidden = false;
+        note.innerHTML = isAr
+          ? `<a href="#/login?next=${encodeURIComponent(`museum/${museumId}`)}">سجّل الدخول أولاً</a> لحفظ إعجابك وتخصيص رحلاتك.`
+          : `<a href="#/login?next=${encodeURIComponent(`museum/${museumId}`)}">Sign in</a> to save likes, wishlists &amp; personalize trips.`;
+      }
+      return;
+    }
+    btn.disabled = true;
+    uuids[act] ||= newUuid();
+    try {
+      await sendHistorySignal(museumId, act, uuids[act]);
+      if (page !== activePage) return;
+      btn.classList.add("on");
+      if (note) {
+        note.hidden = false;
+        note.textContent = ({
+          like: isAr ? "تمت إضافة إعجابك إلى سجل اهتماماتك." : "Saved Like to your travel history.",
+          wishlist: isAr ? "تمت الإضافة لقائمة رغباتك." : "Added to your trip wishlist.",
+          visit: isAr ? "تم تسجيل زيارتك بنجاح." : "Marked as visited in your history.",
+        })[act] || "";
+      }
+    } catch (err) {
+      if (err.status !== 409) delete uuids[act];
+      if (note) { note.hidden = false; note.textContent = err.message || "Could not record signal."; }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+function safeNextHash(raw, user) {
+  const clean = String(raw || "").replace(/^#?\/?/, "");
+  if (!clean) return user?.role === "admin" ? "#/admin" : "#/account";
+  if (clean.startsWith("admin") && user?.role !== "admin") return "#/account";
+  if (/^[a-z0-9_/-]+(?:\?.*)?$/i.test(clean)) return `#/${clean}`;
+  return "#/account";
+}
+
+async function pageAuth(page, mode = "login", params = new URLSearchParams()) {
+  const isAr = currentLang === "ar";
+  const existing = getSession();
+  const nextParam = params.get("next") || "";
+  if (existing?.user) {
+    location.hash = safeNextHash(nextParam, existing.user);
+    return;
+  }
+  let tab = mode === "register" ? "register" : "login";
+  $app.innerHTML = `
+    <header class="page-head">
+      <h1>${isAr ? "حسابي في أوجات" : "Udjat Traveler Account"}</h1>
+      <p>${isAr ? "سجّل دخولك أو أنشئ حساباً جديداً للحصول على خطط سفر مخصصة لك، أو لفتح لوحة تحكم المشرف." : "Sign in or create an account for personalized trip playlists, saved itineraries, or admin analytics access."}</p>
+    </header>
+    <div class="auth-shell">
+      <section class="panel auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab${tab === "login" ? " on" : ""}" data-auth-tab="login" role="tab" aria-selected="${tab === "login"}">${isAr ? "تسجيل الدخول" : "Sign in"}</button>
+          <button type="button" class="auth-tab${tab === "register" ? " on" : ""}" data-auth-tab="register" role="tab" aria-selected="${tab === "register"}">${isAr ? "إنشاء حساب" : "Create account"}</button>
+        </div>
+
+        <form id="login-form" class="auth-form" ${tab === "login" ? "" : "hidden"}>
+          <label for="login-id">${isAr ? "اسم المستخدم أو البريد الإلكتروني" : "Username or email"}</label>
+          <input id="login-id" type="text" autocomplete="username" required maxlength="254" placeholder="${isAr ? "traveler أو name@example.com" : "traveler or you@example.com"}">
+          <label for="login-pass">${isAr ? "كلمة المرور" : "Password"}</label>
+          <div class="pass-wrap">
+            <input id="login-pass" type="password" autocomplete="current-password" required minlength="1" maxlength="128">
+            <button type="button" class="pass-eye" data-toggle-pass="login-pass">${isAr ? "إظهار" : "Show"}</button>
+          </div>
+          <p class="auth-err" id="login-err" hidden role="alert"></p>
+          <button class="btn wide" type="submit" id="login-submit">${isAr ? "تسجيل الدخول" : "Sign in"}</button>
+        </form>
+
+        <form id="reg-form" class="auth-form" ${tab === "register" ? "" : "hidden"}>
+          <div class="row2">
+            <div>
+              <label for="reg-fname">${isAr ? "الاسم الأول" : "First name"}</label>
+              <input id="reg-fname" type="text" autocomplete="given-name" required minlength="1" maxlength="80">
+            </div>
+            <div>
+              <label for="reg-lname">${isAr ? "اسم العائلة" : "Last name"}</label>
+              <input id="reg-lname" type="text" autocomplete="family-name" required minlength="1" maxlength="80">
+            </div>
+          </div>
+          <label for="reg-user">${isAr ? "اسم المستخدم" : "Username"}</label>
+          <input id="reg-user" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\\-]+" placeholder="explorer_egypt">
+          <span class="meta auth-hint">${isAr ? "٣ إلى ٣٢ حرفاً (أحرف إنجليزية وأرقام و _ . -)" : "3–32 characters using letters, numbers, _ . -"}</span>
+          <label for="reg-email">${isAr ? "البريد الإلكتروني" : "Email"}</label>
+          <input id="reg-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          <label for="reg-pass">${isAr ? "كلمة المرور" : "Password"}</label>
+          <div class="pass-wrap">
+            <input id="reg-pass" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+            <button type="button" class="pass-eye" data-toggle-pass="reg-pass">${isAr ? "إظهار" : "Show"}</button>
+          </div>
+          <span class="meta auth-hint" id="reg-pass-hint">${isAr ? "١٢ حرفاً على الأقل" : "At least 12 characters required (0/12)"}</span>
+          <label for="reg-pass2">${isAr ? "تأكيد كلمة المرور" : "Confirm password"}</label>
+          <input id="reg-pass2" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+          <p class="auth-err" id="reg-err" hidden role="alert"></p>
+          <button class="btn wide" type="submit" id="reg-submit">${isAr ? "إنشاء الحساب والمتابعة" : "Create account & continue"}</button>
+        </form>
+      </section>
+
+      <aside class="panel auth-info">
+        <span class="kicker">${isAr ? "مزايا الحساب" : "Traveler playlists & intelligence"}</span>
+        <h2>${isAr ? "رحلات مصممة لذوقك — وتحليلات فورية للمشرفين" : "Your Egypt trips, remembered — plus Admin Power BI"}</h2>
+        <ul>
+          <li><strong>${isAr ? "قوائم سفر مخصصة:" : "Spotify-style trip playlists:"}</strong> ${isAr ? "احفظ تفضيلاتك وإعجاباتك بالمتاحف لتوليد خطط يومية تناسب اهتماماتك." : "Like or wishlist destinations and select favorite cities/themes to tailor recommendations."}</li>
+          <li><strong>${isAr ? "حفظ الخطط:" : "Save itineraries:"}</strong> ${isAr ? "احتفظ ببرامج رحلاتك الكاملة وروابط الحجز في صفحة رحلاتي." : "Bookmark multi-day itineraries and reopen hotel & ticket booking links anytime."}</li>
+          <li><strong>${isAr ? "لوحة تحكم المشرف:" : "Admin Analytics & Power BI:"}</strong> ${isAr ? "يمكن لحسابات المشرفين (role=admin) فتح لوحة التنبؤ ونموذج الذكاء الاصطناعي وتقرير Power BI ذي الصفحات الثلاث." : "Admin accounts unlock the forecasting model trainer, demand likelihood rankings, CSV exports, and 3-page Power BI insights."}</li>
+        </ul>
+      </aside>
+    </div>`;
+
+  const switchTab = (next) => {
+    tab = next;
+    $app.querySelectorAll("[data-auth-tab]").forEach((b) => {
+      const on = b.dataset.authTab === next;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    document.getElementById("login-form").hidden = next !== "login";
+    document.getElementById("reg-form").hidden = next !== "register";
+  };
+  $app.querySelectorAll("[data-auth-tab]").forEach((b) => { b.onclick = () => switchTab(b.dataset.authTab); });
+  $app.querySelectorAll("[data-toggle-pass]").forEach((btn) => {
+    btn.onclick = () => {
+      const inp = document.getElementById(btn.dataset.togglePass);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? (isAr ? "إخفاء" : "Hide") : (isAr ? "إظهار" : "Show");
+    };
+  });
+
+  const regPass = document.getElementById("reg-pass");
+  const regPassHint = document.getElementById("reg-pass-hint");
+  if (regPass && regPassHint) {
+    regPass.oninput = () => {
+      const n = regPass.value.length;
+      regPassHint.textContent = isAr
+        ? `${n}/١٢ حرفاً — ${n >= 12 ? "طول كلمة المرور مناسب ✓" : "مطلوب ١٢ حرفاً على الأقل"}`
+        : `${n}/12 characters — ${n >= 12 ? "Minimum length met ✓" : "At least 12 characters required"}`;
+    };
+  }
+
+  document.getElementById("login-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById("login-err");
+    const btn = document.getElementById("login-submit");
+    errEl.hidden = true;
+    btn.disabled = true;
+    try {
+      const payload = await fetchApi("/auth/login", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          identifier: document.getElementById("login-id").value.trim(),
+          password: document.getElementById("login-pass").value,
+        }),
+      });
+      if (page !== activePage) return;
+      setSession(payload);
+      location.hash = safeNextHash(nextParam, payload.user);
+    } catch (err) {
+      errEl.hidden = false;
+      errEl.textContent = err.message || (isAr ? "فشل تسجيل الدخول." : "Invalid username, email, or password.");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  document.getElementById("reg-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById("reg-err");
+    const btn = document.getElementById("reg-submit");
+    errEl.hidden = true;
+    const p1 = document.getElementById("reg-pass").value;
+    const p2 = document.getElementById("reg-pass2").value;
+    if (p1 !== p2) {
+      errEl.hidden = false;
+      errEl.textContent = isAr ? "كلمتا المرور غير متطابقتين." : "Passwords do not match.";
+      return;
+    }
+    btn.disabled = true;
+    const username = document.getElementById("reg-user").value.trim();
+    const fname = document.getElementById("reg-fname").value.trim();
+    const lname = document.getElementById("reg-lname").value.trim();
+    const email = document.getElementById("reg-email").value.trim();
+    try {
+      await fetchApi("/auth/register", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, fname, lname, email, password: p1 }),
+      });
+      const session = await fetchApi("/auth/login", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: username, password: p1 }),
+      });
+      if (page !== activePage) return;
+      setSession(session);
+      location.hash = safeNextHash(nextParam, session.user);
+    } catch (err) {
+      errEl.hidden = false;
+      errEl.textContent = err.message || (isAr ? "تعذّر إنشاء الحساب." : "Registration failed.");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
+
+async function pageAccount(page) {
+  const isAr = currentLang === "ar";
+  const session = getSession();
+  if (!session?.access_token) {
+    $app.innerHTML = `<header class="page-head"><h1>${esc(t("nav_account"))}</h1><p>${isAr ? "سجّل الدخول لعرض اهتماماتك ورحلاتك المحفوظة وتوصياتك." : "Sign in to manage your travel interests, history, and saved trip playlists."}</p></header>
+      <div class="panel"><a class="btn" href="#/login?next=account">${esc(t("nav_login"))}</a></div>`;
+    return;
+  }
+  $app.innerHTML = loading(isAr ? "جاري تحميل حسابك" : "Loading your travel profile");
+  let me, options, prefs, recs, trips, hist, museums;
+  try {
+    [me, options, prefs, recs, trips, hist, museums] = await Promise.all([
+      api("/me", { auth: true }),
+      api("/preferences/options"),
+      api("/me/preferences", { auth: true }),
+      api("/me/recommendations", { auth: true }),
+      api("/me/trips", { auth: true }),
+      api("/me/history?limit=25", { auth: true }),
+      api("/museums"),
+    ]);
+  } catch (err) {
+    if (page !== activePage) return;
+    if (err.status === 401) {
+      $app.innerHTML = `<header class="page-head"><h1>${esc(t("nav_account"))}</h1><p>${isAr ? "انتهت الجلسة — سجّل الدخول للمتابعة." : "Your session expired. Sign in again to continue."}</p></header>
+        <div class="panel"><a class="btn" href="#/login?next=account">${esc(t("nav_login"))}</a></div>`;
+      return;
+    }
+    throw err;
+  }
+  if (page !== activePage) return;
+  const current = getSession();
+  if (current) {
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify({ ...current, user: me })); } catch { /* optional */ }
+    syncAuthUI();
+  }
+  const byMuseum = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
+  const selectedCities = new Set(prefs.cities || []);
+  const selectedInterests = new Set(prefs.interests || []);
+  const srcMap = {
+    learned_history: isAr ? "نموذج الذكاء الاصطناعي + السجل" : "AI Interest Model + History",
+    history: isAr ? "مخصص من تفاعلاتك" : "Recent History",
+    preferences: isAr ? "مخصص من اهتماماتك" : "Saved Preferences",
+    catalog: isAr ? "ترتيب الدليل العام" : "Catalog Default",
+  };
+  const fmtTime = (ts) => {
+    if (!ts) return "—";
+    try { return new Date(Number(ts) * 1000).toLocaleDateString(isAr ? "ar-EG" : undefined, { dateStyle: "medium" }); }
+    catch { return "—"; }
+  };
+
+  $app.innerHTML = `
+    <header class="page-head account-head">
+      <div>
+        <span class="role-badge ${me.role === "admin" ? "admin" : ""}">${esc(me.role === "admin" ? (isAr ? "مشرف النظام" : "Admin") : (isAr ? "مسافر" : "Traveler"))}</span>
+        <h1>${esc(`${me.fname} ${me.lname}`)}</h1>
+        <p class="meta">@${esc(me.username)} · ${esc(me.email)}</p>
+      </div>
+      <div class="account-head-actions">
+        ${me.role === "admin" ? `<a class="btn" href="#/admin">${isAr ? "لوحة تحكم المشرف و Power BI →" : "Open Admin Analytics & Power BI →"}</a>` : ""}
+        <a class="btn ghost" href="#/planner">${esc(t("nav_planner"))}</a>
+        <button class="btn ghost" id="logout-btn" type="button">${isAr ? "تسجيل الخروج" : "Sign out"}</button>
+      </div>
+    </header>
+
+    <div class="account-grid">
+      <section class="panel" id="account-prefs">
+        <h2>${isAr ? "مدني واهتماماتي المفضلة" : "My Preferred Cities & Themes"}</h2>
+        <p class="meta">${isAr ? "اختر المدن والموضوعات لتخصيص باقات السفر فوراً." : "Pick cities and themes to tailor recommendations and trip packages immediately."}</p>
+        <h3>${isAr ? "المدن" : "Cities"}</h3>
+        <div class="pref-chips" id="pref-cities">
+          ${(options.cities || []).map((c) => `<button type="button" class="chip${selectedCities.has(c) ? " on" : ""}" data-city="${esc(c)}">${esc(cityLabel(c))}</button>`).join("")}
+        </div>
+        <h3 style="margin-top:1rem">${isAr ? "الاهتمامات" : "Heritage Themes"}</h3>
+        <div class="pref-chips" id="pref-interests">
+          ${(options.interests || []).map((tName) => `<button type="button" class="chip${selectedInterests.has(tName) ? " on" : ""}" data-interest="${esc(tName)}">${esc(tName)}</button>`).join("")}
+        </div>
+        <div class="pref-actions">
+          <button type="button" class="btn small" id="save-prefs-btn">${isAr ? "حفظ الاهتمامات" : "Save interests"}</button>
+          <span class="meta" id="prefs-status"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-row">
+          <h2>${isAr ? "رحلاتي المحفوظة (قوائم السفر)" : "My Saved Trip Playlists"}</h2>
+          <a class="btn small ghost" href="#/planner">+ ${isAr ? "خطة جديدة" : "Plan another"}</a>
+        </div>
+        <div id="saved-trips-list">
+          ${trips.length ? trips.map((tr) => `
+            <article class="saved-trip-row" data-trip-row="${esc(tr.trip_id)}">
+              <div>
+                <strong>${esc(tr.title)}</strong>
+                <span class="meta">${esc(fmtTime(tr.created_at))}</span>
+              </div>
+              <div class="saved-trip-acts">
+                <button type="button" class="btn small" data-open-trip="${esc(tr.trip_id)}">${isAr ? "عرض الخطة" : "Open itinerary"}</button>
+                <button type="button" class="btn small ghost" data-del-trip="${esc(tr.trip_id)}">${isAr ? "حذف" : "Delete"}</button>
+              </div>
+            </article>`).join("")
+            : `<p class="meta">${isAr ? "لم تحفظ أي رحلات بعد. افتح المخطط واختر باقة ثم اضغط حفظ في رحلاتي." : "No saved trips yet. Build a plan in the Trip Planner and click Save to my trips."}</p>`}
+        </div>
+        <div id="saved-trip-preview" class="saved-trip-preview" hidden></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:1.5rem">
+      <div class="section-row">
+        <div>
+          <h2>${isAr ? "توصيات السفر المخصصة لك" : "Personalized Destination Playlist"}</h2>
+          <p class="meta">${esc(recs.score_meaning || "")}</p>
+        </div>
+        <span class="pkg-badge">${esc(srcMap[recs.source] || recs.source)}</span>
+      </div>
+      <div class="rec-grid" id="rec-grid">
+        ${(recs.destinations || []).slice(0, 9).map((d, idx) => {
+          const sharePct = d.interest_share != null ? Math.round(Number(d.interest_share) * 1000) / 10 : null;
+          return `<article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-rank">#${idx + 1}</span>
+              ${d.previously_visited ? `<span class="rec-visited">${isAr ? "زرته سابقاً" : "Visited"}</span>` : ""}
+              ${sharePct != null ? `<span class="rec-share">${sharePct}%</span>` : ""}
+            </div>
+            <h3><a href="#/museum/${encodeURIComponent(d.museum_id)}">${esc(d.museum_name)}</a></h3>
+            <p class="meta">${esc(cityLabel(d.city))} · ${esc(d.interest)}</p>
+            ${sharePct != null ? `<div class="share-bar"><span style="width:${Math.min(100, sharePct * 2.5)}%"></span></div>` : ""}
+            <ul class="rec-reasons">${(d.reasons || []).slice(0, 2).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+            <div class="rec-actions">
+              <a class="btn small" href="#/planner?museum=${encodeURIComponent(d.museum_id)}">${isAr ? "خطط إلى هنا" : "Plan trip"}</a>
+              <a class="btn small ghost" href="#/museum/${encodeURIComponent(d.museum_id)}">${isAr ? "المتحف" : "Details"}</a>
+            </div>
+          </article>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1.5rem">
+      <h2>${isAr ? "سجل نشاطك الأخير" : "Recent Museum Activity"}</h2>
+      ${hist.length ? `<ul class="hist-list">${hist.map((h) => {
+        const mName = byMuseum[h.museum_id]?.museum_name || h.museum_id;
+        return `<li><span class="hist-act">${esc(h.action)}</span><a href="#/museum/${encodeURIComponent(h.museum_id)}">${esc(mName)}</a><span class="meta">${esc(fmtTime(h.occurred_at))}</span></li>`;
+      }).join("")}</ul>` : `<p class="meta">${isAr ? "لا توجد تفاعلات مسجلة بعد — تصفح أي متحف واضغط إعجاب أو قائمة الرغبات." : "No recorded signals yet — open any museum page and tap Like, Wishlist, or Visited."}</p>`}
+    </section>`;
+
+  document.getElementById("logout-btn").onclick = async () => {
+    try { await fetchApi("/auth/logout", { method: "POST", auth: true }); } catch { /* clear locally regardless */ }
+    clearSession();
+    location.hash = "#/";
+  };
+  document.querySelectorAll("#pref-cities .chip, #pref-interests .chip").forEach((c) => {
+    c.onclick = () => c.classList.toggle("on");
+  });
+  document.getElementById("save-prefs-btn").onclick = async () => {
+    const cities = [...document.querySelectorAll("#pref-cities .chip.on")].map((c) => c.dataset.city);
+    const interests = [...document.querySelectorAll("#pref-interests .chip.on")].map((c) => c.dataset.interest);
+    const status = document.getElementById("prefs-status");
+    const btn = document.getElementById("save-prefs-btn");
+    btn.disabled = true;
+    status.textContent = isAr ? "جاري الحفظ…" : "Saving…";
+    try {
+      await fetchApi("/me/preferences", {
+        method: "PUT", auth: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cities, interests }),
+      });
+      if (page !== activePage) return;
+      status.textContent = isAr ? "تم الحفظ ✓" : "Saved ✓ — refreshing playlist…";
+      setTimeout(() => { if (page === activePage) router(); }, 350);
+    } catch (err) {
+      status.textContent = err.message || "Error saving preferences.";
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  let previewMap = null;
+  page.cleanups.push(() => previewMap?.remove());
+  const tripsBox = document.getElementById("saved-trips-list");
+  const previewEl = document.getElementById("saved-trip-preview");
+  tripsBox.onclick = async (e) => {
+    const openBtn = e.target.closest("[data-open-trip]");
+    if (openBtn) {
+      const id = openBtn.dataset.openTrip;
+      previewEl.hidden = false;
+      previewEl.innerHTML = loading();
+      try {
+        const saved = await fetchApi(`/me/trips/${encodeURIComponent(id)}`, { auth: true });
+        if (page !== activePage) return;
+        previewMap?.remove();
+        previewEl.innerHTML = `<div class="pkg-detail">${renderPlan({ ...saved.plan, title: saved.title }, saved.request || {}, { readonlySaved: true })}</div>`;
+        previewMap = wirePlan(previewEl, { ...saved.plan, title: saved.title }, saved.request || { museum_ids: [] }, museums);
+        previewEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (err) {
+        previewEl.innerHTML = errorBox(err);
+      }
+      return;
+    }
+    const delBtn = e.target.closest("[data-del-trip]");
+    if (delBtn) {
+      const id = delBtn.dataset.delTrip;
+      delBtn.disabled = true;
+      try {
+        await fetchApi(`/me/trips/${encodeURIComponent(id)}`, { method: "DELETE", auth: true });
+        if (page !== activePage) return;
+        delBtn.closest("[data-trip-row]")?.remove();
+        if (!tripsBox.querySelector("[data-trip-row]")) {
+          tripsBox.innerHTML = `<p class="meta">${isAr ? "لا توجد رحلات محفوظة." : "No saved trips left."}</p>`;
+        }
+      } catch (err) {
+        delBtn.disabled = false;
+        previewEl.hidden = false;
+        previewEl.innerHTML = errorBox(err);
+      }
+    }
+  };
+}
+
+function svgTrendChart(rows, series, emptyLabel) {
+  if (!rows?.length) return `<div class="pbi-empty">${esc(emptyLabel)}</div>`;
+  const W = 640, H = 220, P = { t: 18, r: 18, b: 32, l: 38 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const maxVal = Math.max(1, ...rows.flatMap((r) => series.map((s) => Number(r[s.key]) || 0)));
+  const xAt = (i) => P.l + (rows.length === 1 ? iw / 2 : (i / (rows.length - 1)) * iw);
+  const yAt = (v) => P.t + ih - (Number(v) / maxVal) * ih;
+  const grid = [0, 0.5, 1].map((g) => {
+    const y = P.t + ih * (1 - g);
+    return `<line x1="${P.l}" y1="${y}" x2="${W - P.r}" y2="${y}" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="3 3"/>
+      <text x="${P.l - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".65">${Math.round(maxVal * g)}</text>`;
+  }).join("");
+  const lines = series.map((s) => {
+    const pts = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r[s.key] || 0).toFixed(1)}`);
+    const dots = rows.map((r, i) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(r[s.key] || 0).toFixed(1)}" r="3.4" fill="${s.color}"><title>${esc(r.activity_date)}: ${esc(s.label)} = ${fmt(r[s.key] || 0)}</title></circle>`).join("");
+    return `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}"/>${dots}`;
+  }).join("");
+  const xLabels = rows.filter((_, i) => i === 0 || i === rows.length - 1 || i === Math.floor(rows.length / 2)).map((r) => {
+    const idx = rows.indexOf(r);
+    return `<text x="${xAt(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">${esc(String(r.activity_date || "").slice(5))}</text>`;
+  }).join("");
+  return `<svg class="pbi-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((s) => s.label).join(", "))}">${grid}${lines}${xLabels}</svg>
+    <div class="pbi-legend">${series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>`;
+}
+
+function pbiBarsHTML(items, valueKey, labelKey, subKey = "", formatVal = (v) => fmt(v)) {
+  if (!items?.length) return `<p class="meta">—</p>`;
+  const maxV = Math.max(0.0001, ...items.map((it) => Number(it[valueKey]) || 0));
+  return `<div class="pbi-bars">${items.map((it) => {
+    const val = Number(it[valueKey]) || 0;
+    const w = Math.max(2, (val / maxV) * 100);
+    return `<div class="pbi-bar-row">
+      <div class="pbi-bar-head"><span><b>${esc(it[labelKey])}</b>${subKey && it[subKey] ? ` <small class="meta">· ${esc(it[subKey])}</small>` : ""}</span><span>${esc(formatVal(val, it))}</span></div>
+      <div class="pbi-bar-track"><span style="width:${w.toFixed(1)}%"></span></div>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+async function pageAdmin(page, params = new URLSearchParams()) {
+  const isAr = currentLang === "ar";
+  const session = getSession();
+  if (!session?.access_token) {
+    $app.innerHTML = `
+      <header class="page-head"><h1>${isAr ? "لوحة تحكم المشرف والتحليلات" : "Admin Analytics & Power BI"}</h1>
+      <p>${isAr ? "يلزم تسجيل الدخول بحساب مشرف للوصول إلى التنبؤات وتقارير Power BI." : "Administrator sign-in is required to view forecasting intelligence, metrics, and Power BI reports."}</p></header>
+      <div class="panel"><a class="btn" href="#/login?next=admin">${esc(t("nav_login"))}</a></div>`;
+    return;
+  }
+  const days = [7, 30, 90, 365].includes(Number(params.get("days"))) ? Number(params.get("days")) : 30;
+  let activePbiPage = ["activity", "interest", "quality"].includes(params.get("pbi")) ? params.get("pbi") : "interest";
+  $app.innerHTML = loading(isAr ? "جاري تحميل لوحة التحليلات والتنبؤ" : "Loading admin analytics & forecasting dashboard");
+  let dash, museums, tripCsv;
+  try {
+    [dash, museums, tripCsv] = await Promise.all([
+      api(`/admin/dashboard?days=${days}`, { auth: true }),
+      api("/museums").catch(() => []),
+      fetchAuthText("/admin/exports/trip_activity").catch(() => ""),
+    ]);
+  } catch (err) {
+    if (page !== activePage) return;
+    if (err.status === 403 || err.status === 401) {
+      $app.innerHTML = `
+        <header class="page-head"><h1>${isAr ? "صلاحيات المشرف مطلوبة" : "Administrator Access Required"}</h1></header>
+        <div class="panel">
+          <p>${esc(err.message)}</p>
+          <p class="meta">${isAr ? "يمكن ترقية أو إنشاء حساب مشرف فقط من سطر الأوامر الآمن على الخادم." : "Admin accounts are provisioned strictly via trusted CLI (`python Backend/manage_accounts.py create-admin`)."}</p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+            <a class="btn" href="#/account">${isAr ? "العودة لحسابي" : "Back to My Account"}</a>
+            <a class="btn ghost" href="#/login?next=admin">${isAr ? "تبديل الحساب" : "Switch account"}</a>
+          </div>
+        </div>`;
+      return;
+    }
+    throw err;
+  }
+  if (page !== activePage) return;
+
+  const byMuseum = Object.fromEntries((museums || []).map((m) => [m.museum_id, m]));
+  const summary = dash.summary || {};
+  const model = dash.model || {};
+  const mMetrics = model.metrics || {};
+  const forecast = (dash.interest_forecast || dash.destination_forecast || []).map((row) => ({
+    ...row,
+    share_pct: Number(row.forecast_share || 0) * 100,
+    total_signals: Number(row.liking_travelers || 0) + Number(row.wishing_travelers || 0) + Number(row.visiting_travelers || 0),
+    artifact_count: Number(byMuseum[row.museum_id]?.artifact_count || 0),
+  }));
+  const rankedForecast = [...forecast].sort((a, b) =>
+    (b.share_pct - a.share_pct) || (b.total_signals - a.total_signals) || (b.artifact_count - a.artifact_count));
+  const topPlace = rankedForecast[0] || null;
+  const catGroups = Object.values(rankedForecast.reduce((acc, r) => {
+    const k = r.interest || "Other";
+    const cur = (acc[k] ||= { name: k, share: 0, signals: 0, count: 0 });
+    cur.share += r.share_pct; cur.signals += r.total_signals; cur.count += 1;
+    return acc;
+  }, {})).sort((a, b) => (b.share - a.share) || (b.signals - a.signals));
+  const cityGroups = Object.values(rankedForecast.reduce((acc, r) => {
+    const k = r.city || "Other";
+    const cur = (acc[k] ||= { name: cityLabel(k), share: 0, signals: 0, count: 0 });
+    cur.share += r.share_pct; cur.signals += r.total_signals; cur.count += 1;
+    return acc;
+  }, {})).sort((a, b) => (b.share - a.share) || (b.signals - a.signals));
+  const tripRows = parseCsv(tripCsv).map((r) => ({
+    activity_date: r.activity_date,
+    saved_trips: Number(r.saved_trips || 0),
+    trip_planners: Number(r.trip_planners || 0),
+  }));
+  const dailyRows = dash.daily_activity || [];
+  const citiesList = uniq(rankedForecast.map((r) => r.city));
+  const fmtPct = (v) => v == null || Number.isNaN(Number(v)) ? "—" : `${(Number(v) * 100).toFixed(1)}%`;
+  const fmtDate = (ts) => ts ? new Date(Number(ts) * 1000).toLocaleString(isAr ? "ar-EG" : undefined, { dateStyle: "medium", timeStyle: "short" }) : "—";
+  const statusLabels = {
+    trained: isAr ? "مُدرَّب ونشط" : "Trained & active",
+    not_trained: isAr ? "غير مُدرَّب بعد" : "Not trained yet",
+    insufficient_data: isAr ? "البيانات غير كافية للتدريب" : "Insufficient history",
+    baseline_preferred: isAr ? "القواعد المرجعية مفضّلة" : "Baseline preferred",
+  };
+  const reasonText = (status, rawReason) => {
+    if (!isAr) {
+      return rawReason || "Uses learned next-intent weights when trained, or explainable interaction rules while gathering data.";
+    }
+    return ({
+      trained: "اجتاز التقييم الزمني مقارنة بخط الأساس الشائع ويعمل الآن في التوصيات.",
+      insufficient_data: "يلزم وجود ٣٠ مثالاً على الأقل لتفاعلات متتالية من ٥ مسافرين وموقعين مختلفين لتدريب النموذج.",
+      baseline_preferred: "أداء النموذج الحالي أقل من خط الأساس الشائع؛ القواعد التفسيرية لا تزال فعالة.",
+      not_trained: "يعتمد الترتيب على التفاعلات الفعلية أو القواعد المرجعية حتى تتوفر بيانات تدريب كافية.",
+    })[status] || rawReason || "يعتمد الترتيب على التفاعلات الفعلية والقواعد التفسيرية.";
+  };
+  const savedPbiUrl = (() => { try { return safeUrl(localStorage.getItem("udjat-pbi-url") || ""); } catch { return null; } })();
+
+  $app.innerHTML = `
+    <header class="page-head admin-head">
+      <div>
+        <span class="role-badge admin">${isAr ? "مركز تحليلات المشرف والذكاء الاصطناعي" : "Admin Intelligence & Power BI"}</span>
+        <h1>${isAr ? "لوحة التحليلات، توقّع الطلب، وتقرير Power BI" : "Admin Analytics, Demand Forecast & Power BI"}</h1>
+        <p>${isAr ? "تحليل مباشر لإقبال المسافرين، التنبؤ بالوجهات والخدمات الأكثر جذباً للحجوزات، وعرض تقرير Power BI ذي الصفحات الثلاث." : "Monitor live traveler activity, run the next-destination AI forecasting model to see which destinations are most likely to draw bookings & nearby services, and explore the 3-page Power BI report."}</p>
+      </div>
+      <div class="admin-toolbar">
+        <div class="days-switch" role="group" aria-label="${isAr ? "النطاق الزمني" : "Timeframe"}">
+          ${[7, 30, 90, 365].map((d) => `<button type="button" class="chip${days === d ? " on" : ""}" data-days="${d}">${d}${isAr ? "ي" : "d"}</button>`).join("")}
+        </div>
+        <button type="button" class="btn" id="train-model-btn">${isAr ? "تدريب / تحديث نموذج التنبؤ" : "Retrain forecasting model"}</button>
+      </div>
+    </header>
+
+    <div id="train-banner" class="notes admin-train-note">
+      <strong>${isAr ? "حالة نموذج التنبؤ بالاهتمامات:" : "Forecasting model status:"}</strong>
+      <span class="status-pill st-${esc(model.status || "not_trained")}">${esc(statusLabels[model.status] || model.status || "not_trained")}</span>
+      <span>${esc(reasonText(model.status, mMetrics.reason))}</span>
+    </div>
+
+    <section class="kpi-grid" aria-label="${isAr ? "مؤشرات الأداء الرئيسية" : "Summary KPIs"}">
+      <article class="panel kpi-card"><small>${isAr ? "إجمالي المسافرين" : "Total travelers"}</small><strong>${fmt(summary.total_travelers)}</strong><span>${isAr ? `+${fmt(summary.registrations)} خلال ${days} يوم` : `+${fmt(summary.registrations)} joined (${days}d UTC)`}</span></article>
+      <article class="panel kpi-card"><small>${isAr ? "المسافرون النشطون الفريدون" : "Unique active travelers"}</small><strong>${fmt(summary.active_travelers)}</strong><span>${isAr ? `أعضاء مميزون خلال ${days} يوم` : `Distinct users in ${days}d window`}</span></article>
+      <article class="panel kpi-card"><small>${isAr ? "تفاعلات المواقع" : "Recorded events"}</small><strong>${fmt(summary.events)}</strong><span>${isAr ? "مشاهدة · إعجاب · مفضلة · زيارة" : "Views, likes, wishlists & visits"}</span></article>
+      <article class="panel kpi-card"><small>${isAr ? "الرحلات المحفوظة" : "Saved trips"}</small><strong>${fmt(summary.saved_trips)}</strong><span>${isAr ? `${fmt(summary.trip_planners)} مخطط رحلة فريد` : `${fmt(summary.trip_planners)} unique trip planners`}</span></article>
+      <article class="panel kpi-card"><small>${isAr ? "الوجهة الأعلى توقعاً" : "Top forecasted place"}</small><strong class="kpi-place">${esc(topPlace?.museum_name || "—")}</strong><span>${topPlace ? `${topPlace.share_pct.toFixed(1)}% ${isAr ? "حصة الطلب النسبي" : "relative affinity share"}` : "—"}</span></article>
+      <article class="panel kpi-card"><small>${isAr ? "معدل الإصابة @3 / MRR" : "Hit Rate @3 / MRR"}</small><strong>${mMetrics.hit_rate_at_3 != null ? `${fmtPct(mMetrics.hit_rate_at_3)} / ${Number(mMetrics.mrr || 0).toFixed(2)}` : "—"}</strong><span>${isAr ? `خط الأساس: ${fmtPct(mMetrics.baseline_hit_rate_at_3)}` : `Baseline @3: ${fmtPct(mMetrics.baseline_hit_rate_at_3)}`}</span></article>
+    </section>
+
+    <section class="panel pbi-workspace" style="margin-top:1.5rem">
+      <div class="pbi-chrome">
+        <div class="pbi-title-wrap">
+          <span class="pbi-badge">${isAr ? "Power BI · ٣ صفحات" : "Power BI · 3 Pages"}</span>
+          <h2>${isAr ? "تقرير Power BI التفاعلي (Udjat.pbip)" : "Three-Page Power BI Analytics Workspace"}</h2>
+        </div>
+        <div class="pbi-tabs" role="tablist">
+          <button type="button" class="tab${activePbiPage === "activity" ? " on" : ""}" data-pbi-tab="activity" role="tab">1. ${isAr ? "نشاط المسافرين" : "Traveler activity"}</button>
+          <button type="button" class="tab${activePbiPage === "interest" ? " on" : ""}" data-pbi-tab="interest" role="tab">2. ${isAr ? "اهتمامات الوجهات والتوقع" : "Destination interest"}</button>
+          <button type="button" class="tab${activePbiPage === "quality" ? " on" : ""}" data-pbi-tab="quality" role="tab">3. ${isAr ? "جودة النموذج والرحلات" : "Model quality & saved trips"}</button>
+        </div>
+      </div>
+
+      <div class="pbi-page" id="pbi-page-activity" ${activePbiPage === "activity" ? "" : "hidden"}>
+        <div class="pbi-grid-2">
+          <div class="pbi-visual">
+            <h3>${isAr ? "النشاط اليومي (المستخدمون النشطون والتفاعلات والتسجيلات)" : "Daily Activity Trend (Signups, Active Users & Events)"}</h3>
+            ${svgTrendChart(dailyRows, [
+              { key: "events", label: isAr ? "التفاعلات" : "Events", color: "#D4AF37" },
+              { key: "active_users", label: isAr ? "المستخدمون النشطون" : "Active users", color: "#0B6E4F" },
+              { key: "signups", label: isAr ? "التسجيلات" : "Signups", color: "#1F6BA0" },
+            ], isAr ? "لا توجد أنشطة يومية مسجلة بعد في هذه الفترة." : "No daily activity recorded in this timeframe yet.")}
+          </div>
+          <div class="pbi-visual">
+            <h3>${isAr ? "إشارات النية (الإعجابات وقوائم الرغبات والزيارات)" : "Traveler Intent Signals (Likes, Wishlists & Visits)"}</h3>
+            ${svgTrendChart(dailyRows, [
+              { key: "wishlists", label: isAr ? "قوائم الرغبات" : "Wishlists", color: "#C9A227" },
+              { key: "likes", label: isAr ? "الإعجابات" : "Likes", color: "#12936A" },
+              { key: "visits", label: isAr ? "الزيارات" : "Visits", color: "#7C5B32" },
+            ], isAr ? "ستظهر إشارات الإعجاب وقائمة الرغبات هنا عند تفاعل المسافرين." : "Wishlist, like, and visit curves appear once travelers interact with destinations.")}
+          </div>
+        </div>
+      </div>
+
+      <div class="pbi-page" id="pbi-page-interest" ${activePbiPage === "interest" ? "" : "hidden"}>
+        <div class="pbi-grid-2">
+          <div class="pbi-visual">
+            <h3>${isAr ? "أكثر الوجهات المتوقع اختيارها وحجزها (% من الطلب النسبي)" : "Top Predicted Destinations (Relative Demand Share)"}</h3>
+            ${pbiBarsHTML(rankedForecast.slice(0, 8), "share_pct", "museum_name", "city", (v) => `${v.toFixed(1)}%`)}
+          </div>
+          <div class="pbi-visual">
+            <h3>${isAr ? "الطلب حسب الفئة والمدينة" : "Predicted Interest by Heritage Category & City"}</h3>
+            ${pbiBarsHTML(catGroups, "share", "name", "", (v, it) => `${v.toFixed(1)}% · ${fmt(it.signals)} ${isAr ? "تفاعل" : "signals"}`)}
+            <h4 style="margin:1.1rem 0 .45rem">${isAr ? "توزيع المدن" : "Demand by City"}</h4>
+            ${pbiBarsHTML(cityGroups.slice(0, 5), "share", "name", "", (v) => `${v.toFixed(1)}%`)}
+          </div>
+        </div>
+      </div>
+
+      <div class="pbi-page" id="pbi-page-quality" ${activePbiPage === "quality" ? "" : "hidden"}>
+        <div class="pbi-health-cards">
+          <div class="pbi-mini"><small>${isAr ? "الحالة" : "Status"}</small><b>${esc(statusLabels[model.status] || model.status || "not_trained")}</b></div>
+          <div class="pbi-mini"><small>${isAr ? "آخر تدريب" : "Trained at"}</small><b>${esc(fmtDate(model.trained_at))}</b></div>
+          <div class="pbi-mini"><small>${isAr ? "صفوف التدريب" : "Training rows"}</small><b>${fmt(mMetrics.training_rows)}</b></div>
+          <div class="pbi-mini"><small>${isAr ? "صفوف الاختبار" : "Validation rows"}</small><b>${fmt(mMetrics.validation_rows)}</b></div>
+          <div class="pbi-mini"><small>Hit Rate @3</small><b>${fmtPct(mMetrics.hit_rate_at_3)}</b></div>
+          <div class="pbi-mini"><small>${isAr ? "خط الأساس @3" : "Baseline @3"}</small><b>${fmtPct(mMetrics.baseline_hit_rate_at_3)}</b></div>
+          <div class="pbi-mini"><small>MRR</small><b>${mMetrics.mrr != null ? Number(mMetrics.mrr).toFixed(3) : "—"}</b></div>
+          <div class="pbi-mini"><small>${isAr ? "مسافرون مُنمذجون" : "Modeled travelers"}</small><b>${fmt(mMetrics.modeled_travelers)}</b></div>
+        </div>
+        <div class="pbi-visual" style="margin-top:1rem">
+          <h3>${isAr ? "الرحلات المحفوظة يومياً ومخططو الرحلات" : "Daily Saved Trips & Active Trip Planners"}</h3>
+          ${svgTrendChart(tripRows, [
+            { key: "saved_trips", label: isAr ? "رحلات محفوظة" : "Saved trips", color: "#0B6E4F" },
+            { key: "trip_planners", label: isAr ? "مستخدمون حفظوا خططاً" : "Trip planners", color: "#D4AF37" },
+          ], isAr ? "لا توجد خطط رحلات محفوظة بعد." : "No saved trips recorded yet.")}
+        </div>
+      </div>
+
+      <div class="pbi-footer-bar">
+        <div class="pbi-exports">
+          <span class="meta">${isAr ? "تصدير مجموعات بيانات Power BI (CSV):" : "Export Power BI datasets (CSV):"}</span>
+          ${["daily_activity", "interest_forecast", "model_health", "trip_activity"].map((ds) =>
+            `<button type="button" class="btn small ghost" data-export-csv="${esc(ds)}">↓ ${esc(ds)}.csv</button>`).join("")}
+        </div>
+        <div class="pbi-connect">
+          <span class="meta">${isAr ? "ملفات المشروع الخاصة: Analytics/PowerBI/Udjat.pbip و Backend/instance/PowerBI/Udjat.pbip" : "PBIP files: <code>Analytics/PowerBI/Udjat.pbip</code> &amp; local snapshot <code>Backend/instance/PowerBI/Udjat.pbip</code>"}</span>
+          ${savedPbiUrl ? `<a class="btn small" href="${esc(savedPbiUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "فتح Power BI Web ↗" : "Open Power BI Service ↗"}</a>` : ""}
+          <button type="button" class="btn small ghost" id="pbi-link-toggle">${savedPbiUrl ? (isAr ? "تعديل رابط Power BI" : "Edit Power BI link") : (isAr ? "ربط رابط Power BI الخاص" : "Link workspace URL")}</button>
+        </div>
+        <form id="pbi-url-form" class="pbi-url-form" hidden>
+          <input type="url" id="pbi-url-input" value="${esc(savedPbiUrl || "")}" placeholder="https://app.powerbi.com/groups/.../reports/...">
+          <button type="submit" class="btn small">${isAr ? "حفظ الرابط محلياً" : "Save link locally"}</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1.5rem">
+      <div class="section-row">
+        <div>
+          <h2>${isAr ? "ترتيب الأماكن الأكثر ترجيحاً للحجز واستخدام الخدمات" : "Destination Booking & Service Demand Likelihood"}</h2>
+          <p class="meta">${isAr ? "تمثّل نسبة التوقّع الاهتمام النسبي المتوقع من نموذج الذكاء الاصطناعي وتفاعلات المسافرين، وترتبط بمراكز الفنادق والتذاكر والمطاعم القريبة." : "Ranked by relative affinity share from the AI interest model + traveler intent signals (likes, wishlists, visits) to highlight where ticket and nearby service demand concentrates."}</p>
+        </div>
+        <div class="forecast-filters">
+          <select id="fc-city" aria-label="${isAr ? "تصفية بالمدينة" : "Filter by city"}">
+            <option value="">${isAr ? "كل المدن" : "All cities"}</option>
+            ${citiesList.map((c) => `<option value="${esc(c)}">${esc(cityLabel(c))}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="forecast-table" id="forecast-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>${isAr ? "المتحف / الموقع" : "Destination"}</th>
+              <th>${isAr ? "المدينة والفئة" : "City & Theme"}</th>
+              <th>${isAr ? "الطلب النسبي المتوقع" : "Forecast affinity"}</th>
+              <th>${isAr ? "إعجاب / رغبة / زيارة" : "Likes · Wishlists · Visits"}</th>
+              <th>${isAr ? "الخدمات المرتبطة" : "Tickets & Services Hub"}</th>
+            </tr>
+          </thead>
+          <tbody id="forecast-tbody"></tbody>
+        </table>
+      </div>
+    </section>`;
+
+  const renderForecastRows = (cityFilter = "") => {
+    const filtered = cityFilter ? rankedForecast.filter((r) => r.city === cityFilter) : rankedForecast;
+    const tbody = document.getElementById("forecast-tbody");
+    tbody.innerHTML = filtered.map((r, i) => `
+      <tr>
+        <td><b>${i + 1}</b></td>
+        <td><a href="#/museum/${encodeURIComponent(r.museum_id)}"><strong>${esc(r.museum_name)}</strong></a></td>
+        <td><span>${esc(cityLabel(r.city))}</span><br><small class="meta">${esc(r.interest)}</small></td>
+        <td>
+          <div class="fc-share-cell">
+            <strong>${r.share_pct.toFixed(1)}%</strong>
+            <div class="share-bar"><span style="width:${Math.min(100, r.share_pct * 2.5)}%"></span></div>
+            <small class="meta">${fmt(r.modeled_travelers)} ${isAr ? "مسافر منمذج" : "modeled"}</small>
+          </div>
+        </td>
+        <td>♥ ${fmt(r.liking_travelers)} · ☆ ${fmt(r.wishing_travelers)} · ✓ ${fmt(r.visiting_travelers)}</td>
+        <td>
+          <a class="btn small ghost" href="#/museum/${encodeURIComponent(r.museum_id)}">${isAr ? "الموقع" : "Site"}</a>
+          <a class="btn small ghost" href="#/planner?museum=${encodeURIComponent(r.museum_id)}">${isAr ? "التذاكر والفنادق" : "Plan services"}</a>
+        </td>
+      </tr>`).join("");
+  };
+  renderForecastRows();
+
+  document.getElementById("fc-city").onchange = (e) => renderForecastRows(e.target.value);
+  $app.querySelectorAll("[data-days]").forEach((b) => {
+    b.onclick = () => { location.hash = `#/admin?days=${b.dataset.days}&pbi=${activePbiPage}`; };
+  });
+  $app.querySelectorAll("[data-pbi-tab]").forEach((b) => {
+    b.onclick = () => {
+      activePbiPage = b.dataset.pbiTab;
+      $app.querySelectorAll("[data-pbi-tab]").forEach((x) => x.classList.toggle("on", x.dataset.pbiTab === activePbiPage));
+      ["activity", "interest", "quality"].forEach((k) => {
+        const el = document.getElementById(`pbi-page-${k}`);
+        if (el) el.hidden = k !== activePbiPage;
+      });
+    };
+  });
+
+  document.getElementById("train-model-btn").onclick = async () => {
+    const btn = document.getElementById("train-model-btn");
+    const banner = document.getElementById("train-banner");
+    btn.disabled = true;
+    btn.textContent = isAr ? "جاري التدريب والتقييم…" : "Training & evaluating…";
+    try {
+      const res = await fetchApi("/admin/model/train", { method: "POST", auth: true });
+      if (page !== activePage) return;
+      banner.innerHTML = `<strong>${isAr ? "نتيجة التدريب:" : "Training completed:"}</strong>
+        <span class="status-pill st-${esc(res.status)}">${esc(statusLabels[res.status] || res.status)}</span>
+        <span>${esc(reasonText(res.status, res.reason))} (${isAr ? "أمثلة" : "examples"}: ${fmt(res.examples)})</span>`;
+      setTimeout(() => { if (page === activePage) pageAdmin(page, new URLSearchParams({ days: String(days), pbi: activePbiPage })); }, 650);
+    } catch (err) {
+      banner.innerHTML = errorBox(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = isAr ? "تدريب / تحديث نموذج التنبؤ" : "Retrain forecasting model";
+    }
+  };
+
+  $app.querySelectorAll("[data-export-csv]").forEach((btn) => {
+    btn.onclick = async () => {
+      const ds = btn.dataset.exportCsv;
+      btn.disabled = true;
+      try {
+        const csv = await fetchAuthText(`/admin/exports/${encodeURIComponent(ds)}`);
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `${ds}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        alert(err.message || "Export failed.");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  });
+
+  const pbiToggle = document.getElementById("pbi-link-toggle");
+  const pbiForm = document.getElementById("pbi-url-form");
+  if (pbiToggle && pbiForm) {
+    pbiToggle.onclick = () => { pbiForm.hidden = !pbiForm.hidden; };
+    pbiForm.onsubmit = (e) => {
+      e.preventDefault();
+      const raw = safeUrl(document.getElementById("pbi-url-input").value.trim());
+      const val = raw && /^https:\/\//i.test(raw) ? raw : null;
+      try {
+        if (val) localStorage.setItem("udjat-pbi-url", val);
+        else localStorage.removeItem("udjat-pbi-url");
+      } catch { /* optional */ }
+      pageAdmin(page, new URLSearchParams({ days: String(days), pbi: activePbiPage }));
+    };
+  }
 }
 
 /* ================================================================ router */
@@ -3746,7 +4898,7 @@ async function router() {
     const [section = "home", id] = parts;
     document.querySelectorAll("[data-nav]").forEach((a) => {
       const nav = a.dataset.nav;
-      const on = nav === section || ({ museum: "museums", artifact: "artifacts", person: "people", hotel: "hotels" })[section] === nav;
+      const on = nav === section || ({ museum: "museums", artifact: "artifacts", person: "people", hotel: "hotels", login: "account", register: "account" })[section] === nav;
       a.classList.toggle("active", on);
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
@@ -3767,6 +4919,10 @@ async function router() {
     else if (section === "restaurant" && id) await pagePlace(page, "restaurant", id);
     else if (section === "attraction" && id) await pagePlace(page, "attraction", id);
     else if (section === "planner") await pagePlanner(page, params);
+    else if (section === "login") await pageAuth(page, "login", params);
+    else if (section === "register") await pageAuth(page, "register", params);
+    else if (section === "account") await pageAccount(page);
+    else if (section === "admin") await pageAdmin(page, params);
     else if (section === "guide") {
       $app.innerHTML = `<header class="page-head"><h1>${esc(t("guide_h1"))}</h1></header>
         ${guidePanel(t("guide_title"), t("guide_example"))}`;
@@ -3800,6 +4956,8 @@ window.addEventListener("hashchange", router);
 window.addEventListener("resize", syncTopbarHeight, { passive: true });
 window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", window.scrollY > 10), { passive: true });
 applyLanguage();
+syncAuthUI();
 syncTopbarHeight();
 document.fonts?.ready?.then(syncTopbarHeight);
+hydrateSession();
 router();

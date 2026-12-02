@@ -1,5 +1,14 @@
 # Udjat website
 
+Account, personalized-trip, recommendation-model, admin dashboard and Power BI
+setup: [ACCOUNTS_AND_ANALYTICS.md](ACCOUNTS_AND_ANALYTICS.md). The frontend integration
+contract is there for Anti-Gravity. Admin accounts are intentionally not seeded.
+
+For a local run, set `UDJAT_DATA_SOURCE=snapshot` and run
+`python Backend/manage_accounts.py migrate` once before starting the API.
+This creates the persistent account database in `Backend/instance/accounts.sqlite3`.
+Build the local Power BI report with `python Analytics/PowerBI/build_local.py`.
+
 From the repository root, set `UDJAT_DATA_SOURCE=snapshot` in your environment
 to use the checked-in exports. Install `Backend/requirements.txt` and run
 `python -m uvicorn Backend.app:app --port 8819`. Open
@@ -22,6 +31,27 @@ stays within 10 km of each museum, then ranks eligible stays using the estimated
 rating, observed reviews, proximity and available rates. The existing museum
 assistant retrieves and cites catalog records. Browser speech is available where
 supported.
+
+For a backend-only release, first run
+[`01_initialize_accounts.py`](../Analytics/Databricks/01_initialize_accounts.py)
+in the project's Databricks workspace. Wait for the table and view checks to finish.
+From a checkout with Azure CLI access to the existing App Service, run
+`bash Backend/deploy_azure.sh --backend-only`.
+
+To deploy the same working tree from **Azure Cloud Shell (Bash)**, build the upload
+with `python Backend/package_release.py udjat-cloud-release.zip --cloud-shell`.
+Upload that ZIP using Cloud Shell's file upload, then run the following in its
+upload directory. The bundle includes the backend sources and verification scripts.
+
+```bash
+release_dir=$(mktemp -d) &&
+  unzip -q udjat-cloud-release.zip -d "$release_dir" &&
+  bash "$release_dir/Backend/deploy_azure.sh" --backend-only
+```
+
+The script prints `Verified Azure API release` after it matches the release
+identifier, checks the account catalog, performs a session lookup against the
+database, and checks the allowed frontend origin and protected admin route.
 
 To publish both Azure resources, check out the intended commit on `main`, sign in
 to the Azure subscription that owns the app and storage account, and run

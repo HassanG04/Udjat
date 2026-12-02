@@ -6,7 +6,8 @@
   <title>Udjat | Egypt's museums and temples</title>
   <meta name="description" content="Explore Egypt's museums and temples, the artifacts they hold and the people behind them, and plan a trip on your budget.">
   <meta name="color-scheme" content="light dark">
-  <script src="theme.js"></script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="theme.js?v=2"></script>
   <script src="band.js?v=9"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>𓂀</text></svg>">
   <link rel="preconnect" href="https://udjat-museum-api-cad3fmd4cdhnb6bd.uaenorth-01.azurewebsites.net" crossorigin>
@@ -17,7 +18,7 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+Egyptian+Hieroglyphs&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=49">
+  <link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
@@ -30,10 +31,14 @@
       <a href="#/people" data-nav="people">People</a>
       <a href="#/hotels" data-nav="hotels">Hotels</a>
       <a href="#/weather" data-nav="weather" class="nav-small-only">Weather</a>
+      <a href="#/admin" data-nav="admin" class="nav-small-only" id="nav-admin-link" hidden>Admin</a>
+      <a href="#/login" data-nav="account" class="nav-small-only" id="nav-auth-link">Sign in / Register</a>
       <a href="#/planner" data-nav="planner" class="nav-cta">Plan a trip</a>
     </nav>
     <a href="#/weather" class="top-icon" aria-label="Weather" title="Weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19h11a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 6.5 19z"/></svg></a>
     <a href="#/planner" data-nav="planner" class="top-cta">Plan a trip</a>
+    <a href="#/admin" data-nav="admin" class="admin-chip" id="top-admin-link" hidden>Admin</a>
+    <a href="#/login" data-nav="account" class="auth-btn" id="top-auth-btn" aria-label="Sign in or register"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm-7 8.4a7 7 0 0 1 14 0"/></svg><span class="auth-btn-label" id="top-auth-label">Sign in / Register</span></a>
     <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language to Arabic" title="التبديل إلى العربية">AR</button>
     <button type="button" class="theme-toggle" aria-label="Change colour theme">
       <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -65,10 +70,10 @@
   </footer>
 
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script defer src="config.js?v=19"></script>
+  <script defer src="config.js?v=20"></script>
   <script defer src="photos.js?v=19"></script>
   <script defer src="hero.js?v=20"></script>
   <script defer src="tickets.js?v=1"></script>
-  <script defer src="app.js?v=29"></script>
+  <script defer src="app.js?v=35"></script>
 </body>
 </html>

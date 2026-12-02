@@ -462,6 +462,7 @@ def _build_single_trip(
     mode="balanced",
     avoid_hotels=None,
     avoid_museums=None,
+    strict_radius=False,
 ):
     """Build one complete trip plan under a specific tier strategy ('saver', 'balanced', or 'premium')."""
     notes = []
@@ -558,7 +559,7 @@ def _build_single_trip(
             entries, regressor, rates, cap, rooms, preferences,
             mode=mode, avoid_ids=avoid_hotels, max_radius_km=MAX_DISTANCE_KM,
         )
-        if base_hotel is None and len(entries) > 1:
+        if base_hotel is None and len(entries) > 1 and not strict_radius:
             base_hotel = _pick_single_base_hotel(
                 entries, regressor, rates, cap, rooms, preferences,
                 mode=mode, avoid_ids=avoid_hotels, max_radius_km=16,
@@ -653,11 +654,12 @@ def _build_single_trip(
     }
 
 
-def build_trip(request, museums, tickets, regressor, price_rows, exchange_rate, *, restaurants=None, attractions=None):
+def build_trip(request, museums, tickets, regressor, price_rows, exchange_rate, *, restaurants=None, attractions=None,
+               strict_radius=False):
     """The budget is for the group. Returns the primary plan plus 3 tiered packages with booking links."""
     balanced = _build_single_trip(
         request, museums, tickets, regressor, price_rows, exchange_rate,
-        restaurants=restaurants, attractions=attractions, mode="balanced",
+        restaurants=restaurants, attractions=attractions, mode="balanced", strict_radius=strict_radius,
     )
     if not balanced["days"]:
         return {**balanced, "packages": []}
@@ -668,14 +670,14 @@ def build_trip(request, museums, tickets, regressor, price_rows, exchange_rate, 
     saver = _build_single_trip(
         request, museums, tickets, regressor, price_rows, exchange_rate,
         restaurants=restaurants, attractions=attractions, mode="saver",
-        avoid_hotels=balanced_hotels,
+        avoid_hotels=balanced_hotels, strict_radius=strict_radius,
     )
     saver_hotels = {str(d["hotel"]["id"]) for d in saver["days"] if d.get("hotel")}
     premium = _build_single_trip(
         request, museums, tickets, regressor, price_rows, exchange_rate,
         restaurants=restaurants, attractions=attractions, mode="premium",
         avoid_hotels=balanced_hotels | saver_hotels,
-        avoid_museums=balanced_museums,
+        avoid_museums=balanced_museums, strict_radius=strict_radius,
     )
     return {
         **balanced,

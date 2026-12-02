@@ -400,6 +400,70 @@ const ticketBlock = (m, isAr) => {
 const priceBadge = (price, cur, isAr = currentLang === "ar") =>
   `<span class="price-badge">${NIGHT_ICON}<span class="pb-amount">${fmt(price)}</span><span class="pb-unit">${esc(cur || "EGP")}<small>${isAr ? "لليلة" : "per night"}</small></span></span>`;
 
+/* ---------------------------------------------------------------- weather (Open-Meteo: free, no key, called from the browser) */
+const WX_ICONS = {
+  clear: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>',
+  partly: '<circle cx="8.5" cy="8.5" r="3.2"/><path d="M8.5 2.5v1.4M2.5 8.5h1.4M4.3 4.3l1 1M12.7 4.3l-1 1"/><path d="M8 19.5h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 19.5z"/>',
+  cloud: '<path d="M6.5 19h11a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 6.5 19z"/>',
+  fog: '<path d="M4 9h16M3 13h18M5 17h14"/>',
+  rain: '<path d="M6.5 15h11a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 6.5 15z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>',
+  snow: '<path d="M6.5 15h11a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 6.5 15z"/><path d="M8 19h.01M12 20.5h.01M16 19h.01"/>',
+  storm: '<path d="M6.5 15h11a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.3A3.4 3.4 0 0 0 6.5 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/>',
+};
+const wxInfo = (code) => {
+  const c = Number(code);
+  if (c === 0) return ["clear", "Clear sky", "سماء صافية"];
+  if (c === 1) return ["clear", "Mostly clear", "صافٍ غالباً"];
+  if (c === 2) return ["partly", "Partly cloudy", "غائم جزئياً"];
+  if (c === 3) return ["cloud", "Cloudy", "غائم"];
+  if (c === 45 || c === 48) return ["fog", "Fog", "ضباب"];
+  if (c >= 51 && c <= 67) return ["rain", c < 60 ? "Drizzle" : "Rain", c < 60 ? "رذاذ" : "مطر"];
+  if (c >= 71 && c <= 77) return ["snow", "Snow", "ثلج"];
+  if (c >= 80 && c <= 82) return ["rain", "Showers", "زخات مطر"];
+  if (c >= 95) return ["storm", "Thunderstorm", "عاصفة رعدية"];
+  return ["partly", "Mixed", "متقلب"];
+};
+const wxIcon = (kind) => `<svg class="i-wx" viewBox="0 0 24 24" aria-hidden="true">${WX_ICONS[kind] || WX_ICONS.partly}</svg>`;
+
+async function loadWeather(el, m, isAr) {
+  const lat = Number(m.latitude), lon = Number(m.longitude);
+  if (!el || m.latitude === "" || m.latitude == null || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max&timezone=Africa%2FCairo&forecast_days=5";
+  try {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+    const res = await fetch(url, { signal: ctl.signal });
+    clearTimeout(timer);
+    if (!res.ok) return;
+    const d = await res.json();
+    if (!el.isConnected || !d.current || !d.daily) return;
+    const r = Math.round, now = d.current, day = d.daily;
+    const [kind, en, ar] = wxInfo(now.weather_code);
+    const dayName = new Intl.DateTimeFormat(isAr ? "ar-EG" : "en-GB", { weekday: "short", timeZone: "Africa/Cairo" });
+    const days = day.time.map((t, i) => {
+      const [k, e, a] = wxInfo(day.weather_code[i]);
+      return `<li title="${esc(isAr ? a : e)}"><span>${i === 0 ? (isAr ? "اليوم" : "Today") : esc(dayName.format(new Date(t + "T12:00:00")))}</span>${wxIcon(k)}<b>${r(day.temperature_2m_max[i])}°</b><small>${r(day.temperature_2m_min[i])}°</small></li>`;
+    }).join("");
+    const maxToday = day.temperature_2m_max[0], uv = day.uv_index_max[0];
+    const tips = [
+      maxToday >= 38 && (isAr ? "حر شديد اليوم: زر المواقع المفتوحة في الصباح الباكر واحمل الماء." : "Very hot today: visit open-air sites early in the morning and carry water."),
+      uv >= 8 && (isAr ? "الأشعة فوق البنفسجية مرتفعة جداً: قبعة وواقي شمس." : "Very high UV: bring a hat and sunscreen."),
+    ].filter(Boolean);
+    el.innerHTML = `
+      <div class="ticket-head">${wxIcon(kind)}<h2>${isAr ? "الطقس في " : "Weather in "}${esc(m.city || m.museum_name)}</h2></div>
+      <div class="wx-now">
+        <b class="wx-temp">${r(now.temperature_2m)}°</b>
+        <div><strong>${esc(isAr ? ar : en)}</strong>
+          <span>${isAr ? "الإحساس" : "Feels like"} ${r(now.apparent_temperature)}° · ${isAr ? "الرياح" : "Wind"} ${r(now.wind_speed_10m)} ${isAr ? "كم/س" : "km/h"}</span></div>
+      </div>
+      <ul class="wx-days">${days}</ul>
+      ${tips.map((x) => `<p class="wx-tip">${esc(x)}</p>`).join("")}
+      <p class="wx-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">${isAr ? "بيانات الطقس من Open-Meteo.com" : "Weather data by Open-Meteo.com"}</a></p>`;
+    el.hidden = false;
+  } catch { /* no weather: the page works without it */ }
+}
+
 const museumCard = (m) => `
   <a class="card has-media" href="#/museum/${encodeURIComponent(m.museum_id)}">
     ${media(m.museum_name, "card-media", "", { src: m.photo_url })}
@@ -1088,7 +1152,10 @@ async function pageMuseum(page, id) {
         </div>
         <a class="btn" href="#/planner?museum=${encodeURIComponent(m.museum_id)}">${isAr ? "خطط لرحلة إلى هنا" : "Plan a trip here"}</a>
       </div>
-      ${ticketBlock(m, isAr)}
+      <div class="museum-info-cards">
+        ${ticketBlock(m, isAr)}
+        <section class="ticket-card weather-card" id="weather" hidden aria-live="polite"></section>
+      </div>
       <div id="map" class="map small"></div>
       <div class="tabs" id="tabs" role="tablist">
         <button class="tab on" data-tab="artifacts" role="tab">${esc(t("tab_artifacts"))}</button>
@@ -1103,6 +1170,7 @@ async function pageMuseum(page, id) {
   $app.className = "";
   hydrate($app);
   const map = drawMap(document.getElementById("map"), [m], 14);
+  loadWeather(document.getElementById("weather"), m, isAr);
   page.cleanups.push(() => map?.remove());
   wireGuide(page, { museum_id: id });
 

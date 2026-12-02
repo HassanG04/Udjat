@@ -1160,3 +1160,22 @@ body::before { opacity: .7; }
 .journey .river.ghost { stroke: rgba(70,160,225,.4); }
 .journey .river.flow { stroke: rgba(205,236,255,.8); }
 .journey .river.flow.thin { stroke-width: 1.8; }
+
+/* ---------------------------------------------------------------- weather card on the museum page (next to the tickets) */
+.museum-info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; align-items: start; margin-bottom: 1.4rem; }
+.museum-info-cards .ticket-card { margin: 0; }
+.i-wx { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wx-now { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.wx-temp { font: 500 3.2rem/1 var(--display); color: #A57E14; }
+.wx-now strong { display: block; font-size: 1.05rem; }
+.wx-now span { font-size: .85rem; color: var(--muted); }
+.wx-days { list-style: none; margin: 0 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
+.wx-days li { display: grid; justify-items: center; gap: .2rem; padding: .55rem .2rem; border-radius: 12px; background: var(--field, #fff); border: 1px dashed rgba(201,162,39,.55); }
+.wx-days li span { font-size: .76rem; font-weight: 600; color: var(--muted); }
+.wx-days .i-wx { width: 1.4rem; height: 1.4rem; color: #A57E14; }
+.wx-days b { font: 600 1.05rem/1 var(--display); }
+.wx-days small { font-size: .78rem; color: var(--muted); }
+.wx-tip { margin: 0 0 .5rem; padding: .45rem .7rem; border-radius: 10px; font-size: .86rem; background: rgba(212,175,55,.14); border-inline-start: 3px solid var(--gold); }
+.wx-credit { margin: .2rem 0 0; font-size: .75rem; }
+.wx-credit a { color: var(--muted); }
+:root[data-theme="dark"] .wx-temp, :root[data-theme="dark"] .wx-days .i-wx { color: #E6C35C; }

@@ -1100,8 +1100,8 @@ const pin = (label) => {
     className: "pin",
     html: `<span>${label !== "" && label != null ? `<b class="pin-txt">${esc(label)}</b>` : ""}</span>`,
     iconSize: [sz, sz],
-    iconAnchor: [sz / 2, sz],
-    popupAnchor: [0, -(sz - 2)],
+    iconAnchor: [sz / 2, Math.round(sz * 1.15)],
+    popupAnchor: [0, -Math.round(sz * 1.12)],
   });
 };
 
@@ -1217,7 +1217,7 @@ function journeySVG(cities) {
   const seaLabel = currentLang === "ar" ? "البحر المتوسط" : "Mediterranean Sea";
   const dots = journeyLayout(cities, g).map((p, i) => {
     const moved = Math.hypot(p.x - p.tx, p.y - p.ty) > 4;
-    return `<g class="jdot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.label)}" aria-pressed="false">
+    return `<g class="jdot" data-i="${i}" data-x="${f(p.x)}" data-y="${f(p.y)}" tabindex="0" role="button" aria-label="${esc(p.label)}" aria-pressed="false">
       ${moved ? `<line class="jdot-lead" x1="${f(p.tx)}" y1="${f(p.ty)}" x2="${f(p.x)}" y2="${f(p.y)}"></line><circle class="jdot-spot" cx="${f(p.tx)}" cy="${f(p.ty)}" r="2.2"></circle>` : ""}
       <circle class="jdot-halo" cx="${f(p.x)}" cy="${f(p.y)}" r="8"></circle>
       <circle class="jdot-core" cx="${f(p.x)}" cy="${f(p.y)}" r="6.5"></circle>
@@ -1242,7 +1242,7 @@ function journeySVG(cities) {
     <path class="river flow" d="${mainD}"></path>
     <path class="river flow thin" d="${g.path(NILE_DAMIETTA)}"></path>
     ${dots}
-    <g class="nile-beacon" id="nile-beacon"><circle cx="0" cy="0" r="6"></circle></g>
+    <g class="nile-beacon" id="nile-beacon"><circle cx="0" cy="0" r="3.5"></circle></g>
   </svg>`;
 }
 
@@ -1259,25 +1259,43 @@ function startJourney(section, cities) {
     return samples.reduce((best, s) => ((s[1] - x) ** 2 + (s[2] - y) ** 2 < best.d ? { l: s[0], d: (s[1] - x) ** 2 + (s[2] - y) ** 2 } : best), { l: 0, d: Infinity }).l;
   });
   river.style.strokeDasharray = total;
-  let current = stopsAt[0] || 0, target = current, frame = null;
+  const steps = [...section.querySelectorAll(".stop")];
+  const dots = [...svg.querySelectorAll(".jdot")];
+  const stopsPos = dots.map((d) => ({ x: Number(d.dataset.x) || 0, y: Number(d.dataset.y) || 0 }));
+  let activeStop = 0, current = stopsAt[0] || 0, target = current, frame = null;
+  let bx = stopsPos[0]?.x ?? 0, by = stopsPos[0]?.y ?? 0;
   const phone = window.matchMedia("(max-width: 860px)");
   const mapBox = svg.parentElement;
-  const place = (len) => {
+  const place = (len, x = bx, y = by) => {
     river.style.strokeDashoffset = total - len;
-    const pt = river.getPointAtLength(Math.min(total, Math.max(0, len)));
-    if (beacon) beacon.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+    if (beacon) beacon.setAttribute("transform", `translate(${x.toFixed(2)},${y.toFixed(2)})`);
   };
   let lastT = 0;
   const tick = (now) => {
     const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
     lastT = now;
-    current += (target - current) * (1 - Math.exp(-dt * (phone.matches ? 22 : 18)));
+    const k = 1 - Math.exp(-dt * (phone.matches ? 22 : 18));
+    current += (target - current) * k;
     if (Math.abs(target - current) < 0.3) current = target;
-    place(current);
-    if (current !== target) frame = requestAnimationFrame(tick); else { frame = null; lastT = 0; }
+    const goal = stopsPos[activeStop] || { x: bx, y: by };
+    const distLeft = Math.abs(target - current);
+    let gx = goal.x, gy = goal.y;
+    if (distLeft > 10) {
+      const pt = river.getPointAtLength(Math.min(total, Math.max(0, current)));
+      const pull = distLeft < 28 ? 1 - (distLeft - 10) / 18 : 0;
+      gx = pt.x + (goal.x - pt.x) * pull;
+      gy = pt.y + (goal.y - pt.y) * pull;
+    }
+    bx += (gx - bx) * k;
+    by += (gy - by) * k;
+    const settledLen = current === target;
+    if (settledLen && Math.hypot(goal.x - bx, goal.y - by) < 0.25) {
+      bx = goal.x; by = goal.y;
+    }
+    place(current, bx, by);
+    if (!settledLen || bx !== goal.x || by !== goal.y) frame = requestAnimationFrame(tick);
+    else { frame = null; lastT = 0; }
   };
-  const steps = [...section.querySelectorAll(".stop")];
-  const dots = [...svg.querySelectorAll(".jdot")];
   const setActive = (i) => {
     steps.forEach((s, j) => s.classList.toggle("active", j === i));
     dots.forEach((d, j) => {
@@ -1286,6 +1304,8 @@ function startJourney(section, cities) {
     });
   };
   const activate = (i) => {
+    if (i < 0) return;
+    activeStop = i;
     setActive(i);
     if (!phone.matches) {
       target = stopsAt[i];
@@ -1295,6 +1315,7 @@ function startJourney(section, cities) {
   dots.forEach((dot, i) => {
     const jump = (fromPointer) => {
       if (fromPointer) dot.blur?.();
+      activeStop = i;
       setActive(i);
       target = stopsAt[i];
       if (frame === null) frame = requestAnimationFrame(tick);
@@ -1312,21 +1333,19 @@ function startJourney(section, cities) {
     const line = mapBox.getBoundingClientRect().bottom + 48;
     const anchors = steps.map((s) => s.getBoundingClientRect().top + 36);
     const atEnd = section.getBoundingClientRect().bottom <= window.innerHeight + 4;
-    let next = stopsAt[0];
     let activeIdx = 0;
     if (atEnd || line >= anchors[anchors.length - 1]) {
       activeIdx = stopsAt.length - 1;
-      next = stopsAt[activeIdx];
     } else if (line > anchors[0]) {
       const i = anchors.findIndex((a, j) => line >= a && line < anchors[j + 1]);
       if (i >= 0) {
         const f = (line - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]);
-        next = stopsAt[i] + (stopsAt[i + 1] - stopsAt[i]) * f;
         activeIdx = f >= 0.45 ? i + 1 : i;
       }
     }
+    activeStop = activeIdx;
     setActive(activeIdx);
-    target = next;
+    target = stopsAt[activeIdx];
     if (frame === null) frame = requestAnimationFrame(tick);
   }
   let io = null;
@@ -1346,12 +1365,12 @@ function startJourney(section, cities) {
   let wt = 0;
   const onResize = () => {
     clearTimeout(wt);
-    wt = setTimeout(() => { watch(); place(current); }, 120);
+    wt = setTimeout(() => { watch(); place(current, bx, by); }, 120);
   };
   window.addEventListener("scroll", follow, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
   phone.addEventListener?.("change", watch);
-  place(current);
+  place(current, bx, by);
   if (steps.length) setActive(0);
   watch();
   return () => {

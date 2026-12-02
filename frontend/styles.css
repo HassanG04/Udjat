@@ -245,7 +245,8 @@ html[lang="ar"] .journey .jdot text, html[lang="ar"] .journey .sea-label { font-
 .journey .jdot.active text { fill: #fff; font-weight: 600; }
 .journey .jdot-lead { stroke: rgba(212,175,55,.55); stroke-width: 1.2; stroke-dasharray: 2 2; }
 .journey .jdot-spot { fill: rgba(212,175,55,.8); }
-.journey .nile-beacon circle { fill: #F4E9D7; stroke: var(--night); stroke-width: 2.5; filter: drop-shadow(0 0 10px rgba(212,175,55,.95)); }
+.journey .nile-beacon { pointer-events: none; }
+.journey .nile-beacon circle { fill: #F4E9D7; stroke: var(--night); stroke-width: 1.5; filter: drop-shadow(0 0 8px rgba(212,175,55,.95)); }
 .journey-steps { display: flex; flex-direction: column; gap: 3.2rem; padding: 1.5rem 0 2rem; }
 .stop {
   display: grid; grid-template-columns: 1fr; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.04);
@@ -274,7 +275,7 @@ html[lang="ar"] .journey .jdot text, html[lang="ar"] .journey .sea-label { font-
   .journey-map svg { position: static; width: auto; height: 100%; max-height: 100%; max-width: 100%; transform: none !important; }
   .journey .sea-label { font-size: 13px; }
   .journey .river.travelled { filter: none; }
-  .journey .nile-beacon circle { filter: none; stroke: var(--ochre); stroke-width: 3; }
+  .journey .nile-beacon circle { filter: none; stroke: var(--night); stroke-width: 1.5; }
   .journey .jdot text { font-size: 15.5px; }
   .journey-steps { gap: 1.5rem; padding-top: .5rem; }
   .journey .stop { scroll-margin-top: calc(var(--topbar-h, 71px) + var(--map-h) + 12px); }
@@ -379,15 +380,15 @@ a.card:hover .monogram { transform: scale(1.08); box-shadow: inset 0 0 0 2px rgb
 .journey-map, .talker { direction: ltr; }
 .map.small { height: 300px; }
 .map.route { height: 280px; margin: 1.2rem 0 1.6rem; }
-.pin { background: none; border: 0; }
+.pin { display: grid; place-items: center; background: none; border: 0; }
 .pin span {
-  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg);
+  position: relative; display: block; width: 100%; height: 100%; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); transform-origin: center;
   background: var(--night); border: 3px solid var(--ochre); color: var(--ochre); font: 600 12px var(--body);
   box-shadow: 0 4px 12px rgba(0,0,0,.45); transition: transform .25s var(--ease-spring), box-shadow .25s;
 }
 .pin:hover span { transform: rotate(-45deg) scale(1.16); box-shadow: 0 0 14px rgba(212,175,55,.65); }
-.pin span .pin-txt { display: inline-block; transform: rotate(45deg); font-weight: 700; }
-.pin span:empty::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ochre); }
+.pin span .pin-txt { position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(45deg); font-weight: 700; }
+.pin span:empty::after { content: ""; position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ochre); }
 .pin span { line-height: 1; }
 .leaflet-popup-content-wrapper { border-radius: 12px; font-family: var(--body); }
 .leaflet-container .leaflet-popup-content { margin: 12px 26px 12px 14px; }
@@ -1442,7 +1443,8 @@ body::before { opacity: .7; }
   .map { height: clamp(260px, 40vh, 330px); border-radius: 14px; }
   .map.small { height: clamp(220px, 32vh, 270px); }
   .map.route { height: clamp(210px, 30vh, 250px); }
-  .pin span { width: 24px; height: 24px; border-width: 2.5px; }
+  .pin span { border-width: 2.5px; }
+  .pin span:empty::after { width: 7px; height: 7px; }
   .leaflet-container .leaflet-popup-content { max-width: min(230px, 64vw); margin: 10px 24px 10px 12px; font-size: .9rem; }
   html[dir="rtl"] .leaflet-container .leaflet-popup-content { margin: 10px 12px 10px 24px; }
   .leaflet-control-attribution { font-size: 9px; line-height: 1.25; padding: 1px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100vw - 56px); }
@@ -1534,7 +1536,7 @@ body::before { opacity: .7; }
 :root:not([data-theme="dark"]) .journey .jdot text { fill: #4A3D2C; }
 :root:not([data-theme="dark"]) .journey .jdot.active text,
 :root:not([data-theme="dark"]) .journey .jdot:focus-visible text { fill: #1C1712; font-weight: 700; }
-:root:not([data-theme="dark"]) .journey .nile-beacon circle { fill: #FFFFFF; stroke: #8C6A12; filter: drop-shadow(0 0 8px rgba(184, 144, 31, .7)); }
+:root:not([data-theme="dark"]) .journey .nile-beacon circle { fill: #FFFFFF; stroke: #6E500A; stroke-width: 1.5; filter: drop-shadow(0 0 6px rgba(184, 144, 31, .7)); }
 :root:not([data-theme="dark"]) .journey .stop {
   background: #FFFFFF;
   border-color: rgba(11, 110, 79, .28);

@@ -87,7 +87,24 @@ const I18N = {
   },
 };
 
+const CITY_AR = {
+  Alexandria: "الإسكندرية",
+  Cairo: "القاهرة",
+  Giza: "الجيزة",
+  Saqqara: "سقارة",
+  Dendera: "دندرة",
+  Luxor: "الأقصر",
+  Edfu: "إدفو",
+  Aswan: "أسوان",
+  "Abu Simbel": "أبو سمبل",
+};
+const cityLabel = (name) => (currentLang === "ar" ? CITY_AR[name] || name : name);
 const t = (key) => I18N[currentLang]?.[key] ?? I18N.en[key] ?? key;
+
+function syncTopbarHeight() {
+  const bar = document.querySelector(".topbar");
+  if (bar) document.documentElement.style.setProperty("--topbar-h", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+}
 
 function applyLanguage() {
   const isAr = currentLang === "ar";
@@ -813,29 +830,49 @@ function baseMap(el) {
   syncTheme(document.documentElement.dataset.theme);
   const change = (event) => syncTheme(event.detail);
   window.addEventListener("udjat-theme", change);
-  map.on("unload", () => window.removeEventListener("udjat-theme", change));
+  let ro = null;
+  if ("ResizeObserver" in window) {
+    ro = new ResizeObserver(() => { try { map.invalidateSize(); } catch { /* map unloaded */ } });
+    ro.observe(el);
+  }
+  map.on("popupopen", () => {
+    try { map.eachLayer((layer) => layer?.closeTooltip?.()); } catch { /* ignore */ }
+  });
+  map.on("unload", () => {
+    window.removeEventListener("udjat-theme", change);
+    ro?.disconnect();
+  });
   setTimeout(() => { try { map.invalidateSize(); } catch { /* map unloaded */ } }, 150);
   return map;
 }
-const pin = (label) => L.divIcon({
-  className: "pin",
-  html: `<span>${label !== "" && label != null ? `<b class="pin-txt">${esc(label)}</b>` : ""}</span>`,
-  iconSize: [30, 30],
-  iconAnchor: [15, 30],
-  popupAnchor: [0, -28],
-});
+const canHoverTooltip = () => window.innerWidth > 760 && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !navigator.maxTouchPoints;
+const pin = (label) => {
+  const compact = window.innerWidth <= 760;
+  const sz = compact ? 24 : 30;
+  return L.divIcon({
+    className: "pin",
+    html: `<span>${label !== "" && label != null ? `<b class="pin-txt">${esc(label)}</b>` : ""}</span>`,
+    iconSize: [sz, sz],
+    iconAnchor: [sz / 2, sz],
+    popupAnchor: [0, -(sz - 2)],
+  });
+};
 
 function drawMap(el, museums, zoom) {
   const pts = museums.filter((m) => m.latitude !== "" && m.longitude !== "" && m.latitude != null && m.longitude != null);
   el.hidden = !window.L || !pts.length;
   if (el.hidden) return null;
   const map = baseMap(el);
-  pts.forEach((m) =>
-    L.marker([m.latitude, m.longitude], { icon: pin("") }).addTo(map)
-      .bindTooltip(esc(m.museum_name), { direction: "top", offset: [0, -28] })
-      .bindPopup(`<b>${esc(m.museum_name)}</b><br>${esc(m.city || "")}<br><a href="#/museum/${encodeURIComponent(m.museum_id)}">Open museum</a>`));
+  const isAr = currentLang === "ar";
+  const hasHover = canHoverTooltip();
+  const pad = window.innerWidth <= 760 ? 26 : 40;
+  pts.forEach((m) => {
+    const marker = L.marker([m.latitude, m.longitude], { icon: pin("") }).addTo(map)
+      .bindPopup(`<b>${esc(m.museum_name)}</b><br>${esc(cityLabel(m.city || ""))}<br><a href="#/museum/${encodeURIComponent(m.museum_id)}">${isAr ? "افتح المتحف" : "Open museum"}</a>`);
+    if (hasHover) marker.bindTooltip(esc(m.museum_name), { direction: "top", offset: [0, -24] });
+  });
   if (pts.length === 1) map.setView([pts[0].latitude, pts[0].longitude], zoom || 13);
-  else map.fitBounds(pts.map((m) => [m.latitude, m.longitude]), { padding: [40, 40] });
+  else map.fitBounds(pts.map((m) => [m.latitude, m.longitude]), { padding: [pad, pad] });
   return map;
 }
 
@@ -845,8 +882,8 @@ const NILE_MAIN = [[31.45, 30.37], [31.1, 30.6], [30.6, 30.9], [30.12, 31.24], [
   [23.6, 32.85], [23.1, 32.7], [22.7, 32.2], [22.3, 31.62], [22.1, 31.4]];
 const NILE_DAMIETTA = [[30.12, 31.24], [30.6, 31.3], [31.0, 31.5], [31.45, 31.85]];
 
-function nileGeometry(W = 420, H = 680, PAD = 34) {
-  const lat0 = 31.75, lat1 = 21.9, lon0 = 29.3, lon1 = 33.7;
+function nileGeometry(W = 460, H = 560, PAD = 32) {
+  const lat0 = 31.75, lat1 = 21.95, lon0 = 28.7, lon1 = 33.7;
   const X = (lon) => PAD + ((lon - lon0) / (lon1 - lon0)) * (W - 2 * PAD);
   const Y = (lat) => PAD + ((lat0 - lat) / (lat0 - lat1)) * (H - 2 * PAD);
   const path = (pts) => {
@@ -873,12 +910,21 @@ function citiesOf(museums) {
 }
 
 /* Where each city's circle and name go. Cities that sit close together on the map (Cairo, Giza, Saqqara) are
-   pushed apart so every circle can be seen and tapped; a thin line links a moved circle to its real place. */
+   pushed apart so every circle and label stay clear of neighbors and the Nile path on all screens. */
 function journeyLayout(cities, g = nileGeometry()) {
-  const { W, X, Y } = g;
-  const MIN = 16;   // smallest gap between two circles (map units): close together, not touching (circles are 14 wide)
+  const { W, H, X, Y } = g;
+  const MIN = 22;
+  const sampleRiver = (coords, steps) => {
+    const out = [], pxy = coords.map(([la, lo]) => [X(lo), Y(la)]);
+    for (let i = 1; i < pxy.length; i++) {
+      const [x0, y0] = pxy[i - 1], [x1, y1] = pxy[i];
+      for (let s = 0; s <= steps; s++) { const u = s / steps; out.push([x0 + (x1 - x0) * u, y0 + (y1 - y0) * u]); }
+    }
+    return out;
+  };
+  const riverPts = [...sampleRiver(NILE_MAIN, 12), ...sampleRiver(NILE_DAMIETTA, 8)];
   const pts = cities.map((c) => ({ c, tx: X(c.lon), ty: Y(c.lat), x: X(c.lon), y: Y(c.lat) }));
-  for (let round = 0; round < 120; round++) {
+  for (let round = 0; round < 140; round++) {
     for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
       const a = pts[i], b = pts[j];
       let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
@@ -888,28 +934,30 @@ function journeyLayout(cities, g = nileGeometry()) {
       a.x -= (dx / d) * push; a.y -= (dy / d) * push;
       b.x += (dx / d) * push; b.y += (dy / d) * push;
     }
-    pts.forEach((p) => { p.x += (p.tx - p.x) * 0.02; p.y += (p.ty - p.y) * 0.02; });   // stay near the real place
+    pts.forEach((p) => { p.x += (p.tx - p.x) * 0.02; p.y += (p.ty - p.y) * 0.02; });
   }
-  // names: beside the circle, on the side it was pushed to; moved up or down a little if they would overlap
   const boxes = [];
-  const hits = (box) => boxes.some((o) => box.x1 < o.x2 && box.x2 > o.x1 && box.y1 < o.y2 && box.y2 > o.y1) ||
-    pts.some((p) => p.x + 8 > box.x1 && p.x - 8 < box.x2 && p.y + 8 > box.y1 && p.y - 8 < box.y2);
+  const hits = (box) => box.x1 < 8 || box.x2 > W - 8 || box.y1 < 34 || box.y2 > H - 8 ||
+    boxes.some((o) => box.x1 - 3 < o.x2 && box.x2 + 3 > o.x1 && box.y1 - 3 < o.y2 && box.y2 + 3 > o.y1) ||
+    pts.some((p) => p.x + 10 > box.x1 && p.x - 10 < box.x2 && p.y + 10 > box.y1 && p.y - 10 < box.y2) ||
+    riverPts.some(([rx, ry]) => rx + 4 > box.x1 && rx - 4 < box.x2 && ry + 4 > box.y1 && ry - 4 < box.y2);
   pts.forEach((p) => {
-    const width = p.c.name.length * 7.6 + 4;
+    const label = cityLabel(p.c.name);
+    const width = label.length * 8.8 + 8;
     const moved = p.x - p.tx;
-    const prefer = Math.abs(moved) > 3 ? Math.sign(moved) : (p.x > W * 0.62 ? -1 : 1);
+    const prefer = p.c.name === "Alexandria" ? -1 : (Math.abs(moved) > 3 ? Math.sign(moved) : (p.x > W * 0.58 ? -1 : 1));
     let pick = null;
-    for (const dy of [0, 12, -12, 20, -20]) {
+    for (const dy of [0, 14, -14, 24, -24, 34, -34]) {
       for (const side of [prefer, -prefer]) {
         const lx = side > 0 ? p.x + 13 : p.x - 13;
-        const box = { x1: side > 0 ? lx : lx - width, x2: side > 0 ? lx + width : lx, y1: p.y + dy - 9, y2: p.y + dy + 9 };
+        const box = { x1: side > 0 ? lx : lx - width, x2: side > 0 ? lx + width : lx, y1: p.y + dy - 10, y2: p.y + dy + 10 };
         if (!hits(box)) { pick = { lx, ly: p.y + dy + 5, side, box }; break; }
       }
       if (pick) break;
     }
     pick ||= { lx: prefer > 0 ? p.x + 13 : p.x - 13, ly: p.y + 5, side: prefer, box: null };
     if (pick.box) boxes.push(pick.box);
-    Object.assign(p, { lx: pick.lx, ly: pick.ly, anchor: pick.side > 0 ? "start" : "end" });
+    Object.assign(p, { lx: pick.lx, ly: pick.ly, label, anchor: pick.side > 0 ? "start" : "end" });
   });
   return pts;
 }
@@ -919,21 +967,28 @@ function journeySVG(cities) {
   const { W, H, X, Y } = g;
   const coast = `M0,0 H${W} V${Y(31.3).toFixed(1)} C${(W * .8).toFixed(1)},${Y(31.62).toFixed(1)} ${(W * .55).toFixed(1)},${Y(31.58).toFixed(1)} ${X(30.4).toFixed(1)},${Y(31.52).toFixed(1)} S${X(29.75).toFixed(1)},${Y(31.18).toFixed(1)} 0,${Y(31.08).toFixed(1)} Z`;
   const f = (n) => n.toFixed(1);
+  const seaLabel = currentLang === "ar" ? "البحر المتوسط" : "Mediterranean Sea";
   const dots = journeyLayout(cities, g).map((p, i) => {
     const moved = Math.hypot(p.x - p.tx, p.y - p.ty) > 4;
-    return `<g class="jdot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.c.name)}" aria-pressed="false">
+    return `<g class="jdot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.label)}" aria-pressed="false">
       ${moved ? `<line class="jdot-lead" x1="${f(p.tx)}" y1="${f(p.ty)}" x2="${f(p.x)}" y2="${f(p.y)}"></line><circle class="jdot-spot" cx="${f(p.tx)}" cy="${f(p.ty)}" r="2.2"></circle>` : ""}
       <circle class="jdot-halo" cx="${f(p.x)}" cy="${f(p.y)}" r="8"></circle>
-      <circle class="jdot-core" cx="${f(p.x)}" cy="${f(p.y)}" r="7"></circle>
-      <text x="${f(p.lx)}" y="${f(p.ly)}" text-anchor="${p.anchor}">${esc(p.c.name)}</text></g>`;
+      <circle class="jdot-core" cx="${f(p.x)}" cy="${f(p.y)}" r="6.5"></circle>
+      <text x="${f(p.lx)}" y="${f(p.ly)}" text-anchor="${p.anchor}">${esc(p.label)}</text></g>`;
   }).join("");
   const mainD = g.path(NILE_MAIN);
-  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Nile with the cities that have museums">
+  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(currentLang === "ar" ? "خريطة النيل والمدن التي تضم متاحف" : "Map of the Nile with the cities that have museums")}">
     <defs>
       <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DC8A"/><stop offset="1" stop-color="#B8901F"/></linearGradient>
+      <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0.06" stop-color="#143F66" stop-opacity="0"/>
+        <stop offset="0.28" stop-color="#143F66" stop-opacity="1"/>
+        <stop offset="0.72" stop-color="#143F66" stop-opacity="1"/>
+        <stop offset="0.94" stop-color="#143F66" stop-opacity="0"/>
+      </linearGradient>
     </defs>
     <path class="sea" d="${coast}"></path>
-    <text class="sea-label" x="${W - 18}" y="24" text-anchor="end">Mediterranean Sea</text>
+    <text class="sea-label" x="${W - 22}" y="22" text-anchor="end">${esc(seaLabel)}</text>
     <path class="river ghost" d="${mainD}"></path>
     <path class="river ghost thin" d="${g.path(NILE_DAMIETTA)}"></path>
     <path class="river travelled" id="travelled" d="${mainD}"></path>
@@ -958,109 +1013,105 @@ function startJourney(section, cities) {
   });
   river.style.strokeDasharray = total;
   let current = stopsAt[0] || 0, target = current, frame = null;
-  /* Phones: the whole Nile is too tall for the small map strip, so the map shows a closer view
-     that travels down the river with the glowing dot. Wider screens keep the whole map. */
   const phone = window.matchMedia("(max-width: 860px)");
   const mapBox = svg.parentElement;
-  const VIEW = 250;   // phones show this much of the map's width (the full map is 420)
-  /* The whole map is drawn once, larger, and slid inside its strip with a GPU transform.
-     Sliding a finished picture is much smoother on phones than redrawing the map every frame. */
-  let zoom = 0;
-  const camera = (pt) => {
-    if (true) {   // the whole Nile is shown on every screen (no close-up on phones)
-      if (zoom) { svg.style.width = svg.style.height = svg.style.transform = ""; zoom = 0; }
-      return;
-    }
-    const bw = mapBox.clientWidth, bh = mapBox.clientHeight;
-    if (!bw || !bh) return;
-    const k = bw / VIEW;
-    if (k !== zoom) { zoom = k; svg.style.width = `${g.W * k}px`; svg.style.height = `${g.H * k}px`; }
-    const w = VIEW, h = Math.min(g.H, bh / k);
-    const x = Math.min(g.W - w, Math.max(0, pt.x - w / 2));
-    const y = Math.min(g.H - h, Math.max(0, pt.y - h * 0.45));
-    svg.style.transform = `translate3d(${(-x * k).toFixed(1)}px, ${(-y * k).toFixed(1)}px, 0)`;
-  };
   const place = (len) => {
     river.style.strokeDashoffset = total - len;
     const pt = river.getPointAtLength(Math.min(total, Math.max(0, len)));
     if (beacon) beacon.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
-    camera(pt);
   };
-  const refit = () => { zoom = -1; place(current); follow(); };
-  phone.addEventListener?.("change", refit);
-  window.addEventListener("resize", refit, { passive: true });
   let lastT = 0;
   const tick = (now) => {
     const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
     lastT = now;
-    current += (target - current) * (1 - Math.exp(-dt * (phone.matches ? 22 : 18)));   // quick, smooth glide (snappier on phones)
+    current += (target - current) * (1 - Math.exp(-dt * (phone.matches ? 22 : 18)));
     if (Math.abs(target - current) < 0.3) current = target;
     place(current);
     if (current !== target) frame = requestAnimationFrame(tick); else { frame = null; lastT = 0; }
   };
   const steps = [...section.querySelectorAll(".stop")];
   const dots = [...svg.querySelectorAll(".jdot")];
-  const activate = (i) => {
+  const setActive = (i) => {
     steps.forEach((s, j) => s.classList.toggle("active", j === i));
     dots.forEach((d, j) => {
       d.classList.toggle("active", j === i);
       d.setAttribute("aria-pressed", String(j === i));
     });
-    if (!phone.matches) target = stopsAt[i];   // phones: the river moves with the finger (see follow)
-    if (frame === null) frame = requestAnimationFrame(tick);
+  };
+  const activate = (i) => {
+    setActive(i);
+    if (!phone.matches) {
+      target = stopsAt[i];
+      if (frame === null) frame = requestAnimationFrame(tick);
+    }
   };
   dots.forEach((dot, i) => {
-    const jump = () => {
-      activate(i);
+    const jump = (fromPointer) => {
+      if (fromPointer) dot.blur?.();
+      setActive(i);
+      target = stopsAt[i];
+      if (frame === null) frame = requestAnimationFrame(tick);
       steps[i].scrollIntoView({ behavior: "smooth", block: phone.matches ? "start" : "center" });
     };
-    dot.addEventListener("click", jump);
+    dot.addEventListener("click", () => jump(true));
     dot.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); jump(); }
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); jump(false); }
     });
   });
-  /* Phones: the glowing dot moves with the scroll, gliding between cities instead of jumping from one to the next */
+  /* Phones: derive BOTH active card/dot AND beacon travel from the same reading anchor below the map strip */
   function follow() {
-    // phones: the river is tied to the scroll, so it moves the instant the finger does (no waiting for a card)
     if (!phone.matches || !steps.length) return;
-    const line = mapBox.getBoundingClientRect().bottom + 110;   // just below the map strip, where the card is read
-    const centers = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+    syncTopbarHeight();
+    const line = mapBox.getBoundingClientRect().bottom + 48;
+    const anchors = steps.map((s) => s.getBoundingClientRect().top + 36);
+    const atEnd = section.getBoundingClientRect().bottom <= window.innerHeight + 4;
     let next = stopsAt[0];
-    if (line >= centers[centers.length - 1]) next = stopsAt[stopsAt.length - 1];
-    else if (line > centers[0]) {
-      const i = centers.findIndex((c, j) => line >= c && line < centers[j + 1]);
-      const f = (line - centers[i]) / Math.max(1, centers[i + 1] - centers[i]);
-      next = stopsAt[i] + (stopsAt[i + 1] - stopsAt[i]) * f;
+    let activeIdx = 0;
+    if (atEnd || line >= anchors[anchors.length - 1]) {
+      activeIdx = stopsAt.length - 1;
+      next = stopsAt[activeIdx];
+    } else if (line > anchors[0]) {
+      const i = anchors.findIndex((a, j) => line >= a && line < anchors[j + 1]);
+      if (i >= 0) {
+        const f = (line - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]);
+        next = stopsAt[i] + (stopsAt[i + 1] - stopsAt[i]) * f;
+        activeIdx = f >= 0.45 ? i + 1 : i;
+      }
     }
+    setActive(activeIdx);
     target = next;
     if (frame === null) frame = requestAnimationFrame(tick);
   }
-  window.addEventListener("scroll", follow, { passive: true });
-  window.addEventListener("resize", refit, { passive: true });
-  place(current);
-  if (steps.length) activate(0);
-  follow();
-  /* the active city is the card in the reading zone: the middle of the screen on computers,
-     and just below the map strip on phones (the strip covers the top of the screen there) */
   let io = null;
   const watch = () => {
     io?.disconnect();
+    io = null;
+    if (phone.matches) {
+      follow();
+      return;
+    }
     if (!("IntersectionObserver" in window)) return;
-    const strip = phone.matches ? Math.round(mapBox.getBoundingClientRect().height + 64) : 0;
-    const margin = phone.matches ? `-${strip + 20}px 0px -${Math.max(0, window.innerHeight - strip - 140)}px 0px` : "-45% 0px -45% 0px";
     io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
-    }, { rootMargin: margin });
+    }, { rootMargin: "-45% 0px -45% 0px" });
     steps.forEach((step) => io.observe(step));
   };
-  watch();
+  let wt = 0;
+  const onResize = () => {
+    clearTimeout(wt);
+    wt = setTimeout(() => { watch(); place(current); }, 120);
+  };
+  window.addEventListener("scroll", follow, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
   phone.addEventListener?.("change", watch);
-  let wt = 0; const onResizeWatch = () => { clearTimeout(wt); wt = setTimeout(watch, 200); };
-  window.addEventListener("resize", onResizeWatch, { passive: true });
+  place(current);
+  if (steps.length) setActive(0);
+  watch();
   return () => {
     io?.disconnect(); if (frame !== null) cancelAnimationFrame(frame);
-    phone.removeEventListener?.("change", watch); window.removeEventListener("resize", onResizeWatch); clearTimeout(wt);
-    phone.removeEventListener?.("change", refit); window.removeEventListener("resize", refit);
+    clearTimeout(wt);
+    phone.removeEventListener?.("change", watch);
+    window.removeEventListener("resize", onResize);
     window.removeEventListener("scroll", follow);
   };
 }
@@ -1166,9 +1217,9 @@ async function pageLanding(page) {
             <article class="stop">
           ${media(c.museums[0].museum_name, "stop-media")}
               <div class="stop-text">
-                <h3>${esc(c.name)}</h3>
+                <h3>${esc(cityLabel(c.name))}</h3>
                 <p class="meta">${isAr ? `${c.museums.length} ${c.museums.length === 1 ? "موقع" : "مواقع"} للزيارة` : `${c.museums.length} ${c.museums.length === 1 ? "site" : "sites"} to visit`}</p>
-                <ul>${c.museums.map((m) => `<li><a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a><span>${fmt(m.artifact_count)} ${isAr ? "قطعة" : "artifacts"}</span></li>`).join("")}</ul>
+                <ul>${c.museums.map((m) => `<li><a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a><span>${fmt(m.artifact_count)} ${isAr ? (Number(m.artifact_count) >= 3 && Number(m.artifact_count) <= 10 ? "قطع" : "قطعة") : (Number(m.artifact_count) === 1 ? "artifact" : "artifacts")}</span></li>`).join("")}</ul>
               </div>
             </article>`).join("")}
         </div>
@@ -1257,7 +1308,7 @@ async function pageMuseums(page, params) {
       <input id="q" type="search" class="search" placeholder="${esc(t("museums_search"))}" aria-label="${esc(t("museums_search"))}">
       <div class="chips" id="chips">
         <button class="chip ${city ? "" : "on"}" data-city="">${esc(t("all_cities"))}</button>
-        ${cities.map((c) => `<button class="chip ${c === city ? "on" : ""}" data-city="${esc(c)}">${esc(c)}</button>`).join("")}
+        ${cities.map((c) => `<button class="chip ${c === city ? "on" : ""}" data-city="${esc(c)}">${esc(cityLabel(c))}</button>`).join("")}
       </div>
     </div>
     <div id="list"></div>`;
@@ -1332,19 +1383,22 @@ async function pageMuseum(page, id) {
 
   // Hotels, attractions and restaurants of the open tab also appear on the map.
   const nearby = map && window.L ? L.layerGroup().addTo(map) : null;
+  const hasHover = canHoverTooltip();
   const plot = (rows, nameOf) => {
     if (!nearby) return;
     nearby.clearLayers();
     const pts = rows.filter((r) => r.latitude != null && r.longitude != null && r.latitude !== "" && r.longitude !== "")
       .map((r) => {
         const at = [Number(r.latitude), Number(r.longitude)];
-        L.circleMarker(at, { radius: 7, color: "#D4AF37", fillColor: "#D4AF37", weight: 2, fillOpacity: .9 })
-          .addTo(nearby).bindTooltip(esc(nameOf(r)), { direction: "top" }).bindPopup(esc(nameOf(r)));
+        const mkr = L.circleMarker(at, { radius: 7, color: "#D4AF37", fillColor: "#D4AF37", weight: 2, fillOpacity: .9 })
+          .addTo(nearby).bindPopup(esc(nameOf(r)));
+        if (hasHover) mkr.bindTooltip(esc(nameOf(r)), { direction: "top" });
         return at;
       });
     if (m.latitude == null || m.latitude === "") return;
     const home = [Number(m.latitude), Number(m.longitude)];
-    if (pts.length) map.fitBounds([home, ...pts], { padding: [30, 30], maxZoom: 15 });
+    const pad = window.innerWidth <= 760 ? 24 : 30;
+    if (pts.length) map.fitBounds([home, ...pts], { padding: [pad, pad], maxZoom: 15 });
     else map.setView(home, 14);
   };
 
@@ -3739,9 +3793,13 @@ document.getElementById("lang-toggle")?.addEventListener("click", () => {
   currentLang = currentLang === "ar" ? "en" : "ar";
   try { localStorage.setItem(LANG_KEY, currentLang); } catch { /* storage is optional */ }
   applyLanguage();
+  syncTopbarHeight();
   router();
 });
 window.addEventListener("hashchange", router);
+window.addEventListener("resize", syncTopbarHeight, { passive: true });
 window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", window.scrollY > 10), { passive: true });
 applyLanguage();
+syncTopbarHeight();
+document.fonts?.ready?.then(syncTopbarHeight);
 router();

@@ -228,6 +228,8 @@ input[type=range] { accent-color: var(--faience); width: 100%; }
 .journey .river.flow { stroke: rgba(244,233,215, .55); stroke-width: 2.5; stroke-dasharray: 8 18; animation: river-flow 1.3s linear infinite; pointer-events: none; }
 @keyframes river-flow { to { stroke-dashoffset: -52; } }
 .journey .jdot { cursor: pointer; }
+.journey .jdot:focus, .journey .jdot:focus-visible { outline: none; }
+.journey .jdot:focus-visible circle.jdot-core { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 0 8px rgba(244,233,215,.95)); }
 .journey .jdot .jdot-halo { fill: none; stroke: var(--ochre); stroke-width: 2; opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; }
 .journey .jdot.active .jdot-halo { opacity: .65; animation: dot-pulse 2s var(--ease-out-expo) infinite; }
 @keyframes dot-pulse {
@@ -236,7 +238,9 @@ input[type=range] { accent-color: var(--faience); width: 100%; }
 }
 .journey .jdot circle.jdot-core { fill: var(--night); stroke: rgba(212,175,55,.6); stroke-width: 2.5; transition: all .3s var(--ease-spring); }
 .journey .jdot:hover circle.jdot-core { stroke: var(--ochre); transform: scale(1.18); transform-box: fill-box; transform-origin: center; }
+@media (hover: none) { .journey .jdot:hover circle.jdot-core { transform: none; } }
 .journey .jdot text { fill: var(--dim); font-family: var(--body); font-size: 14px; font-weight: 500; transition: fill .3s; }
+html[lang="ar"] .journey .jdot text, html[lang="ar"] .journey .sea-label { font-family: "Cairo", var(--body); }
 .journey .jdot.active circle.jdot-core { stroke: var(--ochre); fill: var(--ochre); }
 .journey .jdot.active text { fill: #fff; font-weight: 600; }
 .journey .jdot-lead { stroke: rgba(212,175,55,.55); stroke-width: 1.2; stroke-dasharray: 2 2; }
@@ -263,16 +267,19 @@ input[type=range] { accent-color: var(--faience); width: 100%; }
 @media (max-width: 860px) {
   /* phones: the whole Nile in a strip at the top that stays in view; the cards scroll under it,
      and the river follows the card just below the strip, so the card you're reading is never covered */
-  .journey-body { grid-template-columns: 1fr; gap: 1rem; }
-  .journey-map { position: sticky; top: 64px; height: 38vh; min-height: 250px; max-height: 380px; z-index: 2; display: flex; justify-content: center; align-items: center;
-    overflow: hidden; background: var(--night); box-shadow: 0 14px 16px -6px var(--night); padding: .3rem 0; }
+  .journey { --map-h: clamp(220px, 31vh, 275px); }
+  .journey-body { grid-template-columns: 1fr; gap: 1rem; padding-bottom: 2rem; }
+  .journey-map { position: sticky; top: var(--topbar-h, 71px); height: var(--map-h); z-index: 20; display: flex; justify-content: center; align-items: center;
+    overflow: hidden; margin: 0 -1.25rem; width: calc(100% + 2.5rem); padding: .35rem .75rem .5rem; background: var(--night); border-bottom: 1px solid rgba(212,175,55,.22); box-shadow: 0 12px 24px -8px rgba(0,0,0,.85); }
   .journey-map svg { position: static; width: auto; height: 100%; max-height: 100%; max-width: 100%; transform: none !important; }
-  .journey .sea-label { font-size: 18px; }
+  .journey .sea-label { font-size: 13px; }
   .journey .river.travelled { filter: none; }
   .journey .nile-beacon circle { filter: none; stroke: var(--ochre); stroke-width: 3; }
-  .journey .jdot text { font-size: 20px !important; }
-  .journey-steps { gap: 2rem; padding-top: .6rem; }
-  .journey .stop { scroll-margin-top: calc(64px + 38vh + 1rem); }
+  .journey .jdot text { font-size: 15.5px; }
+  .journey-steps { gap: 1.5rem; padding-top: .5rem; }
+  .journey .stop { scroll-margin-top: calc(var(--topbar-h, 71px) + var(--map-h) + 12px); }
+  .stop-media { aspect-ratio: 16 / 7; }
+  .stop-text { padding: 1.05rem 1.2rem 1.2rem; }
 }
 
 /* spotlight */
@@ -382,8 +389,11 @@ a.card:hover .monogram { transform: scale(1.08); box-shadow: inset 0 0 0 2px rgb
 .pin span .pin-txt { display: inline-block; transform: rotate(45deg); font-weight: 700; }
 .pin span:empty::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ochre); }
 .pin span { line-height: 1; }
-.leaflet-popup-content-wrapper { border-radius: 12px; font-family: var(--body); animation: reveal .22s var(--ease-out-expo) both; }
+.leaflet-popup-content-wrapper { border-radius: 12px; font-family: var(--body); }
+.leaflet-container .leaflet-popup-content { margin: 12px 26px 12px 14px; }
+html[dir="rtl"] .leaflet-container .leaflet-popup-content { margin: 12px 14px 12px 26px; }
 .leaflet-tooltip { font-family: var(--body); font-size: .84rem; font-weight: 600; border-radius: 8px; padding: .28rem .6rem; }
+.map:has(.leaflet-popup) .leaflet-tooltip { display: none !important; }
 .tabs { display: flex; gap: .2rem; border-bottom: 1px solid var(--line); margin: 2rem 0 1.3rem; flex-wrap: wrap; }
 .tab { background: none; border: 0; padding: .8rem 1.05rem; font: inherit; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; transition: color .25s var(--ease), border-color .25s var(--ease), background .25s; }
 .tab:hover { color: var(--ink); background: rgba(212,175,55,.04); }
@@ -683,6 +693,9 @@ input:not([type="range"]):not([type="checkbox"]), select, textarea,
 :root[data-theme="dark"] .leaflet-control-attribution { background: rgba(13,13,13,.8); color: var(--muted); }
 :root[data-theme="dark"] .leaflet-control-attribution a { color: var(--moon); }
 :root[data-theme="dark"] .map-osm-dark .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%); }
+:root[data-theme="dark"] .leaflet-popup-content a { color: var(--ochre); font-weight: 600; }
+:root[data-theme="dark"] .leaflet-popup-content a:hover { color: #fff; }
+html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: start; }
 .footer .credit a { color: var(--moon); }
 [dir="rtl"] .prose::first-letter { float: none; font-size: inherit; margin: 0; color: inherit; line-height: inherit; }
 .policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
@@ -1155,7 +1168,7 @@ body::before { opacity: .7; }
 @media print { .footer::after { display: none; } }
 
 /* ---------------------------------------------------------------- the Nile map in blue: the sea, the river and both of its branches */
-.journey .sea { fill: #143F66; }
+.journey .sea { fill: url(#seaGrad); }
 .journey .sea-label { fill: #8EC3E8; }
 .journey .river.ghost { stroke: rgba(212,175,55,.3); }
 .journey .river.flow { stroke: rgba(255,240,190,.9); }
@@ -1308,3 +1321,15 @@ body::before { opacity: .7; }
 
 /* the line under the hovered or current tab: plain gold, no diamond in the middle */
 .nav a:not(.nav-cta)::after { height: 1px; bottom: 3px; background: linear-gradient(90deg, transparent, var(--ochre) 30%, var(--ochre) 70%, transparent); }
+@media (max-width: 760px) {
+  .container { padding-bottom: 5.2rem; }
+  .map { height: clamp(260px, 40vh, 330px); border-radius: 14px; }
+  .map.small { height: clamp(220px, 32vh, 270px); }
+  .map.route { height: clamp(210px, 30vh, 250px); }
+  .pin span { width: 24px; height: 24px; border-width: 2.5px; }
+  .leaflet-container .leaflet-popup-content { max-width: min(230px, 64vw); margin: 10px 24px 10px 12px; font-size: .9rem; }
+  html[dir="rtl"] .leaflet-container .leaflet-popup-content { margin: 10px 12px 10px 24px; }
+  .leaflet-control-attribution { font-size: 9px; line-height: 1.25; padding: 1px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100vw - 56px); }
+  .chat-fab { width: 52px; height: 52px; right: 14px; bottom: 14px; }
+  html[dir="rtl"] .chat-fab { right: auto; left: 14px; }
+}

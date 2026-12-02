@@ -1305,3 +1305,6 @@ body::before { opacity: .7; }
 :root[data-theme="dark"] .spotlight { background: linear-gradient(color-mix(in srgb, var(--paper) 62%, transparent), color-mix(in srgb, var(--paper) 62%, transparent)), var(--rows-light, none) 0 0 / 480px 192px, var(--paper); }
 .spotlight::after { opacity: .3; }
 #landing-rest { overflow-x: clip; }  /* keeps the full-width tint from adding a sideways scrollbar */
+
+/* the line under the hovered or current tab: plain gold, no diamond in the middle */
+.nav a:not(.nav-cta)::after { height: 1px; bottom: 3px; background: linear-gradient(90deg, transparent, var(--ochre) 30%, var(--ochre) 70%, transparent); }

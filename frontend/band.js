@@ -62,12 +62,12 @@
 
   function drawAll() {
     draw();
-    drawRows("--rows-light", "rgba(212,175,55,.2)", "rgba(212,175,55,.32)", 9);   // chat window
-    drawRows("--rows-page", "rgba(150,112,40,.2)", "rgba(196,154,46,.4)", 4);     // page background: bronze-gold glyphs, gold lines
+    drawRows("--rows-light", "rgba(212,175,55,.15)", "rgba(212,175,55,.25)", 9);   // chat window
+    drawRows("--rows-page", "rgba(150,112,40,.15)", "rgba(196,154,46,.3)", 4);     // page background: bronze-gold glyphs, gold lines
     drawRows("--rows-nile", "rgba(236,196,92,.17)", "rgba(222,184,70,.38)", 12);  // the Nile section: gold on the dark background
     // brighter copies of the same rows (same seed, so they line up exactly): shown only where the moving light falls
-    drawRows("--rows-page-glow", "rgba(200,158,52,.34)", "rgba(226,190,90,.55)", 4);
-    drawRows("--rows-light-glow", "rgba(255,226,140,.3)", "rgba(255,230,150,.48)", 9);
+    drawRows("--rows-page-glow", "rgba(200,158,52,.26)", "rgba(226,190,90,.42)", 4);
+    drawRows("--rows-light-glow", "rgba(255,226,140,.22)", "rgba(255,230,150,.36)", 9);
     drawRows("--rows-nile-glow", "rgba(255,228,140,.3)", "rgba(255,232,150,.5)", 12);
   }
   drawAll();
@@ -79,9 +79,11 @@
 
   // pressing any button throws up a little burst of sand
   var SAND = ["#E9CF95", "#D8B46A", "#C89B4E", "#F3E0B0", "#B98A3E"];
+  var TABS = '.tab, .tabs, .chip, .adv-chip, .budget-chips, .wz-dots, .nav, [role="tab"], [role="tablist"]';
   var BUTTONS = 'button, .btn, .top-cta, .nav-cta, .chat-fab, [role="button"], input[type="submit"], input[type="button"]';
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(BUTTONS);
+    if (b && b.closest(TABS)) return;   // no sand on tabs and filter chips
     if (!b || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var x = e.clientX, y = e.clientY;
     if (!x && !y) { var r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }   // keyboard press

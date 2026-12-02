@@ -46,7 +46,10 @@
     fadeTo(0, 600, function () { if (music) music.pause(); });
   }
   // pause in a background tab, carry on when the visitor comes back
-  document.addEventListener("visibilitychange", function () { if (document.hidden) stopMusic(); else if (started) playMusic(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopMusic();
+    else { if (ctx && ctx.state !== "running") ctx.resume(); if (started) playMusic(); }
+  });
   // softer music while a pharaoh is speaking
   setInterval(function () {
     var speaking = !!(window.speechSynthesis && speechSynthesis.speaking);
@@ -58,7 +61,7 @@
   function unlock() {
     if (!started) { started = true; playMusic(); }
     else if (on && music && music.paused && !document.hidden) playMusic();
-    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
+    if (ctx) { if (ctx.state !== "running") ctx.resume(); return; }
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ctx = new AC();
@@ -170,8 +173,10 @@
   }
   window.addEventListener("udjat:weather", function (e) { var d = e.detail || {}; weather(d.kind, d.hot, d.quiet); });
 
-  document.addEventListener("pointerdown", unlock, true);
-  document.addEventListener("keydown", unlock, true);
+  // every kind of first touch or key unlocks sound: iPhones and iPads only count "touchend" and "click"
+  ["pointerdown", "touchend", "click", "keydown"].forEach(function (ev) { document.addEventListener(ev, unlock, true); });
+  // play even when the phone's silent switch is on, like a video or music app (Safari 16.4+)
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* not supported */ }
   window.addEventListener("udjat:sand", function (e) { sand(e.detail && e.detail.phase, e.detail && e.detail.seconds); });
 
   /* ---------- the speaker button in the top bar */

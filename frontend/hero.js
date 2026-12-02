@@ -45,7 +45,7 @@
     const serviceText = service.querySelector("p");
     const actions = root.querySelector(".hero-actions");
     const reduce = false;   // the sand titles always animate, on every device and setting
-    const saveData = navigator.connection && navigator.connection.saveData;
+    const saveData = false;   // the film plays even when the device is set to save data (the phone copy is only ~2 MB)
     const titleFont = ar ? '"Cairo", "Segoe UI", sans-serif' : '"Cormorant Garamond", Georgia, serif';
     const eyeFamily = '"Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", sans-serif';
 
@@ -112,7 +112,9 @@
       const startCheck = setTimeout(() => { if (alive && visible && !userPaused && video.readyState < 3 && !fallbackClock) stepDown(); }, 9000);
       video.addEventListener("playing", () => clearTimeout(startCheck), { once: true });
       // if the phone refused to autoplay, the first tap on the hero starts the film
-      root.addEventListener("pointerdown", () => { if (root.classList.contains("blocked")) tryPlay(); });
+      // a touch or click anywhere on the page counts (iPhones in low-power mode, data savers)
+      const unblock = () => { if (alive && root.classList.contains("blocked")) tryPlay(); };
+      ["pointerdown", "touchend", "click", "keydown"].forEach((ev) => document.addEventListener(ev, unblock, { passive: true }));
       video.addEventListener("loadedmetadata", () => { placeService(); lastW = -1; });
     }
 

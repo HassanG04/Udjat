@@ -1262,7 +1262,7 @@ body::before { opacity: .7; }
   background:
     var(--ripple-a) 0 0 / 140px 90px,
     var(--ripple-b) 0 0 / 220px 150px,
-    transparent;
+    linear-gradient(180deg, #33261A 0%, #241A11 100%);   /* warm brown */
   animation: nile-ripple 30s linear infinite;
 }
 @keyframes nile-ripple { to { background-position: 140px 0, -220px 0, 0 0; } }
@@ -1305,22 +1305,3 @@ body::before { opacity: .7; }
 :root[data-theme="dark"] .spotlight { background: linear-gradient(color-mix(in srgb, var(--paper) 62%, transparent), color-mix(in srgb, var(--paper) 62%, transparent)), var(--rows-light, none) 0 0 / 480px 192px, var(--paper); }
 .spotlight::after { opacity: .3; }
 #landing-rest { overflow-x: clip; }  /* keeps the full-width tint from adding a sideways scrollbar */
-
-/* ---------------------------------------------------------------- the Nile section on the site's own background: gold river, and text colours that read on the light theme */
-:root:not([data-theme="dark"]) .journey { color: var(--ink); }
-:root:not([data-theme="dark"]) .journey-head p { color: var(--muted); }
-:root:not([data-theme="dark"]) .journey .river.ghost { stroke: rgba(184,144,31,.35); }
-:root:not([data-theme="dark"]) .journey .river.flow { stroke: rgba(255,248,220,.95); }
-:root:not([data-theme="dark"]) .journey .sea-label { fill: #DCEBF7; }
-:root:not([data-theme="dark"]) .journey .jdot text { fill: var(--muted); }
-:root:not([data-theme="dark"]) .journey .jdot.active text, :root:not([data-theme="dark"]) .journey .jdot:focus-visible text { fill: var(--ink); }
-:root:not([data-theme="dark"]) .journey .jdot circle.jdot-core { fill: var(--paper); stroke: rgba(184,144,31,.7); }
-:root:not([data-theme="dark"]) .journey .jdot.active circle.jdot-core { fill: var(--ochre); stroke: var(--ochre); }
-:root:not([data-theme="dark"]) .stop { background: var(--paper); border-color: var(--line); }
-:root:not([data-theme="dark"]) .stop.active { border-color: rgba(201,162,39,.7); box-shadow: 0 16px 40px -18px rgba(13,13,13,.35); }
-:root:not([data-theme="dark"]) .stop h3 { color: var(--ink); }
-:root:not([data-theme="dark"]) .stop .meta, :root:not([data-theme="dark"]) .stop li span { color: var(--muted); }
-:root:not([data-theme="dark"]) .stop li { border-top-color: rgba(13,13,13,.08); }
-:root:not([data-theme="dark"]) .stop li a { color: var(--ink); }
-:root:not([data-theme="dark"]) .stop li a:hover { color: #A57E14; }
-:root:not([data-theme="dark"]) .journey .loading { color: var(--muted); }

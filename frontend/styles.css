@@ -1256,15 +1256,16 @@ body::before { opacity: .7; }
 
 /* ---------------------------------------------------------------- Nile ripples behind the Nile section: two layers of soft blue waves drifting like water */
 .journey {
-  --ripple-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cg fill='none' stroke='%235BC0F5' stroke-opacity='.16' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0 8q15-6 30 0t30 0 30 0 30 0'/%3E%3Cpath d='M-15 22q15-6 30 0t30 0 30 0 30 0 30 0'/%3E%3C/g%3E%3C/svg%3E");
-  --ripple-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46' viewBox='0 0 200 46'%3E%3Cpath d='M0 23q25-9 50 0t50 0 50 0 50 0' fill='none' stroke='%231E6FB8' stroke-opacity='.22' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* one wave per tile, tiles spaced far apart, low opacity */
+  --ripple-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90' viewBox='0 0 140 90'%3E%3Cpath d='M0 30q17.5-6 35 0t35 0 35 0 35 0' fill='none' stroke='%235BC0F5' stroke-opacity='.08' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ripple-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='150' viewBox='0 0 220 150'%3E%3Cpath d='M0 105q27.5-9 55 0t55 0 55 0 55 0' fill='none' stroke='%231E6FB8' stroke-opacity='.12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
   background:
-    var(--ripple-a) 0 0 / 120px 28px,
-    var(--ripple-b) 0 0 / 200px 46px,
+    var(--ripple-a) 0 0 / 140px 90px,
+    var(--ripple-b) 0 0 / 220px 150px,
     linear-gradient(180deg, var(--night) 0%, #10161C 100%);
   animation: nile-ripple 30s linear infinite;
 }
-@keyframes nile-ripple { to { background-position: 120px 0, -200px 0, 0 0; } }
+@keyframes nile-ripple { to { background-position: 140px 0, -220px 0, 0 0; } }
 @media (prefers-reduced-motion: reduce) { .journey { animation: none; } }
 
 /* ---------------------------------------------------------------- section dividers: a gold lotus between two fading gold lines, sitting on the edge between sections */
@@ -1282,4 +1283,15 @@ body::before { opacity: .7; }
 .cat-group + .cat-group::before {
   content: ""; display: block; width: min(300px, 70%); height: 27px; margin: 2.2rem auto 1.2rem;
   background: var(--lotus-divider) center / contain no-repeat;
+}
+/* section dividers: a plain golden line instead of the lotus */
+#landing-rest > section::before, .footer-inner::before {
+  width: min(640px, 80vw); height: 2px; filter: none;
+  background: linear-gradient(90deg, rgba(212,175,55,0), #B8901F 15%, #F6DC8A 50%, #B8901F 85%, rgba(212,175,55,0));
+  box-shadow: 0 0 10px rgba(240,200,90,.45);
+}
+.cat-group + .cat-group::before {
+  height: 2px; width: min(520px, 80%); margin: 2.4rem auto 1.4rem;
+  background: linear-gradient(90deg, rgba(212,175,55,0), #B8901F 15%, #F6DC8A 50%, #B8901F 85%, rgba(212,175,55,0));
+  box-shadow: 0 0 8px rgba(240,200,90,.35);
 }

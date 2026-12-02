@@ -1,7 +1,6 @@
 /* Udjat sound
    - background music for the whole site: "Ancient Ambient" by SamuelFJohanns (Pixabay), file: ancient-ambient.mp3
    - a soft sand whoosh when the golden sand forms a title on the landing film, and when it blows away
-   - a felt piano note for buttons: on press, and softer when the mouse moves onto them (tabs, chips and the weather day tiles stay silent)
    - weather sounds on the weather cards: softly for today's weather when a card appears, and for each day you point at or press
    Browsers only allow sound after the visitor clicks or presses a key, so the music starts then, fading in gently.
    The speaker button in the top bar turns all sound on or off; the choice is remembered. */
@@ -108,15 +107,7 @@
   var BUTTONS = 'button, .btn, .top-cta, .nav-cta, .chat-fab, [role="button"], input[type="submit"], input[type="button"]';
   var SILENT = '.tab, .tabs, .chip, .adv-chip, .budget-chips, .wz-dots, .nav, .wx-day, [role="tab"], .sound-toggle';
   var buttonOf = function (el) { var b = el && el.closest && el.closest(BUTTONS); return b && !b.closest(SILENT) ? b : null; };
-  document.addEventListener("click", function (e) { if (buttonOf(e.target)) felt(1); }, true);
-  document.addEventListener("pointerover", function (e) {
-    if (e.pointerType && e.pointerType !== "mouse") return;            // touch screens: no hover sound
-    var b = buttonOf(e.target);
-    if (!b) { lastHover = null; return; }
-    if (b === lastHover || Date.now() - lastHoverAt < 90) return;      // once per button, never a rapid stream
-    lastHover = b; lastHoverAt = Date.now();
-    felt(0.45);
-  }, true);
+  // buttons are silent: no sound on click or hover (felt() is kept in case it is wanted again)
 
   /* ---------- weather sounds (about 3 seconds each) */
   var wxBus = null, wxLastQuiet = 0, wxDuckTimer = 0;

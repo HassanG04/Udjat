@@ -1185,3 +1185,71 @@ body::before { opacity: .7; }
   font: 600 .95rem/1.2 var(--body); font-style: normal; color: #8C6A12; background: rgba(212,175,55,.12); border: 1px solid rgba(201,162,39,.5); }
 .wx-chip .i-wx { width: 1.1rem; height: 1.1rem; }
 :root[data-theme="dark"] .wx-chip { color: #E6C35C; }
+
+/* ---------------------------------------------------------------- top bar: cloud icon for the Weather page, beside "Plan a trip" */
+.top-icon { display: none; }
+@media (min-width: 801px) {
+  .top-icon {
+    display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-inline-end: .6rem; border-radius: 50%;
+    color: var(--ochre); border: 1px solid rgba(212,175,55,.6); background: rgba(13,13,13,.5); transition: background .2s, color .2s, transform .25s var(--ease);
+  }
+  .top-icon svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+  .top-icon:hover, .top-icon.active { background: var(--gold); color: #0D0D0D; transform: translateY(-1px); }
+}
+
+/* ---------------------------------------------------------------- visit grades */
+.grade { display: inline-block; padding: .14rem .6rem; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.grade.g4 { background: #0B6E4F; color: #fff; }
+.grade.g3 { background: #D4AF37; color: #1D1A16; }
+.grade.g2 { background: #E8A33A; color: #1D1A16; }
+.grade.g1 { background: #B5452E; color: #fff; }
+
+/* ---------------------------------------------------------------- the Weather page */
+.wx-top { margin-bottom: 1.6rem; }
+.wx-top h2 { font-size: 1.6rem; margin-bottom: .8rem; }
+.wx-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; }
+.wx-pick { display: grid; gap: .3rem; justify-items: start; padding: .9rem 1rem; border-radius: 14px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(135deg, rgba(212,175,55,.14), rgba(212,175,55,.03)), var(--paper); border: 1px solid rgba(201,162,39,.6); transition: transform .3s var(--ease), box-shadow .3s; }
+.wx-pick:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(13,13,13,.45); }
+.wx-pick b { font: 500 1.15rem/1.2 var(--display); }
+.wx-pick span { font-size: .85rem; color: var(--muted); }
+.wx-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .9rem 0 0; font-size: .85rem; color: var(--muted); }
+.wx-legend span:last-child { flex-basis: 100%; }
+.wx-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 1.3rem; }
+.wx-city { margin: 0; }
+.wx-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem 1rem; margin: 0 0 1rem; padding: .7rem 0; border-top: 1px solid rgba(201,162,39,.35); border-bottom: 1px solid rgba(201,162,39,.35); }
+.wx-details dt { font-size: .75rem; color: var(--muted); }
+.wx-details dd { margin: 0; font-weight: 600; }
+.wx-city .wx-days { grid-template-columns: repeat(7, 1fr); }
+.wx-sites-h { font-size: 1.1rem; margin: .4rem 0 .6rem; }
+.wx-sites { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.wx-sites li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; padding: .6rem .75rem; border-radius: 12px; background: var(--field, #fff); border: 1px solid rgba(201,162,39,.3); }
+.wx-sites li a { font-weight: 600; color: var(--ink); text-decoration: none; margin-inline-end: auto; }
+.wx-sites li a:hover { text-decoration: underline; }
+.wx-sites li p { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--muted); }
+.wx-best { flex-basis: 100%; color: #8C6A12; font-weight: 600; }
+:root[data-theme="dark"] .wx-best { color: #E6C35C; }
+@media (max-width: 600px) { .wx-details { grid-template-columns: repeat(2, 1fr); } .wx-city .wx-days { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------------------------------------------------------------- planner packages: weather label and tidy price tiles */
+.pkg-weather { display: flex; align-items: flex-start; gap: .55rem; padding: .55rem .7rem; border-radius: 12px; font-size: .84rem;
+  background: rgba(212,175,55,.08); border: 1px dashed rgba(201,162,39,.5); color: var(--ink); }
+.pkg-weather .i-wx { width: 1.4rem; height: 1.4rem; color: #A57E14; margin-top: .1rem; }
+.pkg-weather span { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.pkg-weather small { flex-basis: 100%; color: var(--muted); }
+.pkg-weather.best { background: linear-gradient(135deg, #D4AF37, #E6C35C); border: 0; color: #1D1A16; box-shadow: 0 6px 18px -8px rgba(201,162,39,.8); }
+.pkg-weather.best .i-wx, .pkg-weather.best small { color: #3B2E0A; }
+.pkg-card.wx-best-pkg { outline: 2px solid #D4AF37; outline-offset: 2px; }
+.pkg-stay { display: flex; align-items: center; gap: .45rem; margin: 0; font-size: .85rem; color: var(--muted); }
+.pkg-stay .i-night { color: #A57E14; }
+.pkg-stay b { color: var(--ink); font-weight: 600; }
+.pkg-costs { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: .45rem; }
+.pc { display: grid; justify-items: center; gap: .1rem; padding: .55rem .4rem; border-radius: 12px; text-align: center; background: var(--field, #fff); border: 1px solid rgba(201,162,39,.4); }
+.pc .i-night, .pc .i-ticket { width: 1.25rem; height: 1.25rem; color: #A57E14; }
+.pc small { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.pc b { font: 600 1.15rem/1.1 var(--display); color: #A57E14; font-variant-numeric: lining-nums; }
+.pc b i { font-style: normal; font-size: .8em; opacity: .7; margin-inline-end: .1em; }
+.pc span { font-size: .68rem; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+.pc em { font-style: normal; font-size: .8rem; color: var(--muted); }
+.pc-total { background: linear-gradient(135deg, rgba(212,175,55,.2), rgba(212,175,55,.06)); border-color: rgba(201,162,39,.7); }
+:root[data-theme="dark"] .pc b, :root[data-theme="dark"] .pc .i-night, :root[data-theme="dark"] .pc .i-ticket { color: #E6C35C; }

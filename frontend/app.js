@@ -16,7 +16,7 @@ const I18N = {
   en: {
     skip: "Skip to content",
     nav_museums: "Museums", nav_artifacts: "Artifacts", nav_people: "People",
-    nav_hotels: "Hotels", nav_guide: "Ask Udjat", nav_planner: "Plan a trip",
+    nav_hotels: "Hotels", nav_guide: "Ask Udjat", nav_planner: "Plan a trip", nav_weather: "Weather",
     nav_privacy: "Privacy & Copyright",
     lang_btn: "AR", lang_label: "Switch language to Arabic",
     footer_tag: "The udjat, the Eye of Horus, was worn for protection on every journey. We built this one for yours.",
@@ -52,7 +52,7 @@ const I18N = {
   ar: {
     skip: "تخطي إلى المحتوى",
     nav_museums: "المتاحف", nav_artifacts: "الآثار", nav_people: "الشخصيات",
-    nav_hotels: "الفنادق", nav_guide: "اسأل أوجات", nav_planner: "خطط لرحلتك",
+    nav_hotels: "الفنادق", nav_guide: "اسأل أوجات", nav_planner: "خطط لرحلتك", nav_weather: "الطقس",
     nav_privacy: "الخصوصية وحقوق النشر",
     lang_btn: "EN", lang_label: "التبديل إلى الإنجليزية",
     footer_tag: "كانت عين حورس (أوجات) تُحمل للحماية في كل رحلة، وقد صممنا هذا الدليل لرحلتك في مصر.",
@@ -101,7 +101,7 @@ function applyLanguage() {
   }
   const skip = document.querySelector(".skip");
   if (skip) skip.textContent = t("skip");
-  const navMap = { museums: "nav_museums", artifacts: "nav_artifacts", people: "nav_people", hotels: "nav_hotels", guide: "nav_guide", planner: "nav_planner" };
+  const navMap = { museums: "nav_museums", artifacts: "nav_artifacts", people: "nav_people", hotels: "nav_hotels", guide: "nav_guide", planner: "nav_planner", weather: "nav_weather" };
   document.querySelectorAll("[data-nav]").forEach((a) => {
     const k = navMap[a.dataset.nav];
     if (k) a.textContent = t(k);
@@ -424,6 +424,162 @@ const wxInfo = (code) => {
   return ["partly", "Mixed", "متقلب"];
 };
 const wxIcon = (kind) => `<svg class="i-wx" viewBox="0 0 24 24" aria-hidden="true">${WX_ICONS[kind] || WX_ICONS.partly}</svg>`;
+
+/* Which sites are mostly outdoors (temples, tombs, pyramids) and which are indoor museums */
+const OUTDOOR_SITES = new Set(["abu_simbel", "deir_el_bahari", "dendera", "edfu", "giza_pyramids", "karnak", "luxor_temple", "saqqara", "valley_of_the_kings"]);
+const isOutdoor = (id) => OUTDOOR_SITES.has(id);
+/* how good a site is to visit with this weather: 4 excellent, 3 good, 2 fair, 1 not ideal */
+const visitGrade = (id, max, code, uv) => {
+  const c = Number(code), out = isOutdoor(id);
+  let g = out ? (max <= 28 ? 4 : max <= 33 ? 3 : max <= 38 ? 2 : 1) : (max <= 40 ? 4 : 3);
+  if (out && c >= 51) g -= 1;              // rain on an open-air site
+  if (c >= 95) g -= 1;                     // thunderstorm anywhere
+  if (out && uv >= 10 && g > 1) g -= 1;    // extreme sun
+  return Math.max(1, Math.min(4, g));
+};
+const GRADE_TXT = { 4: ["Excellent", "ممتاز"], 3: ["Good", "جيد"], 2: ["Fair", "مقبول"], 1: ["Not ideal", "غير مناسب"] };
+const gradeBadge = (g, isAr) => `<span class="grade g${g}">${esc(GRADE_TXT[g][isAr ? 1 : 0])}</span>`;
+const gradeTip = (id, g, isAr) => {
+  if (!isOutdoor(id)) return g >= 4
+    ? (isAr ? "داخلي ومريح طوال اليوم." : "Indoors and comfortable all day.")
+    : (isAr ? "داخلي: مكان جيد للاحتماء من الطقس." : "Indoors: a good place to escape the weather.");
+  return ({
+    4: isAr ? "يوم رائع لاستكشاف المواقع المفتوحة." : "A great day to explore outdoors.",
+    3: isAr ? "زره قبل الظهر." : "Best before noon.",
+    2: isAr ? "في الصباح الباكر فقط (قبل العاشرة)." : "Early morning only (before 10 am).",
+    1: isAr ? "حار جداً: اذهب عند الشروق أو اختر متحفاً داخلياً." : "Too hot: go at sunrise or choose an indoor museum.",
+  })[g];
+};
+/* one Open-Meteo request for several places; answers are kept for 10 minutes */
+const wxCache = {};
+async function fetchForecast(points, days = 7) {
+  const key = days + "|" + points.map(([a, b]) => a.toFixed(2) + "," + b.toFixed(2)).join(";");
+  if (wxCache[key] && Date.now() - wxCache[key].t < 600000) return wxCache[key].d;
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" + points.map((p) => p[0].toFixed(3)).join(",") +
+    "&longitude=" + points.map((p) => p[1].toFixed(3)).join(",") +
+    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,sunrise,sunset,precipitation_probability_max" +
+    "&timezone=Africa%2FCairo&forecast_days=" + days;
+  try {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
+    const res = await fetch(url, { signal: ctl.signal });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const j = await res.json(), d = Array.isArray(j) ? j : [j];
+    wxCache[key] = { t: Date.now(), d };
+    return d;
+  } catch { return null; }
+}
+const ptOf = (o) => { const a = Number(o?.latitude), b = Number(o?.longitude); return o && o.latitude !== "" && o.latitude != null && Number.isFinite(a) && Number.isFinite(b) ? [a, b] : null; };
+
+/* ---------------------------------------------------------------- the Weather page: live weather at every site and how good each place is to visit */
+async function pageWeather(page) {
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري تحميل الطقس" : "Loading the weather");
+  const museums = await api("/museums");
+  if (page !== activePage) return;
+  const cities = {};
+  museums.forEach((m) => {
+    const p = ptOf(m); if (!p) return;
+    const c = cities[m.city || m.museum_name] = cities[m.city || m.museum_name] || { name: m.city || m.museum_name, sites: [], pts: [] };
+    c.sites.push(m); c.pts.push(p);
+  });
+  const list = Object.values(cities).map((c) => ({ ...c, at: [c.pts.reduce((s, p) => s + p[0], 0) / c.pts.length, c.pts.reduce((s, p) => s + p[1], 0) / c.pts.length] }))
+    .sort((a, b) => b.at[0] - a.at[0]);                                   // north to south
+  const head = `<header class="page-head"><h1>${isAr ? "الطقس وأين تذهب" : "Weather & where to go"}</h1>
+    <p>${isAr ? "الطقس الآن في كل موقع، ومدى ملاءمة كل مكان للزيارة في هذه الحرارة." : "Live weather at every site, and how suitable each place is to visit in this temperature."}</p></header>`;
+  const data = await fetchForecast(list.map((c) => c.at), 7);
+  if (page !== activePage) return;
+  if (!data) {
+    $app.innerHTML = head + `<p class="notice">${isAr ? "تعذر تحميل الطقس الآن. حاول مرة أخرى بعد قليل." : "The weather could not be loaded right now. Please try again in a moment."}</p>`;
+    return;
+  }
+  const r = Math.round;
+  const dayName = new Intl.DateTimeFormat(isAr ? "ar-EG" : "en-GB", { weekday: "short", timeZone: "Africa/Cairo" });
+  const timeOf = (iso) => (iso || "").slice(11, 16);
+  const picks = [];
+  const cards = list.map((c, ci) => {
+    const w = data[ci]; if (!w?.current || !w?.daily) return "";
+    const now = w.current, d = w.daily;
+    const [kind, en, ar] = wxInfo(now.weather_code);
+    const days = d.time.map((t, i) => {
+      const [k, e, a] = wxInfo(d.weather_code[i]);
+      return `<li title="${esc(isAr ? a : e)}"><span>${i === 0 ? (isAr ? "اليوم" : "Today") : esc(dayName.format(new Date(t + "T12:00:00")))}</span>${wxIcon(k)}<b>${r(d.temperature_2m_max[i])}°</b><small>${r(d.temperature_2m_min[i])}°</small></li>`;
+    }).join("");
+    const sites = c.sites.map((m) => {
+      const g = visitGrade(m.museum_id, d.temperature_2m_max[0], d.weather_code[0], d.uv_index_max[0]);
+      picks.push({ m, g, max: d.temperature_2m_max[0], city: c.name });
+      let best = "";
+      if (isOutdoor(m.museum_id)) {                                      // the coolest good day this week for open-air sites
+        let bi = 0;
+        d.temperature_2m_max.forEach((v, i) => { if (visitGrade(m.museum_id, v, d.weather_code[i], d.uv_index_max[i]) > visitGrade(m.museum_id, d.temperature_2m_max[bi], d.weather_code[bi], d.uv_index_max[bi]) || (v < d.temperature_2m_max[bi] && visitGrade(m.museum_id, v, d.weather_code[i], d.uv_index_max[i]) >= visitGrade(m.museum_id, d.temperature_2m_max[bi], d.weather_code[bi], d.uv_index_max[bi]))) bi = i; });
+        best = `<small class="wx-best">${isAr ? "أفضل يوم هذا الأسبوع:" : "Best day this week:"} ${bi === 0 ? (isAr ? "اليوم" : "today") : esc(dayName.format(new Date(d.time[bi] + "T12:00:00")))} (${r(d.temperature_2m_max[bi])}°)</small>`;
+      }
+      return `<li><a href="#/museum/${encodeURIComponent(m.museum_id)}">${esc(m.museum_name)}</a>
+        <span class="tag">${isOutdoor(m.museum_id) ? (isAr ? "في الهواء الطلق" : "Open-air") : (isAr ? "داخلي" : "Indoor")}</span>
+        ${gradeBadge(g, isAr)}<p>${esc(gradeTip(m.museum_id, g, isAr))}</p>${best}</li>`;
+    }).join("");
+    return `<section class="ticket-card wx-city">
+      <div class="ticket-head">${wxIcon(kind)}<h2>${esc(c.name)}</h2></div>
+      <div class="wx-now"><b class="wx-temp">${r(now.temperature_2m)}°</b>
+        <div><strong>${esc(isAr ? ar : en)}</strong><span>${isAr ? "الإحساس" : "Feels like"} ${r(now.apparent_temperature)}° · ${isAr ? "أعلى/أدنى" : "High/low"} ${r(d.temperature_2m_max[0])}° / ${r(d.temperature_2m_min[0])}°</span></div></div>
+      <dl class="wx-details">
+        <div><dt>${isAr ? "الرطوبة" : "Humidity"}</dt><dd>${r(now.relative_humidity_2m)}%</dd></div>
+        <div><dt>${isAr ? "الرياح" : "Wind"}</dt><dd>${r(now.wind_speed_10m)} ${isAr ? "كم/س" : "km/h"}</dd></div>
+        <div><dt>${isAr ? "الأشعة فوق البنفسجية" : "UV index"}</dt><dd>${r(d.uv_index_max[0])}</dd></div>
+        <div><dt>${isAr ? "فرصة المطر" : "Rain chance"}</dt><dd>${r(d.precipitation_probability_max?.[0] ?? 0)}%</dd></div>
+        <div><dt>${isAr ? "الشروق" : "Sunrise"}</dt><dd>${esc(timeOf(d.sunrise[0]))}</dd></div>
+        <div><dt>${isAr ? "الغروب" : "Sunset"}</dt><dd>${esc(timeOf(d.sunset[0]))}</dd></div>
+      </dl>
+      <ul class="wx-days">${days}</ul>
+      <h3 class="wx-sites-h">${isAr ? "مدى ملاءمة المواقع للزيارة اليوم" : "How suitable each site is today"}</h3>
+      <ul class="wx-sites">${sites}</ul>
+    </section>`;
+  }).join("");
+  picks.sort((a, b) => b.g - a.g || a.max - b.max);
+  const top = picks.slice(0, 4).map((p) => `<a class="wx-pick" href="#/museum/${encodeURIComponent(p.m.museum_id)}">${gradeBadge(p.g, isAr)}<b>${esc(p.m.museum_name)}</b><span>${esc(p.city)} · ${r(p.max)}°</span></a>`).join("");
+  $app.innerHTML = head + `
+    <section class="wx-top"><h2>${isAr ? "أفضل الأماكن للزيارة اليوم" : "Best places to visit today"}</h2><div class="wx-picks">${top}</div>
+      <p class="wx-legend">${gradeBadge(4, isAr)} ${gradeBadge(3, isAr)} ${gradeBadge(2, isAr)} ${gradeBadge(1, isAr)}
+        <span>${isAr ? "التقييم يعتمد على حرارة اليوم والشمس والمطر، وعلى كون الموقع مفتوحاً أو داخلياً." : "Grades use today's high temperature, sun and rain, and whether the site is open-air or indoors."}</span></p></section>
+    <div class="wx-cities">${cards}</div>
+    <p class="wx-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">${isAr ? "بيانات الطقس من Open-Meteo.com" : "Weather data by Open-Meteo.com"}</a></p>`;
+}
+
+/* planner: mark the package that suits the coming days' weather best */
+async function labelPackagesForWeather(out, packages, byMuseum) {
+  const isAr = currentLang === "ar";
+  const stops = packages.map((pkg) => (pkg.days || []).flatMap((d, di) => (d.items || []).filter((it) => byMuseum[it.id]).map((it) => ({ id: it.id, day: Math.min(6, di), m: byMuseum[it.id] }))));
+  const pts = {}, keys = [];
+  stops.flat().forEach((s) => { const p = ptOf(s.m); if (!p) return; const k = s.m.city || s.id; if (!(k in pts)) { pts[k] = p; keys.push(k); } });
+  if (!keys.length) return;
+  const data = await fetchForecast(keys.map((k) => pts[k]), 7);
+  if (!data || !out.isConnected) return;
+  const wxOf = Object.fromEntries(keys.map((k, i) => [k, data[i]]));
+  const scores = stops.map((list) => {
+    let sum = 0, n = 0, heat = 0, outdoorHot = 0;
+    list.forEach((s) => {
+      const d = wxOf[s.m.city || s.id]?.daily; if (!d) return;
+      const max = d.temperature_2m_max[s.day];
+      sum += visitGrade(s.id, max, d.weather_code[s.day], d.uv_index_max[s.day]); n++; heat += max;
+      if (isOutdoor(s.id) && max > 33) outdoorHot++;
+    });
+    return n ? { avg: sum / n, heat: heat / n, outdoorHot } : null;
+  });
+  let best = -1;
+  scores.forEach((sc, i) => { if (sc && (best < 0 || sc.avg > scores[best].avg + 1e-9 || (Math.abs(sc.avg - scores[best].avg) < 1e-9 && sc.heat < scores[best].heat))) best = i; });
+  scores.forEach((sc, i) => {
+    const el = out.querySelector(`[data-pkg-wx="${i}"]`); if (!el || !sc) return;
+    const g = Math.max(1, Math.min(4, Math.round(sc.avg)));
+    const why = sc.outdoorHot
+      ? (isAr ? `${sc.outdoorHot} موقع مفتوح في أيام حارة` : `${sc.outdoorHot} open-air ${sc.outdoorHot === 1 ? "visit" : "visits"} on hot days`)
+      : (isAr ? "حرارة مريحة للمواقع المختارة" : "Comfortable temperatures for its sites");
+    el.innerHTML = `${wxIcon(g >= 3 ? "clear" : "partly")}<span><b>${i === best ? (isAr ? "الأفضل لهذا الطقس" : "Best choice for this weather") : (isAr ? "ملاءمة الطقس" : "Weather fit")}</b> ${gradeBadge(g, isAr)}<small>${isAr ? "متوسط" : "Avg"} ${Math.round(sc.heat)}° · ${esc(why)}</small></span>`;
+    el.classList.toggle("best", i === best);
+    el.hidden = false;
+    if (i === best) el.closest(".pkg-card")?.classList.add("wx-best-pkg");
+  });
+}
 
 async function loadWeather(el, m, isAr) {
   const lat = Number(m.latitude), lon = Number(m.longitude);
@@ -1774,6 +1930,7 @@ async function pagePlanner(page, params) {
 
       out.innerHTML = renderPackagePicker(packages, body, byMuseum, allHotels);
       hydrate(out);
+      labelPackagesForWeather(out, packages, byMuseum);
       slideTimers = startPackageSlideshows(out);
 
       const gridEl = out.querySelector(".pkg-grid");
@@ -2099,6 +2256,28 @@ async function ensureThreePackages(plan, req, museums, preloadedHotels = [], pre
   return [saverPkg, balancedPkg, premiumPkg];
 }
 
+/* package costs as numbers, so they can be shown as tidy price tiles */
+const HOTEL_ICON = '<svg class="i-night" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V7M3 15h18v4M21 15v-2.5A3.5 3.5 0 0 0 17.5 9H11v6"/><circle cx="7" cy="11.5" r="2"/></svg>';
+const COIN_ICON = '<svg class="i-night" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>';
+function packageCosts(pkg, req) {
+  const cur = pkg.currency || req.currency || "EGP";
+  let hotels = null, tickets = null;
+  if (pkg.estimated_hotel_cost != null) hotels = { n: Number(pkg.estimated_hotel_cost), cur, approx: false };
+  else {
+    const sum = (pkg.days || []).reduce((s, d) => { const p = Number(d.hotel?.catalog_price), rooms = Number(d.hotel?.rooms || 1); return s + (Number.isFinite(p) && p > 0 ? p * rooms : 0); }, 0);
+    if (sum > 0) hotels = { n: Math.round(sum), cur: "EGP", approx: true };
+  }
+  if (pkg.estimated_ticket_cost != null) tickets = { n: Number(pkg.estimated_ticket_cost), cur, approx: false };
+  else {
+    const sum = (pkg.days || []).reduce((s, d) => s + (Number(d.items?.[0]?.ticket_cost) || 0), 0);
+    if (sum > 0) tickets = { n: sum, cur, approx: true };
+  }
+  return { hotels, tickets };
+}
+const costTile = (icon, label, c, fallback, total = false) => `<div class="pc${total ? " pc-total" : ""}">${icon}<small>${esc(label)}</small>${c
+  ? `<b>${c.approx ? '<i title="estimate">≈</i>' : ""}${fmt(c.n)}</b><span>${esc(c.cur)}</span>`
+  : `<em>${esc(fallback)}</em>`}</div>`;
+
 function guideHotelSummary(pkg, req) {
   const cur = pkg.currency || req.currency;
   if (pkg.estimated_hotel_cost != null) return `${fmt(pkg.estimated_hotel_cost)} ${esc(cur)}`;
@@ -2180,12 +2359,7 @@ function renderPackagePicker(packages, req, byMuseum = {}, allHotels = []) {
     const title = isAr ? (pkg.title_ar || pkg.title || `باقة ${idx + 1}`) : (pkg.title || `Package ${idx + 1}`);
     const tagline = isAr ? (pkg.tagline_ar || pkg.tagline || "") : (pkg.tagline || "");
     const gallery = packageGallery(pkg, byMuseum, hotelCatalogById);
-    const knownTix = pkg.estimated_ticket_cost != null
-      ? `${fmt(pkg.estimated_ticket_cost)} ${esc(cur)}`
-      : (() => {
-        const sum = (pkg.days || []).reduce((s, d) => s + (Number(d.items?.[0]?.ticket_cost) || 0), 0);
-        return sum > 0 ? `~${fmt(sum)}+ ${esc(cur)}` : (isAr ? "انظر البوابة" : "See portal");
-      })();
+    const costs = packageCosts(pkg, req);
     const uniqueHotels = uniq((pkg.days || []).map((d) => d.hotel?.name).filter(Boolean));
     const singleStayName = uniqueHotels[0] || (isAr ? "فندق مرن" : "Paired hotel");
     const stops = (pkg.days || []).slice(0, 4).map((d) => {
@@ -2206,10 +2380,12 @@ function renderPackagePicker(packages, req, byMuseum = {}, allHotels = []) {
         </div>
         <h3>${esc(title)}</h3>
         ${tagline ? `<p class="pkg-tagline">${esc(tagline)}</p>` : ""}
-        <div class="pkg-stats">
-          <div><span>${isAr ? "الفندق" : "Stay"}</span><b>${esc(singleStayName)}</b></div>
-          <div><span>${isAr ? "تقدير الفنادق" : "Hotels est."}</span><b>${guideHotelSummary(pkg, req)}</b></div>
-          <div><span>${isAr ? "التذاكر" : "Tickets est."}</span><b>${knownTix}</b></div>
+        <div class="pkg-weather" data-pkg-wx="${idx}" hidden></div>
+        <p class="pkg-stay">${HOTEL_ICON}<span>${isAr ? "الإقامة" : "Stay"}</span><b>${esc(singleStayName)}</b></p>
+        <div class="pkg-costs">
+          ${costTile(NIGHT_ICON, isAr ? "الفنادق" : "Hotels", costs.hotels, isAr ? "تحقق من السعر" : "Live rates")}
+          ${costTile(TICKET_ICON, isAr ? "التذاكر" : "Tickets", costs.tickets, isAr ? "انظر البوابة" : "See portal")}
+          ${costs.hotels && costs.tickets && costs.hotels.cur === costs.tickets.cur ? costTile(COIN_ICON, isAr ? "الإجمالي" : "Total", { n: costs.hotels.n + costs.tickets.n, cur: costs.hotels.cur, approx: costs.hotels.approx || costs.tickets.approx }, "", true) : ""}
         </div>
         <ul class="pkg-preview">${stops}</ul>
         <button type="button" class="btn small wide" data-pick-pkg="${idx}">${isAr ? "اختر هذه الباقة واحجز" : "Choose this trip & book"}</button>
@@ -3520,6 +3696,7 @@ async function router() {
       a.classList.toggle("active", on);
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
+    document.querySelector(".top-icon")?.classList.toggle("active", section === "weather");
     document.body.dataset.page = section;
     window.scrollTo(0, 0);
     $app.className = section === "home" ? "" : "container";
@@ -3531,6 +3708,7 @@ async function router() {
     else if (section === "people") await pagePeople(page);
     else if (section === "person" && /^\d+$/.test(id || "")) await pagePerson(page, id);
     else if (section === "hotels") await pageHotels(page);
+    else if (section === "weather") await pageWeather(page);
     else if (section === "hotel" && id) await pageHotel(page, id);
     else if (section === "restaurant" && id) await pagePlace(page, "restaurant", id);
     else if (section === "attraction" && id) await pagePlace(page, "attraction", id);

@@ -930,7 +930,7 @@ function journeySVG(cities) {
   const mainD = g.path(NILE_MAIN);
   return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Nile with the cities that have museums">
     <defs>
-      <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BC0F5"/><stop offset="1" stop-color="#1E6FB8"/></linearGradient>
+      <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DC8A"/><stop offset="1" stop-color="#B8901F"/></linearGradient>
     </defs>
     <path class="sea" d="${coast}"></path>
     <text class="sea-label" x="${W - 18}" y="24" text-anchor="end">Mediterranean Sea</text>

@@ -472,7 +472,10 @@ async function fillImage(el) {
   };
   // Try in order: the hand-picked photo, the photo saved in the database, then Wikipedia.
   const tries = [];
-  if (Object.hasOwn(photos, name)) tries.push(() => photos[name].thumbnail);
+  if (Object.hasOwn(photos, name)) {
+    const big = el.classList.contains("banner-media") || el.classList.contains("spot-media");   // big frames get the 1280px photo,
+    tries.push(() => big ? photos[name].thumbnail : photos[name].thumbnail.replace("/1280px-", "/960px-"));   // cards a lighter one
+  }
   if (el.dataset.src) tries.push(() => el.dataset.src);
   if (!el.dataset.nowiki) tries.push(() => wikiImage(name, el.dataset.sources));
   const next = async () => {
@@ -1001,6 +1004,34 @@ const hotelCard = (h, museumsById = {}) => {
   </div>`;
 };
 
+/* activities grouped by kind: ancient sites, museums, the Nile, parks, markets, tours, landmarks */
+const ACTIVITY_GROUPS = [
+  { key: "ancient", en: "Ancient sites", ar: "مواقع أثرية", icon: "𓉐" },
+  { key: "museum", en: "Museums & heritage", ar: "متاحف وتراث", icon: "𓋹" },
+  { key: "nile", en: "Nile & waterfront", ar: "النيل والكورنيش", icon: "𓈗" },
+  { key: "nature", en: "Parks & nature", ar: "حدائق وطبيعة", icon: "𓆭" },
+  { key: "market", en: "Markets & bazaars", ar: "أسواق وبازارات", icon: "𓎛" },
+  { key: "tours", en: "Tours & boat trips", ar: "جولات ورحلات نيلية", icon: "𓊛" },
+  { key: "landmark", en: "Landmarks & local spots", ar: "معالم وأماكن محلية", icon: "𓇳" },
+];
+const activityGroupOf = (p) => {
+  const sub = String(p.activity_subtype || "").toLowerCase(), cat = String(p.category || "").toLowerCase();
+  if (/tour|travel agency|boat/.test(cat)) return "tours";
+  if (sub === "ancient_monument" || sub === "archaeological_site") return "ancient";
+  if (sub === "museum_heritage") return "museum";
+  if (sub === "waterfront_walk") return "nile";
+  if (sub === "park_nature" || cat === "park") return "nature";
+  if (sub === "market_bazaar") return "market";
+  return "landmark";
+};
+function activityGroups(rows, isAr) {
+  if (!rows.length) return `<p class="empty">${esc(isAr ? "لا توجد أماكن قريبة مسجلة بعد." : "No attractions found near this site yet.")}</p>`;
+  const by = {};
+  rows.forEach((p) => (by[activityGroupOf(p)] ||= []).push(p));
+  return ACTIVITY_GROUPS.filter((g) => by[g.key]).map((g) =>
+    `<section class="cat-group activity-group"><h2 class="cat-head"><span class="glyph" aria-hidden="true">${g.icon}</span> ${esc(isAr ? g.ar : g.en)} <span>${by[g.key].length}</span></h2>${grid(by[g.key], (p) => placeCard(p, "attraction"))}</section>`).join("");
+}
+
 /* attractions and restaurants near a museum (kind = "attraction" | "restaurant") */
 const placeCard = (p, kind) => {
   const name = first(p, [`${kind}_name`, "name"]) || "Place";
@@ -1406,7 +1437,7 @@ function videoHeroHTML() {
   const item = (href, key, icon, wide = false) => `<li${wide ? ' class="wide"' : ""}><a href="#/${href}" role="menuitem">${icon}<b>${esc(t(key))}</b><span>${esc(sub[href])}</span></a></li>`;
   return `
     <section class="vhero" aria-label="${isAr ? "رحلة مصورة عبر مصر" : "A film journey through Egypt"}">
-      <video class="vhero-film" data-src="egypt_hero.mp4" data-src-mobile="egypt_hero_mobile.mp4" poster="egypt_poster.jpg" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+      <video class="vhero-film" data-src="egypt_hero.mp4?v=2" data-src-mobile="egypt_hero_mobile.mp4?v=2" poster="egypt_poster.jpg" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
       <div class="vhero-shade" aria-hidden="true"></div>
       <canvas class="sand" aria-hidden="true"></canvas>
       <p class="still-title" aria-hidden="true"></p>
@@ -1704,7 +1735,7 @@ async function pageMuseum(page, id) {
       if (tab === "artifacts") body.innerHTML = grid(rows, (a) => artifactCard(a), "No artifacts recorded for this site yet.");
       if (tab === "people") body.innerHTML = grid(rows, (p) => personCard(p), "No people recorded for this site yet.");
       if (tab === "hotels") body.innerHTML = grid(rows, (h) => hotelCard(h), "No hotels found near this site.");
-      if (tab === "attractions") body.innerHTML = grid(rows, (p) => placeCard(p, "attraction"), "No attractions found near this site yet.");
+      if (tab === "attractions") body.innerHTML = activityGroups(rows, currentLang === "ar");
       if (tab === "restaurants") body.innerHTML = grid(rows, (p) => placeCard(p, "restaurant"), "No restaurants found near this site yet.");
       plot(["hotels", "attractions", "restaurants"].includes(tab) ? rows : [],
         (r) => first(r, ["hotel_name", "attraction_name", "restaurant_name", "name"]) || "");

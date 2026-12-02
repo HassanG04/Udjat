@@ -44,7 +44,7 @@
     const service = root.querySelector(".service");
     const serviceText = service.querySelector("p");
     const actions = root.querySelector(".hero-actions");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = false;   // the sand titles always animate, on every device and setting
     const saveData = navigator.connection && navigator.connection.saveData;
     const titleFont = ar ? '"Cairo", "Segoe UI", sans-serif' : '"Cormorant Garamond", Georgia, serif';
     const eyeFamily = '"Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", sans-serif';

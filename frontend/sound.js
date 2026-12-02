@@ -68,7 +68,7 @@
     var d = noise.getChannelData(0);
     for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
-  var reduced = function () { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  var reduced = function () { return false; };   // sounds follow the animations, which always run
   function sand(phase, seconds) {
     if (!on || !ctx || ctx.state !== "running" || reduced() || document.hidden) return;
     var t = ctx.currentTime, dur = Math.max(0.6, seconds || 1.2) + 0.3;
@@ -84,9 +84,9 @@
     src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(master);
     src.start(t); src.stop(t + dur + 0.05);
   }
-  /* ---------- felt piano for buttons: a soft note when a button is pressed, a quieter one when the mouse moves onto it.
-     Each note comes from a calm five-note scale, so several buttons in a row sound like a small melody. */
-  var SCALE = [261.63, 293.66, 329.63, 392.0, 440.0], noteIdx = 0, verb = null, lastHover = null, lastHoverAt = 0;
+  /* ---------- felt piano for buttons: one soft, fixed note when a button is pressed, a quieter one when the mouse moves onto it */
+  var NOTE = 392.0;   // one fixed felt piano note (G4) for every button; change this number for a lower or higher note
+  var verb = null, lastHover = null, lastHoverAt = 0;
   function reverb() {
     if (verb || !ctx) return verb;
     var c = ctx.createConvolver(), len = Math.round(ctx.sampleRate * 1.6), ir = ctx.createBuffer(2, len, ctx.sampleRate);
@@ -96,7 +96,7 @@
   }
   function felt(level) {
     if (!on || !ctx || ctx.state !== "running") return;
-    var t = ctx.currentTime + 0.005, f = SCALE[noteIdx++ % SCALE.length], out = ctx.createGain(), r = reverb();
+    var t = ctx.currentTime + 0.005, f = NOTE, out = ctx.createGain(), r = reverb();
     out.gain.value = level; out.connect(master); if (r) out.connect(r.input);
     [[1, 0.06, 0.9], [2, 0.015, 0.5], [3, 0.004, 0.3]].forEach(function (p) {
       var o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();

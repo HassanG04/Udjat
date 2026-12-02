@@ -70,7 +70,8 @@
     drawRows("--rows-light-glow", "rgba(255,226,140,.22)", "rgba(255,230,150,.36)", 9);
     drawRows("--rows-nile-glow", "rgba(255,228,140,.3)", "rgba(255,232,150,.5)", 12);
   }
-  drawAll();
+  // draw after the page has appeared, so the first paint is not held up by the patterns
+  (window.requestIdleCallback || function (f) { return setTimeout(f, 1); })(drawAll, { timeout: 800 });
   // this runs in <head> before the font stylesheet, so redraw once the hieroglyph font has arrived
   window.addEventListener("load", function () {
     if (!document.fonts || !document.fonts.load) return;

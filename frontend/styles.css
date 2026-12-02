@@ -1262,7 +1262,7 @@ body::before { opacity: .7; }
   background:
     var(--ripple-a) 0 0 / 140px 90px,
     var(--ripple-b) 0 0 / 220px 150px,
-    linear-gradient(180deg, #33261A 0%, #241A11 100%);   /* warm brown */
+    radial-gradient(800px 300px at 50% 0%, rgba(43,36,28,.45), transparent 70%), var(--night);   /* same as the "Ask the pharaohs" section */
   animation: nile-ripple 30s linear infinite;
 }
 @keyframes nile-ripple { to { background-position: 140px 0, -220px 0, 0 0; } }

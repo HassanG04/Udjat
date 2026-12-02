@@ -1257,8 +1257,8 @@ body::before { opacity: .7; }
 /* ---------------------------------------------------------------- Nile ripples behind the Nile section: two layers of soft blue waves drifting like water */
 .journey {
   /* one wave per tile, tiles spaced far apart, low opacity */
-  --ripple-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90' viewBox='0 0 140 90'%3E%3Cpath d='M0 30q17.5-6 35 0t35 0 35 0 35 0' fill='none' stroke='%235BC0F5' stroke-opacity='.08' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
-  --ripple-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='150' viewBox='0 0 220 150'%3E%3Cpath d='M0 105q27.5-9 55 0t55 0 55 0 55 0' fill='none' stroke='%231E6FB8' stroke-opacity='.12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ripple-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90' viewBox='0 0 140 90'%3E%3Cpath d='M0 30q17.5-6 35 0t35 0 35 0 35 0' fill='none' stroke='%23E6C35C' stroke-opacity='.12' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ripple-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='150' viewBox='0 0 220 150'%3E%3Cpath d='M0 105q27.5-9 55 0t55 0 55 0 55 0' fill='none' stroke='%23D4AF37' stroke-opacity='.14' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
   background:
     var(--ripple-a) 0 0 / 140px 90px,
     var(--ripple-b) 0 0 / 220px 150px,

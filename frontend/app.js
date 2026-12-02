@@ -4035,7 +4035,7 @@ function pageCredits() {
   $app.innerHTML = `<header class="page-head"><h1>${esc(t("credits_h1"))}</h1>
     <p>${isAr ? "تُظهر كل صفحة ملف على ويكيميديا كومنز اسم المصور والترخيص المعتمد. وبعض صور المقتنيات مختارة من مقالات ويكيبيديا المقابلة." : "Each Wikimedia Commons file page lists its photographer and licence. Some collection images are selected from the corresponding Wikipedia article."}</p></header>
     <ul class="credits-list">${Object.entries(photos).map(([name, photo]) =>
-      `<li><a href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join("")}</ul>`;
+      `<li><a href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>${photo.credit ? ` · ${isAr ? "تصوير" : "Photo"}: ${esc(photo.credit)}` : ""}${photo.license ? ` (${esc(photo.license)})` : ""}</li>`).join("")}</ul>`;
 }
 
 function pagePrivacy() {

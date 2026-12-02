@@ -2897,6 +2897,17 @@ function renderPackagePicker(packages, req, byMuseum = {}, allHotels = []) {
     </div>`;
 }
 
+/* copy text on every browser: the modern clipboard (needs https and permission), then the older copy command */
+async function copyText(text) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch { /* fall back */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch { return false; }
+}
+
 function collectPackageBookingUrls(plan) {
   const links = plan.booking_links || {};
   const urls = [];
@@ -3126,29 +3137,54 @@ function wirePlan(out, plan, req, museums) {
   }
   out.querySelector("[data-act=print]").onclick = () => window.print();
   out.querySelector("[data-act=share]").onclick = async (e) => {
-    try {
-      if (navigator.share) await navigator.share({ title: "My Udjat trip", url: link });
-      else { await navigator.clipboard.writeText(link); e.target.textContent = currentLang === "ar" ? "تم نسخ الرابط" : "Link copied"; setTimeout(() => (e.target.textContent = currentLang === "ar" ? "مشاركة الخطة" : "Share plan"), 2000); }
-    } catch { /* user closed the share sheet */ }
+    const btn = e.currentTarget, ar = currentLang === "ar";
+    const copied = async () => {
+      if (await copyText(link)) { btn.textContent = ar ? "تم نسخ الرابط" : "Link copied"; setTimeout(() => (btn.textContent = ar ? "مشاركة الخطة" : "Share plan"), 2000); }
+      else window.prompt(ar ? "انسخ هذا الرابط:" : "Copy this link:", link);   // last resort: the link in a box to copy by hand
+    };
+    if (navigator.share) {
+      try { await navigator.share({ title: "My Udjat trip", url: link }); }
+      catch (err) { if (err?.name !== "AbortError") await copied(); }      // share sheet refused (not just closed): copy instead
+    } else await copied();
   };
+  /* "Open all booking pages": the old version asked for every tab with "noopener", which always reports
+     "blocked" even when the tab opened, and many browsers (all iPhones, most phones, any strict pop-up
+     blocker) only allow one new tab per tap. Now it opens as many as the browser allows, and if some are held
+     back the button turns into "Open next booking page (2 of 5)": every press is a fresh tap, so it works
+     on every device and every pop-up setting. */
   const bookAllBtn = out.querySelector("[data-book-all]");
   if (bookAllBtn) {
+    const isAr = currentLang === "ar";
+    const label = bookAllBtn.textContent;
+    const status = out.querySelector("#book-all-status");
+    const openTab = (u) => {
+      let w = null;
+      try { w = window.open(u, "_blank"); } catch { w = null; }
+      if (w) { try { w.opener = null; } catch { /* cross-origin already */ } }
+      return w;
+    };
+    const say = (txt) => { if (status) { status.hidden = false; status.textContent = txt; } };
     bookAllBtn.onclick = () => {
-      const urls = collectPackageBookingUrls(plan);
-      const isAr = currentLang === "ar";
-      let opened = 0, blocked = 0;
-      urls.forEach((u) => {
-        const w = window.open(u, "_blank", "noopener,noreferrer");
-        if (w) opened++; else blocked++;
-      });
-      const status = out.querySelector("#book-all-status");
-      if (status) {
-        status.hidden = false;
-        status.textContent = blocked
-          ? (isAr
-            ? `تم فتح ${opened} صفحة وأوقف المتصفح ${blocked} نافذة إضافية — اسمح بالنوافذ المنبثقة أو استخدم الأزرار بالأسفل.`
-            : `Opened ${opened} booking tab(s); your browser blocked ${blocked} extra popup(s). Allow popups for this site or click the individual links below.`)
-          : (isAr ? `تم فتح جميع صفحات الحجز (${opened}) بنجاح.` : `Opened all ${opened} booking pages.`);
+      const urls = collectPackageBookingUrls(plan), n = urls.length;
+      if (!n) return;
+      let i = Number(bookAllBtn.dataset.next || 0);
+      if (i === 0) {                                     // first press: open as many as the browser allows
+        while (i < n && openTab(urls[i])) i++;
+      } else if (openTab(urls[i])) i++;                  // later presses: the next page
+      if (i === 0) {
+        say(isAr ? "منع المتصفح فتح الصفحات. استخدم أزرار الحجز بالأسفل، أو اسمح بالنوافذ المنبثقة لهذا الموقع."
+                 : "Your browser didn't open the page. Use the booking buttons below, or allow pop-ups for this site.");
+        return;
+      }
+      if (i >= n) {
+        delete bookAllBtn.dataset.next;
+        bookAllBtn.textContent = label;
+        say(isAr ? `تم فتح جميع صفحات الحجز (${n}).` : `All ${n} booking pages are open.`);
+      } else {
+        bookAllBtn.dataset.next = String(i);
+        bookAllBtn.textContent = isAr ? `افتح صفحة الحجز التالية (${i + 1} من ${n}) ↗` : `Open next booking page (${i + 1} of ${n}) ↗`;
+        say(isAr ? `تم فتح ${i} من ${n}. متصفحك يفتح صفحة واحدة في كل ضغطة، اضغط الزر مرة أخرى للصفحة التالية.`
+                 : `Opened ${i} of ${n}. Your browser opens one page per tap, so press the button again for the next one.`);
       }
     };
   }
@@ -4134,8 +4170,8 @@ async function pageFaceCheck(page) {
         <ul class="credits-list">${rows.map((r) => `<li><a href="#/person/${encodeURIComponent(r.person.person_id)}">${esc(personName(r.person))}</a>:
           ${r.found ? `talks (photo ${esc(r.found.candidate_no)})` : r.tried ? "no face found" : "no photos"}</li>`).join("")}</ul>`;
       document.getElementById("fc-copy").onclick = async (e) => {
-        try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; }
-        catch { document.getElementById("fc-sql").select(); }
+        if (await copyText(text)) e.target.textContent = "Copied";
+        else document.getElementById("fc-sql").select();
       };
     } catch (error) {
       progress.textContent = "";

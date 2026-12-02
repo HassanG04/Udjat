@@ -879,8 +879,15 @@ async function loadWeather(el, m, isAr) {
       <ul class="wx-days">${days}</ul>
       ${tips.map((x) => `<p class="wx-tip">${esc(x)}</p>`).join("")}
       <p class="wx-credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">${isAr ? "بيانات الطقس من Open-Meteo.com" : "Weather data by Open-Meteo.com"}</a></p>`;
+    el.insertAdjacentHTML("beforeend", `<p class="wx-more"><a href="#/weather">${isAr ? "الطقس في كل المواقع ←" : "See the weather at every site →"}</a></p>`);
     el.hidden = false;
     wireWeatherCard(el, isAr);
+    // pressing the card (anywhere except a day tile or a link) opens the full Weather page
+    if (!el.dataset.wxLink) {
+      el.dataset.wxLink = "1";
+      el.classList.add("wx-link");
+      el.addEventListener("click", (e) => { if (!e.target.closest(".wx-day, a, button")) location.hash = "#/weather"; });
+    }
   } catch { /* no weather: the page works without it */ }
 }
 
@@ -1939,6 +1946,7 @@ async function pageHotels(page) {
       <span class="bc-label">${isAr ? "نطاق السعر لليلة:" : "Price range per night:"}</span>
       ${BUDGET_RANGES.map((r, i) => `<button type="button" class="chip${i === 0 ? " on" : ""}" data-lo="${r.lo}" data-hi="${r.hi}" aria-pressed="${i === 0}">${esc(isAr ? r.ar : r.en)}</button>`).join("")}
     </div>
+    <section class="ticket-card weather-card hotels-weather" id="weather" hidden aria-live="polite"></section>
     <div id="list"></div>`;
   const render = () => {
     const q = document.getElementById("q").value.toLowerCase(), mus = document.getElementById("mus").value;
@@ -1971,6 +1979,13 @@ async function pageHotels(page) {
     hydrate(list);
   };
   ["q", "mus", "budget", "sort"].forEach((id) => document.getElementById(id)?.addEventListener("input", render));
+  const wxFor = () => {
+    const chosen = byId[document.getElementById("mus").value];
+    const m = chosen || byId.egyptian_museum || Object.values(byId).find((x) => x.city === "Cairo") || Object.values(byId)[0];
+    if (m) loadWeather(document.getElementById("weather"), m, isAr);
+  };
+  wxFor();
+  document.getElementById("mus").addEventListener("change", wxFor);
   const chips = [...document.querySelectorAll(".budget-chips .chip")];
   chips.forEach((c) => c.addEventListener("click", () => {
     chips.forEach((o) => { o.classList.toggle("on", o === c); o.setAttribute("aria-pressed", String(o === c)); });

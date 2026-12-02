@@ -2147,10 +2147,16 @@ async function pagePlanner(page, params) {
       <form class="panel form" id="form">
         <label for="budget">${isAr ? "إجمالي الميزانية" : "Total budget"}</label>
         <div class="budget-row">
-          <input id="budget" type="number" min="1" step="1" required placeholder="800" value="${esc(params.get("budget") || 800)}">
+          <div class="budget-stepper">
+            <button type="button" class="bs-btn" id="budget-down" aria-label="${isAr ? "خفض الميزانية" : "Lower the budget"}">−</button>
+            <input id="budget" type="number" min="1" step="1" required placeholder="800" inputmode="numeric" value="${esc(params.get("budget") || 800)}">
+            <button type="button" class="bs-btn" id="budget-up" aria-label="${isAr ? "رفع الميزانية" : "Raise the budget"}">+</button>
+          </div>
           <select id="currency" aria-label="${isAr ? "العملة" : "Currency"}">${["USD", "EGP", "EUR"].map((c) => `<option ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
         </div>
         <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="${isAr ? "شريط الميزانية" : "Budget slider"}">
+        <div class="budget-scale"><span id="budget-min"></span><span id="budget-max"></span></div>
+        <div class="budget-presets" id="budget-presets" role="group" aria-label="${isAr ? "ميزانيات سريعة" : "Quick budgets"}"></div>
         <p class="hint" id="hint"></p>
         ${getSession()?.access_token
           ? `<label class="check personalize-toggle" id="personalize-wrap"><input id="use-personal" type="checkbox" ${params.get("personal") !== "0" ? "checked" : ""}><span>${isAr ? "تخصيص الرحلات حسب سجلي واهتماماتي المحفوظة" : "Personalize using my saved interests & history"}</span><a href="#/account">${isAr ? "إدارة الاهتمامات" : "Edit interests"}</a></label>`
@@ -2260,8 +2266,58 @@ async function pagePlanner(page, params) {
       : `<span class="meta">${isAr ? "سيتم اختيار أبرز الأنشطة القريبة تلقائياً." : "Nearby highlights will be paired automatically."}</span>`;
   });
 
-  $("budget-range").oninput = (e) => { $("budget").value = e.target.value; hint(); };
-  $("budget").oninput = (e) => { $("budget-range").value = e.target.value; hint(); };
+  /* budget: − / + buttons, a gold slider that fills as it rises, quick amounts, and ranges that fit the currency */
+  const BUDGET_SCALE = {
+    USD: { min: 100, max: 6000, step: 50, presets: [300, 500, 800, 1500, 3000] },
+    EUR: { min: 100, max: 6000, step: 50, presets: [300, 500, 800, 1500, 3000] },
+    EGP: { min: 5000, max: 300000, step: 1000, presets: [15000, 25000, 40000, 75000, 150000] },
+  };
+  const scale = () => BUDGET_SCALE[$("currency").value] || BUDGET_SCALE.USD;
+  const paintBudget = () => {
+    const sc = scale(), r = $("budget-range"), v = Number($("budget").value) || 0;
+    r.min = sc.min; r.max = sc.max; r.step = sc.step;
+    r.value = Math.min(sc.max, Math.max(sc.min, v));
+    r.style.setProperty("--pct", `${((Number(r.value) - sc.min) / (sc.max - sc.min)) * 100}%`);
+    $("budget-min").textContent = `${fmt(sc.min)} ${$("currency").value}`;
+    $("budget-max").textContent = `${fmt(sc.max)}+ ${$("currency").value}`;
+    $("budget-presets").querySelectorAll("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.v) === v));
+    $("budget-down").disabled = v <= sc.step;
+  };
+  const drawPresets = () => {
+    const sc = scale();
+    $("budget-presets").innerHTML = sc.presets.map((v) => `<button type="button" class="chip" data-v="${v}">${fmt(v)}</button>`).join("");
+    $("budget-presets").querySelectorAll("button").forEach((b) => b.onclick = () => setBudget(Number(b.dataset.v)));
+  };
+  const setBudget = (v) => {
+    $("budget").value = Math.max(1, Math.round(v));
+    $("budget").classList.remove("bump"); void $("budget").offsetWidth; $("budget").classList.add("bump");   // a small pulse when it changes
+    paintBudget(); hint();
+  };
+  const nudge = (dir) => {
+    const sc = scale(), v = Number($("budget").value) || 0;
+    setBudget(dir > 0 ? Math.floor(v / sc.step) * sc.step + sc.step : Math.max(sc.step, Math.ceil(v / sc.step) * sc.step - sc.step));
+  };
+  // press and hold − or + to keep changing, faster the longer it is held
+  const hold = (btn, dir) => {
+    let timer = 0, delay = 380;
+    const stop = () => { clearTimeout(timer); timer = 0; delay = 380; };
+    const tick = () => { nudge(dir); delay = Math.max(45, delay * 0.78); timer = setTimeout(tick, delay); };
+    btn.addEventListener("pointerdown", (e) => { e.preventDefault(); stop(); tick(); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => btn.addEventListener(ev, stop));
+    btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nudge(dir); } });
+  };
+  hold($("budget-down"), -1); hold($("budget-up"), 1);
+  $("budget-range").oninput = (e) => { $("budget").value = e.target.value; paintBudget(); hint(); };
+  $("budget").oninput = () => { paintBudget(); hint(); };
+  $("budget").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); nudge(e.key === "ArrowUp" ? 1 : -1); }
+  });
+  $("currency").addEventListener("change", () => {
+    const sc = scale(), v = Number($("budget").value) || 0;
+    if (v < sc.min || v > sc.max) setBudget(sc.presets[2]);   // switching USD <-> EGP: jump to a sensible amount
+    drawPresets(); paintBudget(); hint();
+  });
+  drawPresets(); paintBudget();
   ["days", "travelers", "currency", "multi-hotel"].forEach((id) => $(id)?.addEventListener("input", hint));
   $("museum-checklist")?.addEventListener("change", updateSummary);
   document.querySelectorAll(".stepper").forEach((s) => s.addEventListener("click", (e) => {

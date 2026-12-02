@@ -11,7 +11,7 @@
   var MUSIC_SRC = "ancient-ambient.mp3";
   var MUSIC_VOLUME = 0.22;            // quiet, so it stays in the background
   var on = true;
-  try { on = localStorage.getItem(KEY) !== "off"; } catch (e) { /* storage blocked: sound stays on */ }
+  try { localStorage.removeItem(KEY); } catch (e) { /* nothing saved */ }   // no on/off button any more: sound is always on
   var ctx = null, master = null, noise = null, music = null, fadeTimer = 0, ducked = false;
 
   /* ---------- background music */

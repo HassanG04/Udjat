@@ -4365,7 +4365,13 @@ async function pageAuth(page, mode = "login", params = new URLSearchParams()) {
   };
 }
 
-async function pageAccount(page) {
+/* The profile page talks to the accounts database, which can be slow to wake up.
+   So it opens straight away: anything that has not arrived within 3.5 seconds uses what we already know
+   (the signed-in user, last visit's answers, or an empty placeholder), and the page quietly refreshes once
+   when the rest arrives. Answers are kept per user, so a second visit opens instantly. */
+const accountCache = {};
+const ACCOUNT_WAIT_MS = 3500;
+async function pageAccount(page, refreshed = false) {
   const isAr = currentLang === "ar";
   const session = getSession();
   if (!session?.access_token) {
@@ -4373,18 +4379,32 @@ async function pageAccount(page) {
       <div class="panel"><a class="btn" href="#/login?next=account">${esc(t("nav_login"))}</a></div>`;
     return;
   }
-  $app.innerHTML = loading(isAr ? "جاري تحميل حسابك" : "Loading your travel profile");
+  if (!refreshed) $app.innerHTML = loading(isAr ? "جاري تحميل حسابك" : "Loading your travel profile");
+  const known = accountCache[session.user?.user_id || "me"] ||= {};
+  const late = [];
+  const WAIT = Symbol("wait");
+  const want = [
+    ["me", () => api("/me", { auth: true }), session.user || {}],
+    ["options", () => api("/preferences/options"), { cities: [], interests: [] }],
+    ["prefs", () => api("/me/preferences", { auth: true }), { cities: [], interests: [] }],
+    ["recs", () => api("/me/recommendations", { auth: true }), { destinations: [], source: "", score_meaning: "" }],
+    ["trips", () => api("/me/trips", { auth: true }), []],
+    ["hist", () => api("/me/history?limit=25", { auth: true }), []],
+    ["museums", () => api("/museums"), []],
+  ];
   let me, options, prefs, recs, trips, hist, museums;
   try {
-    [me, options, prefs, recs, trips, hist, museums] = await Promise.all([
-      api("/me", { auth: true }),
-      api("/preferences/options"),
-      api("/me/preferences", { auth: true }),
-      api("/me/recommendations", { auth: true }),
-      api("/me/trips", { auth: true }),
-      api("/me/history?limit=25", { auth: true }),
-      api("/museums"),
-    ]);
+    [me, options, prefs, recs, trips, hist, museums] = await Promise.all(want.map(([key, load, fallback]) => {
+      const live = load().then((v) => { known[key] = v; return v; });
+      const has = Object.hasOwn(known, key);
+      const timer = new Promise((res) => setTimeout(() => res(WAIT), refreshed || has ? 0 : ACCOUNT_WAIT_MS));
+      const safe = live.catch((e) => { if (e?.status === 401) throw e; return has ? known[key] : fallback; });   // one failing part never blocks the page
+      return Promise.race([safe, timer]).then((v) => {
+        if (v !== WAIT) return v;
+        late.push(live.catch((e) => { if (e?.status === 401) clearSession(); }));
+        return has ? known[key] : fallback;
+      });
+    }));
   } catch (err) {
     if (page !== activePage) return;
     if (err.status === 401) {
@@ -4395,8 +4415,11 @@ async function pageAccount(page) {
     throw err;
   }
   if (page !== activePage) return;
+  // whatever was still on its way: refresh the page once with it
+  if (late.length && !refreshed) Promise.allSettled(late).then(() => { if (page === activePage && getSession()) pageAccount(page, true).catch(() => {}); });
+  me = me && me.username ? me : (session.user || me);
   const current = getSession();
-  if (current) {
+  if (current && me?.username) {
     try { localStorage.setItem(AUTH_KEY, JSON.stringify({ ...current, user: me })); } catch { /* optional */ }
     syncAuthUI();
   }

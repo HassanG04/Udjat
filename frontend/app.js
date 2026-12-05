@@ -16,7 +16,7 @@ const I18N = {
   en: {
     skip: "Skip to content",
     nav_museums: "Museums", nav_artifacts: "Artifacts", nav_people: "People",
-    nav_hotels: "Hotels", nav_guide: "Ask Udjat", nav_planner: "Plan a trip", nav_weather: "Weather",
+    nav_hotels: "Hotels", nav_flights: "Flights", nav_guide: "Ask Udjat", nav_planner: "Plan a trip", nav_weather: "Weather",
     nav_privacy: "Privacy & Copyright", nav_admin: "Admin", nav_login: "Sign in / Register", nav_account: "My Trips",
     lang_btn: "AR", lang_label: "Switch language to Arabic",
     footer_tag: "The udjat, the Eye of Horus, was worn for protection on every journey. We built this one for yours.",
@@ -45,14 +45,14 @@ const I18N = {
     guide_hear_again: "Hear it again", guide_play: "Play answer", guide_sources: "Sources and evidence",
     back_museums: "← All museums", back_artifacts: "← All artifacts", back_people: "← All people",
     tab_artifacts: "Artifacts", tab_people: "People", tab_hotels: "Hotels nearby",
-    tab_attractions: "Things to see nearby", tab_restaurants: "Where to eat",
+    tab_attractions: "Things to see nearby", tab_restaurants: "Where to eat", tab_flights: "Flights",
     credits_h1: "Photo credits", privacy_h1: "Privacy & Copyright Policy",
     not_found: "Page not found", go_home: "Go to the home page",
   },
   ar: {
     skip: "تخطي إلى المحتوى",
     nav_museums: "المتاحف", nav_artifacts: "الآثار", nav_people: "الشخصيات",
-    nav_hotels: "الفنادق", nav_guide: "اسأل أوجات", nav_planner: "خطط لرحلتك", nav_weather: "الطقس",
+    nav_hotels: "الفنادق", nav_flights: "الطيران", nav_guide: "اسأل أوجات", nav_planner: "خطط لرحلتك", nav_weather: "الطقس",
     nav_privacy: "الخصوصية وحقوق النشر", nav_admin: "الإدارة", nav_login: "دخول / تسجيل", nav_account: "رحلاتي",
     lang_btn: "EN", lang_label: "التبديل إلى الإنجليزية",
     footer_tag: "كانت عين حورس (أوجات) تُحمل للحماية في كل رحلة، وقد صممنا هذا الدليل لرحلتك في مصر.",
@@ -81,7 +81,7 @@ const I18N = {
     guide_hear_again: "استمع مرة أخرى", guide_play: "تشغيل الإجابة", guide_sources: "المصادر والأدلة",
     back_museums: "→ كل المتاحف", back_artifacts: "→ كل الآثار", back_people: "→ كل الشخصيات",
     tab_artifacts: "الآثار", tab_people: "الشخصيات", tab_hotels: "فنادق قريبة",
-    tab_attractions: "أماكن قريبة للزيارة", tab_restaurants: "أماكن لتناول الطعام",
+    tab_attractions: "أماكن قريبة للزيارة", tab_restaurants: "أماكن لتناول الطعام", tab_flights: "رحلات الطيران",
     credits_h1: "مصادر الصور", privacy_h1: "سياسة الخصوصية وحقوق الملكية الفكرية",
     not_found: "الصفحة غير موجودة", go_home: "العودة للصفحة الرئيسية",
   },
@@ -118,7 +118,7 @@ function applyLanguage() {
   }
   const skip = document.querySelector(".skip");
   if (skip) skip.textContent = t("skip");
-  const navMap = { museums: "nav_museums", artifacts: "nav_artifacts", people: "nav_people", hotels: "nav_hotels", guide: "nav_guide", planner: "nav_planner", weather: "nav_weather", admin: "nav_admin" };
+  const navMap = { museums: "nav_museums", artifacts: "nav_artifacts", people: "nav_people", hotels: "nav_hotels", flights: "nav_flights", guide: "nav_guide", planner: "nav_planner", weather: "nav_weather", admin: "nav_admin" };
   document.querySelectorAll("[data-nav]").forEach((a) => {
     const k = navMap[a.dataset.nav];
     if (k) a.textContent = t(k);
@@ -126,7 +126,7 @@ function applyLanguage() {
   if (typeof syncAuthUI === "function") syncAuthUI();
   const fNav = document.querySelector("[data-footer-nav]");
   if (fNav) {
-    const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_planner", "nav_privacy"];
+    const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_flights", "nav_planner", "nav_privacy"];
     [...fNav.querySelectorAll("a")].forEach((a, idx) => { if (fMap[idx]) a.textContent = t(fMap[idx]); });
   }
   const fTag = document.querySelector("[data-footer-tagline]");
@@ -1704,7 +1704,6 @@ async function pageMuseum(page, id) {
       <div class="museum-info-cards">
         ${ticketBlock(m, isAr)}
         <section class="ticket-card weather-card" id="weather" hidden aria-live="polite"></section>
-        <section class="ticket-card" id="flights" hidden></section>
       </div>
       <div id="map" class="map small"></div>
       <div class="tabs" id="tabs" role="tablist">
@@ -1713,6 +1712,7 @@ async function pageMuseum(page, id) {
         <button class="tab" data-tab="hotels" role="tab">${esc(t("tab_hotels"))}</button>
         <button class="tab" data-tab="attractions" role="tab">${esc(t("tab_attractions"))}</button>
         <button class="tab" data-tab="restaurants" role="tab">${esc(t("tab_restaurants"))}</button>
+        <button class="tab" data-tab="flights" role="tab">${esc(t("tab_flights"))}</button>
       </div>
       <div id="tabbody"></div>
       ${guidePanel(isAr ? "اسأل عن هذا المتحف" : "Ask about this museum", isAr ? `حدّثني عن ${m.museum_name}` : `Tell me about ${m.museum_name}`)}
@@ -1722,7 +1722,6 @@ async function pageMuseum(page, id) {
   wireMuseumSignals(page, m.museum_id, isAr);
   const map = drawMap(document.getElementById("map"), [m], 14);
   loadWeather(document.getElementById("weather"), m, isAr);
-  if (window.UdjatFlights) page.cleanups.push(window.UdjatFlights.mount(document.getElementById("flights"), { museumId: m.museum_id, isAr, apiBase: API }));
   page.cleanups.push(() => map?.remove());
   wireGuide(page, { museum_id: id });
 
@@ -1749,10 +1748,18 @@ async function pageMuseum(page, id) {
 
   const body = document.getElementById("tabbody");
   const tabs = document.getElementById("tabs");
-  let selection = 0;
+  let selection = 0, stopFlights = null;
+  page.cleanups.push(() => stopFlights?.());
   const show = async (tab) => {
     const request = ++selection;
     tabs.querySelectorAll(".tab").forEach((t) => { t.classList.toggle("on", t.dataset.tab === tab); t.setAttribute("aria-selected", t.dataset.tab === tab); });
+    stopFlights?.(); stopFlights = null;
+    if (tab === "flights") {             // flights.js: live search, nothing to load from the catalog
+      body.innerHTML = `<section class="ticket-card" id="flights"></section>`;
+      plot([], () => "");
+      stopFlights = window.UdjatFlights?.mount(body.querySelector("#flights"), { museumId: m.museum_id, isAr, apiBase: API }) || null;
+      return;
+    }
     body.innerHTML = loading();
     try {
       const rows = await api(`/museums/${encodeURIComponent(id)}/${tab}`);
@@ -1989,6 +1996,27 @@ async function cityWeather(list, groups, isAr) {
   });
 }
 
+/* ---------------------------------------------------------------- flights page (flights.js does the search box) */
+async function pageFlights(page, params) {
+  const isAr = currentLang === "ar";
+  $app.innerHTML = loading(isAr ? "جاري التحميل" : "Loading");
+  const list = await api("/museums");
+  if (page !== activePage) return;
+  const sites = [...list].sort((a, b) => String(a.museum_name).localeCompare(String(b.museum_name)));
+  const wanted = params.get("museum");
+  $app.innerHTML = `
+    <header class="page-head"><h1>${isAr ? "رحلات الطيران" : "Flights"}</h1>
+      <p>${isAr ? "اختر الموقع الذي تريد زيارته ومدينتك، وسنعرض لك الرحلات المتاحة إلى أقرب مطار بأسعارها الحالية. الحجز يتم على Google Flights أو موقع شركة الطيران."
+        : "Pick the site you want to visit and your city, and we'll show live flights to its nearest airport. You book on Google Flights or the airline's site."}</p></header>
+    <section class="ticket-card" id="flights-page"></section>`;
+  if (window.UdjatFlights) {
+    page.cleanups.push(window.UdjatFlights.mount(document.getElementById("flights-page"), {
+      museums: sites, museumId: sites.some((m) => m.museum_id === wanted) ? wanted : (sites.find((m) => m.museum_id === "gem") || sites[0])?.museum_id,
+      isAr, apiBase: API, title: isAr ? "ابحث عن رحلة" : "Search flights",
+    }));
+  }
+}
+
 async function pageHotels(page) {
   const isAr = currentLang === "ar";
   $app.innerHTML = loading(isAr ? "جاري تحميل الفنادق" : "Loading hotels");
@@ -2207,6 +2235,14 @@ async function pagePlanner(page, params) {
                 <input id="multi-hotel" type="checkbox">
                 <span>${isAr ? "السماح بأكثر من فندق واحد خلال الرحلة (الافتراضي: فندق واحد مريح)" : "Allow multiple hotels (default keeps 1 comfortable hotel)"}</span>
               </label>
+              <div class="row2 fly-row">
+                <div><label for="fly-from">${isAr ? "السفر من (اختياري)" : "Flying from (optional)"}</label>
+                  <input id="fly-from" type="text" list="fly-from-list" autocomplete="off" placeholder="Jeddah (JED)" value="${esc(window.UdjatFlights?.savedOrigin() || "")}">
+                  ${window.UdjatFlights?.datalist("fly-from-list") || ""}</div>
+                <div><label for="fly-date">${isAr ? "تاريخ السفر (اختياري)" : "Travel date (optional)"}</label>
+                  <input id="fly-date" type="date" min="${new Date().toISOString().slice(0, 10)}" value="${esc(window.UdjatFlights?.savedDate() || "")}"></div>
+              </div>
+              <p class="meta">${isAr ? "أضف مدينتك لنبحث عن الرحلات ونضيف أرخصها إلى إجمالي الرحلة." : "Add your city and we'll search flights and add the cheapest to your trip total."}</p>
             </section>
 
             <section class="adv-sec">
@@ -2379,6 +2415,7 @@ async function pagePlanner(page, params) {
       dining_styles: [...document.querySelectorAll("#dining-chips .adv-chip.on")].map((c) => c.dataset.style),
       attraction_ids: [...document.querySelectorAll("#attr-checklist input:checked")].map((i) => i.value),
     };
+    window.UdjatFlights?.remember($("fly-from")?.value, $("fly-date")?.value);
     stopSlides();
     document.body.classList.remove("pkg-hovering");
     map?.remove();
@@ -3091,11 +3128,9 @@ function wirePlan(out, plan, req, museums) {
   if (flightBox && firstSite && window.UdjatFlights) {
     const base = plan.estimated_hotel_cost == null && plan.estimated_ticket_cost == null ? null
       : (Number(plan.estimated_hotel_cost) || 0) + (Number(plan.estimated_ticket_cost) || 0);
-    const depart = new Date(Date.now() + 30 * 86400000), back = new Date(depart.getTime() + Math.max(1, Number(req.days || plan.days?.length || 1)) * 86400000);
-    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     window.UdjatFlights.mount(flightBox, { museumId: firstSite, isAr: currentLang === "ar", apiBase: API, compact: true,
       currency: plan.currency || req.currency || "USD", travelers: req.travelers || 1, baseCost: base,
-      outbound: iso(depart), returnDate: iso(back) });
+      tripDays: req.days || plan.days?.length || 1, autoSearch: true });
   }
   const query = new URLSearchParams({ budget: req.budget, currency: req.currency, days: req.days, travelers: req.travelers, go: 1 });
   if (req.museum_ids?.length) query.set("museums", req.museum_ids.join(","));
@@ -5144,6 +5179,7 @@ async function router() {
     else if (section === "people") await pagePeople(page);
     else if (section === "person" && /^\d+$/.test(id || "")) await pagePerson(page, id);
     else if (section === "hotels") await pageHotels(page);
+    else if (section === "flights") await pageFlights(page, params);
     else if (section === "weather") await pageWeather(page);
     else if (section === "hotel" && id) await pageHotel(page, id);
     else if (section === "restaurant" && id) await pagePlace(page, "restaurant", id);

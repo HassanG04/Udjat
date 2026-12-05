@@ -3951,8 +3951,8 @@ function makeTalker(el, p) {
         rememberTalk(p, true);
         const page = el.closest(".person-layout");
         const label = page?.querySelector("[data-speaks-label]"); if (label) label.hidden = false;
-        const note = page?.querySelector("[data-talk-note]"); if (note) note.textContent = "Animated portrait with a computer voice. ";
-        const button = page?.querySelector("[data-intro]"); if (button) button.textContent = `Hear ${name}`;
+        const note = page?.querySelector("[data-talk-note]"); if (note) note.textContent = currentLang === "ar" ? "صورة متحركة بصوت حاسوبي. " : "Animated portrait with a computer voice. ";
+        const button = page?.querySelector("[data-intro]"); if (button) button.textContent = currentLang === "ar" ? `استمع إلى ${name}` : `Hear ${name}`;
         render(); animate();
       }
     } catch { mesh = null; flatMouth = null; }
@@ -3963,9 +3963,9 @@ function makeTalker(el, p) {
         const page = el.closest(".person-layout");
         page?.querySelector("[data-speaks-label]")?.remove();
         const note = page?.querySelector("[data-talk-note]");
-        if (note) note.textContent = "Computer voice. ";
+        if (note) note.textContent = currentLang === "ar" ? "صوت حاسوبي. " : "Computer voice. ";
         const button = page?.querySelector("[data-intro]");
-        if (button) button.textContent = `Listen to ${name}`;
+        if (button) button.textContent = currentLang === "ar" ? `استمع إلى ${name}` : `Listen to ${name}`;
       } else {   // MediaPipe unavailable/blocked (e.g., CORS): still animate jaw using saved Databricks face box
         animate();
       }
@@ -4113,7 +4113,7 @@ function makeTalker(el, p) {
     stop();
     const token = {};
     current = token;
-    status.textContent = `Preparing ${name}'s voice…`;
+    status.textContent = currentLang === "ar" ? `جارٍ تجهيز صوت ${name}…` : `Preparing ${name}'s voice…`;
     try {
       const audio = await fetchNeuralAudio(cleanText, resolvedLang, gender, persona);
       if (current !== token) { URL.revokeObjectURL(audio._blobUrl); return; }
@@ -4136,7 +4136,7 @@ function makeTalker(el, p) {
       }
       audio.onplay = () => {
         if (current !== token) return;
-        speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
+        speaking = true; el.dataset.state = "speaking"; status.textContent = currentLang === "ar" ? `${name} يتحدث الآن` : `${name} is speaking`; animate();
       };
       audio.onended = () => { stopActiveAudio(); done(token); };
       audio.onerror = () => { stopActiveAudio(); done(token); };
@@ -4146,7 +4146,7 @@ function makeTalker(el, p) {
       if (current !== token) return;
     }
     if (!hasSpeech() || (resolvedLang === "ar" && !hasArabicVoice())) {   // never pass Arabic to an English-only browser voice that drops Arabic script
-      speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
+      speaking = true; el.dataset.state = "speaking"; status.textContent = currentLang === "ar" ? `${name} يتحدث الآن` : `${name} is speaking`; animate();
       setTimeout(() => done(token), Math.min(30000, 600 + cleanText.length * 70));
       return;
     }
@@ -4157,7 +4157,7 @@ function makeTalker(el, p) {
       configureUtterance(u, piece, resolvedLang, gender);
       u.onstart = () => {
         if (current !== token) return;
-        speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
+        speaking = true; el.dataset.state = "speaking"; status.textContent = currentLang === "ar" ? `${name} يتحدث الآن` : `${name} is speaking`; animate();
       };
       u.onboundary = (e) => {
         if (current !== token || (e.name && e.name !== "word")) return;

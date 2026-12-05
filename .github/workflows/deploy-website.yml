@@ -2,17 +2,14 @@ name: Deploy website
 on:
   push:
     branches: [main]
-    paths: ["frontend/**"]
+    paths: ["frontend/**", "Backend/publish_frontend.sh"]
   workflow_dispatch:
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Upload frontend to Azure Storage
-        run: >
-          az storage blob upload-batch
-          --connection-string "${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}"
-          --destination '$web'
-          --source frontend
-          --overwrite
+      - name: Upload frontend to Azure Storage (compressed, with cache rules)
+        env:
+          CONN: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
+        run: bash Backend/publish_frontend.sh frontend --connection-string "$CONN"

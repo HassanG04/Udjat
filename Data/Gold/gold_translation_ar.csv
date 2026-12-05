@@ -1,0 +1,1512 @@
+entity,entity_id,field,text_en,text_ar
+museum,abu_simbel,museum_name,Abu Simbel Temples,معابد أبو سمبل
+museum,abu_simbel,governorate,Aswan,أسوان
+museum,abu_simbel,address,"Abu Simbel, on Lake Nasser, about 280 km south of Aswan",أبو سمبل، على بحيرة ناصر، على بعد نحو 280 كم جنوب أسوان
+museum,coptic,museum_name,Coptic Museum,المتحف القبطي
+museum,coptic,governorate,Cairo,القاهرة
+museum,coptic,address,"Mar Girgis Street, Old Cairo (Coptic Cairo)",شارع مار جرجس، مصر القديمة (القاهرة القبطية)
+museum,deir_el_bahari,museum_name,Deir el-Bahari (Temple of Hatshepsut),الدير البحري (معبد حتشبسوت)
+museum,deir_el_bahari,governorate,Luxor,الأقصر
+museum,deir_el_bahari,address,"Deir el-Bahari, West Bank, Luxor",الدير البحري، البر الغربي، الأقصر
+museum,dendera,museum_name,Dendera Temple Complex,مجمع معابد دندرة
+museum,dendera,governorate,Qena,قنا
+museum,dendera,address,"Dendera, west bank of the Nile, about 5 km south of Qena",دندرة، البر الغربي للنيل، على بعد نحو 5 كم جنوب قنا
+museum,egyptian_museum,museum_name,Egyptian Museum,المتحف المصري
+museum,egyptian_museum,governorate,Cairo,القاهرة
+museum,egyptian_museum,address,"Tahrir Square, Qasr El Nil, Downtown Cairo",ميدان التحرير، قصر النيل، وسط القاهرة
+museum,giza_pyramids,museum_name,Giza Pyramids Complex,مجمع أهرامات الجيزة
+museum,giza_pyramids,governorate,Giza,الجيزة
+museum,giza_pyramids,address,"Al Haram, Giza Plateau, Giza",الهرم، هضبة الجيزة، الجيزة
+museum,graeco_roman,museum_name,Graeco-Roman Museum,المتحف اليوناني الروماني
+museum,graeco_roman,governorate,Alexandria,الإسكندرية
+museum,graeco_roman,address,"Al Mathaf Street, near Gamal Abdel Nasser Road, Alexandria",شارع المتحف، بالقرب من طريق جمال عبد الناصر، الإسكندرية
+museum,gem,museum_name,Grand Egyptian Museum,المتحف المصري الكبير
+museum,gem,governorate,Giza,الجيزة
+museum,gem,address,"Cairo–Alexandria Desert Road, near the Giza Pyramids",طريق القاهرة–الإسكندرية الصحراوي، بالقرب من أهرامات الجيزة
+museum,karnak,museum_name,Karnak Temple Complex,مجمع معابد الكرنك
+museum,karnak,governorate,Luxor,الأقصر
+museum,karnak,address,"El-Karnak, East Bank, about 2.5 km north of central Luxor",الكرنك، البر الشرقي، على بعد نحو 2.5 كم شمال وسط الأقصر
+museum,luxor_museum,museum_name,Luxor Museum,متحف الأقصر
+museum,luxor_museum,governorate,Luxor,الأقصر
+museum,luxor_museum,address,"Corniche El Nil, East Bank, Luxor",كورنيش النيل، البر الشرقي، الأقصر
+museum,luxor_temple,museum_name,Luxor Temple,معبد الأقصر
+museum,luxor_temple,governorate,Luxor,الأقصر
+museum,luxor_temple,address,"Corniche El Nil, East Bank, central Luxor",كورنيش النيل، البر الشرقي، وسط الأقصر
+museum,islamic_art,museum_name,Museum of Islamic Art,متحف الفن الإسلامي
+museum,islamic_art,governorate,Cairo,القاهرة
+museum,islamic_art,address,"Bab El-Khalq Square, Port Said Street, Cairo (next to the National Library)",ميدان باب الخلق، شارع بورسعيد، القاهرة (بجوار دار الكتب)
+museum,nmec,museum_name,National Museum of Egyptian Civilization,المتحف القومي للحضارة المصرية
+museum,nmec,governorate,Cairo,القاهرة
+museum,nmec,address,"Ain El-Sira, Fustat, Old Cairo",عين الصيرة، الفسطاط، مصر القديمة
+museum,nubia,museum_name,Nubia Museum,متحف النوبة
+museum,nubia,governorate,Aswan,أسوان
+museum,nubia,address,"Sheyakhah Oula, Aswan",الشياخة الأولى، أسوان
+museum,saqqara,museum_name,Saqqara Necropolis,جبانة سقارة
+museum,saqqara,governorate,Giza,الجيزة
+museum,saqqara,address,"Saqqara, Badrashin, Giza Governorate",سقارة، البدرشين، محافظة الجيزة
+museum,edfu,museum_name,Temple of Horus at Edfu,معبد حورس في إدفو
+museum,edfu,governorate,Aswan,أسوان
+museum,edfu,address,"West bank of the Nile, Edfu",البر الغربي للنيل، إدفو
+museum,valley_of_the_kings,museum_name,Valley of the Kings,وادي الملوك
+museum,valley_of_the_kings,governorate,Luxor,الأقصر
+museum,valley_of_the_kings,address,"West Bank of the Nile, Luxor",البر الغربي للنيل، الأقصر
+artifact,108,artifact_name,Abu Haggag Mosque,مسجد أبو الحجاج
+artifact,108,artifact_type,Mosque,مسجد
+artifact,108,creation_date_text,"Church from 395 AD, mosque from about 640 AD (per Wikipedia)",كنيسة منذ 395 م، ومسجد منذ نحو 640 م (بحسب ويكيبيديا)
+artifact,108,findspot,"Inside Luxor Temple, built over the ancient columns",داخل معبد الأقصر، مبني فوق الأعمدة القديمة
+artifact,108,about,"A working mosque that stands on top of part of the ancient temple, reached high above the temple floor.",مسجد عامر بالمصلين يقوم فوق جزء من المعبد القديم، ويُصعد إليه عاليًا فوق أرضية المعبد.
+artifact,91,artifact_name,Akh-menu (Festival Hall of Thutmose III),آخ منو (قاعة الاحتفالات لتحتمس الثالث)
+artifact,91,artifact_type,Festival hall,قاعة احتفالات
+artifact,91,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,91,creator,Thutmose III,تحتمس الثالث
+artifact,91,creation_date_text,Reign of Thutmose III (1479–1425 BC),عهد تحتمس الثالث (1479–1425 ق.م)
+artifact,91,material,Sandstone,حجر رملي
+artifact,91,findspot,"East end of the Precinct of Amun-Re, Karnak",الطرف الشرقي لحرم آمون رع، الكرنك
+artifact,91,about,A festival hall added by Thutmose III that extended the main temple by half. Its columns imitate the poles of a great tent.,قاعة احتفالات أضافها تحتمس الثالث فزاد بها المعبد الرئيسي بمقدار النصف. تحاكي أعمدتها أعمدة خيمة كبيرة.
+artifact,7,artifact_name,Anubis Shrine,مقصورة أنوبيس
+artifact,7,artifact_type,Funerary shrine,مقصورة جنائزية
+artifact,7,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,7,creation_date_text,By c. 1323 BC (burial context),قبل نحو 1323 ق.م (سياق الدفن)
+artifact,7,material,"Painted and gilded wood, with calcite, obsidian and silver",خشب ملوّن ومذهّب، مع الكالسيت والأوبسيديان والفضة
+artifact,7,findspot,"Treasury, Tomb of Tutankhamun (KV62), Valley of the Kings",حجرة الكنوز، مقبرة توت عنخ آمون (KV62)، وادي الملوك
+artifact,7,about,"The Anubis Shrine was part of the burial equipment of the 18th Dynasty pharaoh Tutankhamun, whose tomb in the Valley of the Kings was discovered almost intact in 1922 by Egyptologists led by Howard Carter. Today the object, with the find number 261, is on display at the Egyptian Museum in Cairo, with the inventory number JE 61444.",كانت مقصورة أنوبيس جزءًا من الأثاث الجنائزي لفرعون الأسرة الثامنة عشرة توت عنخ آمون، الذي اكتشف علماء المصريات بقيادة هوارد كارتر مقبرته في وادي الملوك شبه كاملة عام 1922. وتُعرض القطعة اليوم، ورقم اكتشافها 261، في المتحف المصري بالقاهرة برقم السجل JE 61444.
+artifact,104,artifact_name,Avenue of Sphinxes,طريق الكباش
+artifact,104,artifact_type,Processional avenue,طريق المواكب
+artifact,104,dynasty,30th Dynasty,الأسرة الثلاثون
+artifact,104,creator,Nectanebo I,نختنبو الأول
+artifact,104,creation_date_text,"Begun in the New Kingdom, completed under Nectanebo I (380–362 BC)",بدأ في الدولة الحديثة، واكتمل في عهد نختنبو الأول (380–362 ق.م)
+artifact,104,findspot,"Between Luxor Temple and Karnak, about 2.7 km",بين معبد الأقصر والكرنك، بطول نحو 2.7 كم
+artifact,104,about,"A 2.7 km sacred road linking Luxor Temple to Karnak, lined with more than 1,000 sphinxes and rams. It was used for the Opet Festival procession.",طريق مقدس بطول 2.7 كم يربط معبد الأقصر بالكرنك، تصطف على جانبيه أكثر من 1000 تمثال لأبي الهول والكباش. وكان يُستخدم في موكب عيد الأوبت.
+artifact,100,artifact_name,Barque Shrine of Alexander the Great,مقصورة القارب المقدس للإسكندر الأكبر
+artifact,100,artifact_type,Barque shrine,مقصورة القارب المقدس
+artifact,100,dynasty,Argead Dynasty,الأسرة الأرغية (المقدونية)
+artifact,100,creator,Alexander the Great,الإسكندر الأكبر
+artifact,100,creation_date_text,Reign of Alexander the Great (332–323 BC),عهد الإسكندر الأكبر (332–323 ق.م)
+artifact,100,material,Sandstone,حجر رملي
+artifact,100,findspot,Chapels at the rear of Luxor Temple,المقاصير في الجزء الخلفي من معبد الأقصر
+artifact,100,about,"A shrine for the sacred boat of Amun, rebuilt inside Amenhotep III's temple in the name of Alexander the Great.",مقصورة للقارب المقدس لآمون، أُعيد بناؤها داخل معبد أمنحتب الثالث باسم الإسكندر الأكبر.
+artifact,44,artifact_name,Battle of Kadesh reliefs,نقوش معركة قادش
+artifact,44,artifact_type,Wall reliefs,نقوش جدارية
+artifact,44,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,44,creator,Ramesses II,رمسيس الثاني
+artifact,44,creation_date_text,Reign of Ramesses II (c. 1264–1244 BC),عهد رمسيس الثاني (نحو 1264–1244 ق.م)
+artifact,44,material,Sandstone,حجر رملي
+artifact,44,findspot,"Great Temple, Abu Simbel",المعبد الكبير، أبو سمبل
+artifact,44,about,"Carved scenes of the Battle of Kadesh against the Hittites, showing Ramesses II in his chariot shooting at fleeing enemies.",مناظر منحوتة لمعركة قادش ضد الحيثيين، يظهر فيها رمسيس الثاني في عربته الحربية يرمي الأعداء الفارين بالسهام.
+artifact,52,artifact_name,Chapel of Anubis at Deir el-Bahari,مقصورة أنوبيس في الدير البحري
+artifact,52,artifact_type,Chapel,مقصورة
+artifact,52,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,52,creator,Hatshepsut,حتشبسوت
+artifact,52,creation_date_text,Reign of Hatshepsut (c. 1479–1458 BC),عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,52,material,Limestone,حجر جيري
+artifact,52,findspot,"North end of the second terrace, Mortuary Temple of Hatshepsut",الطرف الشمالي للشرفة الثانية، المعبد الجنائزي لحتشبسوت
+artifact,52,about,"A chapel for Anubis, the god who guards the dead, with well-preserved colours.",مقصورة لأنوبيس، الإله حارس الموتى، بألوان محفوظة جيدًا.
+artifact,50,artifact_name,Chapel of Hathor at Deir el-Bahari,مقصورة حتحور في الدير البحري
+artifact,50,artifact_type,Chapel,مقصورة
+artifact,50,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,50,creator,Hatshepsut,حتشبسوت
+artifact,50,creation_date_text,Reign of Hatshepsut (c. 1479–1458 BC),عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,50,material,Limestone,حجر جيري
+artifact,50,findspot,"South end of the second terrace, Mortuary Temple of Hatshepsut",الطرف الجنوبي للشرفة الثانية، المعبد الجنائزي لحتشبسوت
+artifact,50,about,"A chapel for the goddess Hathor, with columns topped by her face. Hathor was closely linked to Hatshepsut.",مقصورة للإلهة حتحور، تعلو أعمدتها وجوه الإلهة. وكانت حتحور مرتبطة ارتباطًا وثيقًا بحتشبسوت.
+artifact,102,artifact_name,Colonnade of Amenhotep III,رواق أمنحتب الثالث
+artifact,102,artifact_type,Processional colonnade,رواق المواكب
+artifact,102,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,102,creator,Amenhotep III,أمنحتب الثالث
+artifact,102,creation_date_text,Reign of Amenhotep III (c. 1390–1352 BC),عهد أمنحتب الثالث (نحو 1390–1352 ق.م)
+artifact,102,material,Sandstone,حجر رملي
+artifact,102,findspot,"Between the Court of Ramesses II and the Sun Court, Luxor Temple",بين فناء رمسيس الثاني وفناء الشمس، معبد الأقصر
+artifact,102,about,"A tall processional hall of 14 papyrus columns. Its walls show the Opet Festival procession, carved under Tutankhamun, whose names Horemheb later replaced with his own.",قاعة مواكب شاهقة من 14 عمودًا على هيئة البردي. تصوّر جدرانها موكب عيد الأوبت الذي نُقش في عهد توت عنخ آمون، ثم استبدل حورمحب اسمه بأسماء توت عنخ آمون.
+artifact,41,artifact_name,Colossal statues of Ramesses II,تماثيل رمسيس الثاني الضخمة
+artifact,41,artifact_type,Colossal seated statues,تماثيل جالسة ضخمة
+artifact,41,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,41,creator,Ramesses II,رمسيس الثاني
+artifact,41,creation_date_text,Reign of Ramesses II (c. 1264–1244 BC),عهد رمسيس الثاني (نحو 1264–1244 ق.م)
+artifact,41,material,Sandstone,حجر رملي
+artifact,41,findspot,"Facade of the Great Temple, Abu Simbel",واجهة المعبد الكبير، أبو سمبل
+artifact,41,about,"Four seated statues of Ramesses II, each about 20 m high, carved from the cliff face at the temple entrance.",أربعة تماثيل جالسة لرمسيس الثاني، ارتفاع كل منها نحو 20 مترًا، منحوتة في واجهة الجرف عند مدخل المعبد.
+artifact,105,artifact_name,Colossi of Ramesses II at Luxor,تماثيل رمسيس الثاني الضخمة في الأقصر
+artifact,105,artifact_type,Colossal statues,تماثيل ضخمة
+artifact,105,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,105,creator,Ramesses II,رمسيس الثاني
+artifact,105,creation_date_text,Reign of Ramesses II (1279–1213 BC),عهد رمسيس الثاني (1279–1213 ق.م)
+artifact,105,findspot,"In front of the First Pylon and at the entrance to the Colonnade, Luxor Temple",أمام الصرح الأول وعند مدخل الرواق، معبد الأقصر
+artifact,105,about,"Huge seated statues of the deified Ramesses II, seen as images of the king's royal Ka (spirit).",تماثيل جالسة ضخمة لرمسيس الثاني المؤلَّه، تُعد صورًا لـ«كا» الملك (روحه الملكية).
+artifact,9,artifact_name,Decree of Canopus,مرسوم كانوب
+artifact,9,artifact_type,Royal decree on stelae,مرسوم ملكي على لوحات
+artifact,9,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,9,creation_date_text,7 March 238 BC (date of the decree),7 مارس 238 ق.م (تاريخ المرسوم)
+artifact,9,material,"Stone, including sandstone",حجر، منه الحجر الرملي
+artifact,9,findspot,"Multiple copies, including Tanis, Kom el-Hisn and Bubastis",نسخ متعددة، منها في تانيس وكوم الحصن وبوباسطة
+artifact,9,about,"The Decree of Canopus is a trilingual inscription in three scripts, which dates from the Ptolemaic period of ancient Egypt. It was written in three writing systems: Egyptian hieroglyphs, demotic, and koine Greek, on several ancient Egyptian memorial stones, or steles. The inscription is a record of a great assembly of priests held at Canopus, Egypt, on 7 Appellaios (Mac.) = 17 Tybi (Eg.) year 9 of Ptolemy III = Thursday 7 March 238 BC (proleptic Julian calendar). Their decree honoured Pharaoh Ptolemy III Euergetes; Queen Berenice, his wife; and Princess Berenice.",مرسوم كانوب نقش ثلاثي اللغات بثلاثة خطوط يعود إلى العصر البطلمي في مصر القديمة. كُتب بثلاثة أنظمة كتابة: الهيروغليفية المصرية والديموطيقية واليونانية العامة (الكوينيه)، على عدة لوحات تذكارية مصرية قديمة. ويسجل النقش اجتماعًا كبيرًا للكهنة عُقد في كانوب بمصر في 7 أبيلايوس (بالتقويم المقدوني) = 17 طوبة (بالتقويم المصري) من العام التاسع لبطليموس الثالث، أي يوم الخميس 7 مارس 238 ق.م. وقد كرّم مرسومهم الفرعون بطليموس الثالث يورجيتيس، وزوجته الملكة برنيكي، والأميرة برنيكي.
+artifact,59,artifact_name,Dendera Zodiac,زودياك دندرة (دائرة البروج)
+artifact,59,artifact_type,Ceiling relief,نقش سقف
+artifact,59,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,59,creation_date_text,1st century BC,القرن الأول ق.م
+artifact,59,material,Sandstone,حجر رملي
+artifact,59,findspot,"Ceiling of an Osiris chapel, Temple of Hathor, Dendera (original now in the Louvre)",سقف مقصورة أوزيريس، معبد حتحور، دندرة (الأصل الآن في متحف اللوفر)
+artifact,59,about,"A carved map of the sky showing the zodiac signs. It was removed by Frenchmen in the early 1820s, and a copy now stands in its place.",خريطة منحوتة للسماء تُظهر الأبراج. انتزعها فرنسيون في أوائل عشرينيات القرن التاسع عشر، وتقوم نسخة منها الآن في مكانها.
+artifact,63,artifact_name,Dendera light reliefs,نقوش مصابيح دندرة
+artifact,63,artifact_type,Wall reliefs,نقوش جدارية
+artifact,63,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,63,creator,Ptolemy XII Auletes,بطليموس الثاني عشر الزمار
+artifact,63,creation_date_text,Reign of Ptolemy XII Auletes (80–51 BC),عهد بطليموس الثاني عشر الزمار (80–51 ق.م)
+artifact,63,material,Sandstone,حجر رملي
+artifact,63,findspot,"Crypts beneath the Temple of Hathor, Dendera",السراديب أسفل معبد حتحور، دندرة
+artifact,63,about,Reliefs of the god Harsomtus as a snake rising from a lotus inside an oval. Some modern writers misread them as ancient light bulbs.,نقوش للإله حرسماتاوي على هيئة ثعبان يخرج من زهرة لوتس داخل شكل بيضاوي. وقد أساء بعض الكتّاب المعاصرين تفسيرها على أنها مصابيح كهربائية قديمة.
+artifact,48,artifact_name,Divine birth reliefs of Hatshepsut,نقوش الولادة الإلهية لحتشبسوت
+artifact,48,artifact_type,Reliefs,نقوش
+artifact,48,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,48,creator,Hatshepsut,حتشبسوت
+artifact,48,creation_date_text,Reign of Hatshepsut (c. 1479–1458 BC),عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,48,material,Limestone,حجر جيري
+artifact,48,findspot,"Second terrace, Mortuary Temple of Hatshepsut",الشرفة الثانية، المعبد الجنائزي لحتشبسوت
+artifact,48,about,"Reliefs showing Hatshepsut as the daughter of the god Amun, used to prove her right to rule as king.",نقوش تصوّر حتشبسوت ابنةً للإله آمون، استُخدمت لإثبات حقها في الحكم ملكًا.
+artifact,86,artifact_name,Dream Stele of Thutmose IV,لوحة الحلم لتحتمس الرابع
+artifact,86,artifact_type,Stela,لوحة
+artifact,86,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,86,creator,Thutmose IV,تحتمس الرابع
+artifact,86,creation_date_text,Reign of Thutmose IV (c. 1401–1391 BC),عهد تحتمس الرابع (نحو 1401–1391 ق.م)
+artifact,86,material,Granite,جرانيت
+artifact,86,findspot,Between the front paws of the Great Sphinx of Giza,بين القائمتين الأماميتين لأبي الهول بالجيزة
+artifact,86,about,"A granite slab set up by Thutmose IV. It tells how, as a prince, he dreamt the Sphinx promised him the throne if he cleared the sand around it.",لوح من الجرانيت أقامه تحتمس الرابع. يروي كيف رأى في منامه، حين كان أميرًا، أن أبا الهول وعده بالعرش إن أزال الرمال من حوله.
+artifact,99,artifact_name,Eastern Obelisk of Luxor Temple,المسلة الشرقية لمعبد الأقصر
+artifact,99,artifact_type,Obelisk,مسلة
+artifact,99,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,99,creator,Ramesses II,رمسيس الثاني
+artifact,99,creation_date_text,Reign of Ramesses II (c. 1250 BC),عهد رمسيس الثاني (نحو 1250 ق.م)
+artifact,99,material,Red granite from Aswan,جرانيت أحمر من أسوان
+artifact,99,findspot,Entrance of Luxor Temple,مدخل معبد الأقصر
+artifact,99,about,"The eastern obelisk of the pair, still standing at the temple gate. The two were cut to different heights but placed so they looked equal.",المسلة الشرقية من الزوج، ولا تزال قائمة عند بوابة المعبد. قُطعت المسلتان بارتفاعين مختلفين، لكنهما وُضعتا بحيث تبدوان متساويتين.
+artifact,96,artifact_name,First Pylon,الصرح الأول
+artifact,96,artifact_type,Pylon,صرح
+artifact,96,dynasty,30th Dynasty,الأسرة الثلاثون
+artifact,96,creator,Nectanebo I,نختنبو الأول
+artifact,96,creation_date_text,Reign of Nectanebo I (380–362 BC),عهد نختنبو الأول (380–362 ق.م)
+artifact,96,material,Sandstone,حجر رملي
+artifact,96,findspot,"Main (western) entrance of the Precinct of Amun-Re, Karnak",المدخل الرئيسي (الغربي) لحرم آمون رع، الكرنك
+artifact,96,about,"The huge front gateway of Karnak, built by Nectanebo I together with the massive enclosure walls. It was never finished.",البوابة الأمامية الضخمة للكرنك، بناها نختنبو الأول مع أسوار الحرم الهائلة، ولم تكتمل قط.
+artifact,65,artifact_name,First Pylon of Edfu,الصرح الأول لمعبد إدفو
+artifact,65,artifact_type,Pylon,صرح
+artifact,65,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,65,creator,Ptolemy XII,بطليموس الثاني عشر
+artifact,65,creation_date_text,Reign of Ptolemy XII (finished by 57 BC),عهد بطليموس الثاني عشر (اكتمل بحلول 57 ق.م)
+artifact,65,material,Sandstone,حجر رملي
+artifact,65,findspot,"Main entrance, Temple of Horus at Edfu",المدخل الرئيسي، معبد حورس في إدفو
+artifact,65,about,"The huge entrance gate of the temple, about 36 m high, carved with scenes of the king striking his enemies before Horus.",بوابة المعبد الضخمة، بارتفاع نحو 36 مترًا، نُقشت عليها مناظر الملك يضرب أعداءه أمام حورس.
+artifact,103,artifact_name,First Pylon of Luxor Temple,الصرح الأول لمعبد الأقصر
+artifact,103,artifact_type,Pylon,صرح
+artifact,103,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,103,creator,Ramesses II,رمسيس الثاني
+artifact,103,creation_date_text,Reign of Ramesses II (1279–1213 BC),عهد رمسيس الثاني (1279–1213 ق.م)
+artifact,103,material,Sandstone from Gebel el-Silsila,حجر رملي من جبل السلسلة
+artifact,103,findspot,Entrance of Luxor Temple,مدخل معبد الأقصر
+artifact,103,about,"The 24 m high entrance gateway built by Ramesses II, carved with scenes of his military campaigns, including the Battle of Kadesh.",بوابة المدخل بارتفاع 24 مترًا بناها رمسيس الثاني، ونُقشت عليها مناظر حملاته العسكرية، ومنها معركة قادش.
+artifact,60,artifact_name,Gate of Domitian and Trajan,بوابة دوميتيان وتراجان
+artifact,60,artifact_type,Gateway,بوابة
+artifact,60,dynasty,Flavian Dynasty,الأسرة الفلافية
+artifact,60,creator,Domitian,دوميتيان
+artifact,60,creation_date_text,Reigns of Domitian and Trajan (81–117 AD),عهدا دوميتيان وتراجان (81–117 م)
+artifact,60,material,Sandstone,حجر رملي
+artifact,60,findspot,"Northern entrance of the Temple of Hathor, Dendera",المدخل الشمالي لمعبد حتحور، دندرة
+artifact,60,about,"The monumental northern gateway of the temple enclosure, with offering scenes of the emperors Domitian and Trajan.",البوابة الشمالية الضخمة لسور المعبد، وعليها مناظر تقديم القرابين للإمبراطورين دوميتيان وتراجان.
+artifact,81,artifact_name,Grand Gallery,البهو الكبير
+artifact,81,artifact_type,Gallery,رواق
+artifact,81,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,81,creator,Khufu,خوفو
+artifact,81,creation_date_text,Reign of Khufu (c. 2589–2566 BC),عهد خوفو (نحو 2589–2566 ق.م)
+artifact,81,material,Limestone,حجر جيري
+artifact,81,findspot,Inside the Great Pyramid of Khufu,داخل الهرم الأكبر لخوفو
+artifact,81,about,"A steep, tall corridor about 46.7 m long and 8.6 m high that leads up to the King's Chamber.",ممر شديد الانحدار وعالٍ، بطول نحو 46.7 مترًا وارتفاع 8.6 أمتار، يصعد إلى حجرة الملك.
+artifact,70,artifact_name,Granite falcon statues of Horus,تماثيل حورس الصقر من الجرانيت
+artifact,70,artifact_type,Statues,تماثيل
+artifact,70,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,70,creation_date_text,Ptolemaic Period,العصر البطلمي
+artifact,70,material,Granite,جرانيت
+artifact,70,findspot,"Entrance and courtyard, Temple of Horus at Edfu",المدخل والفناء، معبد حورس في إدفو
+artifact,70,about,"Large granite statues of Horus as a falcon wearing the double crown, guarding the entrances of the temple.",تماثيل كبيرة من الجرانيت لحورس على هيئة صقر يرتدي التاج المزدوج، تحرس مداخل المعبد.
+artifact,94,artifact_name,Great Hypostyle Hall,بهو الأعمدة الكبير
+artifact,94,artifact_type,Hypostyle hall,بهو أعمدة
+artifact,94,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,94,creator,Seti I and Ramesses II,سيتي الأول ورمسيس الثاني
+artifact,94,creation_date_text,Reign of Seti I to reign of Ramesses II (c. 1290–1213 BC),من عهد سيتي الأول إلى عهد رمسيس الثاني (نحو 1290–1213 ق.م)
+artifact,94,material,Sandstone from Gebel el-Silsila,حجر رملي من جبل السلسلة
+artifact,94,findspot,"Precinct of Amun-Re, Karnak (between the 2nd and 3rd pylons)",حرم آمون رع، الكرنك (بين الصرحين الثاني والثالث)
+artifact,94,about,"A forest of 134 sandstone columns in 16 rows, begun by Seti I and finished by Ramesses II. It is the largest hypostyle hall in Egypt.",غابة من 134 عمودًا من الحجر الرملي في 16 صفًا، بدأها سيتي الأول وأتمها رمسيس الثاني. وهي أكبر قاعة أعمدة في مصر.
+artifact,72,artifact_name,Great Pyramid of Khufu,الهرم الأكبر لخوفو
+artifact,72,artifact_type,Pyramid,هرم
+artifact,72,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,72,creator,Khufu,خوفو
+artifact,72,creation_date_text,"Reign of Khufu (c. 2589–2566 BC), built over about 26 years",عهد خوفو (نحو 2589–2566 ق.م)، بُني على مدى نحو 26 عامًا
+artifact,72,material,"Local limestone core, Tura limestone casing, Aswan granite",قلب من الحجر الجيري المحلي، وكسوة من حجر طرة الجيري، وجرانيت أسوان
+artifact,72,findspot,Giza Plateau,هضبة الجيزة
+artifact,72,about,"The largest pyramid in Egypt, built for Khufu. It was 146.6 m tall when finished and is about 138.5 m today, after most of its casing was removed.",أكبر هرم في مصر، بُني لخوفو. كان ارتفاعه 146.6 مترًا عند اكتماله، ويبلغ اليوم نحو 138.5 مترًا بعد إزالة معظم كسوته.
+artifact,76,artifact_name,Great Sphinx of Giza,أبو الهول بالجيزة
+artifact,76,artifact_type,Colossal statue,تمثال ضخم
+artifact,76,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,76,creator,Khafre,خفرع
+artifact,76,creation_date_text,"Reign of Khafre (c. 2558–2532 BC), attribution debated",عهد خفرع (نحو 2558–2532 ق.م)، والنسبة محل جدل
+artifact,76,material,Limestone bedrock of the Giza Plateau,الصخر الجيري لهضبة الجيزة
+artifact,76,findspot,"East side of the Giza Plateau, facing east",الجانب الشرقي من هضبة الجيزة، متجهًا نحو الشرق
+artifact,76,about,"A huge lion with a human head, carved from the bedrock, about 73 m long and 20 m high. Most Egyptologists think the face is Khafre's.",أسد ضخم برأس إنسان منحوت في الصخر الأم، طوله نحو 73 مترًا وارتفاعه 20 مترًا. ويرى معظم علماء المصريات أن الوجه وجه خفرع.
+artifact,45,artifact_name,Great Temple of Ramesses II,المعبد الكبير لرمسيس الثاني
+artifact,45,artifact_type,Rock-cut temple,معبد منحوت في الصخر
+artifact,45,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,45,creator,Ramesses II,رمسيس الثاني
+artifact,45,creation_date_text,Reign of Ramesses II (c. 1264–1244 BC),عهد رمسيس الثاني (نحو 1264–1244 ق.م)
+artifact,45,material,Sandstone (cut into the mountainside),حجر رملي (منحوت في جانب الجبل)
+artifact,45,findspot,"Abu Simbel, Nubia (moved to higher ground 1965–1968)",أبو سمبل، النوبة (نُقلت إلى موقع أعلى بين 1965 و1968)
+artifact,45,about,"A temple cut into a sandstone cliff and dedicated to Amun, Ra-Horakhty, Ptah and the deified Ramesses II. Building took about 20 years.",معبد منحوت في جرف من الحجر الرملي ومكرَّس لآمون ورع حور آختي وبتاح ورمسيس الثاني المؤلَّه. استغرق بناؤه نحو 20 عامًا.
+artifact,11,artifact_name,Head of Nefertem,رأس نفرتوم
+artifact,11,artifact_type,Wooden sculpture,منحوتة خشبية
+artifact,11,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,11,creation_date_text,"Late 18th Dynasty, possibly the Amarna period",أواخر الأسرة الثامنة عشرة، ربما عصر العمارنة
+artifact,11,material,Painted wood and stucco,خشب ملوّن وجص
+artifact,11,findspot,"Tomb of Tutankhamun (KV62), Valley of the Kings (reported)",مقبرة توت عنخ آمون (KV62)، وادي الملوك (بحسب ما أُفيد)
+artifact,11,about,The Head of Nefertem (also known as the Head from the Lotus Bloom or Tutankhamun as the Sun God) was found in the tomb of Tutankhamun (KV62) in the Valley of the Kings in West Thebes. It depicts the King (Pharaoh) as a child and dates from the 18th Dynasty (New Kingdom). The object received the find number of 8 and today is displayed with the inventory number JE 60723 in the Egyptian Museum in Cairo.,رأس نفرتوم (ويُعرف أيضًا بالرأس الخارج من زهرة اللوتس أو توت عنخ آمون إلهًا للشمس) عُثر عليه في مقبرة توت عنخ آمون (KV62) بوادي الملوك في غرب طيبة. يصوّر الملك (الفرعون) طفلًا، ويعود إلى الأسرة الثامنة عشرة (الدولة الحديثة). حصلت القطعة على رقم الاكتشاف 8، وتُعرض اليوم برقم السجل JE 60723 في المتحف المصري بالقاهرة.
+artifact,3,artifact_name,Inventory Stela,لوحة الجرد
+artifact,3,artifact_type,Commemorative stela,لوحة تذكارية
+artifact,3,dynasty,26th Dynasty,الأسرة السادسة والعشرون
+artifact,3,creation_date_text,c. 670 BC,نحو 670 ق.م
+artifact,3,material,Limestone,حجر جيري
+artifact,3,findspot,"Temple of Isis, Giza",معبد إيزيس، الجيزة
+artifact,3,about,"The Inventory Stela, also known as the Stela of Khufu's Daughter, is an ancient Egyptian commemorative tablet dating back to the 26th Dynasty (circa 670 BC). It was discovered in Giza during the 19th century. The stela lists 22 divine statues belonging to a Temple of Isis and asserts that the temple existed long before the reign of Khufu (circa 2580 BC).",لوحة الجرد، المعروفة أيضًا بلوحة ابنة خوفو، لوحة تذكارية مصرية قديمة تعود إلى الأسرة السادسة والعشرين (نحو 670 ق.م). اكتُشفت في الجيزة خلال القرن التاسع عشر. تسرد اللوحة 22 تمثالًا إلهيًا تخص معبدًا لإيزيس، وتؤكد أن المعبد كان قائمًا قبل عهد خوفو بزمن طويل (نحو 2580 ق.م).
+artifact,127,artifact_name,KV11 (Tomb of Ramesses III),KV11 (مقبرة رمسيس الثالث)
+artifact,127,artifact_type,Royal tomb,مقبرة ملكية
+artifact,127,dynasty,20th Dynasty,الأسرة العشرون
+artifact,127,creation_date_text,Reign of Ramesses III (c. 1186–1155 BC),عهد رمسيس الثالث (نحو 1186–1155 ق.م)
+artifact,127,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,127,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,127,about,Also called the Tomb of the Harpers after a painting of two harp players.,وتُسمى أيضًا مقبرة العازفين نسبةً إلى رسم لعازفَين على الهارب.
+artifact,126,artifact_name,KV14 (Tomb of Twosret and Setnakhte),KV14 (مقبرة تاوسرت وست نخت)
+artifact,126,artifact_type,Royal tomb,مقبرة ملكية
+artifact,126,dynasty,19th–20th Dynasty,الأسرتان التاسعة عشرة والعشرون
+artifact,126,creation_date_text,"Late 19th Dynasty, reused early 20th Dynasty",أواخر الأسرة التاسعة عشرة، وأُعيد استخدامها في أوائل الأسرة العشرين
+artifact,126,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,126,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,126,about,"Cut for the female pharaoh Twosret and later taken over by Setnakhte, the founder of the 20th Dynasty.",نُحتت للفرعون الأنثى تاوسرت، ثم استولى عليها لاحقًا ست نخت، مؤسس الأسرة العشرين.
+artifact,132,artifact_name,KV17 (Tomb of Seti I),KV17 (مقبرة سيتي الأول)
+artifact,132,artifact_type,Royal tomb,مقبرة ملكية
+artifact,132,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,132,creation_date_text,Reign of Seti I (c. 1290–1279 BC),عهد سيتي الأول (نحو 1290–1279 ق.م)
+artifact,132,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,132,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,132,about,One of the longest and most richly decorated tombs in the valley.,من أطول مقابر الوادي وأغناها زخرفة.
+artifact,129,artifact_name,KV2 (Tomb of Ramesses IV),KV2 (مقبرة رمسيس الرابع)
+artifact,129,artifact_type,Royal tomb,مقبرة ملكية
+artifact,129,dynasty,20th Dynasty,الأسرة العشرون
+artifact,129,creation_date_text,Reign of Ramesses IV (c. 1155–1149 BC),عهد رمسيس الرابع (نحو 1155–1149 ق.م)
+artifact,129,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,129,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,129,about,Open since ancient times and full of Greek and Coptic graffiti.,مفتوحة منذ العصور القديمة ومليئة بالكتابات اليونانية والقبطية.
+artifact,125,artifact_name,KV34 (Tomb of Thutmose III),KV34 (مقبرة تحتمس الثالث)
+artifact,125,artifact_type,Royal tomb,مقبرة ملكية
+artifact,125,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,125,creation_date_text,Reign of Thutmose III (c. 1479–1425 BC),عهد تحتمس الثالث (نحو 1479–1425 ق.م)
+artifact,125,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,125,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,125,about,Cut high in a cliff and reached by steep stairs.,نُحتت عاليًا في جرف، ويُصعد إليها بدرج شديد الانحدار.
+artifact,123,artifact_name,KV35 (Tomb of Amenhotep II),KV35 (مقبرة أمنحتب الثاني)
+artifact,123,artifact_type,Royal tomb,مقبرة ملكية
+artifact,123,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,123,creation_date_text,Reign of Amenhotep II (c. 1427–1401 BC),عهد أمنحتب الثاني (نحو 1427–1401 ق.م)
+artifact,123,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,123,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,123,about,Found by Victor Loret in 1898 with Amenhotep II still in his sarcophagus.,اكتشفها فيكتور لوريه عام 1898 وكان أمنحتب الثاني لا يزال في تابوته.
+artifact,131,artifact_name,KV5 (Tomb of the Sons of Ramesses II),KV5 (مقبرة أبناء رمسيس الثاني)
+artifact,131,artifact_type,Royal tomb,مقبرة ملكية
+artifact,131,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,131,creation_date_text,Reign of Ramesses II (c. 1279–1213 BC),عهد رمسيس الثاني (نحو 1279–1213 ق.م)
+artifact,131,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,131,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,131,about,"The largest tomb in the valley, with more than 120 rooms, made for the many sons of Ramesses II.",أكبر مقبرة في الوادي، بأكثر من 120 حجرة، صُنعت لأبناء رمسيس الثاني الكثيرين.
+artifact,128,artifact_name,KV55 (Amarna Period Tomb),KV55 (مقبرة من عصر العمارنة)
+artifact,128,artifact_type,Royal tomb,مقبرة ملكية
+artifact,128,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,128,creation_date_text,Amarna period (14th century BC),عصر العمارنة (القرن الرابع عشر ق.م)
+artifact,128,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,128,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,128,about,A small tomb found by Edward Ayrton in 1907 with a damaged coffin and a body that many scholars identify as Akhenaten.,مقبرة صغيرة اكتشفها إدوارد أيرتون عام 1907، وبها تابوت تالف وجسد يرى كثير من الباحثين أنه لإخناتون.
+artifact,130,artifact_name,KV57 (Tomb of Horemheb),KV57 (مقبرة حورمحب)
+artifact,130,artifact_type,Royal tomb,مقبرة ملكية
+artifact,130,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,130,creation_date_text,Reign of Horemheb (c. 1319–1292 BC),عهد حورمحب (نحو 1319–1292 ق.م)
+artifact,130,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,130,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,130,about,Found in 1908 by Edward Ayrton.,اكتشفها إدوارد أيرتون عام 1908.
+artifact,124,artifact_name,KV62 (Tomb of Tutankhamun),KV62 (مقبرة توت عنخ آمون)
+artifact,124,artifact_type,Royal tomb,مقبرة ملكية
+artifact,124,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,124,creation_date_text,Reign of Tutankhamun (c. 1332–1323 BC),عهد توت عنخ آمون (نحو 1332–1323 ق.م)
+artifact,124,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,124,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,124,about,A small rock-cut tomb found almost intact by Howard Carter in November 1922.,مقبرة صغيرة منحوتة في الصخر عثر عليها هوارد كارتر شبه كاملة في نوفمبر 1922.
+artifact,121,artifact_name,KV7 (Tomb of Ramesses II),KV7 (مقبرة رمسيس الثاني)
+artifact,121,artifact_type,Royal tomb,مقبرة ملكية
+artifact,121,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,121,creation_date_text,Reign of Ramesses II (c. 1279–1213 BC),عهد رمسيس الثاني (نحو 1279–1213 ق.م)
+artifact,121,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,121,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,121,about,A very large tomb cut for Ramesses II near the entrance of the valley.,مقبرة كبيرة جدًا نُحتت لرمسيس الثاني قرب مدخل الوادي.
+artifact,122,artifact_name,KV8 (Tomb of Merneptah),KV8 (مقبرة مرنبتاح)
+artifact,122,artifact_type,Royal tomb,مقبرة ملكية
+artifact,122,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,122,creation_date_text,Reign of Merneptah (c. 1213–1203 BC),عهد مرنبتاح (نحو 1213–1203 ق.م)
+artifact,122,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,122,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,122,about,"A long tomb for Merneptah, son of Ramesses II.",مقبرة طويلة لمرنبتاح، ابن رمسيس الثاني.
+artifact,133,artifact_name,KV9 (Tomb of Ramesses V and Ramesses VI),KV9 (مقبرة رمسيس الخامس ورمسيس السادس)
+artifact,133,artifact_type,Royal tomb,مقبرة ملكية
+artifact,133,dynasty,20th Dynasty,الأسرة العشرون
+artifact,133,creation_date_text,"Begun under Ramesses V, finished for Ramesses VI (12th century BC)",بدأ في عهد رمسيس الخامس، واكتمل لرمسيس السادس (القرن الثاني عشر ق.م)
+artifact,133,material,Rock-cut tomb,مقبرة منحوتة في الصخر
+artifact,133,findspot,"Valley of the Kings, West Bank, Luxor",وادي الملوك، البر الغربي، الأقصر
+artifact,133,about,Begun for Ramesses V and finished for Ramesses VI.,بدأت لرمسيس الخامس واكتملت لرمسيس السادس.
+artifact,92,artifact_name,Karnak King List,قائمة ملوك الكرنك
+artifact,92,artifact_type,Inscribed king list,قائمة ملوك منقوشة
+artifact,92,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,92,creator,Thutmose III,تحتمس الثالث
+artifact,92,creation_date_text,Reign of Thutmose III (1479–1425 BC),عهد تحتمس الثالث (1479–1425 ق.م)
+artifact,92,findspot,"Chamber of Ancestors, Akh-menu, Karnak (now in the Louvre)",حجرة الأسلاف، آخ منو، الكرنك (الآن في متحف اللوفر)
+artifact,92,about,Reliefs showing Thutmose III making offerings to 61 earlier kings whom he honoured as his ancestors.,نقوش تُظهر تحتمس الثالث يقدّم القرابين إلى 61 ملكًا سبقوه كرّمهم بوصفهم أسلافه.
+artifact,87,artifact_name,Karnak Open Air Museum,متحف الكرنك المفتوح
+artifact,87,artifact_type,Open-air museum,متحف مفتوح
+artifact,87,findspot,"North-western corner of the Precinct of Amun-Re, Karnak",الركن الشمالي الغربي لحرم آمون رع، الكرنك
+artifact,87,about,"An open-air display of chapels rebuilt from blocks found hidden inside Karnak's pylons, including the White Chapel and the Red Chapel.",عرض في الهواء الطلق لمقاصير أُعيد بناؤها من كتل عُثر عليها مخبأة داخل صروح الكرنك، ومنها المقصورة البيضاء والمقصورة الحمراء.
+artifact,12,artifact_name,Khufu ship,مركب خوفو
+artifact,12,artifact_type,Solar barque,مركب الشمس
+artifact,12,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,12,creation_date_text,By c. 2500 BC (burial context),قبل نحو 2500 ق.م (سياق الدفن)
+artifact,12,material,Lebanese cedar wood,خشب الأرز اللبناني
+artifact,12,findspot,Boat pit beside the Great Pyramid at Giza,حفرة المركب بجوار الهرم الأكبر بالجيزة
+artifact,12,about,"The Khufu ship is an intact full-size solar barque from ancient Egypt. It was sealed into a pit alongside the Great Pyramid of pharaoh Khufu around 2500 BC, during the Fourth Dynasty of the ancient Egyptian Old Kingdom. Like other buried Ancient Egyptian ships, it was part of the extensive grave goods intended for use in the afterlife. The Khufu ship is one of the oldest, largest, best preserved vessels from antiquity. It is 43.4 metres (142 ft) long, 5.9 metres (19 ft) wide, and 1.78 meters (5.83 ft) deep, and is the world's oldest intact ship. It has been described as ""a masterpiece of woodcraft"" that could sail today if put into a lake or a river. The ship was preserved in the Giza Solar boat museum, but was moved to the Grand Egyptian Museum in August 2021.",مركب خوفو مركب شمسي كامل بالحجم الطبيعي ما زال سليمًا من مصر القديمة. أُغلق عليه في حفرة بجوار الهرم الأكبر للفرعون خوفو نحو 2500 ق.م، في عهد الأسرة الرابعة من الدولة القديمة. وكغيره من المراكب المصرية القديمة المدفونة، كان جزءًا من الأثاث الجنائزي الوفير المعدّ للاستخدام في الحياة الأخرى. ويُعد مركب خوفو من أقدم السفن الباقية من العصور القديمة وأكبرها وأفضلها حفظًا؛ فطوله 43.4 مترًا وعرضه 5.9 أمتار وعمقه 1.78 مترًا، وهو أقدم سفينة سليمة في العالم. وقد وُصف بأنه «تحفة في فن النجارة» يمكنها الإبحار اليوم لو وُضعت في بحيرة أو نهر. حُفظ المركب في متحف مركب الشمس بالجيزة، ثم نُقل إلى المتحف المصري الكبير في أغسطس 2021.
+artifact,83,artifact_name,King's Chamber,حجرة الملك
+artifact,83,artifact_type,Burial chamber,حجرة الدفن
+artifact,83,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,83,creator,Khufu,خوفو
+artifact,83,creation_date_text,Reign of Khufu (c. 2589–2566 BC),عهد خوفو (نحو 2589–2566 ق.م)
+artifact,83,material,Aswan granite,جرانيت أسوان
+artifact,83,findspot,Inside the Great Pyramid of Khufu,داخل الهرم الأكبر لخوفو
+artifact,83,about,"The main burial chamber of the Great Pyramid, about 10.5 m by 5.2 m, lined entirely with granite and holding Khufu's granite sarcophagus.",حجرة الدفن الرئيسية في الهرم الأكبر، أبعادها نحو 10.5 × 5.2 أمتار، مكسوّة بالكامل بالجرانيت، وبها تابوت خوفو الجرانيتي.
+artifact,4,artifact_name,Lotus chalice,كأس اللوتس
+artifact,4,artifact_type,Chalice,كأس
+artifact,4,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,4,creation_date_text,By c. 1323 BC (burial context),قبل نحو 1323 ق.م (سياق الدفن)
+artifact,4,material,Egyptian alabaster (calcite),الألباستر المصري (الكالسيت)
+artifact,4,findspot,"Antechamber, Tomb of Tutankhamun (KV62), Valley of the Kings",الحجرة الأمامية، مقبرة توت عنخ آمون (KV62)، وادي الملوك
+artifact,4,about,"The Lotus chalice or Alabaster chalice, called the Wishing Cup by Howard Carter, derives from the tomb of the Ancient Egyptian pharaoh Tutankhamun of the 18th Dynasty. The object received the find number 014 and was on display in the Egyptian Museum in Cairo, with the inventory numbers JE 67465 and GEM 36. It has been moved to the Grand Egyptian Museum.",كأس اللوتس أو كأس الألباستر، التي سمّاها هوارد كارتر «كأس الأمنيات»، مصدرها مقبرة الفرعون توت عنخ آمون من الأسرة الثامنة عشرة. حصلت القطعة على رقم الاكتشاف 014، وكانت معروضة في المتحف المصري بالقاهرة برقمي السجل JE 67465 وGEM 36، ثم نُقلت إلى المتحف المصري الكبير.
+artifact,106,artifact_name,Luxor Obelisk (Paris),مسلة الأقصر (باريس)
+artifact,106,artifact_type,Obelisk,مسلة
+artifact,106,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,106,creator,Ramesses II,رمسيس الثاني
+artifact,106,creation_date_text,Reign of Ramesses II (c. 1250 BC),عهد رمسيس الثاني (نحو 1250 ق.م)
+artifact,106,material,Red granite from Aswan,جرانيت أحمر من أسوان
+artifact,106,findspot,"Originally at the entrance of Luxor Temple; since 1836 at the Place de la Concorde, Paris",كانت في الأصل عند مدخل معبد الأقصر؛ ومنذ 1836 في ميدان الكونكورد بباريس
+artifact,106,about,"The western of the two obelisks at the temple gate, about 23 m high. Egypt gave it to France, and it was raised in Paris on 25 October 1836.",المسلة الغربية من المسلتين عند بوابة المعبد، بارتفاع نحو 23 مترًا. أهدتها مصر إلى فرنسا، ورُفعت في باريس في 25 أكتوبر 1836.
+artifact,112,artifact_name,Luxor Temple cachette,خبيئة معبد الأقصر
+artifact,112,artifact_type,Cache of statues,خبيئة تماثيل
+artifact,112,dynasty,New Kingdom,الدولة الحديثة
+artifact,112,creation_date_text,"Buried in Roman times, found in 1989 AD",دُفن في العصر الروماني، واكتُشف عام 1989 م
+artifact,112,material,Various stones,أحجار متنوعة
+artifact,112,findspot,"Sun court of Amenhotep III, Luxor Temple",فناء الشمس لأمنحتب الثالث، معبد الأقصر
+artifact,112,about,In 1989 workers in Luxor Temple found more than twenty statues buried under the floor of the sun court.,في عام 1989 عثر عمال في معبد الأقصر على أكثر من عشرين تمثالًا مدفونة تحت أرضية فناء الشمس.
+artifact,107,artifact_name,Luxor statue cache,خبيئة تماثيل الأقصر
+artifact,107,artifact_type,Statue cache,خبيئة تماثيل
+artifact,107,creation_date_text,"Buried in the Roman period, found in 1989",دُفن في العصر الروماني، واكتُشف عام 1989
+artifact,107,findspot,"Beneath the Sun Court of Amenhotep III, Luxor Temple",أسفل فناء الشمس لأمنحتب الثالث، معبد الأقصر
+artifact,107,about,"A group of fine statues buried in Roman times and found in 1989, including figures of Thutmose III, Amenhotep III, Tutankhamun and Horemheb.",مجموعة من التماثيل الرائعة دُفنت في العصر الروماني واكتُشفت عام 1989، منها تماثيل لتحتمس الثالث وأمنحتب الثالث وتوت عنخ آمون وحورمحب.
+artifact,67,artifact_name,Mammisi of Edfu,ماميزي إدفو
+artifact,67,artifact_type,Birth house,بيت الولادة (الماميزي)
+artifact,67,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,67,creator,Ptolemy VIII,بطليموس الثامن
+artifact,67,creation_date_text,Reign of Ptolemy VIII (2nd century BC),عهد بطليموس الثامن (القرن الثاني ق.م)
+artifact,67,material,Sandstone,حجر رملي
+artifact,67,findspot,In front of the Temple of Horus at Edfu,أمام معبد حورس في إدفو
+artifact,67,about,"A small temple where the divine birth of Harsomtus, son of Horus and Hathor, was celebrated each year.",معبد صغير كان يُحتفل فيه كل عام بالولادة الإلهية لحرسماتاوي، ابن حورس وحتحور.
+artifact,56,artifact_name,Mammisi of Nectanebo,ماميزي نختنبو
+artifact,56,artifact_type,Birth house,بيت الولادة (الماميزي)
+artifact,56,dynasty,30th Dynasty,الأسرة الثلاثون
+artifact,56,creator,Nectanebo II,نختنبو الثاني
+artifact,56,creation_date_text,30th Dynasty (4th century BC),الأسرة الثلاثون (القرن الرابع ق.م)
+artifact,56,material,Sandstone,حجر رملي
+artifact,56,findspot,Dendera Temple complex,مجمع معابد دندرة
+artifact,56,about,"A birth house celebrating the divine birth of Hathor's son, and the oldest surviving building in the complex. Wikipedia attributes it to Nectanebo II; some sources say Nectanebo I.",بيت ولادة يحتفي بالولادة الإلهية لابن حتحور، وهو أقدم مبنى باقٍ في المجمع. تنسبه ويكيبيديا إلى نختنبو الثاني، بينما تنسبه بعض المصادر إلى نختنبو الأول.
+artifact,43,artifact_name,Marriage Stela of Ramesses II,لوحة زواج رمسيس الثاني
+artifact,43,artifact_type,Stela,لوحة
+artifact,43,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,43,creator,Ramesses II,رمسيس الثاني
+artifact,43,creation_date_text,Reign of Ramesses II (c. 1264–1244 BC),عهد رمسيس الثاني (نحو 1264–1244 ق.م)
+artifact,43,material,Sandstone,حجر رملي
+artifact,43,findspot,"Great Temple, Abu Simbel",المعبد الكبير، أبو سمبل
+artifact,43,about,A stela recording the marriage of Ramesses II to a daughter of the Hittite king Hattusili III.,لوحة تسجّل زواج رمسيس الثاني من ابنة الملك الحيثي حاتوسيلي الثالث.
+artifact,10,artifact_name,Mask of Tutankhamun,قناع توت عنخ آمون
+artifact,10,artifact_type,Funerary mask,قناع جنائزي
+artifact,10,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,10,creation_date_text,By c. 1323 BC (burial context),قبل نحو 1323 ق.م (سياق الدفن)
+artifact,10,material,Gold with glass and semiprecious stone inlays,ذهب مطعّم بالزجاج والأحجار شبه الكريمة
+artifact,10,findspot,"Tomb of Tutankhamun (KV62), Valley of the Kings",مقبرة توت عنخ آمون (KV62)، وادي الملوك
+artifact,10,about,"The mask of Tutankhamun is a gold funerary mask that belonged to Tutankhamun, who reigned over the New Kingdom of Egypt from 1332 BC to 1323 BC, during the Eighteenth Dynasty. After being buried with Tutankhamun's mummy for over 3,000 years, it was found in 1922 following the discovery of Tutankhamun's tomb three years earlier by the British archaeologist Howard Carter at the Valley of the Kings. It is on public display at the Grand Egyptian Museum in Cairo. Bearing the likeness of Tutankhamun in the form of Osiris, the Egyptian god of the afterlife, the mask is 54 centimetres (21.3 in) tall, weighs over 10 kilograms (22 lb) or 321.5 troy ounces, and is decorated with semi-precious stones. A spell from the Book of the Dead is inscribed in Egyptian hieroglyphs on its shoulders. In 2015, it was restored after its 2.5-kilogram (5.5 lb) plaited beard fell off and was hastily glued back on by museum workers. According to the British Egyptologist and archaeologist Nicholas Reeves, the mask is ""not only the quintessential image from Tutankhamun's tomb, it is perhaps the best-known object from ancient Egypt itself."" Since 2001, some Egyptologists have suggested that it may originally have been intended for Neferneferuaten, a female pharaoh who reigned near the end of the Amarna Period.",قناع توت عنخ آمون قناع جنائزي من الذهب كان لتوت عنخ آمون، الذي حكم مصر في الدولة الحديثة من 1332 إلى 1323 ق.م، في عهد الأسرة الثامنة عشرة. وبعد أن ظل مدفونًا مع مومياء توت عنخ آمون أكثر من 3000 عام، عُثر عليه عام 1922، بعد ثلاث سنوات من اكتشاف عالم الآثار البريطاني هوارد كارتر مقبرة توت عنخ آمون في وادي الملوك. وهو معروض للجمهور في المتحف المصري الكبير. يحمل القناع ملامح توت عنخ آمون على هيئة أوزيريس، إله الحياة الأخرى عند المصريين، ويبلغ ارتفاعه 54 سنتيمترًا ووزنه أكثر من 10 كيلوجرامات، وهو مزيّن بالأحجار شبه الكريمة. وعلى كتفيه تعويذة من كتاب الموتى منقوشة بالهيروغليفية المصرية. وفي عام 2015 رُمّم بعد أن سقطت لحيته المضفورة التي تزن 2.5 كيلوجرام وأعاد عمال المتحف لصقها على عجل. ويقول عالم المصريات والآثار البريطاني نيكولاس ريفز إن القناع «ليس فقط الصورة الأبرز لمقبرة توت عنخ آمون، بل ربما أشهر قطعة من مصر القديمة نفسها». ومنذ عام 2001 يرى بعض علماء المصريات أنه ربما كان مخصصًا في الأصل لنفرنفرو آتون، الفرعون الأنثى التي حكمت قرب نهاية عصر العمارنة.
+artifact,115,artifact_name,Mastaba of Mereruka,مصطبة مري روكا
+artifact,115,artifact_type,Mastaba tomb,مقبرة مصطبة
+artifact,115,dynasty,6th Dynasty,الأسرة السادسة
+artifact,115,creation_date_text,Reign of Teti (c. 2345–2333 BC),عهد تيتي (نحو 2345–2333 ق.م)
+artifact,115,material,Limestone,حجر جيري
+artifact,115,findspot,"Saqqara necropolis, Giza",جبانة سقارة، الجيزة
+artifact,115,about,"The tomb of the vizier Mereruka, with more than thirty rooms decorated with scenes of hunting, farming and craftsmen at work.",مقبرة الوزير مري روكا، بأكثر من ثلاثين حجرة مزيّنة بمناظر الصيد والزراعة والحرفيين أثناء العمل.
+artifact,120,artifact_name,Mastaba of Ti,مصطبة تي
+artifact,120,artifact_type,Mastaba tomb,مقبرة مصطبة
+artifact,120,dynasty,5th Dynasty,الأسرة الخامسة
+artifact,120,creation_date_text,5th Dynasty (25th century BC),الأسرة الخامسة (القرن الخامس والعشرون ق.م)
+artifact,120,material,Limestone,حجر جيري
+artifact,120,findspot,"Saqqara necropolis, Giza",جبانة سقارة، الجيزة
+artifact,120,about,"The tomb of the official Ti, known for some of the finest Old Kingdom reliefs of daily life, such as boat building and hippopotamus hunting.",مقبرة الموظف تي، المعروفة ببعض أروع نقوش الدولة القديمة للحياة اليومية، مثل بناء المراكب وصيد أفراس النهر.
+artifact,21,artifact_name,Merneptah Stele,لوحة مرنبتاح
+artifact,21,artifact_type,stele,لوحة
+artifact,21,creation_date_text,5th year of Merneptah,العام الخامس من حكم مرنبتاح
+artifact,21,material,black granite,جرانيت أسود
+artifact,21,findspot,Thebes,طيبة
+artifact,21,about,"A stone slab inscribed with an account of Merneptah's victories, containing the earliest known reference to Israel.",لوح حجري نُقش عليه سجل انتصارات مرنبتاح، ويتضمن أقدم ذكر معروف لإسرائيل.
+artifact,53,artifact_name,Mortuary Temple of Hatshepsut,المعبد الجنائزي لحتشبسوت
+artifact,53,artifact_type,Mortuary temple,معبد جنائزي
+artifact,53,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,53,creator,Hatshepsut,حتشبسوت
+artifact,53,creation_date_text,Reign of Hatshepsut (c. 1479–1458 BC),عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,53,material,Limestone,حجر جيري
+artifact,53,findspot,"Deir el-Bahari, west bank of Luxor",الدير البحري، البر الغربي بالأقصر
+artifact,53,about,"Called Djeser-Djeseru (""Holy of Holies""), this temple rises in three terraces against the cliffs. It is seen as a masterpiece of ancient architecture.",يُسمى «جسر جسرو» (قدس الأقداس)، ويرتفع هذا المعبد في ثلاث شرفات مستندًا إلى المنحدرات الصخرية، ويُعد تحفة من روائع العمارة القديمة.
+artifact,54,artifact_name,Mortuary Temple of Mentuhotep II,المعبد الجنائزي لمنتوحتب الثاني
+artifact,54,artifact_type,Mortuary temple,معبد جنائزي
+artifact,54,dynasty,11th Dynasty,الأسرة الحادية عشرة
+artifact,54,creator,Mentuhotep II,منتوحتب الثاني
+artifact,54,creation_date_text,Reign of Mentuhotep II (c. 2061–2010 BC),عهد منتوحتب الثاني (نحو 2061–2010 ق.م)
+artifact,54,material,Limestone,حجر جيري
+artifact,54,findspot,"Deir el-Bahari, south end of the bay",الدير البحري، الطرف الجنوبي للخليج
+artifact,54,about,"The first temple built at Deir el-Bahari, serving as both tomb and temple. Hatshepsut's temple was modelled on it.",أول معبد بُني في الدير البحري، وكان مقبرة ومعبدًا في آن واحد، وعلى غراره صُمم معبد حتشبسوت.
+artifact,13,artifact_name,Mudil Psalter,مزامير المضل
+artifact,13,artifact_type,manuscript,مخطوطة
+artifact,13,creation_date_text,late 4th or early 5th century,أواخر القرن الرابع أو أوائل الخامس
+artifact,13,material,parchment,رق
+artifact,13,findspot,the Coptic cemetery of al-Muḍil,الجبانة القبطية في المضل
+artifact,13,about,"A 4th or 5th century Coptic manuscript containing the Psalms, found in a burial in Egypt.",مخطوطة قبطية من القرن الرابع أو الخامس تحتوي على المزامير، عُثر عليها في مدفن بمصر.
+artifact,111,artifact_name,Mummy of Ahmose I,مومياء أحمس الأول
+artifact,111,artifact_type,Royal mummy,مومياء ملكية
+artifact,111,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,111,creation_date_text,Reign of Ahmose I (c. 1549–1524 BC),عهد أحمس الأول (نحو 1549–1524 ق.م)
+artifact,111,material,"Human remains, linen",بقايا بشرية وكتان
+artifact,111,findspot,"Royal Cache (TT320), Deir el-Bahari",الخبيئة الملكية (TT320)، الدير البحري
+artifact,111,about,"The mummy of Ahmose I, founder of the 18th Dynasty, found in the royal mummy cache at Deir el-Bahari and now displayed in the Luxor Museum.",مومياء أحمس الأول، مؤسس الأسرة الثامنة عشرة، عُثر عليها في خبيئة المومياوات الملكية بالدير البحري، وتُعرض الآن في متحف الأقصر.
+artifact,113,artifact_name,Mummy of Ramesses I,مومياء رمسيس الأول
+artifact,113,artifact_type,Royal mummy,مومياء ملكية
+artifact,113,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,113,creation_date_text,Reign of Ramesses I (c. 1292–1290 BC),عهد رمسيس الأول (نحو 1292–1290 ق.م)
+artifact,113,material,"Human remains, linen",بقايا بشرية وكتان
+artifact,113,findspot,"Royal Cache (TT320), Deir el-Bahari",الخبيئة الملكية (TT320)، الدير البحري
+artifact,113,about,A mummy believed to be Ramesses I.,مومياء يُعتقد أنها لرمسيس الأول.
+artifact,14,artifact_name,Nag Hammadi Codex II,مخطوطة نجع حمادي الثانية
+artifact,14,artifact_type,papyrus codex,مخطوطة بردية (كودكس)
+artifact,14,creator,The manuscript was written by two scribes (A and B),كتب المخطوطة ناسخان (أ) و(ب)
+artifact,14,creation_date_text,4th century,القرن الرابع
+artifact,14,material,papyrus,بردية
+artifact,14,findspot,Nag Hammadi,نجع حمادي
+artifact,14,about,A collection of early Christian Gnostic texts including the Gospel of Thomas.,مجموعة من النصوص الغنوصية المسيحية المبكرة، منها إنجيل توما.
+artifact,17,artifact_name,Nag Hammadi Codex XIII,مخطوطة نجع حمادي الثالثة عشرة
+artifact,17,artifact_type,papyrus codex,مخطوطة بردية (كودكس)
+artifact,17,creator,The scribe is identical with the scribe A of Codex II,الناسخ هو نفسه الناسخ (أ) في المخطوطة الثانية
+artifact,17,creation_date_text,4th century,القرن الرابع
+artifact,17,material,papyrus,بردية
+artifact,17,findspot,Nag Hammadi,نجع حمادي
+artifact,17,about,"A collection of early Christian Gnostic texts found in Nag Hammadi, Egypt.",مجموعة من النصوص الغنوصية المسيحية المبكرة عُثر عليها في نجع حمادي بمصر.
+artifact,69,artifact_name,Naos of Nectanebo II,ناووس نختنبو الثاني
+artifact,69,artifact_type,Naos (shrine),ناووس (مقصورة)
+artifact,69,dynasty,30th Dynasty,الأسرة الثلاثون
+artifact,69,creator,Nectanebo II,نختنبو الثاني
+artifact,69,creation_date_text,Reign of Nectanebo II (360–343 BC),عهد نختنبو الثاني (360–343 ق.م)
+artifact,69,material,Granite,جرانيت
+artifact,69,findspot,"Sanctuary, Temple of Horus at Edfu",قدس الأقداس، معبد حورس في إدفو
+artifact,69,about,A tall granite shrine in the sanctuary that held the cult statue of Horus. It comes from an older temple and is the oldest object still inside the temple.,مقصورة جرانيتية شاهقة في قدس الأقداس كانت تضم تمثال العبادة لحورس. وهي من معبد أقدم، وأقدم قطعة لا تزال داخل المعبد.
+artifact,38,artifact_name,Naos of the Decades,ناووس العُشريات
+artifact,38,artifact_type,naos,ناووس
+artifact,38,creation_date_text,reign of Nectanebo I,عهد نختنبو الأول
+artifact,38,material,black granite,جرانيت أسود
+artifact,38,findspot,Abu Qir Bay,خليج أبو قير
+artifact,38,about,"A black granite naos dedicated to the god Shu-Sopdu, dating to the reign of Nectanebo I, engraved with an astrological calendar depicting 36 decans.",ناووس من الجرانيت الأسود مكرَّس للإله شو سوبدو، يعود إلى عهد نختنبو الأول، ونُقش عليه تقويم فلكي يصوّر 36 عُشرية (ديكان).
+artifact,66,artifact_name,Nilometer of Edfu,مقياس النيل في إدفو
+artifact,66,artifact_type,Nilometer,مقياس النيل
+artifact,66,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,66,creation_date_text,Ptolemaic Period,العصر البطلمي
+artifact,66,material,Sandstone,حجر رملي
+artifact,66,findspot,"Inside the enclosure wall, Temple of Horus at Edfu",داخل السور، معبد حورس في إدفو
+artifact,66,about,"A stairway well connected to the Nile, used to measure the height of the yearly flood.",بئر بدرج متصل بالنيل، كان يُستخدم لقياس ارتفاع الفيضان السنوي.
+artifact,90,artifact_name,Obelisk of Hatshepsut,مسلة حتشبسوت
+artifact,90,artifact_type,Obelisk,مسلة
+artifact,90,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,90,creator,Hatshepsut,حتشبسوت
+artifact,90,creation_date_text,Reign of Hatshepsut (c. 1479–1458 BC),عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,90,material,Red granite,جرانيت أحمر
+artifact,90,findspot,"Precinct of Amun-Re, Karnak (between the 4th and 5th pylons)",حرم آمون رع، الكرنك (بين الصرحين الرابع والخامس)
+artifact,90,about,"One of a pair of obelisks Hatshepsut raised at Karnak, the tallest in the world when they were erected. It still stands and is the second-tallest ancient obelisk standing today.",إحدى مسلتين أقامتهما حتشبسوت في الكرنك، وكانتا الأطول في العالم عند إقامتهما. لا تزال قائمة، وهي ثاني أطول مسلة قديمة قائمة اليوم.
+artifact,97,artifact_name,Obelisk of Thutmose I,مسلة تحتمس الأول
+artifact,97,artifact_type,Obelisk,مسلة
+artifact,97,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,97,creator,Thutmose I,تحتمس الأول
+artifact,97,creation_date_text,Reign of Thutmose I (c. 1506–1493 BC),عهد تحتمس الأول (نحو 1506–1493 ق.م)
+artifact,97,material,Red granite,جرانيت أحمر
+artifact,97,findspot,"Precinct of Amun-Re, Karnak (between the 3rd and 4th pylons)",حرم آمون رع، الكرنك (بين الصرحين الثالث والرابع)
+artifact,97,about,"A granite obelisk set up by Thutmose I in front of the temple of Amun-Re, one of the oldest still standing at Karnak.",مسلة من الجرانيت أقامها تحتمس الأول أمام معبد آمون رع، وهي من أقدم المسلات التي لا تزال قائمة في الكرنك.
+artifact,49,artifact_name,Osiride statues of Hatshepsut,تماثيل حتشبسوت الأوزيرية
+artifact,49,artifact_type,Statues,تماثيل
+artifact,49,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,49,creator,Hatshepsut,حتشبسوت
+artifact,49,creation_date_text,Reign of Hatshepsut (c. 1479–1458 BC),عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,49,material,Limestone,حجر جيري
+artifact,49,findspot,"Upper terrace portico, Mortuary Temple of Hatshepsut",رواق الشرفة العليا، المعبد الجنائزي لحتشبسوت
+artifact,49,about,"Large statues of Hatshepsut in the form of Osiris, standing along the top terrace.",تماثيل كبيرة لحتشبسوت على هيئة أوزيريس، تصطف على طول الشرفة العليا.
+artifact,61,artifact_name,Outer Hypostyle Hall of Dendera,بهو الأعمدة الخارجي في دندرة
+artifact,61,artifact_type,Hypostyle hall,بهو أعمدة
+artifact,61,dynasty,Julio-Claudian Dynasty,الأسرة اليوليوكلودية
+artifact,61,creator,Tiberius,تيبيريوس
+artifact,61,creation_date_text,"Reign of Tiberius, dedicated November 34 AD",عهد تيبيريوس، كُرّس في نوفمبر 34 م
+artifact,61,material,Sandstone,حجر رملي
+artifact,61,findspot,"Front of the Temple of Hathor, Dendera",واجهة معبد حتحور، دندرة
+artifact,61,about,"A great hall with 24 columns whose capitals carry four faces of Hathor. Its front is a low screen wall, so the column tops and ceiling are visible from outside.",قاعة كبيرة من 24 عمودًا تحمل تيجانها أربعة وجوه لحتحور. واجهتها جدار ستائري منخفض، فتظهر رؤوس الأعمدة والسقف من الخارج.
+artifact,36,artifact_name,Papyrus 92,البردية 92
+artifact,36,artifact_type,New Testament papyrus,بردية من العهد الجديد
+artifact,36,creation_date_text,c. 300,نحو 300
+artifact,36,material,papyrus,بردية
+artifact,36,about,An early New Testament papyrus codex containing fragments of the Epistles of Paul.,مخطوطة بردية مبكرة من العهد الجديد تحتوي على أجزاء من رسائل بولس.
+artifact,23,artifact_name,Papyrus Oxyrhynchus 107,بردية أوكسيرينخوس 107
+artifact,23,artifact_type,acknowledgement of receipt of a will,إقرار باستلام وصية
+artifact,23,creation_date_text,27 February 123,27 فبراير 123
+artifact,23,material,papyrus,بردية
+artifact,23,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,23,about,"An acknowledgement of receipt of a will, sent in regard to its revocation.",إقرار باستلام وصية، أُرسل بشأن إلغائها.
+artifact,24,artifact_name,Papyrus Oxyrhynchus 113,بردية أوكسيرينخوس 113
+artifact,24,artifact_type,letter,رسالة
+artifact,24,creator,Corbolon,كوربولون
+artifact,24,creation_date_text,2nd century,القرن الثاني
+artifact,24,material,papyrus,بردية
+artifact,24,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,24,about,A letter from Corbolon to Heraclides.,رسالة من كوربولون إلى هيراكليدس.
+artifact,31,artifact_name,Papyrus Oxyrhynchus 123,بردية أوكسيرينخوس 123
+artifact,31,artifact_type,letter,رسالة
+artifact,31,creator,Ischurion,إسخوريون
+artifact,31,creation_date_text,3rd or 4th century,القرن الثالث أو الرابع
+artifact,31,material,papyrus,بردية
+artifact,31,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,31,about,A letter from a notary to his son.,رسالة من موثّق إلى ابنه.
+artifact,29,artifact_name,Papyrus Oxyrhynchus 125,بردية أوكسيرينخوس 125
+artifact,29,artifact_type,declaration on oath,إقرار بيمين
+artifact,29,creation_date_text,13 December 560,13 ديسمبر 560
+artifact,29,material,papyrus,بردية
+artifact,29,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,29,about,"A declaration on oath written in Greek in 560 CE, discovered at Oxyrhynchus.",إقرار بيمين مكتوب باليونانية عام 560 م، اكتُشف في البهنسا (أوكسيرينخوس).
+artifact,28,artifact_name,Papyrus Oxyrhynchus 126,بردية أوكسيرينخوس 126
+artifact,28,artifact_type,notice to a revenue officer,إخطار إلى موظف الإيرادات
+artifact,28,creation_date_text,10 May 572,10 مايو 572
+artifact,28,material,papyrus,بردية
+artifact,28,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,28,about,"A notice to a revenue officer written in Greek in 572 CE, discovered at Oxyrhynchus.",إخطار إلى موظف الإيرادات مكتوب باليونانية عام 572 م، اكتُشف في البهنسا (أوكسيرينخوس).
+artifact,25,artifact_name,Papyrus Oxyrhynchus 127,بردية أوكسيرينخوس 127
+artifact,25,artifact_type,account of contributions of wheat,حساب مساهمات من القمح
+artifact,25,creation_date_text,late 6th century,أواخر القرن السادس
+artifact,25,material,papyrus,بردية
+artifact,25,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,25,about,"An account of contributions of wheat sent to Alexandria and Constantinople, discovered at Oxyrhynchus.",حساب مساهمات من القمح أُرسلت إلى الإسكندرية والقسطنطينية، اكتُشف في البهنسا (أوكسيرينخوس).
+artifact,20,artifact_name,Papyrus Oxyrhynchus 128,بردية أوكسيرينخوس 128
+artifact,20,artifact_type,letter containing the resignation of a secretary,رسالة تتضمن استقالة كاتب
+artifact,20,creation_date_text,6th or 7th century,القرن السادس أو السابع
+artifact,20,material,papyrus,بردية
+artifact,20,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,20,about,"A letter written in Greek containing the resignation of a secretary named Pamouthius, discovered at Oxyrhynchus.",رسالة مكتوبة باليونانية تتضمن استقالة كاتب يُدعى باموثيوس، اكتُشفت في البهنسا (أوكسيرينخوس).
+artifact,22,artifact_name,Papyrus Oxyrhynchus 129,بردية أوكسيرينخوس 129
+artifact,22,artifact_type,formal repudiation of a betrothal,فسخ رسمي لخطبة
+artifact,22,creation_date_text,6th century,القرن السادس
+artifact,22,material,papyrus,بردية
+artifact,22,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,22,about,"A formal repudiation of a betrothal, written in Greek, discovered at Oxyrhynchus.",فسخ رسمي لخطبة، مكتوب باليونانية، اكتُشف في البهنسا (أوكسيرينخوس).
+artifact,19,artifact_name,Papyrus Oxyrhynchus 130,بردية أوكسيرينخوس 130
+artifact,19,artifact_type,letter,رسالة
+artifact,19,creator,Anoup,أنوب
+artifact,19,creation_date_text,6th century,القرن السادس
+artifact,19,material,papyrus,بردية
+artifact,19,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,19,about,A letter asking for relief from a debt written on papyrus.,رسالة على البردي تطلب الإعفاء من دين.
+artifact,27,artifact_name,Papyrus Oxyrhynchus 131,بردية أوكسيرينخوس 131
+artifact,27,artifact_type,letter,رسالة
+artifact,27,creator,Sousneus,سوسنيوس
+artifact,27,creation_date_text,6th or 7th century,القرن السادس أو السابع
+artifact,27,material,papyrus,بردية
+artifact,27,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,27,about,A letter concerning a disputed inheritance written on papyrus.,رسالة على البردي بشأن ميراث متنازع عليه.
+artifact,26,artifact_name,Papyrus Oxyrhynchus 132,بردية أوكسيرينخوس 132
+artifact,26,artifact_type,memorandum,مذكرة
+artifact,26,creation_date_text,late 6th or early 7th century,أواخر القرن السادس أو أوائل السابع
+artifact,26,material,papyrus,بردية
+artifact,26,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,26,about,A memorandum concerning the division of a bequest written on papyrus.,مذكرة على البردي بشأن تقسيم وصية.
+artifact,30,artifact_name,Papyrus Oxyrhynchus 133,بردية أوكسيرينخوس 133
+artifact,30,artifact_type,receipt,إيصال
+artifact,30,creation_date_text,550,550
+artifact,30,material,papyrus,بردية
+artifact,30,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,30,about,A receipt for 200 artabae of seed corn written on papyrus.,إيصال على البردي بـ200 أردب من بذور القمح.
+artifact,32,artifact_name,Papyrus Oxyrhynchus 38,بردية أوكسيرينخوس 38
+artifact,32,artifact_type,petition,التماس
+artifact,32,creation_date_text,after 29 March 49 CE,بعد 29 مارس 49 م
+artifact,32,material,papyrus,بردية
+artifact,32,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,32,about,A Greek petition to the prefect of Tryphon written on papyrus.,التماس يوناني على البردي إلى حاكم تريفون.
+artifact,18,artifact_name,Papyrus Oxyrhynchus 39,بردية أوكسيرينخوس 39
+artifact,18,artifact_type,release from military service,إعفاء من الخدمة العسكرية
+artifact,18,creator,Vergillus Capito,فيرجيليوس كابيتو
+artifact,18,creation_date_text,24 April 52 CE,24 أبريل 52 م
+artifact,18,material,papyrus,بردية
+artifact,18,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,18,about,A document regarding release from military service issued by the praefect Vergillus Capito.,وثيقة بشأن الإعفاء من الخدمة العسكرية أصدرها الحاكم فيرجيليوس كابيتو.
+artifact,33,artifact_name,Papyrus Oxyrhynchus 41,بردية أوكسيرينخوس 41
+artifact,33,artifact_type,report,تقرير
+artifact,33,creation_date_text,early fourth century,أوائل القرن الرابع
+artifact,33,material,papyrus,بردية
+artifact,33,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,33,about,"A document containing a report of a public meeting, written in Greek.",وثيقة تتضمن تقريرًا عن اجتماع عام، مكتوبة باليونانية.
+artifact,35,artifact_name,Papyrus Oxyrhynchus 63,بردية أوكسيرينخوس 63
+artifact,35,artifact_type,letter,رسالة
+artifact,35,creator,Paësius,بايسيوس
+artifact,35,creation_date_text,second or the third century,القرن الثاني أو الثالث
+artifact,35,material,papyrus,بردية
+artifact,35,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,35,about,A letter concerning the lading and inspection of wheat.,رسالة بشأن شحن القمح وفحصه.
+artifact,34,artifact_name,Papyrus Oxyrhynchus 89,بردية أوكسيرينخوس 89
+artifact,34,artifact_type,receipt,إيصال
+artifact,34,creation_date_text,29 July 140,29 يوليو 140
+artifact,34,material,papyrus,بردية
+artifact,34,findspot,Oxyrhynchus,البهنسا (أوكسيرينخوس)
+artifact,34,about,A receipt for the payment of wheat.,إيصال بسداد ثمن قمح.
+artifact,39,artifact_name,Portable mihrab from the Mashhad of Sayyida Ruqayya,محراب متنقل من مشهد السيدة رقية
+artifact,39,artifact_type,portable mihrab,محراب متنقل
+artifact,39,creation_date_text,12th century; dated by some to 1154–1160 or 1133 AD,القرن الثاني عشر؛ ويؤرخه البعض بين 1154–1160 أو 1133 م
+artifact,39,material,wood,خشب
+artifact,39,about,"A freestanding, portable wooden mihrab commissioned for the mashhad of Sayyida Ruqayya during the Fatimid period.",محراب خشبي قائم بذاته ومتنقل، صُنع لمشهد السيدة رقية في العصر الفاطمي.
+artifact,88,artifact_name,Precinct of Mut,حرم موت
+artifact,88,artifact_type,Temple precinct,حرم معبد
+artifact,88,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,88,creator,Hatshepsut,حتشبسوت
+artifact,88,creation_date_text,Restored under Hatshepsut (c. 1479–1458 BC),رُمّم في عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,88,findspot,"South of the Precinct of Amun-Re, Karnak",جنوب حرم آمون رع، الكرنك
+artifact,88,about,"The temple enclosure of the goddess Mut, consort of Amun. Hatshepsut restored it, and around six hundred black granite statues were found in its courtyard.",سور معبد الإلهة موت، قرينة آمون. رمّمته حتشبسوت، وعُثر في فنائه على نحو ستمئة تمثال من الجرانيت الأسود.
+artifact,46,artifact_name,Punt expedition reliefs,نقوش رحلة بونت
+artifact,46,artifact_type,Reliefs,نقوش
+artifact,46,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,46,creator,Hatshepsut,حتشبسوت
+artifact,46,creation_date_text,Reign of Hatshepsut (c. 1479–1458 BC),عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,46,material,Limestone,حجر جيري
+artifact,46,findspot,"Second terrace, Mortuary Temple of Hatshepsut",الشرفة الثانية، المعبد الجنائزي لحتشبسوت
+artifact,46,about,"Painted reliefs of a trade expedition to the Land of Punt, showing ships bringing back incense trees, ebony and animals.",نقوش ملوّنة لرحلة تجارية إلى بلاد بونت، تُظهر سفنًا تعود محمّلة بأشجار البخور والأبنوس والحيوانات.
+artifact,119,artifact_name,Pyramid of Djoser,هرم زوسر
+artifact,119,artifact_type,Step pyramid,هرم مدرج
+artifact,119,dynasty,3rd Dynasty,الأسرة الثالثة
+artifact,119,creator,Imhotep (by tradition),إمحوتب (بحسب التقاليد)
+artifact,119,creation_date_text,Reign of Djoser (c. 2667–2648 BC),عهد زوسر (نحو 2667–2648 ق.م)
+artifact,119,material,Limestone,حجر جيري
+artifact,119,findspot,"Saqqara necropolis, Giza",جبانة سقارة، الجيزة
+artifact,119,about,Egypt's earliest large stone building: six stepped levels rising about 62 metres.,أقدم مبنى حجري ضخم في مصر: ست درجات متتالية ترتفع نحو 62 مترًا.
+artifact,79,artifact_name,Pyramid of Khafre,هرم خفرع
+artifact,79,artifact_type,Pyramid,هرم
+artifact,79,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,79,creator,Khafre,خفرع
+artifact,79,creation_date_text,Reign of Khafre (c. 2558–2532 BC),عهد خفرع (نحو 2558–2532 ق.م)
+artifact,79,material,Limestone,حجر جيري
+artifact,79,findspot,Giza Plateau,هضبة الجيزة
+artifact,79,about,"The second pyramid of Giza, built for Khafre. It is slightly smaller than Khufu's, but looks taller because it stands on higher ground and is steeper.",الهرم الثاني بالجيزة، بُني لخفرع. وهو أصغر قليلًا من هرم خوفو، لكنه يبدو أعلى لأنه يقوم على أرض أعلى وزاويته أشد انحدارًا.
+artifact,77,artifact_name,Pyramid of Menkaure,هرم منكاورع
+artifact,77,artifact_type,Pyramid,هرم
+artifact,77,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,77,creator,Menkaure,منكاورع
+artifact,77,creation_date_text,Reign of Menkaure (c. 2490–2472 BC),عهد منكاورع (نحو 2490–2472 ق.م)
+artifact,77,material,Limestone,حجر جيري
+artifact,77,findspot,Giza Plateau,هضبة الجيزة
+artifact,77,about,"The third and smallest of the main Giza pyramids, built for Menkaure, with three small queens' pyramids beside it.",ثالث أهرامات الجيزة الرئيسية وأصغرها، بُني لمنكاورع، وبجواره ثلاثة أهرامات صغيرة للملكات.
+artifact,118,artifact_name,Pyramid of Teti,هرم تيتي
+artifact,118,artifact_type,Pyramid,هرم
+artifact,118,dynasty,6th Dynasty,الأسرة السادسة
+artifact,118,creation_date_text,Reign of Teti (c. 2345–2333 BC),عهد تيتي (نحو 2345–2333 ق.م)
+artifact,118,material,Limestone,حجر جيري
+artifact,118,findspot,"Saqqara necropolis, Giza",جبانة سقارة، الجيزة
+artifact,118,about,"Teti's pyramid, with Pyramid Texts inside, at the centre of a cemetery of his family and officials.",هرم تيتي، وبداخله نصوص الأهرام، في قلب جبانة لأسرته وكبار موظفيه.
+artifact,117,artifact_name,Pyramid of Unas,هرم أوناس
+artifact,117,artifact_type,Pyramid,هرم
+artifact,117,dynasty,5th Dynasty,الأسرة الخامسة
+artifact,117,creation_date_text,Reign of Unas (c. 2375–2345 BC),عهد أوناس (نحو 2375–2345 ق.م)
+artifact,117,material,Limestone,حجر جيري
+artifact,117,findspot,"Saqqara necropolis, Giza",جبانة سقارة، الجيزة
+artifact,117,about,"A small pyramid whose burial chambers are the first to carry the Pyramid Texts, spells meant to help the king in the afterlife.",هرم صغير كانت حجرات دفنه أول ما نُقشت عليه نصوص الأهرام، وهي تعاويذ تهدف إلى مساعدة الملك في الحياة الأخرى.
+artifact,109,artifact_name,Quartzite statue of Amenhotep III (Luxor Temple cachette),تمثال أمنحتب الثالث من الكوارتزيت (خبيئة معبد الأقصر)
+artifact,109,artifact_type,Statue,تمثال
+artifact,109,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,109,creation_date_text,Reign of Amenhotep III (c. 1390–1353 BC),عهد أمنحتب الثالث (نحو 1390–1353 ق.م)
+artifact,109,material,Red quartzite,كوارتزيت أحمر
+artifact,109,findspot,Luxor Temple cachette,خبيئة معبد الأقصر
+artifact,109,about,"A standing statue of Amenhotep III on a sledge, one of the finest finds from the Luxor Temple cachette.",تمثال واقف لأمنحتب الثالث على زحافة، من أروع ما عُثر عليه في خبيئة معبد الأقصر.
+artifact,80,artifact_name,Queens' pyramids of Khufu,أهرامات الملكات لخوفو
+artifact,80,artifact_type,Subsidiary pyramids,أهرامات جانبية
+artifact,80,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,80,creator,Khufu,خوفو
+artifact,80,creation_date_text,Reign of Khufu (c. 2589–2566 BC),عهد خوفو (نحو 2589–2566 ق.م)
+artifact,80,material,Limestone,حجر جيري
+artifact,80,findspot,"East of the Great Pyramid, Giza Plateau",شرق الهرم الأكبر، هضبة الجيزة
+artifact,80,about,"Three small pyramids (G1-a, G1-b and G1-c) built beside the Great Pyramid for royal women of Khufu's family.",ثلاثة أهرامات صغيرة (G1-a وG1-b وG1-c) بُنيت بجوار الهرم الأكبر لنساء ملكيات من أسرة خوفو.
+artifact,93,artifact_name,Red Chapel of Hatshepsut,المقصورة الحمراء لحتشبسوت
+artifact,93,artifact_type,Barque shrine,مقصورة القارب المقدس
+artifact,93,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,93,creator,Hatshepsut,حتشبسوت
+artifact,93,creation_date_text,Reign of Hatshepsut (c. 1479–1458 BC),عهد حتشبسوت (نحو 1479–1458 ق.م)
+artifact,93,material,Red quartzite,كوارتزيت أحمر
+artifact,93,findspot,Karnak Open Air Museum (reassembled),متحف الكرنك المفتوح (أُعيد تركيبه)
+artifact,93,about,A barque shrine of Hatshepsut that may once have stood between her two obelisks. It held the sacred boat of Amun during festivals.,مقصورة للقارب المقدس لحتشبسوت ربما كانت تقوم بين مسلتيها، وكانت تحفظ قارب آمون المقدس أثناء الأعياد.
+artifact,64,artifact_name,Relief of Cleopatra VII and Caesarion,نقش كليوباترا السابعة وقيصرون
+artifact,64,artifact_type,Wall relief,نقش جداري
+artifact,64,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,64,creator,Cleopatra VII,كليوباترا السابعة
+artifact,64,creation_date_text,Reign of Cleopatra VII (51–30 BC),عهد كليوباترا السابعة (51–30 ق.م)
+artifact,64,material,Sandstone,حجر رملي
+artifact,64,findspot,"Rear exterior wall, Temple of Hathor, Dendera",الجدار الخارجي الخلفي، معبد حتحور، دندرة
+artifact,64,about,A large relief of Cleopatra VII with her son Caesarion making offerings to the gods.,نقش كبير لكليوباترا السابعة مع ابنها قيصرون يقدّمان القرابين للآلهة.
+artifact,68,artifact_name,Reliefs of the Triumph of Horus,نقوش انتصار حورس
+artifact,68,artifact_type,Reliefs,نقوش
+artifact,68,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,68,creation_date_text,Ptolemaic Period,العصر البطلمي
+artifact,68,material,Sandstone,حجر رملي
+artifact,68,findspot,"Inner enclosure wall, Temple of Horus at Edfu",السور الداخلي، معبد حورس في إدفو
+artifact,68,about,"Wall scenes of the sacred drama showing Horus defeating Seth, who is shown as a hippopotamus.",مناظر جدارية للدراما المقدسة تُظهر انتصار حورس على ست، الذي يظهر في هيئة فرس النهر.
+artifact,85,artifact_name,Relieving chambers of the Great Pyramid,حجرات تخفيف الضغط في الهرم الأكبر
+artifact,85,artifact_type,Relieving chambers,حجرات تخفيف الضغط
+artifact,85,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,85,creator,Khufu,خوفو
+artifact,85,creation_date_text,Reign of Khufu (c. 2589–2566 BC),عهد خوفو (نحو 2589–2566 ق.م)
+artifact,85,material,Granite,جرانيت
+artifact,85,findspot,"Above the King's Chamber, Great Pyramid of Khufu",فوق حجرة الملك، الهرم الأكبر لخوفو
+artifact,85,about,"Five low compartments above the King's Chamber. Their walls carry red-ochre graffiti of the work gangs, spelling Khufu's name many times.",خمس حجرات منخفضة فوق حجرة الملك، على جدرانها كتابات بالمغرة الحمراء خطّتها فرق العمال، تكرر اسم خوفو مرات عديدة.
+artifact,2,artifact_name,Restoration Stela,لوحة الإصلاح
+artifact,2,artifact_type,Inscribed stela,لوحة منقوشة
+artifact,2,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,2,creation_date_text,Reign of Tutankhamun (c. 1332–1323 BC),عهد توت عنخ آمون (نحو 1332–1323 ق.م)
+artifact,2,material,Quartzite or red granite (catalogs differ),كوارتزيت أو جرانيت أحمر (تختلف الكتالوجات)
+artifact,2,findspot,"Great Hypostyle Hall, Temple of Amun, Karnak",بهو الأعمدة الكبير، معبد آمون، الكرنك
+artifact,2,about,"The Restoration Stela, also known as the Restoration Stela of Tutankhamun, is an ancient Egyptian text from the reign of pharaoh Tutankhamun decreeing the religiopolitical countermand of the Atenism religion of the pharaoh Akhenaten. It is a record of the governmental policy change wherein Atenism was officially repealed, and the original, indigenous religion of ancient Egypt was reinstated. It was discovered in 1905 by Egyptologist Georges Legrain in fragmented condition. In overview, the writing details the deplorable conditions of the polytheistic religious institutions and society overall during the Atenism era, and how the pharaoh Tutankhamun enacted a system of revitalizing those religious institutions and reharmonizing society. These policies included various architectural and employment renovations. Egyptologist Ray Johnson referred to Tutankhamun's reign as ""one of the greatest periods of restoration in the history of Egypt"".",لوحة الإصلاح، المعروفة أيضًا بلوحة إصلاحات توت عنخ آمون، نص مصري قديم من عهد الفرعون توت عنخ آمون يقضي بالرجوع الديني والسياسي عن عبادة آتون التي فرضها الفرعون إخناتون. وهي سجل لتغيّر سياسة الدولة الذي أُلغيت فيه عبادة آتون رسميًا وأُعيدت الديانة المصرية الأصلية. اكتشفها عالم المصريات جورج لوجران عام 1905 مهشّمة. ويصف النص بوجه عام الحالة المزرية التي بلغتها المؤسسات الدينية متعددة الآلهة والمجتمع كله في عصر آتون، وكيف وضع توت عنخ آمون نظامًا لإحياء تلك المؤسسات وإعادة الوئام إلى المجتمع، شمل أعمال ترميم معماري وإعادة توظيف. ووصف عالم المصريات راي جونسون عهد توت عنخ آمون بأنه «إحدى أعظم فترات الإصلاح في تاريخ مصر».
+artifact,58,artifact_name,Roman Mammisi of Dendera,الماميزي الروماني في دندرة
+artifact,58,artifact_type,Birth house,بيت الولادة (الماميزي)
+artifact,58,dynasty,Nerva–Antonine Dynasty,الأسرة النرفية الأنطونينية
+artifact,58,creator,Trajan,تراجان
+artifact,58,creation_date_text,Reigns of Trajan and Marcus Aurelius (2nd century AD),عهدا تراجان وماركوس أوريليوس (القرن الثاني الميلادي)
+artifact,58,material,Sandstone,حجر رملي
+artifact,58,findspot,Dendera Temple complex,مجمع معابد دندرة
+artifact,58,about,A later birth house from the Roman period whose reliefs show Trajan making offerings to Egyptian gods.,بيت ولادة لاحق من العصر الروماني، تُظهر نقوشه تراجان يقدّم القرابين للآلهة المصرية.
+artifact,57,artifact_name,Sacred Lake of Dendera,البحيرة المقدسة في دندرة
+artifact,57,artifact_type,Sacred lake,بحيرة مقدسة
+artifact,57,findspot,Dendera Temple complex,مجمع معابد دندرة
+artifact,57,about,A stone-lined lake that supplied water for temple rituals and everyday use.,بحيرة مبطّنة بالحجر كانت تزوّد المعبد بالماء للطقوس والاستخدام اليومي.
+artifact,98,artifact_name,Sacred Lake of Karnak,البحيرة المقدسة في الكرنك
+artifact,98,artifact_type,Sacred lake,بحيرة مقدسة
+artifact,98,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,98,creation_date_text,Reign of Hatshepsut and Thutmose III (c. 1479–1425 BC),عهد حتشبسوت وتحتمس الثالث (نحو 1479–1425 ق.م)
+artifact,98,findspot,"South of the main sanctuary, Precinct of Amun-Re, Karnak",جنوب قدس الأقداس الرئيسي، حرم آمون رع، الكرنك
+artifact,98,about,A stone-lined lake used by the priests for purification. It was built or enlarged under Hatshepsut and Thutmose III.,بحيرة مبطّنة بالحجر استخدمها الكهنة للتطهّر، بُنيت أو وُسّعت في عهد حتشبسوت وتحتمس الثالث.
+artifact,42,artifact_name,Sanctuary statues of the Great Temple,تماثيل قدس الأقداس في المعبد الكبير
+artifact,42,artifact_type,Seated statues,تماثيل جالسة
+artifact,42,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,42,creator,Ramesses II,رمسيس الثاني
+artifact,42,creation_date_text,Reign of Ramesses II (c. 1264–1244 BC),عهد رمسيس الثاني (نحو 1264–1244 ق.م)
+artifact,42,material,Sandstone,حجر رملي
+artifact,42,findspot,"Inner sanctuary, Great Temple, Abu Simbel",قدس الأقداس، المعبد الكبير، أبو سمبل
+artifact,42,about,"Four seated figures of Ra-Horakhty, Amun, Ramesses II and Ptah. Around 22 February and 22 October the rising sun reaches them, lighting all except Ptah.",أربعة تماثيل جالسة لرع حور آختي وآمون ورمسيس الثاني وبتاح. ونحو 22 فبراير و22 أكتوبر تصل إليها أشعة الشمس المشرقة فتضيئها جميعًا عدا بتاح.
+artifact,5,artifact_name,Saqqara Tablet,لوحة سقارة
+artifact,5,artifact_type,Inscribed king list,قائمة ملوك منقوشة
+artifact,5,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,5,creation_date_text,Reign of Ramesses II (c. 1279–1213 BC),عهد رمسيس الثاني (نحو 1279–1213 ق.م)
+artifact,5,material,Limestone,حجر جيري
+artifact,5,findspot,"Tomb of Tjuneroy, Saqqara",مقبرة تجونروي، سقارة
+artifact,5,about,"The Saqqara Tablet, also known as the Saqqara King List or the Saqqara Table,, is an ancient stone engraving surviving from the Ramesside Period of Egypt which features a list of pharaohs. It was found in 1861 in Saqqara, in the tomb of Tjuneroy (or Tjenry), an official (""chief lector priest"" and ""Overseer of Works on All Royal Monuments"") of the pharaoh Ramesses II. First moved to the Egyptian Museum, today it is on display at the Grand Egyptian Museum. The inscription lists fifty-eight kings, from Anedjib (First Dynasty) to Ramesses II (Nineteenth Dynasty), in reverse chronological order. The names (each surrounded by a border known as a cartouche), of which only forty-seven survive, are badly damaged. As with other Egyptian king lists, the Saqqara Tablet omits certain kings and entire dynasties. The list counts backward from Ramesses II to the mid-point of the First Dynasty, except for the Eleventh and Twelfth Dynasties, which are reversed. A well known photograph of the king list was published in 1865. Detailed and high resolution images are able to be viewed online and inside the book Inside the Egyptian Museum with Zahi Hawass Each cartouche ends with the phrase ma'a, meaning ""the justified"", which was typical for honouring deceased kings. Like with other Ramesside lists, the Saqqara Tablet omits the names of ""rulers from the Second Intermediate Period, the Hyksos, and those rulers... who had been close to the heretic Akhenaten"". Despite being nearly a slimmed down copy of the Abydos King List, the Saqqara Tablet has some notable changes. For example, Neferirkare Kakai is listed under his prenomen Neferirkare like with every other pharaoh in the list, despite being listed under his nomen Kakai in the Abydos King List. Also, Neferkare I, Neferkasokar, Hudjefa, Huni and Sobekneferu are listed in the Saqqara Tablet, despite being absent in the Abydos King List. Likewise, Nyuserre Ini and Userkare are absent for some unknown reason, despite being present in the Abydos King List. In addition, the early rulers of the First Dynasty (Menes/Narmer, Hor-Aha, Djer, Djet, Den, and Semerkhet) are all excluded from the Saqqara Tablet for some unknown reason, despite being present in the Abydos King List. The Saqqara Tablet additionally omits all kings who reigned between Pepi II and Mentuhotep II.",لوحة سقارة، المعروفة أيضًا بقائمة ملوك سقارة، نقش حجري قديم من العصر الرعمسي في مصر يتضمن قائمة بالفراعنة. عُثر عليها عام 1861 في سقارة، في مقبرة تجونروي (أو تجنري)، أحد موظفي الفرعون رمسيس الثاني («كبير الكهنة المرتلين» و«المشرف على الأعمال في جميع الآثار الملكية»). نُقلت أولًا إلى المتحف المصري، وتُعرض اليوم في المتحف المصري الكبير. يسرد النقش ثمانية وخمسين ملكًا، من عج إيب (الأسرة الأولى) إلى رمسيس الثاني (الأسرة التاسعة عشرة)، بترتيب زمني معكوس. والأسماء (وكل منها محاط بإطار يُعرف بالخرطوش)، التي لم يبق منها سوى سبعة وأربعين، تالفة بشدة. وكغيرها من قوائم الملوك المصرية، تُغفل لوحة سقارة بعض الملوك وأسرات كاملة. وتعدّ القائمة رجوعًا من رمسيس الثاني إلى منتصف الأسرة الأولى، باستثناء الأسرتين الحادية عشرة والثانية عشرة اللتين جاءتا معكوستين. نُشرت صورة شهيرة للقائمة عام 1865، ويمكن مشاهدة صور تفصيلية عالية الدقة على الإنترنت وفي كتاب «داخل المتحف المصري مع زاهي حواس». وينتهي كل خرطوش بعبارة «ماع» أي «المبرَّأ»، وهي صيغة معتادة لتكريم الملوك الراحلين. وكغيرها من القوائم الرعمسية، تُغفل لوحة سقارة أسماء حكام عصر الانتقال الثاني والهكسوس، والحكام الذين كانوا مقرّبين من إخناتون. ورغم أنها تكاد تكون نسخة مختصرة من قائمة ملوك أبيدوس، فإن بها اختلافات لافتة؛ فمثلًا يرد نفر إير كا رع كاكاي باسم التتويج نفر إير كا رع كسائر الفراعنة في القائمة، بينما يرد في قائمة أبيدوس باسمه الشخصي كاكاي. كما ترد في لوحة سقارة أسماء نفر كا رع الأول ونفر كا سوكر وحوجفا وحوني وسوبك نفرو رغم غيابها عن قائمة أبيدوس، في حين يغيب ني أوسر رع إيني وأوسر كا رع لسبب غير معروف رغم ورودهما في قائمة أبيدوس. كذلك يغيب عنها لسبب غير معروف أوائل حكام الأسرة الأولى (مينا/نعرمر وحور عحا وجر وجت ودن وسمرخت) رغم ورودهم في قائمة أبيدوس. وتُغفل اللوحة أيضًا جميع الملوك الذين حكموا بين ببي الثاني ومنتوحتب الثاني.
+artifact,74,artifact_name,ScanPyramids Big Void,الفراغ الكبير (ScanPyramids)
+artifact,74,artifact_type,Hidden void,فراغ مخفي
+artifact,74,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,74,creator,Khufu,خوفو
+artifact,74,creation_date_text,"Reign of Khufu (c. 2589–2566 BC), detected in 2017",عهد خوفو (نحو 2589–2566 ق.م)، اكتُشف عام 2017
+artifact,74,findspot,"Above the Grand Gallery, Great Pyramid of Khufu",فوق البهو الكبير، الهرم الأكبر لخوفو
+artifact,74,about,"An empty space at least 30 m long inside the Great Pyramid, detected in 2017 using cosmic-ray (muon) imaging. Its purpose is unknown.",فراغ لا يقل طوله عن 30 مترًا داخل الهرم الأكبر، اكتُشف عام 2017 باستخدام التصوير بالأشعة الكونية (الميونات). والغرض منه غير معروف.
+artifact,116,artifact_name,Serapeum of Saqqara,سرابيوم سقارة
+artifact,116,artifact_type,Burial galleries of the Apis bulls,سراديب دفن عجول أبيس
+artifact,116,dynasty,New Kingdom to Ptolemaic period,من الدولة الحديثة إلى العصر البطلمي
+artifact,116,creation_date_text,From the 19th Dynasty to the Ptolemaic period,من الأسرة التاسعة عشرة إلى العصر البطلمي
+artifact,116,material,"Rock-cut galleries, granite and basalt sarcophagi",سراديب منحوتة في الصخر، وتوابيت من الجرانيت والبازلت
+artifact,116,findspot,"Saqqara necropolis, Giza",جبانة سقارة، الجيزة
+artifact,116,about,Underground galleries where the sacred Apis bulls were buried in huge stone sarcophagi.,سراديب تحت الأرض دُفنت فيها عجول أبيس المقدسة داخل توابيت حجرية ضخمة.
+artifact,40,artifact_name,Small Temple of Hathor and Nefertari,المعبد الصغير لحتحور ونفرتاري
+artifact,40,artifact_type,Rock-cut temple,معبد منحوت في الصخر
+artifact,40,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,40,creator,Ramesses II,رمسيس الثاني
+artifact,40,creation_date_text,Reign of Ramesses II (c. 1264–1244 BC),عهد رمسيس الثاني (نحو 1264–1244 ق.م)
+artifact,40,material,Sandstone (cut into the mountainside),حجر رملي (منحوت في جانب الجبل)
+artifact,40,findspot,"Abu Simbel, Nubia (moved to higher ground 1965–1968)",أبو سمبل، النوبة (نُقلت إلى موقع أعلى بين 1965 و1968)
+artifact,40,about,"A smaller rock-cut temple dedicated to the goddess Hathor, personified by Queen Nefertari. Its facade statues are slightly over 10 m high.",معبد أصغر منحوت في الصخر مكرَّس للإلهة حتحور، ممثَّلة في الملكة نفرتاري. يزيد ارتفاع تماثيل واجهته قليلًا على 10 أمتار.
+artifact,6,artifact_name,Statue of Ramesses II,تمثال رمسيس الثاني
+artifact,6,artifact_type,Colossal statue,تمثال ضخم
+artifact,6,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+artifact,6,creation_date_text,Reign of Ramesses II (c. 1279–1213 BC),عهد رمسيس الثاني (نحو 1279–1213 ق.م)
+artifact,6,material,Red granite,جرانيت أحمر
+artifact,6,findspot,Mit Rahina (ancient Memphis),ميت رهينة (منف القديمة)
+artifact,6,about,"The Statue of Ramesses II is a colossal 3,200-year-old figure of Ramesses II, depicting him standing. It is 11 metres (36 ft) tall and made from red granite, weighing about 83 short tons (75 t; 75,000 kg).","تمثال رمسيس الثاني تمثال ضخم عمره 3200 عام يصوّره واقفًا. يبلغ ارتفاعه 11 مترًا، وهو من الجرانيت الأحمر، ويزن نحو 75 طنًا (75,000 كجم)."
+artifact,110,artifact_name,Statue of Thutmose III (Luxor Museum),تمثال تحتمس الثالث (متحف الأقصر)
+artifact,110,artifact_type,Statue,تمثال
+artifact,110,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,110,creation_date_text,Reign of Thutmose III (c. 1479–1425 BC),عهد تحتمس الثالث (نحو 1479–1425 ق.م)
+artifact,110,material,Greywacke,حجر الجريواك
+artifact,110,findspot,"Karnak, Luxor",الكرنك، الأقصر
+artifact,110,about,"A finely carved statue of Thutmose III, one of the best-known pieces in the museum.",تمثال دقيق النحت لتحتمس الثالث، من أشهر قطع المتحف.
+artifact,101,artifact_name,Sun Court of Amenhotep III,فناء الشمس لأمنحتب الثالث
+artifact,101,artifact_type,Peristyle court,فناء محاط بالأعمدة
+artifact,101,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,101,creator,Amenhotep III,أمنحتب الثالث
+artifact,101,creation_date_text,Reign of Amenhotep III (c. 1390–1352 BC),عهد أمنحتب الثالث (نحو 1390–1352 ق.م)
+artifact,101,material,Sandstone,حجر رملي
+artifact,101,findspot,Luxor Temple,معبد الأقصر
+artifact,101,about,"A large open court surrounded by columns, part of Amenhotep III's original temple. A hidden cache of statues was found beneath it in 1989.",فناء كبير مفتوح تحيط به الأعمدة، كان جزءًا من معبد أمنحتب الثالث الأصلي. وعُثر أسفله عام 1989 على خبيئة تماثيل مخبأة.
+artifact,114,artifact_name,Talatat wall of Akhenaten,جدار التلاتات لإخناتون
+artifact,114,artifact_type,Reconstructed wall,جدار أُعيد بناؤه
+artifact,114,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,114,creation_date_text,Reign of Akhenaten (14th century BC),عهد إخناتون (القرن الرابع عشر ق.م)
+artifact,114,material,Sandstone talatat blocks,كتل التلاتات من الحجر الرملي
+artifact,114,findspot,"Karnak, Luxor",الكرنك، الأقصر
+artifact,114,about,"A wall rebuilt from small talatat blocks from Akhenaten's temples at Karnak, showing scenes of the king, Nefertiti and the sun disc Aten.",جدار أُعيد بناؤه من كتل التلاتات الصغيرة من معابد إخناتون في الكرنك، يُظهر مناظر للملك ونفرتيتي وقرص الشمس آتون.
+artifact,62,artifact_name,Temple of Hathor,معبد حتحور
+artifact,62,artifact_type,Temple,معبد
+artifact,62,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,62,creator,Ptolemy XII Auletes,بطليموس الثاني عشر الزمار
+artifact,62,creation_date_text,"Begun July 54 BC under Ptolemy XII Auletes, completed under Tiberius",بدأ في يوليو 54 ق.م في عهد بطليموس الثاني عشر الزمار، واكتمل في عهد تيبيريوس
+artifact,62,material,Sandstone,حجر رملي
+artifact,62,findspot,"Dendera, Qena Governorate",دندرة، محافظة قنا
+artifact,62,about,"The main temple of the goddess Hathor and one of the best-preserved temples in Egypt, with its stone roof, crypts and painted ceilings still intact.",المعبد الرئيسي للإلهة حتحور، ومن أفضل المعابد حفظًا في مصر، إذ لا يزال سقفه الحجري وسراديبه وأسقفه الملوّنة سليمة.
+artifact,71,artifact_name,Temple of Horus at Edfu,معبد حورس في إدفو
+artifact,71,artifact_type,Temple,معبد
+artifact,71,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+artifact,71,creator,Ptolemy III,بطليموس الثالث
+artifact,71,creation_date_text,"Reign of Ptolemy III (begun 23 August 237 BC), completed 57 BC under Ptolemy XII",عهد بطليموس الثالث (بدأ في 23 أغسطس 237 ق.م)، واكتمل عام 57 ق.م في عهد بطليموس الثاني عشر
+artifact,71,material,Sandstone,حجر رملي
+artifact,71,findspot,"West bank of the Nile, Edfu",البر الغربي للنيل، إدفو
+artifact,71,about,The temple of the falcon god Horus of Behdet and one of the best preserved temples in Egypt. It took about 180 years to build and decorate.,معبد الإله الصقر حورس البحدتي، ومن أفضل المعابد حفظًا في مصر. استغرق بناؤه وزخرفته نحو 180 عامًا.
+artifact,51,artifact_name,Temple of Thutmose III at Deir el-Bahari,معبد تحتمس الثالث في الدير البحري
+artifact,51,artifact_type,Temple,معبد
+artifact,51,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,51,creator,Thutmose III,تحتمس الثالث
+artifact,51,creation_date_text,Reign of Thutmose III (c. 1479–1425 BC),عهد تحتمس الثالث (نحو 1479–1425 ق.م)
+artifact,51,material,Limestone,حجر جيري
+artifact,51,findspot,"Deir el-Bahari, upper slope between the two older temples",الدير البحري، المنحدر العلوي بين المعبدين الأقدم
+artifact,51,about,A temple built by Thutmose III on higher ground between the two older temples. It was later destroyed by a rockfall.,معبد بناه تحتمس الثالث على أرض مرتفعة بين المعبدين الأقدم، ثم دمّره انهيار صخري لاحقًا.
+artifact,89,artifact_name,Third Pylon,الصرح الثالث
+artifact,89,artifact_type,Pylon,صرح
+artifact,89,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,89,creator,Amenhotep III,أمنحتب الثالث
+artifact,89,creation_date_text,Reign of Amenhotep III (c. 1390–1352 BC),عهد أمنحتب الثالث (نحو 1390–1352 ق.م)
+artifact,89,material,Sandstone,حجر رملي
+artifact,89,findspot,"Precinct of Amun-Re, Karnak",حرم آمون رع، الكرنك
+artifact,89,about,"A gateway built by Amenhotep III. Earlier chapels, including the White Chapel of Senusret I, were taken apart and used as fill inside it.",بوابة بناها أمنحتب الثالث. فُككت مقاصير أقدم، منها المقصورة البيضاء لسنوسرت الأول، واستُخدمت حشوًا داخلها.
+artifact,73,artifact_name,Tomb of Hemiunu,مقبرة حم إيونو
+artifact,73,artifact_type,Mastaba tomb,مقبرة مصطبة
+artifact,73,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,73,creation_date_text,4th Dynasty,الأسرة الرابعة
+artifact,73,findspot,"West Field cemetery (G 4000), Giza",الجبانة الغربية (G 4000)، الجيزة
+artifact,73,about,"The tomb of the vizier Hemiunu in the West Field cemetery, among the tombs of royal family members and officials.",مقبرة الوزير حم إيونو في الجبانة الغربية، بين مقابر أفراد الأسرة المالكة وكبار الموظفين.
+artifact,75,artifact_name,Tomb of Hetepheres I,مقبرة حتب حرس الأولى
+artifact,75,artifact_type,Shaft tomb,مقبرة بئرية
+artifact,75,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,75,creation_date_text,4th Dynasty,الأسرة الرابعة
+artifact,75,findspot,"East Field cemetery (G 7000 X), Giza",الجبانة الشرقية (G 7000 X)، الجيزة
+artifact,75,about,"The burial shaft of Queen Hetepheres I, mother of Khufu, near the Great Pyramid.",بئر دفن الملكة حتب حرس الأولى، والدة خوفو، بالقرب من الهرم الأكبر.
+artifact,78,artifact_name,Tomb of Meresankh III,مقبرة مرس عنخ الثالثة
+artifact,78,artifact_type,Mastaba tomb,مقبرة مصطبة
+artifact,78,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,78,creation_date_text,4th Dynasty,الأسرة الرابعة
+artifact,78,findspot,"East Field cemetery (G 7530–7540), Giza",الجبانة الشرقية (G 7530–7540)، الجيزة
+artifact,78,about,"The decorated tomb of Queen Meresankh III, wife of Khafre and granddaughter of Khufu, known for its painted reliefs and rock-cut statues.",المقبرة المزخرفة للملكة مرس عنخ الثالثة، زوجة خفرع وحفيدة خوفو، المعروفة بنقوشها الملوّنة وتماثيلها المنحوتة في الصخر.
+artifact,55,artifact_name,"Tomb of Pinedjem II (Royal Cache, TT320)",مقبرة بينجم الثاني (الخبيئة الملكية، TT320)
+artifact,55,artifact_type,Tomb,مقبرة
+artifact,55,dynasty,21st Dynasty,الأسرة الحادية والعشرون
+artifact,55,creation_date_text,21st Dynasty,الأسرة الحادية والعشرون
+artifact,55,findspot,"Cliffs of Deir el-Bahari, Theban Necropolis",منحدرات الدير البحري، جبانة طيبة
+artifact,55,about,"The family tomb of Pinedjem II, used in the 21st Dynasty to hide more than 50 royal mummies of the New Kingdom to protect them from robbers.",المقبرة العائلية لبينجم الثاني، استُخدمت في الأسرة الحادية والعشرين لإخفاء أكثر من 50 مومياء ملكية من الدولة الحديثة لحمايتها من اللصوص.
+artifact,47,artifact_name,Tomb of Senenmut,مقبرة سنن موت
+artifact,47,artifact_type,Tomb,مقبرة
+artifact,47,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,47,creation_date_text,18th Dynasty,الأسرة الثامنة عشرة
+artifact,47,findspot,"Deir el-Bahari, below the main temple court (TT353)",الدير البحري، أسفل الفناء الرئيسي للمعبد (TT353)
+artifact,47,about,"A tomb of Senenmut near the temple he designed, known for one of the oldest painted star ceilings in Egypt.",مقبرة لسنن موت بالقرب من المعبد الذي صممه، تشتهر بأحد أقدم أسقف النجوم الملوّنة في مصر.
+artifact,1,artifact_name,Tutankhamun's meteoric iron dagger,خنجر توت عنخ آمون من الحديد النيزكي
+artifact,1,artifact_type,Dagger,خنجر
+artifact,1,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,1,creation_date_text,By c. 1323 BC (burial context),قبل نحو 1323 ق.م (سياق الدفن)
+artifact,1,material,"Meteoritic iron blade, gold hilt and rock crystal pommel",نصل من الحديد النيزكي، ومقبض من الذهب، وقبضة من الكريستال الصخري
+artifact,1,findspot,"Tomb of Tutankhamun (KV62), Valley of the Kings",مقبرة توت عنخ آمون (KV62)، وادي الملوك
+artifact,1,about,"Tutankhamun's meteoric iron dagger, also known as Tutankhamun's iron dagger and King Tut's dagger, is an iron-bladed dagger from the tomb of the ancient Egyptian Pharaoh Tutankhamun (reigned c. 1334–1325 BC). The iron material for the blade is believed to have originated from a meteorite due to its chemical composition. The dagger is currently displayed at the Grand Egyptian Museum in Cairo.",خنجر توت عنخ آمون من الحديد النيزكي، المعروف أيضًا بالخنجر الحديدي لتوت عنخ آمون، خنجر ذو نصل حديدي من مقبرة الفرعون المصري القديم توت عنخ آمون (حكم نحو 1334–1325 ق.م). ويُعتقد أن حديد النصل مصدره نيزك، بناءً على تركيبه الكيميائي. ويُعرض الخنجر حاليًا في المتحف المصري الكبير.
+artifact,8,artifact_name,Tutankhamun's trumpets,أبواق توت عنخ آمون
+artifact,8,artifact_type,Trumpet pair,زوج من الأبواق
+artifact,8,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+artifact,8,creation_date_text,By c. 1323 BC (burial context),قبل نحو 1323 ق.م (سياق الدفن)
+artifact,8,material,Silver; copper alloy,فضة؛ سبيكة نحاسية
+artifact,8,findspot,"Tomb of Tutankhamun (KV62), Valley of the Kings",مقبرة توت عنخ آمون (KV62)، وادي الملوك
+artifact,8,about,"Tutankhamun's trumpets are a pair of trumpets found in the burial chamber of the Eighteenth Dynasty Pharaoh Tutankhamun. The trumpets, one of sterling silver and one of bronze or copper, are considered to be the oldest operational trumpets in the world, and the only known surviving examples from ancient Egypt. The trumpets were found in 1922 by Howard Carter during the excavation of Tutankhamun's tomb. The bronze trumpet was discovered in the tomb's antechamber in a large chest containing various military objects and walking sticks. The silver trumpet was subsequently found in the burial chamber. Both are finely engraved, with decorative images of the gods Ra-Horakhty, Ptah, and Amun. The silver trumpet's bell is engraved with a whorl of sepals and calices representing a lotus flower and the praenomen and nomen of the king. The bronze trumpet may be made of copper; the metal has not yet been analysed. Similar looking trumpets feature in Egyptian wall paintings that are usually, though not always, associated with military scenes. Silent for over 3,000 years, the trumpets were sounded before a live audience of an estimated 150 million listeners through an international BBC broadcast aired on 16 April 1939. The trumpets were played by bandsman James Tappern of Prince Albert's Own 11th Royal Hussars regiment. The recording has been replayed on BBC Radio since, most recently (on 17 July 2023) on Breakfast. Rex Keating, who presented the 1939 broadcast, later claimed that during a rehearsal, the silver trumpet shattered, and Alfred Lucas, a member of Carter's team who had restored the finds, was so distressed he needed to go to hospital. Due to their fragility, it is unlikely the trumpets will be played again in any official musical reconstructions. The instruments were likely played on a single note for military signalling; of three notes that modern trumpeters got out of the instrument, one was poor quality, one was the normally used tone, and the last put so much pressure on the instrument as to destroy it.",أبواق توت عنخ آمون زوج من الأبواق عُثر عليهما في حجرة دفن فرعون الأسرة الثامنة عشرة توت عنخ آمون. أحدهما من الفضة الخالصة والآخر من البرونز أو النحاس، ويُعدّان أقدم بوقين صالحين للعزف في العالم، والمثالين الوحيدين المعروفين الباقيين من مصر القديمة. عثر عليهما هوارد كارتر عام 1922 أثناء التنقيب في مقبرة توت عنخ آمون؛ اكتُشف البوق البرونزي في الحجرة الأمامية داخل صندوق كبير يضم أدوات حربية وعصيًّا، ثم عُثر على البوق الفضي في حجرة الدفن. وكلاهما منقوش بدقة بصور الآلهة رع حور آختي وبتاح وآمون، ونُقش على فوهة البوق الفضي التفاف من الكؤوس والسبلات يمثل زهرة لوتس، مع اسمي الملك. وقد يكون البوق البرونزي من النحاس، إذ لم يُحلَّل معدنه بعد. وتظهر أبواق مشابهة في الرسوم الجدارية المصرية، وغالبًا ما ترتبط بمناظر عسكرية. وبعد صمت دام أكثر من 3000 عام، عُزف على البوقين أمام جمهور يُقدّر بنحو 150 مليون مستمع عبر بث دولي لهيئة الإذاعة البريطانية في 16 أبريل 1939، وعزف عليهما الموسيقي جيمس تابرن من فوج الفرسان الحادي عشر الملكي. وأُعيد بث التسجيل على إذاعة بي بي سي منذ ذلك الحين، وآخرها في 17 يوليو 2023. وادّعى ريكس كيتنج، مقدم بث 1939، لاحقًا أن البوق الفضي تحطم أثناء تدريب، وأن ألفريد لوكاس، عضو فريق كارتر الذي رمّم القطع، انزعج انزعاجًا شديدًا حتى احتاج إلى دخول المستشفى. ونظرًا لهشاشتهما، يُستبعد أن يُعزف عليهما مجددًا. والأرجح أنهما كانا يُعزفان بنغمة واحدة للإشارات العسكرية؛ فمن ثلاث نغمات استخرجها العازفون المعاصرون، كانت إحداها رديئة، والثانية هي النغمة المعتادة، والثالثة سببت ضغطًا كاد يدمّر البوق.
+artifact,15,artifact_name,Uncial 0274,المخطوطة الأونشيالية 0274
+artifact,15,artifact_type,Greek uncial manuscript,مخطوطة يونانية بالخط الأونشيالي
+artifact,15,creation_date_text,5th century,القرن الخامس
+artifact,15,material,parchment,رق
+artifact,15,findspot,Nubia,النوبة
+artifact,15,about,A Greek uncial manuscript containing parts of the Gospel of Mark.,مخطوطة يونانية بالخط الأونشيالي تحتوي على أجزاء من إنجيل مرقس.
+artifact,16,artifact_name,Uncial 0300,المخطوطة الأونشيالية 0300
+artifact,16,artifact_type,Greek uncial manuscript,مخطوطة يونانية بالخط الأونشيالي
+artifact,16,creation_date_text,6th or 7th century,القرن السادس أو السابع
+artifact,16,material,parchment,رق
+artifact,16,about,A Greek uncial manuscript of the New Testament.,مخطوطة يونانية بالخط الأونشيالي من العهد الجديد.
+artifact,37,artifact_name,Ushabtis of Yuya,تماثيل الأوشابتي ليويا
+artifact,37,artifact_type,ushabtis,تماثيل أوشابتي
+artifact,37,creation_date_text,18th Dynasty,الأسرة الثامنة عشرة
+artifact,37,material,"cedar, ebony, alabaster, and copper",أرز وأبنوس وألباستر ونحاس
+artifact,37,findspot,"KV46, Valley of the Kings",KV46، وادي الملوك
+artifact,37,about,"The Ushabtis of Yuya are a set of ushabtis made for Yuya, the father of Tiye, wife of Amenhotep III, therefore grandfather of Akhenaten and great-grandfather of Tutankhamun. Discovered by Theodore M. Davis in February 1905, during his excavation of Tomb of Yuya and Thuya (also known as KV46), in the Valley of the Kings, it was among the several graves goods that was recovered from the tomb, and is considered to be among the richest and best preserved tomb before the discovery of the tomb of Tutankhamun in 1922. Yuya's ushabti was split up with 3 of them now at the Metropolitan Museum of Art and the 12 at the Egyptian Museum in Cairo.",تماثيل الأوشابتي ليويا مجموعة من تماثيل الأوشابتي صُنعت ليويا، والد الملكة تي زوجة أمنحتب الثالث، ومن ثم جد إخناتون والجد الأكبر لتوت عنخ آمون. اكتشفها ثيودور م. ديفيز في فبراير 1905 أثناء التنقيب في مقبرة يويا وتويا (KV46) بوادي الملوك، وكانت ضمن الأثاث الجنائزي المستخرج من المقبرة، التي تُعد من أغنى المقابر وأفضلها حفظًا قبل اكتشاف مقبرة توت عنخ آمون عام 1922. وقد تفرّقت هذه التماثيل، فثلاثة منها الآن في متحف المتروبوليتان للفنون، واثنا عشر في المتحف المصري بالقاهرة.
+artifact,84,artifact_name,Valley Temple of Khafre,معبد الوادي لخفرع
+artifact,84,artifact_type,Valley temple,معبد الوادي
+artifact,84,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,84,creator,Khafre,خفرع
+artifact,84,creation_date_text,Reign of Khafre (c. 2558–2532 BC),عهد خفرع (نحو 2558–2532 ق.م)
+artifact,84,findspot,"Next to the Great Sphinx, Giza Plateau",بجوار أبي الهول، هضبة الجيزة
+artifact,84,about,"The temple at the start of Khafre's causeway, where his funeral began. Several statues of Khafre were found in it.",المعبد الواقع عند بداية الطريق الصاعد لخفرع، حيث كانت تبدأ مراسم جنازته. وعُثر فيه على عدة تماثيل لخفرع.
+artifact,95,artifact_name,White Chapel of Senusret I,المقصورة البيضاء لسنوسرت الأول
+artifact,95,artifact_type,Barque shrine,مقصورة القارب المقدس
+artifact,95,dynasty,12th Dynasty,الأسرة الثانية عشرة
+artifact,95,creator,Senusret I,سنوسرت الأول
+artifact,95,creation_date_text,Reign of Senusret I (c. 1971–1926 BC),عهد سنوسرت الأول (نحو 1971–1926 ق.م)
+artifact,95,material,Limestone,حجر جيري
+artifact,95,findspot,Karnak Open Air Museum (blocks recovered from the 3rd Pylon),متحف الكرنك المفتوح (كتل مستخرجة من الصرح الثالث)
+artifact,95,about,"A small limestone shrine of Senusret I, the earliest surviving building at Karnak. Its pillars show the king embraced by Amun and other gods.",مقصورة صغيرة من الحجر الجيري لسنوسرت الأول، وهي أقدم مبنى باقٍ في الكرنك. تُظهر دعاماتها الملك في أحضان آمون وآلهة أخرى.
+artifact,82,artifact_name,Workers' village of Giza,قرية العمال بالجيزة
+artifact,82,artifact_type,Settlement,مستوطنة
+artifact,82,dynasty,4th Dynasty,الأسرة الرابعة
+artifact,82,creation_date_text,4th Dynasty,الأسرة الرابعة
+artifact,82,findspot,"South of the pyramids, Giza Plateau",جنوب الأهرامات، هضبة الجيزة
+artifact,82,about,"The remains of the town where the pyramid builders lived and worked, with bakeries, workshops and living quarters.",بقايا المدينة التي عاش فيها بناة الأهرام وعملوا، وفيها مخابز وورش ومساكن.
+person,31,person_name,Ahmose (queen),أحمس (الملكة)
+person,31,role,Great Royal Wife,الزوجة الملكية العظمى
+person,31,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,31,about,"Ahmose was an Ancient Egyptian queen in the Eighteenth Dynasty. She was the Great Royal Wife of the dynasty's third pharaoh, Thutmose I, and the mother of the queen and pharaoh Hatshepsut.",أحمس ملكة مصرية قديمة من الأسرة الثامنة عشرة. كانت الزوجة الملكية العظمى لثالث فراعنة الأسرة تحتمس الأول، ووالدة الملكة والفرعون حتشبسوت.
+person,82,person_name,Ahmose I,أحمس الأول
+person,82,role,Pharaoh,فرعون
+person,82,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,82,reign_text,c. 1549–1524 BC,نحو 1549–1524 ق.م
+person,82,about,Ahmose I drove the Hyksos out of Egypt and founded the 18th Dynasty and the New Kingdom.,طرد أحمس الأول الهكسوس من مصر، وأسس الأسرة الثامنة عشرة والدولة الحديثة.
+person,55,person_name,Ahmose-Meritamun,أحمس ميريت آمون
+person,55,role,Queen of Egypt,ملكة مصر
+person,55,dynasty,early Eighteenth Dynasty,أوائل الأسرة الثامنة عشرة
+person,55,about,Queen of Egypt and Great Royal Wife of Amenhotep I.,ملكة مصر والزوجة الملكية العظمى لأمنحتب الأول.
+person,43,person_name,Ahmose-Nefertari,أحمس نفرتاري
+person,43,role,Great Royal Wife,الزوجة الملكية العظمى
+person,43,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,43,birth_text,Late 17th Dynasty,أواخر الأسرة السابعة عشرة
+person,43,death_text,approximately the fifth or sixth year of Thutmose I,نحو العام الخامس أو السادس من حكم تحتمس الأول
+person,43,about,"First Great Royal Wife of the 18th Dynasty, deified after her death.",أول زوجة ملكية عظمى في الأسرة الثامنة عشرة، وقد أُلّهت بعد وفاتها.
+person,51,person_name,Ahrakas and Augani,أحركاس وأوجاني
+person,51,role,saints,قديسون
+person,51,about,Saints in the Egyptian Coptic Christian tradition portrayed as dog-headed.,قديسون في التراث المسيحي القبطي المصري يُصوَّرون برؤوس كلاب.
+person,44,person_name,Akhenaten,إخناتون
+person,44,role,Pharaoh,فرعون
+person,44,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,44,birth_text,c. 1373 BC,نحو 1373 ق.م
+person,44,death_text,c. 1335 BC,نحو 1335 ق.م
+person,44,reign_text,c. 1353–1336 BC or 1351–1334 BC,نحو 1353–1336 ق.م أو 1351–1334 ق.م
+person,44,about,"Akhenaten began his reign as Amenhotep IV. He changed his name and promoted the worship of the Aten, reversing traditional state religious practice.",بدأ إخناتون حكمه باسم أمنحتب الرابع، ثم غيّر اسمه وروّج لعبادة آتون، منقلبًا على الممارسات الدينية الرسمية التقليدية.
+person,53,person_name,Alexander the Great,الإسكندر الأكبر
+person,53,role,King of Macedon and Pharaoh of Egypt,ملك مقدونيا وفرعون مصر
+person,53,dynasty,Argead Dynasty,الأسرة الأرغية (المقدونية)
+person,53,birth_text,356 BC,356 ق.م
+person,53,death_text,323 BC,323 ق.م
+person,53,reign_text,332–323 BC (in Egypt),332–323 ق.م (في مصر)
+person,53,about,Alexander the Great was the Macedonian king who conquered Egypt in 332 BC. A shrine at the back of Luxor Temple was rebuilt in his name.,الإسكندر الأكبر ملك مقدوني فتح مصر عام 332 ق.م. وأُعيد بناء مقصورة في الجزء الخلفي من معبد الأقصر باسمه.
+person,36,person_name,Amenemhat I,أمنمحات الأول
+person,36,role,Pharaoh,فرعون
+person,36,dynasty,12th Dynasty,الأسرة الثانية عشرة
+person,36,death_text,c. 1962 BC,نحو 1962 ق.م
+person,36,reign_text,c. 1991–1962 BC,نحو 1991–1962 ق.م
+person,36,about,"Amenemhat I (Ancient Egyptian: Ỉmn-m-ḥꜣt meaning 'Amun is at the forefront'), also known as Amenemhet I, was a pharaoh of ancient Egypt and the first king of the Twelfth Dynasty of the Middle Kingdom.",أمنمحات الأول (بالمصرية القديمة: إمن-م-حات، أي «آمون في المقدمة») فرعون من مصر القديمة، وأول ملوك الأسرة الثانية عشرة في الدولة الوسطى.
+person,48,person_name,Amenemhat II,أمنمحات الثاني
+person,48,role,Pharaoh,فرعون
+person,48,dynasty,12th Dynasty,الأسرة الثانية عشرة
+person,48,death_text,c. 1895 BC,نحو 1895 ق.م
+person,48,reign_text,c. 1929–1895 BC,نحو 1929–1895 ق.م
+person,48,about,"Amenemhat II, also known as Amenemhet II, (died c. 1895 BC), was the third king of the 12th Dynasty during the Middle Kingdom of Egypt. Amenemhat II ruled for approximately 35 years, but his reign and family relationships remain relatively obscure.",أمنمحات الثاني (توفي نحو 1895 ق.م) ثالث ملوك الأسرة الثانية عشرة في الدولة الوسطى. حكم نحو 35 عامًا، لكن عهده وعلاقاته العائلية لا تزال غامضة نسبيًا.
+person,45,person_name,Amenemhat III,أمنمحات الثالث
+person,45,role,Pharaoh,فرعون
+person,45,dynasty,12th Dynasty,الأسرة الثانية عشرة
+person,45,death_text,c. 1814 BC,نحو 1814 ق.م
+person,45,reign_text,c. 1859–1813 BC (Met chronology),نحو 1859–1813 ق.م (تأريخ متحف المتروبوليتان)
+person,45,about,"Amenemhat III, alternatively Amenemhet III, (Egyptian: Ỉmn-m-ḥꜣt, lit. 'Amun is at the forefront') was a pharaoh of ancient Egypt and the sixth king of the Twelfth Dynasty of the Middle Kingdom. He is believed to have been elevated to co-regent by his father Senusret III, with whom he may have shared the throne as the active king for the next twenty years.",أمنمحات الثالث (بالمصرية: إمن-م-حات، أي «آمون في المقدمة») فرعون من مصر القديمة، وسادس ملوك الأسرة الثانية عشرة في الدولة الوسطى. ويُعتقد أن والده سنوسرت الثالث رفعه إلى منزلة الشريك في الحكم، وربما تقاسم معه العرش ملكًا فعليًا طوال العشرين عامًا التالية.
+person,6,person_name,Amenemhat VI,أمنمحات السادس
+person,6,role,Pharaoh,فرعون
+person,6,dynasty,13th Dynasty,الأسرة الثالثة عشرة
+person,6,reign_text,c. 1788–1785 BC (Ryholt chronology),نحو 1788–1785 ق.م (تأريخ ريهولت)
+person,6,about,Amenemhat VI was an early 13th Dynasty pharaoh with a short reign. A few contemporary artifacts and two king lists attest to his rule.,أمنمحات السادس فرعون من أوائل الأسرة الثالثة عشرة حكم فترة قصيرة. وتشهد على حكمه بضع قطع أثرية معاصرة وقائمتان للملوك.
+person,34,person_name,Amenhotep I,أمنحتب الأول
+person,34,role,Pharaoh,فرعون
+person,34,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,34,birth_text,c. 1541 BC (estimated from age at death),نحو 1541 ق.م (تقدير من العمر عند الوفاة)
+person,34,death_text,c. 1506 BC,نحو 1506 ق.م
+person,34,reign_text,1526 to 1506 BC (Low Chronology),من 1526 إلى 1506 ق.م (التأريخ المنخفض)
+person,34,about,"Second Pharaoh of the 18th Dynasty, known for his funerary cult.",ثاني فراعنة الأسرة الثامنة عشرة، ويُعرف بعبادته الجنائزية.
+person,46,person_name,Amenhotep II,أمنحتب الثاني
+person,46,role,pharaoh,فرعون
+person,46,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,46,birth_text,c. 1443 BC,نحو 1443 ق.م
+person,46,death_text,c. 1401 BC,نحو 1401 ق.م
+person,46,reign_text,1427 to 1401 BC,من 1427 إلى 1401 ق.م
+person,46,about,"Seventh pharaoh of the 18th Dynasty of Egypt, known for his athleticism and military campaigns in Syria.",سابع فراعنة الأسرة الثامنة عشرة في مصر، اشتهر بقوته البدنية وحملاته العسكرية في سوريا.
+person,7,person_name,Amenhotep III,أمنحتب الثالث
+person,7,role,pharaoh,فرعون
+person,7,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,7,birth_text,c. 1401 BC,نحو 1401 ق.م
+person,7,death_text,c. 1353 BC,نحو 1353 ق.م
+person,7,reign_text,1386 to 1349 BC,من 1386 إلى 1349 ق.م
+person,7,about,"Ninth pharaoh of the 18th Dynasty, presiding over a period of peak artistic and international influence.",تاسع فراعنة الأسرة الثامنة عشرة، ترأس فترة بلغت فيها مصر ذروة ازدهارها الفني ونفوذها الدولي.
+person,16,person_name,"Amenhotep, son of Hapu",أمنحتب بن حابو
+person,16,role,"Architect, priest and official",مهندس معماري وكاهن ومسؤول
+person,16,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,16,birth_text,c. 1425 BC,نحو 1425 ق.م
+person,16,death_text,c. 1357 BC,نحو 1357 ق.م
+person,16,about,"Amenhotep (transcribed jmn-ḥtp zꜣ ḥꜣp.w; c. 1425 BC - c. 1357 BC) was an ancient Egyptian architect, priest, herald, scribe, and public official who held a number of offices under Amenhotep III of the 18th Dynasty.",أمنحتب بن حابو (نحو 1425 – نحو 1357 ق.م) مهندس معماري وكاهن ومنادٍ وكاتب وموظف مصري قديم، تولى عدة مناصب في عهد أمنحتب الثالث من الأسرة الثامنة عشرة.
+person,63,person_name,Amenirdis I,أمنيرديس الأولى
+person,63,role,God's Wife of Amun,الزوجة الإلهية لآمون
+person,63,dynasty,25th Dynasty,الأسرة الخامسة والعشرون
+person,63,reign_text,approximately between 714 and 700 BCE,نحو 714 إلى 700 ق.م
+person,63,about,Amenirdis I was a God's Wife of Amun and high priestess of Kushite origin.,أمنيرديس الأولى زوجة إلهية لآمون وكبيرة كاهنات من أصل كوشي.
+person,1,person_name,Ankhesenamun,عنخ إسن آمون
+person,1,role,Great Royal Wife,الزوجة الملكية العظمى
+person,1,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,1,birth_text,c. 1348 BC or c. 1342 BC,نحو 1348 ق.م أو نحو 1342 ق.م
+person,1,death_text,After 1322 BC,بعد 1322 ق.م
+person,1,about,"Ankhesenamun (ˁnḫ-s-n-imn, ""Her Life Is of Amun""; c. 1348 BCE or c. 1342 BCE – after 1322 BCE) was an ancient Egyptian queen who lived during the 18th Dynasty of Egypt. Born Ankhesenpaaten (ˁnḫ.s-n-pꜣ-itn, ""she lives for the Aten""), she was the third of six known daughters of the Egyptian Pharaoh Akhenaten and his Great Royal Wife Nefertiti.",عنخ إسن آمون («حياتها لآمون»؛ نحو 1348 أو 1342 – بعد 1322 ق.م) ملكة مصرية قديمة عاشت في عهد الأسرة الثامنة عشرة. وُلدت باسم عنخ إسن با آتون («تحيا لآتون»)، وكانت الثالثة بين ست بنات معروفات للفرعون إخناتون وزوجته الملكية العظمى نفرتيتي.
+person,64,person_name,Ankhnesneferibre,عنخ نس نفر إيب رع
+person,64,role,princess and priestess,أميرة وكاهنة
+person,64,dynasty,26th Dynasty,الأسرة السادسة والعشرون
+person,64,reign_text,595 and 525 BC,595 و525 ق.م
+person,64,about,Ankhnesneferibre was an ancient Egyptian princess and priestess who served as Divine Adoratrice and God's Wife of Amun.,عنخ نس نفر إيب رع أميرة وكاهنة مصرية قديمة، شغلت منصب المتعبدة الإلهية والزوجة الإلهية لآمون.
+person,85,person_name,Auguste Mariette,أوجست مارييت
+person,85,role,French archaeologist,عالم آثار فرنسي
+person,85,birth_text,11 February 1821 AD,11 فبراير 1821 م
+person,85,death_text,18 January 1881 AD,18 يناير 1881 م
+person,85,about,Auguste Mariette found the Serapeum of Saqqara in 1850 and founded Egypt's Antiquities Service and its first national museum at Bulaq.,اكتشف أوجست مارييت سرابيوم سقارة عام 1850، وأسس مصلحة الآثار المصرية وأول متحف وطني في مصر ببولاق.
+person,17,person_name,Bintanath,بنت عنات
+person,17,role,Princess and Great Royal Wife,أميرة وزوجة ملكية عظمى
+person,17,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+person,17,about,"Bintanath (also Bentanath) was a daughter and later Great Royal Wife of the Egyptian Pharaoh Ramesses II, born by his second spouse Isetnofret.",بنت عنات ابنة الفرعون المصري رمسيس الثاني ثم زوجته الملكية العظمى، أنجبتها زوجته الثانية إست نفرت.
+person,74,person_name,Caesarion,قيصرون
+person,74,role,"King of Egypt (Ptolemy XV), co-ruler with Cleopatra VII",ملك مصر (بطليموس الخامس عشر)، شريك في الحكم مع كليوباترا السابعة
+person,74,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+person,74,birth_text,47 BC,47 ق.م
+person,74,death_text,30 BC,30 ق.م
+person,74,reign_text,44–30 BC,44–30 ق.م
+person,74,about,"Caesarion, or Ptolemy XV, was the son of Cleopatra VII and Julius Caesar and the last king of the Ptolemaic dynasty.",قيصرون، أو بطليموس الخامس عشر، ابن كليوباترا السابعة ويوليوس قيصر، وآخر ملوك الأسرة البطلمية.
+person,32,person_name,Caracalla,كاراكلا
+person,32,role,Roman emperor,إمبراطور روماني
+person,32,dynasty,Severan Dynasty,الأسرة السيفيرية
+person,32,birth_text,4 April 188 AD,4 أبريل 188 م
+person,32,death_text,8 April 217 AD,8 أبريل 217 م
+person,32,reign_text,198–217 AD,198–217 م
+person,32,about,"Marcus Aurelius Antoninus (born Lucius Septimius Bassianus, 4 April 188 – 8 April 217), better known by his nickname Caracalla (; Latin: [karaˈkalːa]), was Roman emperor from 198 to 217 AD, first serving as nominal co-emperor under his father and then ruling alone after 211 AD. He was a member of the Severan dynasty, the elder son of Emperor Septimius Severus and Empress Julia Domna.",ماركوس أوريليوس أنطونينوس (وُلد باسم لوكيوس سبتيميوس باسيانوس، 4 أبريل 188 – 8 أبريل 217)، المعروف بلقبه كاراكلا، إمبراطور روماني من 198 إلى 217 م؛ كان أولًا شريكًا اسميًا في الحكم مع والده، ثم انفرد بالحكم بعد عام 211 م. كان من الأسرة السيفيرية، والابن الأكبر للإمبراطور سبتيميوس سيفيروس والإمبراطورة جوليا دومنا.
+person,75,person_name,Cleopatra VII,كليوباترا السابعة
+person,75,role,Queen of Egypt,ملكة مصر
+person,75,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+person,75,birth_text,69 BC,69 ق.م
+person,75,death_text,30 BC,30 ق.م
+person,75,reign_text,51–30 BC,51–30 ق.م
+person,75,about,Cleopatra VII was the last active ruler of Ptolemaic Egypt. She is shown with her son Caesarion on the rear wall of the Temple of Hathor at Dendera.,كليوباترا السابعة آخر حاكم فعلي لمصر البطلمية. وتظهر مع ابنها قيصرون على الجدار الخلفي لمعبد حتحور في دندرة.
+person,29,person_name,Djoser,زوسر
+person,29,role,Pharaoh,فرعون
+person,29,dynasty,3rd Dynasty,الأسرة الثالثة
+person,29,reign_text,c. 2667–2648 BC,نحو 2667–2648 ق.م
+person,29,about,"Djoser was a pharaoh of Egypt's 3rd Dynasty and is best known for the Step Pyramid at Saqqara, one of Egypt's earliest large stone monuments.",زوسر فرعون من الأسرة الثالثة في مصر، أشهر ما يُعرف به الهرم المدرج في سقارة، أحد أقدم الآثار الحجرية الكبيرة في مصر.
+person,72,person_name,Domitian,دوميتيان
+person,72,role,Roman emperor,إمبراطور روماني
+person,72,dynasty,Flavian Dynasty,الأسرة الفلافية
+person,72,birth_text,24 October 51 AD,24 أكتوبر 51 م
+person,72,death_text,18 September 96 AD,18 سبتمبر 96 م
+person,72,reign_text,81–96 AD,81–96 م
+person,72,about,Domitian was a Roman emperor who appears in offering scenes on the northern gateway of the Temple of Hathor at Dendera.,دوميتيان إمبراطور روماني يظهر في مناظر تقديم القرابين على البوابة الشمالية لمعبد حتحور في دندرة.
+person,95,person_name,Edward Ayrton,إدوارد أيرتون
+person,95,role,English archaeologist,عالم آثار إنجليزي
+person,95,birth_text,1882 AD,1882 م
+person,95,death_text,1914 AD,1914 م
+person,95,about,Edward Ayrton excavated in the Valley of the Kings for Theodore Davis and found the tombs KV55 and KV57 (Horemheb).,نقّب إدوارد أيرتون في وادي الملوك لحساب ثيودور ديفيز، واكتشف المقبرتين KV55 وKV57 (مقبرة حورمحب).
+person,66,person_name,Giovanni Battista Belzoni,جيوفاني باتيستا بلزوني
+person,66,role,Italian explorer,مستكشف إيطالي
+person,66,birth_text,5 November 1778 AD,5 نوفمبر 1778 م
+person,66,death_text,3 December 1823 AD,3 ديسمبر 1823 م
+person,66,about,Belzoni was an Italian explorer whose party cleared the sand and entered the Great Temple of Abu Simbel on 1 August 1817.,بلزوني مستكشف إيطالي أزالت بعثته الرمال ودخلت المعبد الكبير في أبو سمبل في 1 أغسطس 1817.
+person,62,person_name,Haremakhet,حور إم آخت
+person,62,role,prince and High Priest of Amun,أمير وكبير كهنة آمون
+person,62,dynasty,25th Dynasty,الأسرة الخامسة والعشرون
+person,62,about,Haremakhet was a Kushite prince and High Priest of Amun during the 25th Dynasty.,حور إم آخت أمير كوشي وكبير كهنة آمون في عهد الأسرة الخامسة والعشرين.
+person,13,person_name,Harsiese A,حور سا إيست (أ)
+person,13,role,King at Thebes and priest of Amun,ملك في طيبة وكاهن لآمون
+person,13,dynasty,Theban line of the 22nd Dynasty,فرع طيبة من الأسرة الثانية والعشرين
+person,13,reign_text,c. 870–850 BC,نحو 870–850 ق.م
+person,13,about,"Harsiese A was a priest of Amun and an independent king at Thebes during the reign of Osorkon II. Inscriptions attest to a different man, Harsiese B, as high priest of Amun.",حور سا إيست (أ) كاهن لآمون وملك مستقل في طيبة في عهد أوسركون الثاني. وتشهد النقوش على رجل آخر هو حور سا إيست (ب) بوصفه كبير كهنة آمون.
+person,20,person_name,Hatshepsut,حتشبسوت
+person,20,role,Regent and pharaoh,وصية على العرش ثم فرعون
+person,20,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,20,birth_text,c. 1505–1495 BC,نحو 1505–1495 ق.م
+person,20,death_text,c. 1458 BC,نحو 1458 ق.م
+person,20,reign_text,c. 1479–1458 BC (including regency),نحو 1479–1458 ق.م (بما فيها فترة الوصاية)
+person,20,about,"Hatshepsut ( haht-SHEPP-sut; c. 1505–1458 BC) was the sixth pharaoh of the Eighteenth Dynasty of Egypt, ruling first as regent, then as queen regnant from c. 1479 BC until c. 1458 BC (Low Chronology) and the Great Royal Wife of Pharaoh Thutmose II. She was Egypt's second confirmed woman who ruled in her own right, the first being Sobekneferu/Neferusobek in the Twelfth Dynasty.",حتشبسوت (نحو 1505–1458 ق.م) سادس فراعنة الأسرة الثامنة عشرة في مصر، حكمت أولًا وصيةً على العرش ثم ملكةً حاكمة من نحو 1479 إلى نحو 1458 ق.م (وفق التأريخ المنخفض)، وكانت الزوجة الملكية العظمى للفرعون تحتمس الثاني. وهي ثاني امرأة مؤكدة حكمت مصر باسمها، بعد سوبك نفرو في الأسرة الثانية عشرة.
+person,80,person_name,Hemiunu,حم إيونو
+person,80,role,Vizier of Khufu and possible architect of the Great Pyramid,وزير خوفو وربما مهندس الهرم الأكبر
+person,80,dynasty,4th Dynasty,الأسرة الرابعة
+person,80,about,"Hemiunu was a royal-born vizier of Khufu, believed by some to have been the architect of the Great Pyramid. He was buried in the West Field cemetery at Giza.",حم إيونو وزير من الدم الملكي في عهد خوفو، ويرى بعضهم أنه مهندس الهرم الأكبر. دُفن في الجبانة الغربية بالجيزة.
+person,19,person_name,Hetepheres I,حتب حرس الأولى
+person,19,role,Queen,ملكة
+person,19,dynasty,4th Dynasty,الأسرة الرابعة
+person,19,about,"Hetepheres I (fl. c. 2600 BC) was a queen of Egypt during the Fourth Dynasty of Egypt who was a wife of one king, the mother of the next king, the grandmother of two more kings, and the figure who tied together two dynasties.",حتب حرس الأولى (عاشت نحو 2600 ق.م) ملكة مصرية من الأسرة الرابعة، كانت زوجة ملك وأمًّا للملك الذي تلاه وجدة لملكين آخرين، والشخصية التي ربطت بين أسرتين.
+person,2,person_name,Horemheb,حورمحب
+person,2,role,Pharaoh and former army commander,فرعون وقائد سابق للجيش
+person,2,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,2,death_text,c. 1292 BC,نحو 1292 ق.م
+person,2,reign_text,c. 1319–1292 BC (long chronology),نحو 1319–1292 ق.م (التأريخ الطويل)
+person,2,about,"Horemheb, also spelled Horemhab, Haremheb or Haremhab (Ancient Egyptian: ḥr-m-ḥb, meaning ""Horus is in Jubilation""), was the last pharaoh of the 18th Dynasty of Egypt (1550–1292 BC). He ruled for at least 14 years between 1319 BC and 1292 BC.",حورمحب (بالمصرية القديمة: حر-م-حب، أي «حورس في عيد») آخر فراعنة الأسرة الثامنة عشرة في مصر (1550–1292 ق.م). حكم ما لا يقل عن 14 عامًا بين 1319 و1292 ق.م.
+person,94,person_name,Howard Carter,هوارد كارتر
+person,94,role,British archaeologist,عالم آثار بريطاني
+person,94,birth_text,9 May 1874 AD,9 مايو 1874 م
+person,94,death_text,2 March 1939 AD,2 مارس 1939 م
+person,94,about,Howard Carter was a British archaeologist who found the tomb of Tutankhamun (KV62) in the Valley of the Kings in November 1922.,هوارد كارتر عالم آثار بريطاني اكتشف مقبرة توت عنخ آمون (KV62) في وادي الملوك في نوفمبر 1922.
+person,87,person_name,Imhotep,إمحوتب
+person,87,role,Chancellor of Djoser and architect,وزير زوسر ومهندسه المعماري
+person,87,dynasty,3rd Dynasty,الأسرة الثالثة
+person,87,about,Imhotep was a high official of Djoser who is credited with designing the Step Pyramid.,إمحوتب موظف رفيع في عهد زوسر، يُنسب إليه تصميم الهرم المدرج.
+person,84,person_name,Jean-Philippe Lauer,جان فيليب لوير
+person,84,role,French architect and Egyptologist,مهندس معماري وعالم مصريات فرنسي
+person,84,birth_text,7 May 1902 AD,7 مايو 1902 م
+person,84,death_text,15 May 2001 AD,15 مايو 2001 م
+person,84,about,Jean-Philippe Lauer spent about seventy years studying and restoring the Step Pyramid complex of Djoser at Saqqara.,قضى جان فيليب لوير نحو سبعين عامًا في دراسة مجموعة الهرم المدرج لزوسر في سقارة وترميمها.
+person,67,person_name,Johann Ludwig Burckhardt,يوهان لودفيج بوركهارت
+person,67,role,Swiss explorer,مستكشف سويسري
+person,67,birth_text,24 November 1784 AD,24 نوفمبر 1784 م
+person,67,death_text,15 October 1817 AD,15 أكتوبر 1817 م
+person,67,about,"Burckhardt was a Swiss traveller who rediscovered Abu Simbel in March 1813, finding the Small Temple and the top of the Great Temple's facade.",بوركهارت رحالة سويسري أعاد اكتشاف أبو سمبل في مارس 1813، فعثر على المعبد الصغير وأعلى واجهة المعبد الكبير.
+person,26,person_name,Khaemweset,خع إم واست
+person,26,role,Prince and High Priest of Ptah,أمير وكبير كهنة بتاح
+person,26,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+person,26,birth_text,c. 1281 BC,نحو 1281 ق.م
+person,26,death_text,c. 1225 BC,نحو 1225 ق.م
+person,26,about,"Prince Khaemweset (also translated as Khamwese, Khaemwese or Khaemwaset or Setne Khamwas) (c. 1281 BCE – c. 1225 BCE) was the fourth son of Ramesses II and the second son by Ramesses' queen Isetnofret. He was also Merneptah's older brother.",الأمير خع إم واست (نحو 1281 – نحو 1225 ق.م) رابع أبناء رمسيس الثاني، وثاني أبنائه من الملكة إست نفرت، والأخ الأكبر لمرنبتاح.
+person,21,person_name,Khafre,خفرع
+person,21,role,Pharaoh,فرعون
+person,21,dynasty,4th Dynasty,الأسرة الرابعة
+person,21,death_text,c. 2532 BC,نحو 2532 ق.م
+person,21,reign_text,c. 2558–2532 BC,نحو 2558–2532 ق.م
+person,21,about,"Khafre or Chephren (died c. 2532 BC) was an ancient Egyptian monarch who was the fourth king of the Fourth Dynasty, during the earlier half of the Old Kingdom period (c. 2700–2200 BC). He was son of the king Khufu, and succeeded his brother Djedefre to the throne.",خفرع (توفي نحو 2532 ق.م) ملك مصري قديم، رابع ملوك الأسرة الرابعة في النصف الأول من عصر الدولة القديمة (نحو 2700–2200 ق.م). كان ابن الملك خوفو، وخلف أخاه جدف رع على العرش.
+person,22,person_name,Khufu,خوفو
+person,22,role,Pharaoh,فرعون
+person,22,dynasty,4th Dynasty,الأسرة الرابعة
+person,22,reign_text,c. 2589–2566 BC,نحو 2589–2566 ق.م
+person,22,about,"Khufu, also known as Cheops, succeeded Sneferu as the second pharaoh of the 4th Dynasty. He commissioned the Great Pyramid of Giza.",خوفو، المعروف أيضًا باسم خيوبس، خلف سنفرو بوصفه ثاني فراعنة الأسرة الرابعة، وأمر ببناء الهرم الأكبر بالجيزة.
+person,81,person_name,Menkaure,منكاورع
+person,81,role,Pharaoh,فرعون
+person,81,dynasty,4th Dynasty,الأسرة الرابعة
+person,81,reign_text,c. 2490–2472 BC,نحو 2490–2472 ق.م
+person,81,about,"Menkaure was a 4th Dynasty king, probably a son of Khafre. He built the third and smallest of the main pyramids at Giza.",منكاورع ملك من الأسرة الرابعة، والأرجح أنه ابن خفرع. بنى ثالث أهرامات الجيزة الرئيسية وأصغرها.
+person,40,person_name,Mentuhotep II,منتوحتب الثاني
+person,40,role,Pharaoh,فرعون
+person,40,dynasty,11th Dynasty,الأسرة الحادية عشرة
+person,40,death_text,c. 2009 BC,نحو 2009 ق.م
+person,40,reign_text,c. 2061–2010 BC (Hayes chronology),نحو 2061–2010 ق.م (تأريخ هايز)
+person,40,about,"Mentuhotep II (Ancient Egyptian: Mn-ṯw-ḥtp, meaning ""Mentu is satisfied""), also known under his prenomen Nebhepetre (Ancient Egyptian: Nb-ḥpt-Rˁ, meaning ""The Lord of the rudder is Ra""; died c. 2009 BC), was an ancient Egyptian King, the sixth ruler of the 11th Dynasty. He is credited with reuniting Egypt, thus ending the turbulent First Intermediate Period and becoming the first pharaoh of the Middle Kingdom.",منتوحتب الثاني (بالمصرية القديمة: منتو-حتب، أي «منتو راضٍ»)، ويُعرف أيضًا باسم التتويج نب حبت رع («رع سيد الدفة»؛ توفي نحو 2009 ق.م)، ملك مصري قديم وسادس حكام الأسرة الحادية عشرة. يُنسب إليه توحيد مصر من جديد، منهيًا بذلك عصر الانتقال الأول المضطرب، ليصبح أول فراعنة الدولة الوسطى.
+person,86,person_name,Mereruka,مري روكا
+person,86,role,Vizier of Teti,وزير تيتي
+person,86,dynasty,6th Dynasty,الأسرة السادسة
+person,86,about,Mereruka was vizier under Teti and was married to the king's daughter.,مري روكا وزير في عهد تيتي، تزوج ابنة الملك.
+person,27,person_name,Meresankh III,مرس عنخ الثالثة
+person,27,role,Queen consort,زوجة ملكية
+person,27,dynasty,4th Dynasty,الأسرة الرابعة
+person,27,birth_text,c. 2578 BC,نحو 2578 ق.م
+person,27,death_text,c. 2520 BC,نحو 2520 ق.م
+person,27,about,Meresankh III (c. 2578 BC - c. 2520 BC) was the daughter of Hetepheres II and Prince Kawab and a granddaughter of the Egyptian king Khufu. She was the wife of King Khafre.,مرس عنخ الثالثة (نحو 2578 – نحو 2520 ق.م) ابنة حتب حرس الثانية والأمير كاواب، وحفيدة الملك المصري خوفو. وكانت زوجة الملك خفرع.
+person,65,person_name,Meritamen,ميريت آمون
+person,65,role,Great Royal Wife,الزوجة الملكية العظمى
+person,65,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+person,65,about,Meritamen was a daughter and Great Royal Wife of Pharaoh Ramesses the Great.,ميريت آمون ابنة الفرعون رمسيس الأكبر وزوجته الملكية العظمى.
+person,23,person_name,Merneptah,مرنبتاح
+person,23,role,pharaoh,فرعون
+person,23,dynasty,Nineteenth Dynasty,الأسرة التاسعة عشرة
+person,23,birth_text,c. 1263 BC,نحو 1263 ق.م
+person,23,death_text,2 May 1203 BC,2 مايو 1203 ق.م
+person,23,reign_text,13 August 1213–2 May 1203 BCE,13 أغسطس 1213 – 2 مايو 1203 ق.م
+person,23,about,The fourth pharaoh of the Nineteenth Dynasty of Ancient Egypt.,رابع فراعنة الأسرة التاسعة عشرة في مصر القديمة.
+person,41,person_name,Mesehti,مسحتي
+person,41,role,Nomarch and overseer of the priests of Wepwawet,حاكم الإقليم والمشرف على كهنة وب واوت
+person,41,dynasty,11th Dynasty,الأسرة الحادية عشرة
+person,41,about,"Mesehti was an ancient Egyptian nomarch of the 13th nome of Upper Egypt (""the Upper Sycamore"") around 2000 BCE, during the 11th Dynasty. He also was seal-bearer and overseer of the priests of Wepwawet.",مسحتي حاكم إقليم مصري قديم للإقليم الثالث عشر من أقاليم مصر العليا («الجميزة العليا») نحو 2000 ق.م، في عهد الأسرة الحادية عشرة. وكان أيضًا حامل الختم والمشرف على كهنة وب واوت.
+person,3,person_name,Nectanebo I,نختنبو الأول
+person,3,role,Pharaoh,فرعون
+person,3,dynasty,30th Dynasty,الأسرة الثلاثون
+person,3,death_text,361 or 360 BC,361 أو 360 ق.م
+person,3,reign_text,380–362 BC (Met chronology),380–362 ق.م (تأريخ متحف المتروبوليتان)
+person,3,about,"Nectanebo I (Egyptian: Nḫt-nb.f; Ancient Greek: Νεκτάνεβις Nectanebis; died 361/360 BC) was an ancient Egyptian pharaoh, founder of the last native dynasty of Egypt, the 30th.",نختنبو الأول (بالمصرية: نخت-نب.ف؛ توفي 361/360 ق.م) فرعون مصري قديم، مؤسس آخر أسرة مصرية وطنية، وهي الأسرة الثلاثون.
+person,37,person_name,Nectanebo II,نختنبو الثاني
+person,37,role,Pharaoh,فرعون
+person,37,dynasty,30th Dynasty,الأسرة الثلاثون
+person,37,reign_text,360–343 BC (Egyptian Ministry chronology),360–343 ق.م (تأريخ وزارة الآثار المصرية)
+person,37,about,"Nectanebo II was the last pharaoh of Egypt's 30th Dynasty. He fled south after the Persians took Memphis, and his later fate is unknown.",نختنبو الثاني آخر فراعنة الأسرة الثلاثين في مصر. فرّ جنوبًا بعد أن استولى الفرس على منف، ومصيره بعد ذلك غير معروف.
+person,68,person_name,Nefertari,نفرتاري
+person,68,role,Great Royal Wife of Ramesses II,الزوجة الملكية العظمى لرمسيس الثاني
+person,68,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+person,68,about,Nefertari was the first and best-known Great Royal Wife of Ramesses II. The Small Temple at Abu Simbel was dedicated to her and the goddess Hathor.,نفرتاري أولى زوجات رمسيس الثاني الملكيات العظميات وأشهرهن. وقد كُرّس لها وللإلهة حتحور المعبد الصغير في أبو سمبل.
+person,8,person_name,Nefertiti,نفرتيتي
+person,8,role,Great Royal Wife and possible pharaoh,الزوجة الملكية العظمى وربما فرعون
+person,8,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,8,birth_text,c. 1370 BC,نحو 1370 ق.م
+person,8,death_text,c. 1330 BC,نحو 1330 ق.م
+person,8,about,Nefertiti was the Great Royal Wife of Akhenaten and helped promote the worship of the Aten. Her possible rule as pharaoh after Akhenaten remains debated.,نفرتيتي الزوجة الملكية العظمى لإخناتون، وأسهمت في الترويج لعبادة آتون. ولا يزال احتمال حكمها فرعونًا بعد إخناتون محل جدل.
+person,38,person_name,Nitocris I (Divine Adoratrice),نيتوكريس الأولى (المتعبدة الإلهية)
+person,38,role,Divine Adoratrice of Amun,المتعبدة الإلهية لآمون
+person,38,dynasty,26th Dynasty,الأسرة السادسة والعشرون
+person,38,death_text,585 BC,585 ق.م
+person,38,about,"Nitocris I (alt. Nitiqret, Nitokris I) (died 585 BC) served as the heir to, and then, as the Divine Adoratrice of Amun or God's Wife of Amun for a period of more than seventy years, between 655 BC and 585 BC.",نيتوكريس الأولى (توفيت 585 ق.م) كانت وريثة منصب المتعبدة الإلهية لآمون أو الزوجة الإلهية لآمون ثم شغلته لأكثر من سبعين عامًا، بين 655 و585 ق.م.
+person,70,person_name,Pinedjem II,بينجم الثاني
+person,70,role,High Priest of Amun at Thebes,كبير كهنة آمون في طيبة
+person,70,dynasty,21st Dynasty,الأسرة الحادية والعشرون
+person,70,about,Pinedjem II was a High Priest of Amun at Thebes. His family tomb at Deir el-Bahari was later used to hide the royal mummies.,بينجم الثاني كبير كهنة آمون في طيبة. واستُخدمت مقبرته العائلية في الدير البحري لاحقًا لإخفاء المومياوات الملكية.
+person,50,person_name,Pope Cyril V of Alexandria,البابا كيرلس الخامس بابا الإسكندرية
+person,50,role,112th Pope of Alexandria & Patriarch of the See of St. Mark,البابا الـ112 لكرسي الإسكندرية وبطريرك الكرازة المرقسية
+person,50,birth_text,1824 or 1830/1831,1824 أو 1830/1831
+person,50,death_text,7 August 1927,7 أغسطس 1927
+person,50,reign_text,"52 years, 9 months and 6 days",52 عامًا و9 أشهر و6 أيام
+person,50,about,"The longest-serving Pope in the history of the Coptic Orthodox Church, who reigned during a period of significant change in Egypt.",أطول بابوات الكنيسة القبطية الأرثوذكسية بقاءً على الكرسي في تاريخها، وقد جلس عليه خلال فترة شهدت تغيرات كبيرة في مصر.
+person,9,person_name,Prince Rahotep,الأمير رع حتب
+person,9,role,Prince and High Priest of Ra,أمير وكبير كهنة رع
+person,9,dynasty,4th Dynasty,الأسرة الرابعة
+person,9,about,"Rahotep, (r’-htp(.w) - satisfied in god Ra), was a prince, the son of the Pharaoh Sneferu and his first wife Hetepheres I, in ancient Egypt during the 4th Dynasty, reign of his father Sneferu possibly his brother Khufu too.",رع حتب (أي «الراضي في الإله رع») أمير مصري قديم، ابن الفرعون سنفرو وزوجته الأولى حتب حرس الأولى، عاش في عهد الأسرة الرابعة خلال حكم والده سنفرو، وربما أخيه خوفو كذلك.
+person,77,person_name,Ptolemy III,بطليموس الثالث
+person,77,role,Pharaoh,فرعون
+person,77,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+person,77,reign_text,246–222 BC,246–222 ق.م
+person,77,about,Ptolemy III Euergetes was the third Ptolemaic king of Egypt. He laid the foundation of the Temple of Horus at Edfu on 23 August 237 BC.,بطليموس الثالث يورجيتيس ثالث ملوك البطالمة في مصر. وضع أساس معبد حورس في إدفو في 23 أغسطس 237 ق.م.
+person,10,person_name,Ptolemy IX Soter,بطليموس التاسع سوتير
+person,10,role,King of Egypt,ملك مصر
+person,10,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+person,10,birth_text,143 or 142 BC (disputed),143 أو 142 ق.م (مختلف عليه)
+person,10,death_text,81 BC,81 ق.م
+person,10,reign_text,116–107 BC and 88–81 BC,116–107 ق.م و88–81 ق.م
+person,10,about,"Ptolemy IX Soter II (Greek: Πτολεμαῖος Σωτήρ, Ptolemaĩos Sōtḗr 'Ptolemy the Saviour'), commonly nicknamed Lathyros (Λάθυρος, Láthuros 'chickpea'), was twice king of Ptolemaic Egypt. The son of Ptolemy VIII and Cleopatra III; he reigned as Ptolemy Philometor Soter in joint rule with his grandmother Cleopatra II and mother Cleopatra III from 116 to 107 BC, and then again as Ptolemy Soter from 88 to 81 BC.",بطليموس التاسع سوتير الثاني (أي «بطليموس المنقذ»)، الملقب عادةً لاثيروس («الحمّصة»)، حكم مصر البطلمية مرتين. وهو ابن بطليموس الثامن وكليوباترا الثالثة؛ حكم باسم بطليموس فيلوميتور سوتير مشاركًا جدته كليوباترا الثانية وأمه كليوباترا الثالثة من 116 إلى 107 ق.م، ثم عاد للحكم باسم بطليموس سوتير من 88 إلى 81 ق.م.
+person,78,person_name,Ptolemy VIII,بطليموس الثامن
+person,78,role,Pharaoh,فرعون
+person,78,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+person,78,reign_text,170–163 BC and 145–116 BC,170–163 ق.م و145–116 ق.م
+person,78,about,Ptolemy VIII Euergetes II continued the work at Edfu and inaugurated the main temple in 142 BC. He also began the enclosure wall and the birth house.,واصل بطليموس الثامن يورجيتيس الثاني العمل في إدفو، وافتتح المعبد الرئيسي عام 142 ق.م. كما بدأ بناء السور وبيت الولادة.
+person,79,person_name,Ptolemy XII,بطليموس الثاني عشر
+person,79,role,Pharaoh,فرعون
+person,79,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+person,79,reign_text,80–58 BC and 55–51 BC,80–58 ق.م و55–51 ق.م
+person,79,about,"Ptolemy XII Neos Dionysos, father of Cleopatra VII, finished the courtyard and the great pylon at Edfu. The cedar doors were installed in 57 BC, which marks the end of the work.",أتم بطليموس الثاني عشر نيوس ديونيسوس، والد كليوباترا السابعة، الفناء والصرح الكبير في إدفو. ورُكّبت الأبواب المصنوعة من الأرز عام 57 ق.م، وهو ما يمثل نهاية العمل.
+person,71,person_name,Ptolemy XII Auletes,بطليموس الثاني عشر الزمار
+person,71,role,King of Egypt,ملك مصر
+person,71,dynasty,Ptolemaic Dynasty,الأسرة البطلمية
+person,71,death_text,51 BC,51 ق.م
+person,71,reign_text,80–58 BC and 55–51 BC,80–58 ق.م و55–51 ق.م
+person,71,about,Ptolemy XII Auletes was a late Ptolemaic king of Egypt and father of Cleopatra VII. Building of the present Temple of Hathor at Dendera began under him in 54 BC.,بطليموس الثاني عشر الزمار من آخر ملوك البطالمة في مصر، ووالد كليوباترا السابعة. وفي عهده بدأ بناء معبد حتحور الحالي في دندرة عام 54 ق.م.
+person,83,person_name,Ramesses I,رمسيس الأول
+person,83,role,Pharaoh,فرعون
+person,83,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+person,83,reign_text,c. 1292–1290 BC,نحو 1292–1290 ق.م
+person,83,about,Ramesses I founded the 19th Dynasty and was the grandfather of Ramesses II.,أسس رمسيس الأول الأسرة التاسعة عشرة، وكان جد رمسيس الثاني.
+person,24,person_name,Ramesses II,رمسيس الثاني
+person,24,role,Pharaoh,فرعون
+person,24,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+person,24,birth_text,c. 1303 BC,نحو 1303 ق.م
+person,24,death_text,13 August 1213 BC,13 أغسطس 1213 ق.م
+person,24,reign_text,31 May 1279 BC–13 August 1213 BC,31 مايو 1279 ق.م – 13 أغسطس 1213 ق.م
+person,24,about,Ramesses II was the third pharaoh of the 19th Dynasty and ruled for about 66 years. His reign included the Battle of Kadesh and the construction of the temples at Abu Simbel.,رمسيس الثاني ثالث فراعنة الأسرة التاسعة عشرة، وحكم نحو 66 عامًا. وشهد عهده معركة قادش وبناء معابد أبو سمبل.
+person,35,person_name,Ramesses III,رمسيس الثالث
+person,35,role,Pharaoh,فرعون
+person,35,dynasty,Twentieth Dynasty,الأسرة العشرون
+person,35,death_text,1155 BC,1155 ق.م
+person,35,reign_text,March 1185 to April 1154 BC,من مارس 1185 إلى أبريل 1154 ق.م
+person,35,about,The second Pharaoh of the Twentieth Dynasty who defended Egypt against invasions during the Late Bronze Age but died in a harem conspiracy.,ثاني فراعنة الأسرة العشرين، دافع عن مصر في وجه الغزوات أواخر العصر البرونزي، لكنه مات في مؤامرة الحريم.
+person,18,person_name,Ramesses IV,رمسيس الرابع
+person,18,role,pharaoh,فرعون
+person,18,dynasty,Twentieth Dynasty,الأسرة العشرون
+person,18,birth_text,1175 BC,1175 ق.م
+person,18,death_text,1148 BC,1148 ق.م
+person,18,reign_text,1155 to 1149 BC,من 1155 إلى 1149 ق.م
+person,18,about,The third pharaoh of the Twentieth Dynasty of the New Kingdom who succeeded his father Ramesses III after the assassination conspiracy.,ثالث فراعنة الأسرة العشرين في الدولة الحديثة، خلف أباه رمسيس الثالث بعد مؤامرة الاغتيال.
+person,57,person_name,Ramesses IX,رمسيس التاسع
+person,57,role,pharaoh,فرعون
+person,57,dynasty,Twentieth Dynasty,الأسرة العشرون
+person,57,death_text,1110 BC,1110 ق.م
+person,57,reign_text,1128-1110 BC,1128-1110 ق.م
+person,57,about,"The eighth pharaoh of the Twentieth Dynasty, known for the tomb robbery trials that occurred during his reign.",ثامن فراعنة الأسرة العشرين، يُعرف بمحاكمات سرقة المقابر التي جرت في عهده.
+person,58,person_name,Ramesses V,رمسيس الخامس
+person,58,role,pharaoh,فرعون
+person,58,dynasty,Twentieth Dynasty,الأسرة العشرون
+person,58,birth_text,c. 12th century BC,نحو القرن الثاني عشر ق.م
+person,58,death_text,1144 BC,1144 ق.م
+person,58,reign_text,almost four full years,نحو أربع سنوات كاملة
+person,58,about,The fourth pharaoh of the Twentieth Dynasty whose reign was marked by economic difficulties and the rising power of the Amun priesthood.,رابع فراعنة الأسرة العشرين، اتسم عهده بالصعوبات الاقتصادية وتنامي نفوذ كهنة آمون.
+person,59,person_name,Ramesses VI,رمسيس السادس
+person,59,role,ruler,حاكم
+person,59,dynasty,Twentieth Dynasty,الأسرة العشرون
+person,59,death_text,c. 1136 BC,نحو 1136 ق.م
+person,59,reign_text,eight full years and two months,ثماني سنوات كاملة وشهران
+person,59,about,The fifth ruler of the Twentieth Dynasty of Egypt who reigned in the mid-12th century BC and usurped his predecessor's tomb.,خامس حكام الأسرة العشرين في مصر، حكم في منتصف القرن الثاني عشر ق.م، واغتصب مقبرة سلفه.
+person,39,person_name,Sahure,ساحورع
+person,39,role,Pharaoh,فرعون
+person,39,dynasty,5th Dynasty,الأسرة الخامسة
+person,39,death_text,c. 2446 BC (estimated from reign),نحو 2446 ق.م (تقدير من فترة الحكم)
+person,39,reign_text,c. 2458–2446 BC,نحو 2458–2446 ق.م
+person,39,about,"Sahure (also Sahura, meaning ""He who is close to Re"") was a pharaoh of ancient Egypt and the second ruler of the Fifth Dynasty. He reigned for about 13 years in the early 25th century BC during the Old Kingdom Period.",ساحورع (أي «القريب من رع») فرعون من مصر القديمة، وثاني حكام الأسرة الخامسة. حكم نحو 13 عامًا في أوائل القرن الخامس والعشرين ق.م خلال عصر الدولة القديمة.
+person,28,person_name,Seneb,سنب
+person,28,role,Court official and funerary priest,موظف في البلاط وكاهن جنائزي
+person,28,dynasty,Late 5th or early 6th Dynasty,أواخر الأسرة الخامسة أو أوائل السادسة
+person,28,about,Seneb was an Old Kingdom court official who oversaw the royal wardrobe and served in the funerary cults of Khufu and Djedefre. A painted statue found in his tomb at Giza shows him with his family.,سنب موظف في بلاط الدولة القديمة، أشرف على الملابس الملكية وخدم في العبادة الجنائزية لخوفو وجدف رع. ويُظهره تمثال ملوّن عُثر عليه في مقبرته بالجيزة مع أسرته.
+person,69,person_name,Senenmut,سنن موت
+person,69,role,Steward of Hatshepsut and architect of her temple,مدير بيت حتشبسوت ومهندس معبدها
+person,69,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,69,about,Senenmut was the chief steward of Hatshepsut and tutor of her daughter Neferure. He is credited with designing her temple at Deir el-Bahari.,سنن موت كبير مديري بيت حتشبسوت ومعلّم ابنتها نفرو رع، ويُنسب إليه تصميم معبدها في الدير البحري.
+person,49,person_name,Senusret I,سنوسرت الأول
+person,49,role,Pharaoh,فرعون
+person,49,dynasty,12th Dynasty,الأسرة الثانية عشرة
+person,49,death_text,c. 1926 BC,نحو 1926 ق.م
+person,49,reign_text,c. 1971–1926 BC,نحو 1971–1926 ق.م
+person,49,about,"Senusret I (Middle Egyptian: z-n-wsrt; /suʀ nij ˈwas.ɾiʔ/) also anglicized as Sesostris I and Senwosret I (died c. 1926 BC) was the second king of the 12th Dynasty of Egypt, and was one of the most powerful kings of the dynasty. He was the son of Amenemhat I.",سنوسرت الأول (ويُعرف أيضًا بسيزوستريس الأول؛ توفي نحو 1926 ق.م) ثاني ملوك الأسرة الثانية عشرة في مصر، ومن أقوى ملوكها. وهو ابن أمنمحات الأول.
+person,42,person_name,Senusret III,سنوسرت الثالث
+person,42,role,Pharaoh,فرعون
+person,42,dynasty,12th Dynasty,الأسرة الثانية عشرة
+person,42,death_text,c. 1839 BC,نحو 1839 ق.م
+person,42,reign_text,c. 1878–1839 BC,نحو 1878–1839 ق.م
+person,42,about,"Khakaure Senusret III (also written as Senwosret III or the hellenised form, Sesostris III; died c. 1839 BC) was the fifth king of the late 12th Dynasty of the Egyptian Middle Kingdom. His military campaigns gave rise to an era of peace and economic prosperity that reduced the power of regional rulers and led to a revival in craftwork, trade, and urban development.",خع كاو رع سنوسرت الثالث (ويُعرف بالصيغة الإغريقية سيزوستريس الثالث؛ توفي نحو 1839 ق.م) خامس ملوك أواخر الأسرة الثانية عشرة في الدولة الوسطى. أسفرت حملاته العسكرية عن عصر من السلام والرخاء الاقتصادي قلّص نفوذ حكام الأقاليم، وأدى إلى نهضة في الحرف والتجارة والعمران.
+person,60,person_name,Seqenenre Tao,سقنن رع تاعا
+person,60,role,pharaoh,فرعون
+person,60,dynasty,Seventeenth Dynasty,الأسرة السابعة عشرة
+person,60,reign_text,may have risen to power in the decade ending in 1560 BC or in 1558 BC,ربما تولى الحكم في العقد المنتهي عام 1560 ق.م أو عام 1558 ق.م
+person,60,about,Pharaoh of the Seventeenth Dynasty who led military efforts against the Hyksos.,فرعون من الأسرة السابعة عشرة قاد الجهود العسكرية ضد الهكسوس.
+person,47,person_name,Seti I,سيتي الأول
+person,47,role,pharaoh,فرعون
+person,47,dynasty,Nineteenth Dynasty,الأسرة التاسعة عشرة
+person,47,death_text,c. 1279 BC,نحو 1279 ق.م
+person,47,reign_text,1290 BC to 1279 BC,من 1290 إلى 1279 ق.م
+person,47,about,The second pharaoh of the Nineteenth Dynasty of Egypt who ruled during the New Kingdom.,ثاني فراعنة الأسرة التاسعة عشرة في مصر، حكم في عصر الدولة الحديثة.
+person,14,person_name,Seti II,سيتي الثاني
+person,14,role,pharaoh,فرعون
+person,14,dynasty,Nineteenth Dynasty,الأسرة التاسعة عشرة
+person,14,death_text,c. 1197 BC,نحو 1197 ق.م
+person,14,reign_text,c. 1203 BC to 1197 BC,نحو 1203 إلى 1197 ق.م
+person,14,about,The fifth pharaoh of the Nineteenth Dynasty of Egypt.,خامس فراعنة الأسرة التاسعة عشرة في مصر.
+person,92,person_name,Setnakhte,ست نخت
+person,92,role,Pharaoh,فرعون
+person,92,dynasty,20th Dynasty,الأسرة العشرون
+person,92,about,Setnakhte founded the 20th Dynasty and was the father of Ramesses III.,أسس ست نخت الأسرة العشرين، وكان والد رمسيس الثالث.
+person,25,person_name,Shepenupet II,شبنوبت الثانية
+person,25,role,Princess and Divine Adoratrice of Amun,أميرة ومتعبدة إلهية لآمون
+person,25,dynasty,25th Dynasty,الأسرة الخامسة والعشرون
+person,25,about,"Shepenupet II (alt. Shepenwepet II, prenomen: Henutneferumut Irietre) was an ancient Egyptian princess of the 25th Dynasty who served as the high priestess, the Divine Adoratrice of Amun, from around 700 BC to 650 BC.",شبنوبت الثانية (واسم تتويجها حنوت نفرو موت إيريت رع) أميرة مصرية قديمة من الأسرة الخامسة والعشرين، شغلت منصب كبيرة الكاهنات والمتعبدة الإلهية لآمون من نحو 700 إلى 650 ق.م.
+person,54,person_name,Siptah,سبتاح
+person,54,role,ruler,حاكم
+person,54,dynasty,Nineteenth Dynasty,الأسرة التاسعة عشرة
+person,54,reign_text,almost six years,نحو ست سنوات
+person,54,about,The penultimate ruler of the Nineteenth Dynasty of Egypt.,قبل الأخير من حكام الأسرة التاسعة عشرة في مصر.
+person,52,person_name,Sithathoriunet,سات حتحور إيونت
+person,52,role,king's daughter,ابنة الملك
+person,52,dynasty,Twelfth Dynasty,الأسرة الثانية عشرة
+person,52,about,"An ancient Egyptian princess of the Twelfth Dynasty, known for her rich burial treasure found at El Lahun.",أميرة مصرية قديمة من الأسرة الثانية عشرة، تشتهر بكنزها الجنائزي الثري الذي عُثر عليه في اللاهون.
+person,30,person_name,Sneferu,سنفرو
+person,30,role,Pharaoh,فرعون
+person,30,dynasty,4th Dynasty,الأسرة الرابعة
+person,30,reign_text,c. 2613–2589 BC,نحو 2613–2589 ق.م
+person,30,about,"Sneferu or Soris (c. 2600 BC) was an ancient Egyptian monarch and the first pharaoh of the Fourth Dynasty of Egypt, during the earlier half of the Old Kingdom period (26th century BC). He introduced major innovations in the design and construction of pyramids, and at least three of his pyramids survive to this day.",سنفرو (نحو 2600 ق.م) ملك مصري قديم، وأول فراعنة الأسرة الرابعة في النصف الأول من عصر الدولة القديمة (القرن السادس والعشرون ق.م). أدخل ابتكارات كبرى في تصميم الأهرام وبنائها، ولا يزال ثلاثة على الأقل من أهرامه قائمة حتى اليوم.
+person,33,person_name,Sobekemsaf I,سوبك إم ساف الأول
+person,33,role,Pharaoh,فرعون
+person,33,dynasty,17th Dynasty,الأسرة السابعة عشرة
+person,33,about,Sekhemre Wadjkhaw Sobekemsaf I was a pharaoh of Egypt during the 17th Dynasty in the Second Intermediate Period because both he and Sobekemsaf II were the predecessors of Nubkheperre Intef who was certainly a Theban 17th dynasty king.,سخم رع واج خاو سوبك إم ساف الأول فرعون من الأسرة السابعة عشرة في عصر الانتقال الثاني، إذ كان هو وسوبك إم ساف الثاني سابقَين لنوب خبر رع إنتف، الذي كان بالتأكيد ملكًا طيبيًا من الأسرة السابعة عشرة.
+person,15,person_name,Taharqa,طهرقا
+person,15,role,pharaoh,فرعون
+person,15,dynasty,Twenty-fifth Dynasty,الأسرة الخامسة والعشرون
+person,15,death_text,664 BC,664 ق.م
+person,15,reign_text,690 to 664 BC,من 690 إلى 664 ق.م
+person,15,about,"Taharqa, also spelled Taharka or Taharqo (Neo-Assyrian Akkadian: 𒁹𒋻𒄣𒌑, romanized: Tarqû; Hebrew: תִּרְהָקָה, romanized: Tīrhāqā; Manetho's Τάρακος, Tárakos; Strabo's Τεαρκὼ, Tearkṑ, Septuagint's Θαρακὰ, Tharakà), was a pharaoh of the Twenty-fifth Dynasty of Egypt and qore (king) of the Kingdom of Kush (present day Sudan) from 690 to 664 BC. He was one of the Black Pharaohs – also called Nubian or Kushite Pharaohs – who ruled over Egypt for nearly a century.",طهرقا فرعون من الأسرة الخامسة والعشرين في مصر، وملك (قوري) مملكة كوش (السودان حاليًا) من 690 إلى 664 ق.م. وكان من «الفراعنة السود»، ويُسمَّون أيضًا الفراعنة النوبيين أو الكوشيين، الذين حكموا مصر قرابة قرن.
+person,90,person_name,Teti,تيتي
+person,90,role,Pharaoh,فرعون
+person,90,dynasty,6th Dynasty,الأسرة السادسة
+person,90,reign_text,c. 2345–2333 BC,نحو 2345–2333 ق.م
+person,90,about,Teti was the first king of the 6th Dynasty.,تيتي أول ملوك الأسرة السادسة.
+person,4,person_name,Thutmose I,تحتمس الأول
+person,4,role,Pharaoh,فرعون
+person,4,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,4,death_text,c. 1493 BC,نحو 1493 ق.م
+person,4,reign_text,c. 1506–1493 BC,نحو 1506–1493 ق.م
+person,4,about,"Thutmose I (also written as Thutmosis, Tuthmosis, or Thothmes in older history works of Latinized Greek; Ancient Egyptian: ḏḥwti.ms(.w): ""Born of Thoth"") was the third pharaoh of the 18th Dynasty of Egypt. He ascended to the throne after the death of the previous king, Amenhotep I.",تحتمس الأول (بالمصرية القديمة: جحوتي-مس، أي «المولود من جحوتي») ثالث فراعنة الأسرة الثامنة عشرة في مصر. اعتلى العرش بعد وفاة الملك السابق أمنحتب الأول.
+person,61,person_name,Thutmose II,تحتمس الثاني
+person,61,role,pharaoh,فرعون
+person,61,dynasty,Eighteenth Dynasty,الأسرة الثامنة عشرة
+person,61,reign_text,1493 to 1479 BC (Low Chronology),من 1493 إلى 1479 ق.م (التأريخ المنخفض)
+person,61,about,Fourth pharaoh of the Eighteenth Dynasty.,رابع فراعنة الأسرة الثامنة عشرة.
+person,5,person_name,Thutmose III,تحتمس الثالث
+person,5,role,pharaoh,فرعون
+person,5,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,5,birth_text,c. 1485 BC,نحو 1485 ق.م
+person,5,death_text,11 March 1425 BC,11 مارس 1425 ق.م
+person,5,reign_text,1479 BC to 1425 BC,من 1479 إلى 1425 ق.م
+person,5,about,"Thutmose III (also written as Thutmosis, Tuthmosis, or Thothmes in older history works in Latinized Greek; Ancient Egyptian: 𓅝𓄟𓄤𓆣 or ḏḥwti.ms(.w): ""Born of Thoth"": c. 1485 BC – 11 March 1425 BC), sometimes called Thutmose the Great, was the fifth pharaoh of the 18th Dynasty of Egypt. He is regarded as one of the greatest warriors, military commanders, and military strategists of his time; as Egypt's preeminent warrior pharaoh and conqueror; and as a dominant figure in the New Kingdom period. Technically, Thutmose III ruled Egypt from 28 April 1479 BC until his death on 11 March 1425 BC. However, for the first 22 years of his reign he was coregent with his stepmother and aunt, Hatshepsut, who was named pharaoh. He became sole ruler after Hatshepsut's death around 1458 BC. Thutmose III conducted between 17 and 20 military campaigns, all victorious, which brought ancient Egypt's empire to its zenith. They are detailed in the inscriptions known as the Annals of Thutmose III. He also created the ancient Egyptian navy, the first navy in the ancient world. Historian Richard Gabriel called him the ""Napoleon of Egypt"". Two years before his own death, and after the death of his firstborn son and heir Amenemhat, Thutmose III appointed a later son, Amenhotep II, as junior co-regent and successor-in-waiting.",تحتمس الثالث (بالمصرية القديمة: جحوتي-مس، أي «المولود من جحوتي»؛ نحو 1485 ق.م – 11 مارس 1425 ق.م)، ويُسمّى أحيانًا تحتمس العظيم، خامس فراعنة الأسرة الثامنة عشرة في مصر. يُعد من أعظم المحاربين والقادة والاستراتيجيين العسكريين في عصره، وأبرز الفراعنة المحاربين والفاتحين في مصر، وشخصية محورية في عصر الدولة الحديثة. حكم مصر رسميًا من 28 أبريل 1479 ق.م حتى وفاته في 11 مارس 1425 ق.م، لكنه كان في أول 22 عامًا من حكمه شريكًا في الحكم مع زوجة أبيه وعمته حتشبسوت التي نُصّبت فرعونًا، ثم انفرد بالحكم بعد وفاتها نحو 1458 ق.م. قاد ما بين 17 و20 حملة عسكرية انتصر فيها جميعًا، فبلغت الإمبراطورية المصرية القديمة ذروتها، وهي مفصّلة في النقوش المعروفة بحوليات تحتمس الثالث. كما أنشأ البحرية المصرية القديمة، أول بحرية في العالم القديم، وسمّاه المؤرخ ريتشارد جابرييل «نابليون مصر». وقبل وفاته بعامين، وبعد وفاة ابنه البكر ووريثه أمنمحات، عيّن ابنًا آخر هو أمنحتب الثاني شريكًا أصغر في الحكم ووليًا للعهد.
+person,11,person_name,Thutmose IV,تحتمس الرابع
+person,11,role,pharaoh,فرعون
+person,11,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,11,birth_text,c. 1420 BC,نحو 1420 ق.م
+person,11,death_text,c. 1391 BC,نحو 1391 ق.م
+person,11,reign_text,1401 to 1391 BC,من 1401 إلى 1391 ق.م
+person,11,about,"Eighth pharaoh of the 18th Dynasty, famous for restoring the Great Sphinx of Giza.",ثامن فراعنة الأسرة الثامنة عشرة، اشتهر بترميم أبي الهول بالجيزة.
+person,88,person_name,Ti (official),تي (الموظف)
+person,88,role,Royal official of the 5th Dynasty,موظف ملكي من الأسرة الخامسة
+person,88,dynasty,5th Dynasty,الأسرة الخامسة
+person,88,about,Ti was a high official in charge of royal pyramids and sun temples.,تي موظف رفيع كان مسؤولًا عن الأهرام الملكية ومعابد الشمس.
+person,76,person_name,Tiberius,تيبيريوس
+person,76,role,Roman emperor,إمبراطور روماني
+person,76,dynasty,Julio-Claudian Dynasty,الأسرة اليوليوكلودية
+person,76,birth_text,16 November 42 BC,16 نوفمبر 42 ق.م
+person,76,death_text,16 March 37 AD,16 مارس 37 م
+person,76,reign_text,14–37 AD,14–37 م
+person,76,about,Tiberius was the second Roman emperor. The great outer hypostyle hall of the Temple of Hathor at Dendera was built under him.,تيبيريوس ثاني الأباطرة الرومان. وفي عهده بُني بهو الأعمدة الخارجي الكبير لمعبد حتحور في دندرة.
+person,56,person_name,Tiye,تي (الملكة)
+person,56,role,Great Royal Wife,الزوجة الملكية العظمى
+person,56,dynasty,18th Dynasty of Egypt,الأسرة الثامنة عشرة في مصر
+person,56,birth_text,c. 1398 BC,نحو 1398 ق.م
+person,56,death_text,c. 1338 BC,نحو 1338 ق.م
+person,56,reign_text,c. 1390 - c. 1353 BC,نحو 1390 – نحو 1353 ق.م
+person,56,about,"Great Royal Wife of Amenhotep III, mother of Akhenaten, known for her strong political influence at court.",الزوجة الملكية العظمى لأمنحتب الثالث ووالدة إخناتون، عُرفت بنفوذها السياسي القوي في البلاط.
+person,73,person_name,Trajan,تراجان
+person,73,role,Roman emperor,إمبراطور روماني
+person,73,dynasty,Nerva–Antonine Dynasty,الأسرة النرفية الأنطونينية
+person,73,birth_text,18 September 53 AD,18 سبتمبر 53 م
+person,73,death_text,8 August 117 AD,8 أغسطس 117 م
+person,73,reign_text,98–117 AD,98–117 م
+person,73,about,"Trajan was a Roman emperor who appears making offerings to Egyptian gods at Dendera, on the northern gateway and in the Roman birth house.",تراجان إمبراطور روماني يظهر وهو يقدّم القرابين للآلهة المصرية في دندرة، على البوابة الشمالية وفي بيت الولادة الروماني.
+person,12,person_name,Tutankhamun,توت عنخ آمون
+person,12,role,Pharaoh,فرعون
+person,12,dynasty,18th Dynasty,الأسرة الثامنة عشرة
+person,12,birth_text,c. 1342 BC,نحو 1342 ق.م
+person,12,death_text,c. 1323 BC,نحو 1323 ق.م
+person,12,reign_text,c. 1332–1323 BC,نحو 1332–1323 ق.م
+person,12,about,"Tutankhamun or Tutankhamen (Ancient Egyptian: twt-ꜥnḫ-jmn; c. 1342 BC – c. 1323 BC), was the third to last pharaoh of the Eighteenth Dynasty of ancient Egypt, who ruled c. 1332 – 1323 BC, dying at about the age of 19. Born Tutankhaten, his administration restored the traditional polytheistic form of ancient Egyptian religion, undoing a previous shift to the religion known as Atenism.",توت عنخ آمون (بالمصرية القديمة: توت-عنخ-إمن؛ نحو 1342 – نحو 1323 ق.م) ثالث فراعنة الأسرة الثامنة عشرة من آخرها في مصر القديمة، حكم نحو 1332–1323 ق.م وتوفي في نحو التاسعة عشرة من عمره. وُلد باسم توت عنخ آتون، وأعادت إدارته الديانة المصرية التقليدية متعددة الآلهة، متراجعةً عن التحول السابق إلى الديانة المعروفة بعبادة آتون.
+person,93,person_name,Twosret,تاوسرت
+person,93,role,Pharaoh,فرعون
+person,93,dynasty,19th Dynasty,الأسرة التاسعة عشرة
+person,93,about,Twosret was the last ruler of the 19th Dynasty and one of the few women to rule Egypt as pharaoh.,تاوسرت آخر حكام الأسرة التاسعة عشرة، ومن النساء القليلات اللاتي حكمن مصر فرعونًا.
+person,89,person_name,Unas,أوناس
+person,89,role,Pharaoh,فرعون
+person,89,dynasty,5th Dynasty,الأسرة الخامسة
+person,89,reign_text,c. 2375–2345 BC,نحو 2375–2345 ق.م
+person,89,about,Unas was the last king of the 5th Dynasty.,أوناس آخر ملوك الأسرة الخامسة.
+person,91,person_name,Victor Loret,فيكتور لوريه
+person,91,role,French Egyptologist,عالم مصريات فرنسي
+person,91,birth_text,1 September 1859 AD,1 سبتمبر 1859 م
+person,91,death_text,3 February 1946 AD,3 فبراير 1946 م
+person,91,about,Victor Loret was a French Egyptologist who found the tombs of Thutmose III (KV34) and Amenhotep II (KV35) in 1898.,فيكتور لوريه عالم مصريات فرنسي اكتشف مقبرتي تحتمس الثالث (KV34) وأمنحتب الثاني (KV35) عام 1898.

@@ -54,8 +54,7 @@ if "$backend_only"; then
 fi
 cp -r frontend "$package/site"
 printf '%s\n' "$revision" > "$package/site/release.txt"
-az storage blob upload-batch --account-name "$storage" --auth-mode key \
-  --destination '$web' --source "$(winpath "$package/site")" --overwrite true --output none
+bash Backend/publish_frontend.sh "$package/site" --account-name "$storage" --auth-mode key
 published="$(curl --fail --silent --show-error "${site%/}/release.txt?v=$revision")"
 [[ "$published" == "$revision" ]]
 echo "Verified Azure API and website release $revision at $site"

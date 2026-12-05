@@ -5,6 +5,9 @@
   const ORIGIN_KEY = "udjat-flight-origin";
   const DATE_KEY = "udjat-flight-date";
   const PLANE = '<svg class="i-ticket" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 7.2a1.6 1.6 0 0 1 1 3L4.6 16.4 2.5 13.5Z"/><path d="m8.5 11.6-3-4.4 2-.7 5.3 2.7M10.6 14.8l1.6 4.7 2-.7 1-5.6"/><path d="M3 21h18"/></svg>';
+  // a small airliner seen from above, nose to the right (drawn for Udjat)
+  const JET = '<svg class="fl-jet" viewBox="0 0 32 32" aria-hidden="true"><path d="M30 16c0-1-1-1.6-2.2-1.6h-7.1L13.6 4.2h-2.8l3.5 10.2H8.6L6 11H3.8l1.6 5-1.6 5H6l2.6-3.4h5.7l-3.5 10.2h2.8l7.1-10.2h7.1C29 17.6 30 17 30 16Z"/></svg>';
+  const SKY = `<div class="fl-sky" aria-hidden="true"><span class="fl-cloud c1"></span><span class="fl-cloud c2"></span><span class="fl-cloud c3"></span><span class="fl-flight"><span class="fl-trail"></span>${JET}</span></div>`;
   const AIRPORTS = [
     ["Jeddah", "JED"], ["Riyadh", "RUH"], ["Dammam", "DMM"], ["Medina", "MED"], ["Dubai", "DXB"], ["Abu Dhabi", "AUH"],
     ["Sharjah", "SHJ"], ["Doha", "DOH"], ["Kuwait", "KWI"], ["Bahrain", "BAH"], ["Muscat", "MCT"], ["Amman", "AMM"],
@@ -21,6 +24,8 @@
     ["Luxor", "LXR"], ["Aswan", "ASW"],
   ];
 
+  const AIRPORT_AR = { CAI: "مطار القاهرة الدولي", SPX: "مطار سفنكس الدولي", LXR: "مطار الأقصر الدولي", ASW: "مطار أسوان الدولي",
+    ABS: "مطار أبو سمبل", HBE: "مطار برج العرب الدولي", HRG: "مطار الغردقة الدولي", SSH: "مطار شرم الشيخ الدولي" };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n, cur) => `${Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 })} ${esc(cur)}`;
   const safeUrl = (v) => (typeof v === "string" && /^https:\/\//i.test(v) ? v : null);
@@ -75,7 +80,7 @@
 
     el.hidden = false;
     el.classList.add("flight-card");
-    el.innerHTML = `
+    el.innerHTML = `${SKY}
       <div class="ticket-head">${PLANE}<h2>${esc(opts.title || (opts.compact ? L("Flights for this trip", "رحلات الطيران لهذه الرحلة") : L("Flights", "الطيران")))}</h2></div>
       <p class="ticket-note fl-airports" data-airports>${L("Finding the nearest airport…", "جاري البحث عن أقرب مطار…")}</p>
       <form class="fl-form${opts.museums ? " with-to" : ""}" novalidate>
@@ -102,14 +107,17 @@
     const showErr = (msg) => { errEl.textContent = msg; errEl.hidden = !msg; };
     form.addEventListener("input", () => showErr(""));
 
+    let destCodes = [];
     const showAirports = () => {
       const want = museumId;
+      destCodes = [];
       getJson(opts.apiBase, `/flights/airports/${encodeURIComponent(want)}`, ctl.signal)
         .then((list) => {
           const box = el.querySelector("[data-airports]");
           if (!box || want !== museumId) return;
+          destCodes = (list || []).map((a) => a.code);
           box.textContent = list?.length
-            ? `${L("Nearest airport", "أقرب مطار")}: ${list.map((a) => `${a.name} (${a.code})`).join(L(" or ", " أو "))}`
+            ? `${L("Nearest airport", "أقرب مطار")}: ${list.map((a) => `${ar ? AIRPORT_AR[a.code] || a.name : a.name} (${a.code})`).join(L(" or ", " أو "))}`
             : L("No airport is set for this site yet.", "لم يُحدَّد مطار لهذا الموقع بعد.");
         })
         .catch(() => { const box = el.querySelector("[data-airports]"); if (box) box.textContent = ""; });
@@ -129,7 +137,12 @@
       const mine = ++request;
       const btn = form.querySelector("button");
       btn.disabled = true;
-      out.innerHTML = `<p class="ticket-note">${L("Searching flights… this can take up to 20 seconds.", "جاري البحث عن الرحلات… قد يستغرق ذلك حتى 20 ثانية.")}</p>`;
+      out.innerHTML = `<div class="fl-loading" role="status">
+          <b class="fl-code">${esc(origin)}</b>
+          <span class="fl-route" aria-hidden="true"><span class="fl-dash"></span><span class="fl-route-jet">${JET}</span></span>
+          <b class="fl-code">${esc(destCodes.filter((c) => c !== origin).join(" · ") || "…")}</b>
+          <small>${L("Searching flights… this can take up to 20 seconds.", "جاري البحث عن الرحلات… قد يستغرق ذلك حتى 20 ثانية.")}</small>
+        </div>`;
       const q = new URLSearchParams({ origin, museum_id: museumId, outbound_date: dep, adults: "1", currency: cur });
       if (ret) q.set("return_date", ret);
       try {
@@ -153,12 +166,12 @@
         return;
       }
       const kind = data.round_trip ? L("round trip", "ذهاب وعودة") : L("one way", "ذهاب فقط");
-      const rows = list.map((f) => {
+      const rows = list.map((f, idx) => {
         const stops = f.stops === 0 ? L("Direct", "مباشر")
           : `${f.stops} ${f.stops === 1 ? L("stop", "توقف") : L("stops", "توقفات")}${f.layovers?.length ? ` (${esc(f.layovers.join(", "))})` : ""}`;
         const book = safeUrl(f.book_url) || more;
         const logo = safeUrl(f.airline_logo);
-        return `<div class="fl-row">
+        return `<div class="fl-row" style="--i:${idx}"><span class="fl-row-jet" aria-hidden="true">${JET}</span>
           ${logo ? `<img class="fl-logo" src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
           <div class="fl-main"><b>${esc(f.airline)}${hhmm(f.depart_time) ? ` · ${esc(hhmm(f.depart_time))} → ${esc(hhmm(f.arrive_time))}` : ""}</b>
             <small>${stops}${f.duration ? ` · ${esc(f.duration)}` : ""} · ${esc(f.from_code || "")} → ${esc(f.to_code || "")}</small></div>

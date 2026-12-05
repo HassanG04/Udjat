@@ -97,9 +97,109 @@ const CITY_AR = {
   Edfu: "إدفو",
   Aswan: "أسوان",
   "Abu Simbel": "أبو سمبل",
+  Qena: "قنا",
+  Egypt: "مصر",
 };
 const cityLabel = (name) => (currentLang === "ar" ? CITY_AR[name] || name : name);
 const t = (key) => I18N[currentLang]?.[key] ?? I18N.en[key] ?? key;
+
+
+/* ---------------------------------------------------------------- Arabic for the rest of the interface
+   Some labels are written in English inside the page templates (cards, hotel and place details, Google opening
+   hours...). In Arabic, every text that appears on the page is checked against these phrases, the catalog
+   translations (data_ar.js) and the city names, and swapped. Hotel and restaurant names and street addresses stay
+   as their owners wrote them. */
+const UI_AR = {
+  "Speaks": "تتحدث", "Hotel": "فندق", "hotel": "فندق", "Vacation rental": "إيجار لقضاء العطلات", "Hotel page": "صفحة الفندق",
+  "Book hotel ↗": "احجز الفندق ↗", "Restaurant": "مطعم", "Breakfast": "إفطار", "Restaurant page": "صفحة المطعم",
+  "Activity page": "صفحة النشاط", "Menu / Website ↗": "القائمة / الموقع ↗", "Website ↗": "الموقع ↗", "Directions ↗": "الاتجاهات ↗",
+  "Price not available": "السعر غير متاح", "Photo not found": "لا توجد صورة", "Place": "مكان", "male": "ذكر", "female": "أنثى",
+  "No hotels found near this site.": "لا توجد فنادق قريبة من هذا الموقع.",
+  "No restaurants found near this site yet.": "لا توجد مطاعم قريبة من هذا الموقع بعد.",
+  "No artifacts recorded for this site yet.": "لا توجد قطع أثرية مسجلة لهذا الموقع بعد.",
+  "No people recorded for this site yet.": "لا توجد شخصيات مسجلة لهذا الموقع بعد.",
+  "Tourist attraction": "معلم سياحي", "Tour operator": "منظم رحلات", "Travel agency": "وكالة سفر", "Park": "حديقة",
+  "Boat tour agency": "وكالة رحلات نيلية", "Tour agency": "وكالة رحلات", "Local attraction": "معلم محلي", "Waterfront walk": "ممشى على الماء",
+  "Ancient monument": "أثر قديم", "Landmark experience": "تجربة في معلم شهير", "Park nature": "حدائق وطبيعة", "Museum heritage": "متحف وتراث",
+  "Archaeological site": "موقع أثري", "Market bazaar": "سوق وبازار",
+  "Egyptian restaurant": "مطعم مصري", "Seafood restaurant": "مطعم مأكولات بحرية", "Fast food restaurant": "مطعم وجبات سريعة",
+  "Barbecue restaurant": "مطعم مشويات", "Italian restaurant": "مطعم إيطالي", "Eclectic restaurant": "مطعم متنوع", "Koshari restaurant": "مطعم كشري",
+  "Family restaurant": "مطعم عائلي", "Buffet restaurant": "مطعم بوفيه", "Mediterranean restaurant": "مطعم متوسطي", "Arab restaurant": "مطعم عربي",
+  "Meat dish restaurant": "مطعم لحوم", "Pizza restaurant": "مطعم بيتزا", "Fish & chips restaurant": "مطعم سمك وبطاطس", "Haute French restaurant": "مطعم فرنسي راقٍ",
+  "Western restaurant": "مطعم غربي", "Lebanese restaurant": "مطعم لبناني", "Fine dining restaurant": "مطعم فاخر", "American restaurant": "مطعم أمريكي",
+  "Coffee shop": "مقهى", "Nubian restaurant": "مطعم نوبي", "Cafe & restaurant": "مقهى ومطعم", "Chicken restaurant": "مطعم دجاج",
+  "Fusion restaurant": "مطعم فيوجن", "Chinese restaurant": "مطعم صيني", "Dessert restaurant": "محل حلويات",
+  "EGP": "ج.م", "USD": "دولار", "EUR": "يورو",
+  // ticket notes from tickets.js
+  "One ticket covers both temples (Ramesses II and Nefertari). Prices from the Ministry list of Nov 2024.": "تذكرة واحدة تشمل المعبدين (رمسيس الثاني ونفرتاري). الأسعار من قائمة الوزارة الصادرة في نوفمبر 2024.",
+  "Prices from the Ministry list of Nov 2024.": "الأسعار من قائمة الوزارة الصادرة في نوفمبر 2024.",
+  "Prices from 1 Nov 2026. Foreign residents of Egypt: adult 920, student 460. Egyptian children and seniors 60+: 110.": "الأسعار اعتبارًا من 1 نوفمبر 2026. الأجانب المقيمون في مصر: البالغ 920، الطالب 460. الأطفال المصريون وكبار السن 60+: 110.",
+  "General entry to the plateau. Extra tickets: inside the Great Pyramid (Egyptian 100/50, foreign 1000/500), Khafre and Menkaure pyramids (30/10, 280/140), Tomb of Meresankh III (20/5, 200/100). Prices from the Ministry list of Nov 2024.": "الدخول العام للهضبة. تذاكر إضافية: داخل الهرم الأكبر (للمصريين 100/50، للأجانب 1000/500)، هرما خفرع ومنكاورع (30/10، 280/140)، مقبرة مرس عنخ الثالثة (20/5، 200/100). الأسعار من قائمة الوزارة الصادرة في نوفمبر 2024.",
+  "Free for Egyptian seniors 60+ and children under 6.": "مجاني للمصريين من كبار السن 60+ والأطفال دون 6 سنوات.",
+  "Temple of Mut is a separate ticket (Egyptian 10/5, foreign 200/100). Sound and Light show is extra. Egyptian prices from the Ministry list of Nov 2024.": "معبد موت بتذكرة منفصلة (للمصريين 10/5، للأجانب 200/100). عرض الصوت والضوء بتذكرة إضافية. أسعار المصريين من قائمة الوزارة الصادرة في نوفمبر 2024.",
+  "Open until 8 pm. Prices from the Ministry list of Nov 2024.": "مفتوح حتى 8 مساءً. الأسعار من قائمة الوزارة الصادرة في نوفمبر 2024.",
+  "Children under 6 free. A price increase is planned from 1 Apr 2027 (amounts not yet announced).": "مجاني للأطفال دون 6 سنوات. زيادة في الأسعار مقررة اعتبارًا من 1 أبريل 2027 (لم تُعلن قيمتها بعد).",
+};
+const AR_DAYS = { Daily: "يوميًا", Mon: "الاثنين", Tue: "الثلاثاء", Wed: "الأربعاء", Thu: "الخميس", Fri: "الجمعة", Sat: "السبت", Sun: "الأحد" };
+const arHours = (t) => t.replace(/\b(Daily|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g, (d) => AR_DAYS[d])
+  .replace(/Open 24 hours/g, "مفتوح 24 ساعة").replace(/\bClosed\b/g, "مغلق").replace(/\bAM\b/g, "ص").replace(/\bPM\b/g, "م").replace(/;/g, "؛");
+const arWord = (v) => UI_AR[v] || window.UDJAT_AR?.[v] || CITY_AR[v] || null;
+const arCur = (c) => UI_AR[c] || c;
+const UI_AR_RE = [
+  [/^(\d[\d,.]*) artifacts?$/, (m, n) => `${n} قطعة أثرية`],
+  [/^(\d[\d,.]*) people$/, (m, n) => `${n} شخصية`],
+  [/^([\d.,]+) km from the museum$/, (m, n) => `على بعد ${n} كم من المتحف`],
+  [/^([\d.,]+) km away$/, (m, n) => `على بعد ${n} كم`],
+  [/^([\d.,]+) km$/, (m, n) => `${n} كم`],
+  [/^([\d,]+) reviews?$/, (m, n) => `${n} مراجعة`],
+  [/^(\d+) beds?$/, (m, n) => `${n} ${Number(n) === 1 ? "سرير" : "أسرّة"}`],
+  [/^Near (.+)$/, (m, x) => `بالقرب من ${x}`],
+  [/^Photo: (.+)$/, (m, x) => `الصورة: ${x}`],
+  [/^(.*\d)\s+(EGP|USD|EUR)$/, (m, n, c) => `${n} ${arCur(c)}`],
+  [/^(?:Daily|Mon|Tue|Wed|Thu|Fri|Sat|Sun):.*$/s, (m) => arHours(m)],
+  // Google place descriptions written by the data pipeline
+  [/^(.+?) \((.+?)\) located at (.+?) near (.+) \(([\d.]+) km away\), rated ([\d.]+)\/5 from ([\d,]+) reviews\.\s*(?:Hours: (.+))?$/s,
+    (m, name, kind, addr, near, km, r, n, hours) => `${name} (${arWord(kind.replace(/^\w/, (c) => c.toUpperCase())) || kind}) يقع في ${addr}، بالقرب من ${arWord(near) || near} (على بعد ${km} كم)، بتقييم ${r}/5 من ${n} مراجعة.${hours ? ` المواعيد: ${arHours(hours)}` : ""}`],
+  [/^(.+?) is an? (.+?) located at (.+?) near (.+) \(([\d.]+) km away\), rated ([\d.]+)\/5 from ([\d,]+) reviews\.\s*(?:Hours: (.+))?$/s,
+    (m, name, kind, addr, near, km, r, n, hours) => `${name}، ${arWord(kind.replace(/^\w/, (c) => c.toUpperCase())) || kind}، يقع في ${addr}، بالقرب من ${arWord(near) || near} (على بعد ${km} كم)، بتقييم ${r}/5 من ${n} مراجعة.${hours ? ` المواعيد: ${arHours(hours)}` : ""}`],
+];
+function arText(text) {
+  const k = text.trim();
+  if (!k || !/[A-Za-z]/.test(k)) return null;
+  const hit = arWord(k);
+  if (hit) return text.replace(k, hit);
+  for (const [re, fn] of UI_AR_RE) {
+    if (re.test(k)) return text.replace(k, k.replace(re, fn));
+  }
+  if (/\d\+?\s(USD|EGP|EUR)\b/.test(k)) return text.replace(k, k.replace(/(\d[\d,.]*\+?)\s(USD|EGP|EUR)\b/g, (m, n, c) => `${n} ${arCur(c)}`));
+  if (k.includes(" · ")) {                       // "Luxor · address", "Karnak · Luxor"
+    const parts = k.split(" · "), done = parts.map((x) => arWord(x.trim()) || x);
+    if (done.some((x, i) => x !== parts[i])) return text.replace(k, done.join(" · "));
+  }
+  return null;
+}
+const AR_SKIP = "script,style,textarea,input,[contenteditable],[data-no-ar],.guide-answer,.chat-log";
+function translateTree(root) {
+  if (currentLang !== "ar" || !root) return;
+  if (root.nodeType === 3) {
+    if (root.parentElement && !root.parentElement.closest(AR_SKIP)) { const r = arText(root.nodeValue); if (r != null && r !== root.nodeValue) root.nodeValue = r; }
+    return;
+  }
+  if (root.nodeType !== 1 || root.closest?.(AR_SKIP)) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement && !n.parentElement.closest(AR_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const todo = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) todo.push(n);
+  for (const n of todo) { const r = arText(n.nodeValue); if (r != null && r !== n.nodeValue) n.nodeValue = r; }
+}
+new MutationObserver((list) => {
+  if (currentLang !== "ar") return;
+  for (const m of list) {
+    if (m.type === "characterData") translateTree(m.target);
+    else m.addedNodes.forEach(translateTree);
+  }
+}).observe(document.body, { childList: true, subtree: true, characterData: true });
 
 function syncTopbarHeight() {
   const bar = document.querySelector(".topbar");
@@ -178,7 +278,48 @@ const toStore = (path, data) => {
 };
 const storable = (path) => /^\/(museums|artifacts|people|hotels|restaurants|attractions)(\/|$|\?)/.test(path);
 
+/* ---------------------------------------------------------------- Arabic catalog data
+   data_ar.js (built from Data/Gold/gold_translation_ar.csv) is loaded only in Arabic. Names, types, dates and
+   descriptions coming from the API are swapped for their Arabic text; the English stays in <field>_en.
+   Images still look up the English name (media() maps the Arabic name back). */
+let arLoading = null;
+function ensureArabicData() {
+  if (currentLang !== "ar" || window.UDJAT_AR_REV) return Promise.resolve();
+  if (!arLoading) {
+    arLoading = new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = "data_ar.js?v=1";
+      s.onload = s.onerror = () => resolve();
+      document.head.appendChild(s);
+    }).then(() => {
+      const rev = {};
+      for (const [en, ar] of Object.entries(window.UDJAT_AR || {})) rev[ar] = en;
+      window.UDJAT_AR_REV = rev;
+    });
+  }
+  return arLoading;
+}
+const AR_FIELDS = ["museum_name", "address", "artifact_name", "artifact_type", "dynasty", "creator", "creation_date_text",
+  "material", "findspot", "about", "person_name", "role", "birth_text", "death_text", "reign_text", "name", "title"];
+const toEnglish = (v) => (window.UDJAT_AR_REV && window.UDJAT_AR_REV[v]) || v;
+function localizeAr(value, depth = 0) {
+  const dict = window.UDJAT_AR;
+  if (!dict || depth > 4 || value == null || typeof value !== "object") return value;
+  if (Array.isArray(value)) return value.map((v) => localizeAr(v, depth + 1));
+  const out = {};
+  for (const [k, v] of Object.entries(value)) out[k] = v && typeof v === "object" ? localizeAr(v, depth + 1) : v;
+  for (const f of AR_FIELDS) {
+    const v = value[f];
+    if (typeof v === "string" && dict[v.trim()]) { out[`${f}_en`] = v; out[f] = dict[v.trim()]; }
+  }
+  return out;
+}
 function api(path, opts) {
+  const pending = apiRaw(path, opts);
+  return currentLang === "ar" && window.UDJAT_AR ? pending.then((data) => localizeAr(data)) : pending;
+}
+
+function apiRaw(path, opts) {
   const cacheable = !opts && !/^\/(me|admin|auth)(\/|$|\?)/.test(path);
   if (cacheable && cache.has(path)) return cache.get(path);
   if (cacheable && storable(path)) {
@@ -398,10 +539,19 @@ const hotelRating = (h) => first(h, ["overall_rating", "rating", "hotel_rating"]
 const hotelLink = (h) => safeUrl(first(h, ["link", "url", "website"]));
 const initials = (s) => String(s || "?").replace(/\(.*?\)/g, "").split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("") || "𓂀";
 
+const FACT_AR = {
+  artifact_type: "النوع", dynasty: "الأسرة", creator: "الصانع أو صاحب القطعة", creation_date_text: "التاريخ", material: "المادة",
+  findspot: "مكان الاكتشاف", about: "نبذة", role: "الدور", birth_text: "الميلاد", death_text: "الوفاة", reign_text: "فترة الحكم",
+  city: "المدينة", governorate: "المحافظة", country: "الدولة", address: "العنوان", persona_gender: "النوع",
+  person_count: "عدد الشخصيات", artifact_count: "عدد القطع", has_photo: "صورة", about_word_count: "عدد الكلمات",
+  photo_credit: "حقوق الصورة", photo_license: "ترخيص الصورة", artifact_name: "اسم القطعة", person_name: "الاسم", museum_name: "المتحف",
+};
+const factLabel = (k) => (currentLang === "ar" && FACT_AR[k]) || pretty(k);
+const factValue = (k, v) => (currentLang === "ar" && ["city", "governorate", "country"].includes(k) ? cityLabel(v) : v);
 function extraFacts(row, skip = []) {
   return Object.entries(row)
-    .filter(([k, v]) => v != null && v !== "" && !skip.includes(k) && !HIDDEN.test(k) && String(v).length < 300)
-    .map(([k, v]) => `<div class="fact"><small>${esc(pretty(k))}</small>${esc(v)}</div>`).join("");
+    .filter(([k, v]) => v != null && v !== "" && !skip.includes(k) && !k.endsWith("_en") && !HIDDEN.test(k) && String(v).length < 300)
+    .map(([k, v]) => `<div class="fact"><small>${esc(factLabel(k))}</small>${esc(factValue(k, v))}</div>`).join("");
 }
 
 /* ================================================================ images from Wikipedia */
@@ -453,7 +603,7 @@ async function wikiImage(name, sources) {
    options.wiki  false = never guess a photo from Wikipedia (people: a guess can show the wrong person)
    options.empty text shown when there is no photo */
 const media = (name, cls = "", sources = "", { src = null, wiki = true, empty = "" } = {}) =>
-  `<div class="media ${cls}" data-img="${esc(name)}" data-sources="${esc(sources)}"${safeUrl(src) ? ` data-src="${esc(src)}"` : ""}${wiki ? "" : ' data-nowiki="1"'}${empty ? ` data-empty="${esc(empty)}"` : ""}><span class="ph" aria-hidden="true">${esc(initials(name))}</span></div>`;
+  `<div class="media ${cls}" data-img="${esc(toEnglish(name))}" data-label="${esc(name)}" data-sources="${esc(sources)}"${safeUrl(src) ? ` data-src="${esc(src)}"` : ""}${wiki ? "" : ' data-nowiki="1"'}${empty ? ` data-empty="${esc(empty)}"` : ""}><span class="ph" aria-hidden="true">${esc(initials(name))}</span></div>`;
 
 const imgObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { imgObserver.unobserve(e.target); fillImage(e.target); } });
@@ -462,7 +612,7 @@ const imgObserver = "IntersectionObserver" in window ? new IntersectionObserver(
 async function fillImage(el) {
   const name = el.dataset.img;
   const img = new Image();
-  img.alt = name;
+  img.alt = el.dataset.label || name;
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
   img.onload = () => {
@@ -1680,7 +1830,7 @@ async function pageMuseum(page, id) {
       <div class="banner-text container">
         <a class="back light" href="#/museums">${esc(t("back_museums"))}</a>
         <h1>${esc(m.museum_name)}</h1>
-        <p>${esc(uniq([m.city, m.governorate, m.country]).join(", "))}</p>
+        <p>${esc(uniq([m.city, m.governorate, m.country]).map(cityLabel).join(isAr ? "، " : ", "))}</p>
       </div>
     </section>
     <div class="container">
@@ -2002,7 +2152,7 @@ async function pageFlights(page, params) {
   $app.innerHTML = loading(isAr ? "جاري التحميل" : "Loading");
   const list = await api("/museums");
   if (page !== activePage) return;
-  const sites = [...list].sort((a, b) => String(a.museum_name).localeCompare(String(b.museum_name)));
+  const sites = [...list].map((m) => ({ ...m, city: cityLabel(m.city) })).sort((a, b) => String(a.museum_name).localeCompare(String(b.museum_name), isAr ? "ar" : "en"));
   const wanted = params.get("museum");
   $app.innerHTML = `
     <header class="page-head"><h1>${isAr ? "رحلات الطيران" : "Flights"}</h1>
@@ -5171,6 +5321,8 @@ async function router() {
     document.body.dataset.page = section;
     window.scrollTo(0, 0);
     $app.className = section === "home" ? "" : "container";
+    await ensureArabicData();
+    if (page !== activePage) return;
     if (section === "home") await pageLanding(page);
     else if (section === "museums") await pageMuseums(page, params);
     else if (section === "museum" && id) await pageMuseum(page, id);

@@ -31,6 +31,7 @@ load_dotenv()
 
 from catalog import Catalog, DatabaseUnavailable
 from accounts import current_user, ranking, save_trip, router as account_routes
+from flights import make_router as flight_routes
 from trip_planner import HotelRegressor, build_trip, number
 from udjat.assistant.enhanced_nlp import HFRouterGenerator, SmartMuseumAssistant
 from udjat.assistant.museum_chat import FILES, build_knowledge
@@ -65,6 +66,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="Udjat Museum API", lifespan=lifespan)
 app.include_router(account_routes)
+app.include_router(flight_routes(catalog))
 app.add_middleware(GZipMiddleware, minimum_size=500)
 app.add_middleware(
     CORSMiddleware,

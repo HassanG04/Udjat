@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def release_files():
     files = {"requirements.txt": ROOT / "Backend/requirements.txt"}
     for folder, names in (
-        ("Backend", "app.py catalog.py trip_planner.py accounts.py account_store.py manage_accounts.py interests.py account_schema.sql"),
+        ("Backend", "app.py catalog.py flights.py trip_planner.py accounts.py account_store.py manage_accounts.py interests.py account_schema.sql"),
         ("src/udjat", "__init__.py paths.py data_optimization.py"),
         ("src/udjat/assistant", "__init__.py demo_records.py enhanced_nlp.py museum_chat.py nlp_trainer.py security.py tts.py"),
         ("src/udjat/assistant/data", "udjat_gold_export.csv"),

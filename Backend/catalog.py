@@ -29,7 +29,7 @@ LOG = logging.getLogger(__name__)
 CACHE_SECONDS = max(60, int(os.getenv("UDJAT_CACHE_SECONDS", "3600")))
 # Newer tables: the site still works (without these sections) if one is missing or empty.
 OPTIONAL_TABLES = ("attraction", "restaurant", "museum_attraction", "museum_restaurant", "person_media",
-                   "person_avatar_candidate")
+                   "person_avatar_candidate", "museum_airport")
 PLACE_KINDS = ("attraction", "restaurant")
 MEDIA_FIELDS = ("media_status", "photo_url", "avatar_file", "photo_credit", "photo_license",
                 "face_x", "face_y", "face_w", "face_h")

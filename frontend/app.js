@@ -1704,6 +1704,7 @@ async function pageMuseum(page, id) {
       <div class="museum-info-cards">
         ${ticketBlock(m, isAr)}
         <section class="ticket-card weather-card" id="weather" hidden aria-live="polite"></section>
+        <section class="ticket-card" id="flights" hidden></section>
       </div>
       <div id="map" class="map small"></div>
       <div class="tabs" id="tabs" role="tablist">
@@ -1721,6 +1722,7 @@ async function pageMuseum(page, id) {
   wireMuseumSignals(page, m.museum_id, isAr);
   const map = drawMap(document.getElementById("map"), [m], 14);
   loadWeather(document.getElementById("weather"), m, isAr);
+  if (window.UdjatFlights) page.cleanups.push(window.UdjatFlights.mount(document.getElementById("flights"), { museumId: m.museum_id, isAr, apiBase: API }));
   page.cleanups.push(() => map?.remove());
   wireGuide(page, { museum_id: id });
 
@@ -3039,6 +3041,7 @@ function renderPlan(plan, req, opts = {}) {
         <span class="total">${isAr ? "الميزانية" : "Budget"} <b>${money(budget)}</b></span>
       </div>
     </div>
+    <section class="ticket-card plan-flights" id="plan-flights" hidden></section>
     <div id="route-map" class="map route" hidden></div>
     <ol class="timeline">
       ${plan.days.map((d, i) => {
@@ -3082,6 +3085,18 @@ const planActions = (opts = {}) => `<div class="plan-actions">
   <button class="btn small ghost" data-act="print" type="button">${currentLang === "ar" ? "طباعة" : "Print plan"}</button></div>`;
 
 function wirePlan(out, plan, req, museums) {
+  /* flights.js: live flights to the first site of the trip; adds the cheapest one to the trip total */
+  const flightBox = out.querySelector("#plan-flights");
+  const firstSite = plan.days?.flatMap((d) => d.items || []).find((it) => it.type === "museum")?.id || req.museum_ids?.[0];
+  if (flightBox && firstSite && window.UdjatFlights) {
+    const base = plan.estimated_hotel_cost == null && plan.estimated_ticket_cost == null ? null
+      : (Number(plan.estimated_hotel_cost) || 0) + (Number(plan.estimated_ticket_cost) || 0);
+    const depart = new Date(Date.now() + 30 * 86400000), back = new Date(depart.getTime() + Math.max(1, Number(req.days || plan.days?.length || 1)) * 86400000);
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    window.UdjatFlights.mount(flightBox, { museumId: firstSite, isAr: currentLang === "ar", apiBase: API, compact: true,
+      currency: plan.currency || req.currency || "USD", travelers: req.travelers || 1, baseCost: base,
+      outbound: iso(depart), returnDate: iso(back) });
+  }
   const query = new URLSearchParams({ budget: req.budget, currency: req.currency, days: req.days, travelers: req.travelers, go: 1 });
   if (req.museum_ids?.length) query.set("museums", req.museum_ids.join(","));
   if (plan.id) query.set("pkg", plan.id);

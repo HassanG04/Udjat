@@ -1,0 +1,162 @@
+/* Flight search box (museum page + trip planner).
+   Asks our backend (/flights/...), which searches Google Flights live through SerpApi.
+   Udjat never sells tickets: the Book button opens Google Flights, where the visitor books and pays. */
+(() => {
+  const ORIGIN_KEY = "udjat-flight-origin";
+  const PLANE = '<svg class="i-ticket" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 7.2a1.6 1.6 0 0 1 1 3L4.6 16.4 2.5 13.5Z"/><path d="m8.5 11.6-3-4.4 2-.7 5.3 2.7M10.6 14.8l1.6 4.7 2-.7 1-5.6"/><path d="M3 21h18"/></svg>';
+  const AIRPORTS = [
+    ["Jeddah", "JED"], ["Riyadh", "RUH"], ["Dammam", "DMM"], ["Medina", "MED"], ["Dubai", "DXB"], ["Abu Dhabi", "AUH"],
+    ["Sharjah", "SHJ"], ["Doha", "DOH"], ["Kuwait", "KWI"], ["Bahrain", "BAH"], ["Muscat", "MCT"], ["Amman", "AMM"],
+    ["Beirut", "BEY"], ["Baghdad", "BGW"], ["Istanbul", "IST"], ["London Heathrow", "LHR"], ["London Gatwick", "LGW"],
+    ["Manchester", "MAN"], ["Paris", "CDG"], ["Frankfurt", "FRA"], ["Munich", "MUC"], ["Berlin", "BER"],
+    ["Amsterdam", "AMS"], ["Brussels", "BRU"], ["Rome", "FCO"], ["Milan", "MXP"], ["Madrid", "MAD"],
+    ["Barcelona", "BCN"], ["Vienna", "VIE"], ["Zurich", "ZRH"], ["Athens", "ATH"], ["Warsaw", "WAW"],
+    ["Prague", "PRG"], ["Copenhagen", "CPH"], ["Stockholm", "ARN"], ["Oslo", "OSL"], ["New York", "JFK"],
+    ["Washington", "IAD"], ["Chicago", "ORD"], ["Los Angeles", "LAX"], ["Toronto", "YYZ"], ["Delhi", "DEL"],
+    ["Mumbai", "BOM"], ["Beijing", "PEK"], ["Shanghai", "PVG"], ["Tokyo", "NRT"], ["Seoul", "ICN"],
+    ["Singapore", "SIN"], ["Kuala Lumpur", "KUL"], ["Sydney", "SYD"], ["Johannesburg", "JNB"], ["Nairobi", "NBO"],
+    ["Addis Ababa", "ADD"], ["Casablanca", "CMN"], ["Tunis", "TUN"], ["Algiers", "ALG"], ["Khartoum", "KRT"],
+    ["Cairo", "CAI"], ["Alexandria (Borg El Arab)", "HBE"], ["Hurghada", "HRG"], ["Sharm El Sheikh", "SSH"],
+    ["Luxor", "LXR"], ["Aswan", "ASW"],
+  ];
+
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (n, cur) => `${Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 })} ${esc(cur)}`;
+  const safeUrl = (v) => (typeof v === "string" && /^https:\/\//i.test(v) ? v : null);
+  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const addDays = (iso, n) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() + n); return isoDay(d); };
+  const hhmm = (s) => (typeof s === "string" && /\d{2}:\d{2}$/.test(s) ? s.slice(-5) : "");
+  const codeFrom = (text) => {
+    const v = String(text || "").trim().toUpperCase();
+    const m = v.match(/\(([A-Z]{3})\)\s*$/) || v.match(/^([A-Z]{3})$/);
+    if (m) return m[1];
+    const hit = AIRPORTS.find(([name]) => name.toUpperCase() === v);
+    return hit ? hit[1] : null;
+  };
+  const savedOrigin = () => { try { return localStorage.getItem(ORIGIN_KEY) || ""; } catch { return ""; } };
+  const saveOrigin = (v) => { try { localStorage.setItem(ORIGIN_KEY, v); } catch { /* optional */ } };
+
+  async function getJson(base, path, signal) {
+    let res;
+    try { res = await fetch(base + path, { signal }); } catch (e) {
+      if (e?.name === "AbortError") throw e;
+      throw new Error("network");
+    }
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(typeof data?.detail === "string" ? data.detail : `HTTP ${res.status}`);
+    return data;
+  }
+
+  /* opts: museumId, isAr, apiBase, currency, outbound, returnDate, travelers, baseCost, compact */
+  function mount(el, opts) {
+    if (!el || !opts?.museumId) return () => {};
+    const ar = Boolean(opts.isAr);
+    const L = (en, arText) => (ar ? arText : en);
+    const cur = opts.currency || "USD";
+    const travelers = Math.max(1, Number(opts.travelers) || 1);
+    const today = isoDay(new Date());
+    const outbound = opts.outbound && opts.outbound >= today ? opts.outbound : addDays(today, 30);
+    const ctl = new AbortController();
+    const uid = `fl-${Math.random().toString(36).slice(2, 8)}`;
+
+    el.hidden = false;
+    el.classList.add("flight-card");
+    el.innerHTML = `
+      <div class="ticket-head">${PLANE}<h2>${opts.compact ? L("Flights for this trip", "رحلات الطيران لهذه الرحلة") : L("Flights", "الطيران")}</h2></div>
+      <p class="ticket-note fl-airports" data-airports>${L("Finding the nearest airport…", "جاري البحث عن أقرب مطار…")}</p>
+      <form class="fl-form" novalidate>
+        <label class="fl-field fl-from"><small>${L("Flying from", "السفر من")}</small>
+          <input type="text" name="origin" list="${uid}-list" autocomplete="off" placeholder="Jeddah (JED)" value="${esc(savedOrigin())}"></label>
+        <label class="fl-field"><small>${L("Departure", "المغادرة")}</small>
+          <input type="date" name="out" min="${today}" value="${outbound}"></label>
+        <label class="fl-field"><small>${L("Return (optional)", "العودة (اختياري)")}</small>
+          <input type="date" name="ret" min="${today}" value="${esc(opts.returnDate || "")}"></label>
+        <button class="btn small" type="submit">${L("Search flights", "ابحث عن رحلات")}</button>
+        <datalist id="${uid}-list">${AIRPORTS.map(([n, c]) => `<option value="${esc(n)} (${c})"></option>`).join("")}</datalist>
+      </form>
+      <p class="fl-error" data-error role="alert" hidden></p>
+      <div class="fl-results" data-results aria-live="polite"></div>
+      <p class="ticket-note fl-foot">${L(
+        "Prices are per person, live from Google Flights, and may change. You book and pay on Google Flights or the airline's site.",
+        "الأسعار للفرد، مباشرة من Google Flights، وقد تتغير. الحجز والدفع يتمان على Google Flights أو موقع شركة الطيران.")}</p>`;
+
+    const form = el.querySelector("form");
+    const errEl = el.querySelector("[data-error]");
+    const out = el.querySelector("[data-results]");
+    const showErr = (msg) => { errEl.textContent = msg; errEl.hidden = !msg; };
+    form.addEventListener("input", () => showErr(""));
+
+    getJson(opts.apiBase, `/flights/airports/${encodeURIComponent(opts.museumId)}`, ctl.signal)
+      .then((list) => {
+        const box = el.querySelector("[data-airports]");
+        if (!box) return;
+        box.textContent = list?.length
+          ? `${L("Nearest airport", "أقرب مطار")}: ${list.map((a) => `${a.name} (${a.code})`).join(L(" or ", " أو "))}`
+          : L("No airport is set for this site yet.", "لم يُحدَّد مطار لهذا الموقع بعد.");
+      })
+      .catch(() => { const box = el.querySelector("[data-airports]"); if (box) box.textContent = ""; });
+
+    let request = 0;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const origin = codeFrom(form.origin.value);
+      const dep = form.out.value, ret = form.ret.value;
+      if (!origin) { showErr(L("Choose a city from the list, or type a 3-letter airport code such as JED.", "اختر مدينة من القائمة أو اكتب رمز المطار المكوّن من 3 أحرف مثل JED.")); return; }
+      if (!dep || dep < today) { showErr(L("Choose a departure date from today on.", "اختر تاريخ مغادرة من اليوم فصاعدًا.")); return; }
+      if (ret && ret < dep) { showErr(L("The return date must be after the departure date.", "يجب أن يكون تاريخ العودة بعد تاريخ المغادرة.")); return; }
+      saveOrigin(form.origin.value.trim());
+      const mine = ++request;
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      out.innerHTML = `<p class="ticket-note">${L("Searching flights… this can take up to 20 seconds.", "جاري البحث عن الرحلات… قد يستغرق ذلك حتى 20 ثانية.")}</p>`;
+      const q = new URLSearchParams({ origin, museum_id: opts.museumId, outbound_date: dep, adults: "1", currency: cur });
+      if (ret) q.set("return_date", ret);
+      try {
+        const data = await getJson(opts.apiBase, `/flights/search?${q}`, ctl.signal);
+        if (mine !== request) return;
+        render(data);
+      } catch (err) {
+        if (err?.name === "AbortError" || mine !== request) return;
+        out.innerHTML = "";
+        showErr(err.message === "network"
+          ? L("Can't reach the Udjat API right now. Try again in a moment.", "تعذّر الاتصال بخادم أوجات حالياً. حاول مرة أخرى بعد لحظات.")
+          : err.message);
+      } finally { if (mine === request) btn.disabled = false; }
+    });
+
+    function render(data) {
+      const list = data?.flights || [];
+      const more = safeUrl(data?.google_flights_url);
+      if (!list.length) {
+        out.innerHTML = `<p class="ticket-note">${L("No flights found for this date. Try another date or a nearby airport.", "لا توجد رحلات في هذا التاريخ. جرّب تاريخًا آخر أو مطارًا قريبًا.")}</p>`;
+        return;
+      }
+      const kind = data.round_trip ? L("round trip", "ذهاب وعودة") : L("one way", "ذهاب فقط");
+      const rows = list.map((f) => {
+        const stops = f.stops === 0 ? L("Direct", "مباشر")
+          : `${f.stops} ${f.stops === 1 ? L("stop", "توقف") : L("stops", "توقفات")}${f.layovers?.length ? ` (${esc(f.layovers.join(", "))})` : ""}`;
+        const book = safeUrl(f.book_url) || more;
+        const logo = safeUrl(f.airline_logo);
+        return `<div class="fl-row">
+          ${logo ? `<img class="fl-logo" src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+          <div class="fl-main"><b>${esc(f.airline)}${hhmm(f.depart_time) ? ` · ${esc(hhmm(f.depart_time))} → ${esc(hhmm(f.arrive_time))}` : ""}</b>
+            <small>${stops}${f.duration ? ` · ${esc(f.duration)}` : ""} · ${esc(f.from_code || "")} → ${esc(f.to_code || "")}</small></div>
+          ${f.cheapest ? `<span class="fl-badge">${L("Cheapest", "الأرخص")}</span>` : ""}
+          <div class="fl-price"><b>${money(f.price, data.currency || cur)}</b><small>${kind}</small></div>
+          ${book ? `<a class="btn small" href="${esc(book)}" target="_blank" rel="noopener noreferrer">${L("Book ↗", "احجز ↗")}</a>` : ""}
+        </div>`;
+      }).join("");
+      const cheapest = list.reduce((a, b) => (b.price < a.price ? b : a));
+      const flightsTotal = cheapest.price * travelers;
+      const total = opts.baseCost != null ? `<div class="fl-total">
+          <span>${L("Cheapest flight", "أرخص رحلة")} <b>${money(cheapest.price, data.currency || cur)}</b> × ${travelers} = <b>${money(flightsTotal, data.currency || cur)}</b></span>
+          <span>${L("Trip total with flights", "إجمالي الرحلة مع الطيران")} <b>${money(Number(opts.baseCost) + flightsTotal, data.currency || cur)}</b></span>
+        </div>` : "";
+      out.innerHTML = `<div class="fl-list">${rows}</div>${total}${more ? `<p class="ticket-note"><a href="${esc(more)}" target="_blank" rel="noopener noreferrer">${L("See all flights on Google Flights ↗", "اعرض كل الرحلات على Google Flights ↗")}</a></p>` : ""}`;
+    }
+
+    return () => ctl.abort();
+  }
+
+  window.UdjatFlights = { mount };
+})();

@@ -2609,7 +2609,10 @@ async function pagePlanner(page, params) {
         preferences: isAr ? "مخصص من المدن والاهتمامات المحفوظة" : "Personalized from your saved interests",
         catalog: isAr ? "ترتيب الدليل العام" : "Catalog ranking",
       })[plan.personalization] || plan.personalization) : "";
-      out.innerHTML = `${srcLabel ? `<div class="personalize-banner">✦ ${esc(srcLabel)}</div>` : ""}${renderPackagePicker(packages, body, byMuseum, allHotels)}`;
+      out.innerHTML = `<div class="replan-bar"><p class="meta">${isAr ? "لم تعجبك الباقات؟ غيّر إجاباتك وأعد التخطيط، وستبقى اختياراتك كما هي." : "Not quite right? Change your answers and plan again. Everything you chose stays filled in."}</p>
+        <button type="button" class="btn small ghost" data-replan>↺ ${isAr ? "أعد التخطيط" : "Replan"}</button></div>
+        ${srcLabel ? `<div class="personalize-banner">✦ ${esc(srcLabel)}</div>` : ""}${renderPackagePicker(packages, body, byMuseum, allHotels)}`;
+      out.querySelector("[data-replan]").onclick = () => show(0);
       hydrate(out);
       labelPackagesForWeather(out, packages, byMuseum);
       slideTimers = startPackageSlideshows(out);
@@ -4804,6 +4807,7 @@ async function pageAccount(page, refreshed = false) {
               </div>
               <div class="saved-trip-acts">
                 <button type="button" class="btn small" data-open-trip="${esc(tr.trip_id)}">${isAr ? "عرض الخطة" : "Open itinerary"}</button>
+                <button type="button" class="btn small ghost" data-replan-trip="${esc(tr.trip_id)}">↺ ${isAr ? "عدّل وأعد التخطيط" : "Edit and replan"}</button>
                 <button type="button" class="btn small ghost" data-del-trip="${esc(tr.trip_id)}">${isAr ? "حذف" : "Delete"}</button>
               </div>
             </article>`).join("")
@@ -4886,6 +4890,27 @@ async function pageAccount(page, refreshed = false) {
   const tripsBox = document.getElementById("saved-trips-list");
   const previewEl = document.getElementById("saved-trip-preview");
   tripsBox.onclick = async (e) => {
+    const replanBtn = e.target.closest("[data-replan-trip]");
+    if (replanBtn) {                       // open the planner with this trip's answers filled in
+      replanBtn.disabled = true;
+      try {
+        const saved = await fetchApi(`/me/trips/${encodeURIComponent(replanBtn.dataset.replanTrip)}`, { auth: true });
+        const r = saved.request || {};
+        const q = new URLSearchParams();
+        if (r.budget) q.set("budget", r.budget);
+        if (r.currency) q.set("currency", r.currency);
+        if (r.days) q.set("days", r.days);
+        if (r.travelers) q.set("travelers", r.travelers);
+        if (r.museum_ids?.length) q.set("museums", r.museum_ids.join(","));
+        if (r.notes) q.set("notes", r.notes);
+        location.hash = `#/planner?${q}`;
+      } catch (err) {
+        replanBtn.disabled = false;
+        previewEl.hidden = false;
+        previewEl.innerHTML = errorBox(err);
+      }
+      return;
+    }
     const openBtn = e.target.closest("[data-open-trip]");
     if (openBtn) {
       const id = openBtn.dataset.openTrip;

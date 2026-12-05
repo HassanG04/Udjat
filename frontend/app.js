@@ -4277,7 +4277,7 @@ function wireGuide(page, context = {}, talker = null) {
         ? `<div class="meta">${voicePersona === "person" ? (currentLang === "ar" ? "يتحدث بصوت " : "Speaking as ") : ""}${esc(reply.persona_name)}</div>` : "";
       const canSpeak = reply.status !== "blocked" && Boolean(spokenText);
       output.innerHTML = `${personaBadge}<p dir="auto" lang="${replyLang === "ar" ? "ar" : "en"}">${esc(reply.text)}</p>
-        ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${esc(talker ? t("guide_hear_again") : t("guide_play"))}</button>` : ""}
+        ${canSpeak ? `<button class="btn small ghost" type="button" data-speak>${esc(t("guide_play"))}</button>` : ""}
         ${citations.length ? `<details><summary>${esc(t("guide_sources"))}</summary><ul>${citations.map((ref) => {
           const links = (ref.sources || []).map(safeUrl).filter(Boolean);
           return `<li><b>${esc(ref.title)}</b><blockquote>${esc(ref.quote)}</blockquote>
@@ -4305,7 +4305,6 @@ function wireGuide(page, context = {}, talker = null) {
           });
         };
         output.querySelector("[data-speak]").onclick = play;
-        play();
       }
     } catch (error) {
       if (page === activePage) output.innerHTML = errorBox(error);

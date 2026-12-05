@@ -3,7 +3,9 @@
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 from functools import lru_cache
+import csv
 import json
+import re
 import logging
 import os
 from pathlib import Path
@@ -34,7 +36,7 @@ from accounts import current_user, ranking, save_trip, router as account_routes
 from flights import make_router as flight_routes
 from trip_planner import HotelRegressor, build_trip, number
 from udjat.assistant.enhanced_nlp import HFRouterGenerator, SmartMuseumAssistant
-from udjat.assistant.museum_chat import FILES, build_knowledge
+from udjat.assistant.museum_chat import FILES, build_knowledge, prepare_speech_text
 from udjat.assistant.security import HFPromptGuard
 from udjat.assistant.tts import synthesize_speech
 
@@ -330,6 +332,60 @@ def assistant_engine(bucket):
     return SmartMuseumAssistant(build_knowledge(tables), tables, generator=generator, hf_guard=guard)
 
 
+AR_TRANSLATIONS = ROOT / "Data" / "Gold" / "gold_translation_ar.csv"
+_LATIN = re.compile(r"[A-Za-z]")
+_LETTER = re.compile(r"[A-Za-z\u0600-\u06ff]")
+
+
+@lru_cache(maxsize=1)
+def arabic_catalog():
+    """English catalog text -> Arabic, from the Gold translation table, for Arabic assistant replies."""
+    by_id, pairs = {}, {}
+    try:
+        with AR_TRANSLATIONS.open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                en, ar = (row.get("text_en") or "").strip(), (row.get("text_ar") or "").strip()
+                if not en or not ar:
+                    continue
+                by_id[(row["entity"], str(row["entity_id"]), row["field"])] = ar
+                if len(en) >= 4:
+                    pairs.setdefault(en.lower(), ar)
+    except OSError as exc:
+        LOG.warning("Arabic translations unavailable: %s", exc)
+    keys = sorted(pairs, key=len, reverse=True)
+    pattern = re.compile("|".join(re.escape(k) for k in keys), re.I) if keys else None
+    return by_id, pairs, pattern
+
+
+def arabize(result, person_id=None, artifact_id=None):
+    """Put the catalog's Arabic text into an Arabic reply that was built from English records."""
+    if result.get("language") != "ar":
+        return result
+    by_id, pairs, pattern = arabic_catalog()
+    if pattern is None:
+        return result
+    swap = lambda text: pattern.sub(lambda m: pairs.get(m.group(0).lower(), m.group(0)), text or "")
+    text = swap(result.get("text"))
+    letters = len(_LETTER.findall(text))
+    if letters and len(_LATIN.findall(text)) / letters > 0.2:
+        # Still mostly English (e.g. sentences from Wikipedia): answer from the Arabic record instead.
+        if person_id and by_id.get(("person", str(person_id), "about")):
+            name = by_id.get(("person", str(person_id), "person_name"), "")
+            role = by_id.get(("person", str(person_id), "role"), "")
+            text = f"أنا {name}{'، ' + role if role else ''}. {by_id[('person', str(person_id), 'about')]}"
+        elif artifact_id and by_id.get(("artifact", str(artifact_id), "about")):
+            name = by_id.get(("artifact", str(artifact_id), "artifact_name"), "")
+            text = f"{name}: {by_id[('artifact', str(artifact_id), 'about')]}"
+    result["text"] = text
+    result["speech_text"] = prepare_speech_text(text, "ar")
+    if result.get("persona_name"):
+        result["persona_name"] = swap(result["persona_name"]) if result["persona_name"] != "Udjat Museum Guide" else "مرشد أوجات المتحفي"
+    for ref in result.get("citations") or []:
+        if ref.get("title"):
+            ref["title"] = swap(ref["title"])
+    return result
+
+
 @app.post("/assistant")
 def assistant(req: AssistantRequest):
     question = req.question.strip()
@@ -356,7 +412,7 @@ def assistant(req: AssistantRequest):
         )
     )
     result.pop("diagnostic", None)
-    return result
+    return arabize(result, req.person_id, req.artifact_id)
 
 
 class SpeakRequest(BaseModel):

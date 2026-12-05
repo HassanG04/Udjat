@@ -3458,6 +3458,19 @@ const ROYAL_ROMAN_RE = new RegExp(
 );
 const MONTHS_SPEECH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
+/* Put the catalog's Arabic names and descriptions into an Arabic answer that still holds English record text. */
+let arPattern = null;
+function arabizeText(text) {
+  const dict = window.UDJAT_AR;
+  if (!text || !dict) return text;
+  if (!arPattern) {
+    const lower = {};
+    for (const [en, ar] of Object.entries(dict)) if (en.length >= 4 && !(en.toLowerCase() in lower)) lower[en.toLowerCase()] = ar;
+    const keys = Object.keys(lower).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    arPattern = { re: new RegExp(keys.join("|"), "gi"), lower };
+  }
+  return text.replace(arPattern.re, (m) => arPattern.lower[m.toLowerCase()] || m);
+}
 function detectScriptLang(text, hint = "en") {
   if (/[\u0600-\u06ff]/.test(String(text || ""))) return "ar";
   return hint === "ar" ? "ar" : "en";
@@ -4268,6 +4281,15 @@ function wireGuide(page, context = {}, talker = null) {
       const citations = reply.citations || [];
       if (reply.status === "answer") {
         previousArtifact = citations.find((ref) => ref.doc_id.startsWith("artifact:"))?.doc_id.split(":")[1] ?? null;
+      }
+
+      if (reply.language === "ar") {
+        await ensureArabicData();
+        if (!window.UDJAT_AR) await new Promise((done) => { const sc = document.createElement("script"); sc.src = "data_ar.js?v=1"; sc.onload = sc.onerror = done; document.head.appendChild(sc); });
+        reply.text = arabizeText(reply.text);
+        if (reply.speech_text) reply.speech_text = arabizeText(reply.speech_text);
+        if (reply.persona_name) reply.persona_name = arabizeText(reply.persona_name);
+        (reply.citations || []).forEach((ref) => { if (ref.title) ref.title = arabizeText(ref.title); });
       }
       const replyLang = detectScriptLang(reply.text, reply.language);
       const spokenText = reply.speech_text || prepareSpeechText(reply.text, replyLang);

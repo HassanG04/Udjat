@@ -17,25 +17,33 @@ cp -r "$src"/. "$work/"
 find "$work" -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -name '*.json' -o -name '*.svg' \) -print0 |
   while IFS= read -r -d '' f; do gzip -9 -n -c "$f" > "$f.gz" && mv -f "$f.gz" "$f"; done
 
-upload() {   # upload <pattern> <cache-control> [gzip]
-  local extra=()
-  if [[ "${3:-}" == "gzip" ]]; then extra=(--content-encoding gzip); fi
+upload() {   # upload <pattern> <content-type> <cache-control> [gzip]
+  # The content type must be given: with a cache rule or gzip set, Azure would otherwise store
+  # application/octet-stream, and browsers then DOWNLOAD the page instead of showing it.
+  local extra=(--content-type "$2")
+  if [[ "${4:-}" == "gzip" ]]; then extra+=(--content-encoding gzip); fi
   if ! find "$work" -type f -name "$1" | grep -q .; then return 0; fi
   az storage blob upload-batch "${AUTH[@]}" --destination '$web' --source "$(winpath "$work")" \
-    --pattern "$1" --content-cache-control "$2" "${extra[@]}" --overwrite true --output none
+    --pattern "$1" --content-cache-control "$3" "${extra[@]}" --overwrite true --output none
 }
 AUTH=("$@")
 
 # Pages and the release marker: always ask for the newest version.
-upload '*.html' 'no-cache' gzip
-upload '*.txt'  'no-cache'
+upload '*.html' 'text/html; charset=utf-8'              'no-cache' gzip
+upload '*.txt'  'text/plain; charset=utf-8'             'no-cache'
 # Scripts and styles are loaded as file.js?v=N, so bump ?v= in index.html when you change them.
-upload '*.js'   'public, max-age=86400' gzip
-upload '*.css'  'public, max-age=86400' gzip
-upload '*.json' 'public, max-age=3600' gzip
-upload '*.svg'  'public, max-age=2592000' gzip
+upload '*.js'   'application/javascript; charset=utf-8' 'public, max-age=86400' gzip
+upload '*.css'  'text/css; charset=utf-8'               'public, max-age=86400' gzip
+upload '*.json' 'application/json; charset=utf-8'       'public, max-age=3600' gzip
+upload '*.svg'  'image/svg+xml'                         'public, max-age=2592000' gzip
 # Photos, video and fonts rarely change: keep them for 30 days.
-for p in '*.mp4' '*.webm' '*.jpg' '*.jpeg' '*.png' '*.webp' '*.gif' '*.ico' '*.woff2'; do
-  upload "$p" 'public, max-age=2592000'
-done
+upload '*.mp4'   'video/mp4'    'public, max-age=2592000'
+upload '*.webm'  'video/webm'   'public, max-age=2592000'
+upload '*.jpg'   'image/jpeg'   'public, max-age=2592000'
+upload '*.jpeg'  'image/jpeg'   'public, max-age=2592000'
+upload '*.png'   'image/png'    'public, max-age=2592000'
+upload '*.webp'  'image/webp'   'public, max-age=2592000'
+upload '*.gif'   'image/gif'    'public, max-age=2592000'
+upload '*.ico'   'image/x-icon' 'public, max-age=2592000'
+upload '*.woff2' 'font/woff2'   'public, max-age=2592000'
 echo "Website uploaded (compressed, with cache rules)."

@@ -7,6 +7,7 @@ import io
 import json
 import re
 import secrets
+import threading
 import time
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
@@ -27,6 +28,31 @@ bearer = HTTPBearer(auto_error=False)
 
 
 store = configured_store()
+
+# Short in-memory caches: each Databricks query costs a round trip, and every signed-in request
+# used to check the session in the database first. Entries expire quickly and are cleared on change.
+SESSION_CACHE_SECONDS = 300
+TRIPS_CACHE_SECONDS = 120
+_cache_lock = threading.Lock()
+_sessions = {}      # token digest -> (cache expiry, user)
+_trip_lists = {}    # user_id -> (cache expiry, rows)
+_trip_details = {}  # (user_id, trip_id) -> trip (saved trips never change; removed on delete)
+
+
+def _cache_get(box, key):
+    with _cache_lock:
+        hit = box.get(key)
+        if hit and hit[0] > time.monotonic():
+            return hit[1]
+        box.pop(key, None)
+        return None
+
+
+def _cache_put(box, key, value, seconds, limit=5000):
+    with _cache_lock:
+        if len(box) >= limit:
+            box.clear()
+        box[key] = (time.monotonic() + seconds, value)
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 Username = Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, min_length=3,
                                            max_length=32, pattern=r"^[A-Za-z0-9_.-]+$")]
@@ -144,14 +170,20 @@ def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bear
     token = credentials.credentials if credentials else ""
     if not re.fullmatch(r"[a-zA-Z0-9_-]{43}", token):
         raise unauthorized()
+    digest = token_digest(token)
+    cached = _cache_get(_sessions, digest)
+    if cached:
+        return dict(cached)
     fields = ", ".join("u." + key for key in PUBLIC)
     rows = store.rows(f"""SELECT {fields} FROM udjat.accounts.sessions s
                      JOIN udjat.accounts.users u ON u.user_id = s.user_id
                      WHERE s.token_hash = :digest AND s.expires_at > :now""",
-                     digest=token_digest(token), now=int(time.time()))
+                     digest=digest, now=int(time.time()))
     if not rows:
         raise unauthorized()
-    return public_user(rows[0])
+    user = public_user(rows[0])
+    _cache_put(_sessions, digest, user, SESSION_CACHE_SECONDS)
+    return dict(user)
 
 
 def admin(user=Depends(current_user)):
@@ -167,8 +199,11 @@ def me(user=Depends(current_user)):
 
 @router.post("/auth/logout", status_code=204)
 def logout(user=Depends(current_user), credentials=Depends(bearer)):
+    digest = token_digest(credentials.credentials)
+    with _cache_lock:
+        _sessions.pop(digest, None)
     store.write("DELETE FROM udjat.accounts.sessions WHERE token_hash = :digest AND user_id = :uid",
-                digest=token_digest(credentials.credentials), uid=user["user_id"])
+                digest=digest, uid=user["user_id"])
     return Response(status_code=204)
 
 
@@ -251,30 +286,48 @@ def save_trip(user, title, request, plan):
         (trip_id,user_id,title,request_json,plan_json,created_at)
         VALUES (:id,:uid,:title,:request,:plan,:now)""", id=trip_id, uid=user["user_id"], title=title,
         request=json.dumps(request), plan=json.dumps(plan, default=str), now=now)
+    with _cache_lock:
+        for key in [k for k in _trip_lists if k[0] == user["user_id"]]:
+            _trip_lists.pop(key, None)
     return {"trip_id": trip_id, "title": title, "created_at": now, "plan": plan}
 
 
 @router.get("/me/trips")
 def saved_trips(limit: int = Query(50, ge=1, le=200), user=Depends(current_user)):
-    return store.rows("""SELECT trip_id,title,created_at FROM udjat.accounts.trips
-        WHERE user_id=:uid ORDER BY created_at DESC,trip_id DESC LIMIT :n""", uid=user["user_id"], n=limit)
+    key = (user["user_id"], limit)
+    rows = _cache_get(_trip_lists, key)
+    if rows is None:
+        rows = store.rows("""SELECT trip_id,title,created_at FROM udjat.accounts.trips
+            WHERE user_id=:uid ORDER BY created_at DESC,trip_id DESC LIMIT :n""", uid=user["user_id"], n=limit)
+        _cache_put(_trip_lists, key, rows, TRIPS_CACHE_SECONDS)
+    return rows
 
 
 @router.get("/me/trips/{trip_id}")
 def saved_trip(trip_id: UUID, user=Depends(current_user)):
+    key = (user["user_id"], str(trip_id))
+    cached = _cache_get(_trip_details, key)
+    if cached:
+        return cached
     rows = store.rows("""SELECT trip_id,title,created_at,request_json,plan_json
         FROM udjat.accounts.trips WHERE trip_id=:id AND user_id=:uid""", id=str(trip_id), uid=user["user_id"])
     if not rows:
         raise HTTPException(404, "Trip not found.")
     row = rows[0]
-    return {"trip_id": row["trip_id"], "title": row["title"], "created_at": row["created_at"],
+    trip = {"trip_id": row["trip_id"], "title": row["title"], "created_at": row["created_at"],
             "request": json.loads(row["request_json"]), "plan": json.loads(row["plan_json"])}
+    _cache_put(_trip_details, key, trip, 3600, limit=500)
+    return trip
 
 
 @router.delete("/me/trips/{trip_id}", status_code=204)
 def delete_trip(trip_id: UUID, user=Depends(current_user)):
     saved_trip(trip_id, user)
     store.write("DELETE FROM udjat.accounts.trips WHERE trip_id=:id AND user_id=:uid", id=str(trip_id), uid=user["user_id"])
+    with _cache_lock:
+        _trip_details.pop((user["user_id"], str(trip_id)), None)
+        for key in [k for k in _trip_lists if k[0] == user["user_id"]]:
+            _trip_lists.pop(key, None)
     return Response(status_code=204)
 
 

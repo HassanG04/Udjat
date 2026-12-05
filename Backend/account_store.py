@@ -11,6 +11,7 @@ import sqlite3
 import time
 
 from catalog import Catalog, DatabaseUnavailable, identifier
+from db_pool import ConnectionPool
 
 ROOT = Path(__file__).resolve().parents[1]
 SQL_FILE = Path(__file__).with_name("account_schema.sql")
@@ -35,6 +36,8 @@ def schema_names():
 
 
 class DatabricksStore(Queries):
+    pool = ConnectionPool(Catalog._connect)
+
     def set_preferences(self, **params):
         self.write("""MERGE INTO udjat.accounts.preferences AS target
             USING (SELECT :uid AS user_id, :cities AS cities_json,
@@ -49,11 +52,15 @@ class DatabricksStore(Queries):
     def execute(self, sql, params=None, *, read=False):
         for source, target in schema_names().items():
             sql = sql.replace(source, target)
+        def work(conn):
+            with conn.cursor() as cur:
+                cur.execute(sql, params or {})
+                return [row.asDict() for row in cur.fetchall()] if read else None
+
         for attempt in range(3):
             try:
-                with Catalog._connect() as conn, conn.cursor() as cur:
-                    cur.execute(sql, params or {})
-                    return [row.asDict() for row in cur.fetchall()] if read else None
+                # Reuse an open connection; only reads are retried on a dropped connection.
+                return self.pool.run(work, retry=read)
             except Exception as exc:
                 # Retry only conflicts that Delta explicitly rolled back.
                 message = str(exc).upper()

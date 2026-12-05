@@ -46,6 +46,9 @@ class DatabaseUnavailable(RuntimeError):
     pass
 
 
+_POOL = None   # set after Catalog is defined (see the end of this file)
+
+
 def identifier(value):
     parts = value.split(".")
     if not all(re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*", part) for part in parts):
@@ -88,11 +91,12 @@ class Catalog:
 
     @classmethod
     def query(cls, statement):
+        def work(conn):
+            with conn.cursor() as cursor:
+                cursor.execute(statement)
+                return [row.asDict() for row in cursor.fetchall()]
         try:
-            with cls._connect() as conn:
-                with conn.cursor() as cursor:
-                    cursor.execute(statement)
-                    return [row.asDict() for row in cursor.fetchall()]
+            return _POOL.run(work)
         except Exception as exc:
             LOG.exception("Databricks read failed")
             raise DatabaseUnavailable("The museum database is temporarily unavailable. Please try again.") from exc
@@ -400,3 +404,7 @@ class Catalog:
         with self._lock:
             self._derived_cache[("hotels", museum_id, self.version)] = result
         return result
+
+
+from db_pool import ConnectionPool  # noqa: E402  (catalog reads reuse open connections)
+_POOL = ConnectionPool(Catalog._connect)

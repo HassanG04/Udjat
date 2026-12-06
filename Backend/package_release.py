@@ -13,7 +13,7 @@ def release_files():
     for folder, names in (
         ("Backend", "app.py catalog.py db_pool.py flights.py trip_planner.py accounts.py account_store.py manage_accounts.py interests.py account_schema.sql"),
         ("src/udjat", "__init__.py paths.py data_optimization.py"),
-        ("src/udjat/assistant", "__init__.py demo_records.py enhanced_nlp.py museum_chat.py nlp_trainer.py security.py tts.py"),
+        ("src/udjat/assistant", "__init__.py arabic.py demo_records.py enhanced_nlp.py museum_chat.py nlp_trainer.py security.py tts.py"),
         ("src/udjat/assistant/data", "udjat_gold_export.csv"),
     ):
         for name in names.split():

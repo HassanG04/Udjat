@@ -36,7 +36,8 @@ from accounts import current_user, ranking, save_trip, router as account_routes
 from flights import make_router as flight_routes
 from trip_planner import HotelRegressor, build_trip, number
 from udjat.assistant.enhanced_nlp import HFRouterGenerator, SmartMuseumAssistant
-from udjat.assistant.museum_chat import FILES, build_knowledge, prepare_speech_text
+from udjat.assistant.museum_chat import FILES, build_knowledge, language_of, prepare_speech_text
+from udjat.assistant.arabic import arabic_tables, load_translations
 from udjat.assistant.security import HFPromptGuard
 from udjat.assistant.tts import synthesize_speech
 
@@ -55,6 +56,7 @@ def _warm_backend():
         ver = getattr(catalog, "version", 0)
         hotel_model(ver)
         assistant_engine(ver)
+        assistant_engine(ver, "ar")
     except Exception:
         LOG.warning("Background warmup exited early")
 
@@ -311,8 +313,9 @@ class AssistantRequest(BaseModel):
     language: Literal["auto", "en", "ar"] = "auto"
 
 
-@lru_cache(maxsize=2)
-def assistant_engine(bucket):
+@lru_cache(maxsize=4)
+def assistant_engine(bucket, lang="en"):
+    """One assistant per language: the Arabic one answers from the reviewed Arabic catalog text."""
     tables = {
         table: [{key: "" if value is None else str(value) for key, value in row.items()}
                 for row in (catalog.people() if table == "person" else catalog.read(table))]
@@ -326,6 +329,8 @@ def assistant_engine(bucket):
             tables[link_tbl] = catalog.read(link_tbl)
         except Exception:
             tables[link_tbl] = []
+    if lang == "ar":
+        tables = arabic_tables(tables, load_translations(AR_TRANSLATIONS))
     hf_token = os.getenv("HF_TOKEN", "").strip()
     generator = HFRouterGenerator(token=hf_token) if hf_token else None
     guard = HFPromptGuard(token=hf_token) if (hf_token and os.getenv("HF_PROMPT_GUARD_ENABLED") == "1") else None
@@ -391,7 +396,8 @@ def assistant(req: AssistantRequest):
     question = req.question.strip()
     if not question:
         raise HTTPException(422, "Enter a museum question.")
-    engine = assistant_engine(getattr(catalog, "version", 0))
+    lang = language_of(question, req.language)
+    engine = assistant_engine(getattr(catalog, "version", 0), lang)
     checks = (
         ("artifact", req.artifact_id, engine.artifacts),
         ("museum", req.museum_id, engine.museums),

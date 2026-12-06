@@ -518,6 +518,17 @@ class SmartMuseumAssistant:
                     norm = security_normalize(candidate)
                     if norm:
                         self.aliases.append((norm, (kind, key), title))
+        # Short Arabic names for sites ("الكرنك" for "مجمع معابد الكرنك"), kept only when they point to one site.
+        short_ar: dict[str, set[str]] = {}
+        for key, row in self.museums.items():
+            title = str(row.get("museum_name") or "").strip()
+            short = re.sub(r"^(?:مجمع\s+معابد|مجمع|معبد|معابد|متحف|منطقة|مقابر|جبانة)\s+", "", title)
+            if short != title and len(short) >= 4:
+                short_ar.setdefault(security_normalize(short), set()).add(key)
+        for norm, keys in short_ar.items():
+            if len(keys) == 1:
+                key = next(iter(keys))
+                self.aliases.append((norm, ("museum", key), str(self.museums[key].get("museum_name") or "")))
         self.aliases.sort(key=lambda item: (-len(item[0]), item[0]))
         self._entity_names: tuple[str, ...] = tuple(dict.fromkeys(row_title for _, _, row_title in self.aliases))
 
@@ -669,7 +680,7 @@ class SmartMuseumAssistant:
             p = self.people[person_id]
             short_name = p["person_name"].split("(")[0].strip()
             role = (p.get("role") or "").lower()
-            is_ancient = any(w in role for w in ("pharaoh", "king", "queen", "princess", "ruler", "prince", "vizier", "steward", "emperor", "official", "priest")) or not role
+            is_ancient = any(w in role for w in ("pharaoh", "king", "queen", "princess", "ruler", "prince", "vizier", "steward", "emperor", "official", "priest", "فرعون", "ملك", "ملكة", "أمير", "أميرة", "حاكم", "وزير", "كاهن", "كاهنة", "إمبراطور", "موظف")) or not role
             if "life" in clean_q:
                 about = normal_space(p.get("about", ""))
                 body = _first_person_rewrite(p["person_name"], p.get("role", ""), about)
@@ -838,6 +849,26 @@ class SmartMuseumAssistant:
         if not any(c["doc_id"] == doc.id and c["quote"] == q for c in citations):
             citations.append({"doc_id": doc.id, "title": doc.title, "sources": doc.sources, "quote": q})
 
+    def _place_summary_ar(self, doc: Document, domain: str) -> str:
+        """One Arabic sentence about a hotel, restaurant or attraction, built from its record fields."""
+        key = doc.id.split(":")[1] if ":" in doc.id else ""
+        id_field = {"hotel": "hotel_id", "restaurant": "restaurant_id", "attraction": "attraction_id"}[domain]
+        row = next((r for r in self.tables.get(domain, []) if str(r.get(id_field, "")) == key), None)
+        if not row:
+            return ""
+        parts = []
+        rating = row.get("overall_rating") or row.get("rating")
+        if rating:
+            reviews = row.get("reviews")
+            parts.append(f"تقييمه {rating} من 5" + (f" ({reviews} مراجعة)" if reviews else ""))
+        if domain == "hotel" and row.get("hotel_class"):
+            parts.append(f"فئته {row['hotel_class']} نجوم")
+        if domain == "hotel" and row.get("price_per_night"):
+            parts.append(f"سعر الليلة نحو {row['price_per_night']} {row.get('currency') or 'EGP'}")
+        if row.get("address") and domain == "restaurant":
+            parts.append(f"وعنوانه {row['address']}")
+        return f"{doc.title}: {'، '.join(parts)}." if parts else ""
+
     def _answer_place_domain(self, question: str, domain: str, museum_id: str | None, lang: str, persona: str, persona_name: str, persona_gender: str) -> Reply:
         q_norm = security_normalize(question)
         # Try to detect city or museum from question if museum_id not given
@@ -860,12 +891,12 @@ class SmartMuseumAssistant:
             self._cite(h.document, h.document.text[:220], citations)
             items.append(h.document.title)
         label_en = {"hotel": "hotels", "restaurant": "restaurants", "attraction": "nearby activities and attractions"}[domain]
-        label_ar = {"hotel": "الفنادق", "restaurant": "المطاعم", "attraction": "الأنشطة والمعالم القريبة"}[domain]
+        label_ar = {"hotel": "الفنادق", "restaurant": "المطاعم", "attraction": "الأنشطة والمعالم"}[domain]
         museum_note = f" near {self.museums[museum_id]['museum_name']}" if museum_id in self.museums else ""
         top_names = ", ".join(items)
         lead_doc = hits[0].document.text
         if lang == "ar":
-            text = f"من أبرز {label_ar} القريبة المسجلة لدينا: {top_names}. {lead_doc}"
+            text = f"من أبرز {label_ar} القريبة المسجلة لدينا: {top_names}. {self._place_summary_ar(hits[0].document, domain)}".strip()
         else:
             text = f"Top recommended {label_en}{museum_note} include {top_names}. {lead_doc}"
         return Reply("answer", text, lang, citations, persona=persona, persona_name=persona_name, persona_gender=persona_gender, speech_text=prepare_speech_text(text, lang))
@@ -889,11 +920,11 @@ class SmartMuseumAssistant:
         q_match = f"{q_low} {_ar_variants_text(q_low)}".strip()
 
         # Multi-domain intent detection: hotels, restaurants, attractions/activities
-        if re.search(r"\b(?:hotels?|stay|accommodat|sleep|room|فندق|فنادق|اقامة)\b", q_match) or (intent_pred and intent_pred.intent == "hotel" and intent_pred.confidence >= 0.68):
+        if re.search(r"\b(?:hotels?|stay|accommodat|sleep|room|فندق|فنادق|اقام[ةه]|مبيت)\b", q_match) or (intent_pred and intent_pred.intent == "hotel" and intent_pred.confidence >= 0.68):
             return self._answer_place_domain(q_body, "hotel", museum_id, lang, persona, persona_name, persona_gender)
         if re.search(r"\b(?:restaurants?|eat|food|dining|lunch|dinner|cafe|مطعم|مطاعم|اكل|طعام)\b", q_match) or (intent_pred and intent_pred.intent == "restaurant" and intent_pred.confidence >= 0.68):
             return self._answer_place_domain(q_body, "restaurant", museum_id, lang, persona, persona_name, persona_gender)
-        if re.search(r"\b(?:activit|attractions?|things\s+to\s+see|things\s+to\s+do|sightseeing|انشطة|نشاط|معالم|اماكن\s+قريبة)\b", q_match) or (intent_pred and intent_pred.intent == "attraction" and intent_pred.confidence >= 0.68):
+        if re.search(r"\b(?:activit|attractions?|things\s+to\s+see|things\s+to\s+do|sightseeing|انشط[ةه]|نشاط|معالم|اماكن\s+قريب[ةه]|اماكن\s+سياحي[ةه]|مزارات)\b", q_match) or (intent_pred and intent_pred.intent == "attraction" and intent_pred.confidence >= 0.68):
             return self._answer_place_domain(q_body, "attraction", museum_id, lang, persona, persona_name, persona_gender)
 
         target = self._resolve_target(q_body, artifact_id, museum_id, person_id, previous_artifact)
@@ -947,13 +978,13 @@ class SmartMuseumAssistant:
             self._cite(primary_doc, f"address: {m['address']}", citations)
             if re.search(r"\b(?:where|address|located|city|map|اين|عنوان|موقع|مدينة)\b", q_low):
                 text = (
-                    f"يقع {m['museum_name']} في {m.get('city')} ({m.get('governorate')})، وعنوانه: {m['address']}."
+                    f"يقع {m['museum_name']} في {m.get('governorate') or m.get('city')}، وعنوانه: {m['address']}."
                     if lang == "ar"
                     else f"{m['museum_name']} is in {m.get('city')}, {m.get('governorate')}, located at {m['address']}."
                 )
             else:
                 text = (
-                    f"يقع {m['museum_name']} في {m.get('city')} ({m.get('governorate')}) عند {m['address']}، ويضم {m.get('artifact_count', 0)} قطعة أثرية و{m.get('person_count', 0)} شخصية تاريخية مسجلة."
+                    f"يقع {m['museum_name']} في {m.get('governorate') or m.get('city')} عند {m['address']}، ويضم {m.get('artifact_count', 0)} قطعة أثرية و{m.get('person_count', 0)} شخصية تاريخية مسجلة."
                     if lang == "ar"
                     else f"{m['museum_name']} stands in {m.get('city')}, {m.get('governorate')} ({m['address']}). Our catalog records {m.get('artifact_count', 0)} artifacts and {m.get('person_count', 0)} historical figures associated with it."
                 )
@@ -992,12 +1023,12 @@ class SmartMuseumAssistant:
                 return Reply("answer", text, lang, citations, persona="guide", persona_name="Udjat Museum Guide", persona_gender="neutral", speech_text=prepare_speech_text(text, lang))
             # Creator unrecorded: explain clearly instead of failing silently!
             extras = [x for x in (
-                f"dated to {a['creation_date_text']}" if a.get("creation_date_text") else "",
-                f"made of {a['material']}" if a.get("material") else "",
-                f"discovered at {a['findspot']}" if a.get("findspot") else "",
+                (f"تعود إلى {a['creation_date_text']}" if lang == "ar" else f"dated to {a['creation_date_text']}") if a.get("creation_date_text") else "",
+                (f"مصنوعة من {a['material']}" if lang == "ar" else f"made of {a['material']}") if a.get("material") else "",
+                (f"عُثر عليها في {a['findspot']}" if lang == "ar" else f"discovered at {a['findspot']}") if a.get("findspot") else "",
             ) if x]
             text = (
-                f"اسم الصانع الفردي لـ «{a['artifact_name']}» غير مسجل في الكتالوج، لكن السجلات تذكر أنها {', '.join(extras) or about}."
+                f"اسم الصانع الفردي لـ «{a['artifact_name']}» غير مسجل في الكتالوج، لكن السجلات تذكر أنها {'، '.join(extras) or about}."
                 if lang == "ar"
                 else f"The individual maker of {a['artifact_name']} isn't recorded in our archives, though we do know it is {', '.join(extras)}."
             )
@@ -1243,9 +1274,9 @@ class SmartMuseumAssistant:
 
         is_identity_question = bool(
             re.search(
-                r"\b(?:who\s+are\s+you|who\s+were\s+you|tell\s+me\s+about\s+yourself|about\s+you|summary|summarize|"
+                r"\b(?:who\s+are\s+you|who\s+were\s+you|who\s+(?:is|was)\b|tell\s+me\s+about\s+yourself|about\s+you|summary|summarize|"
                 r"your\s+life|life\s+story|introduce\s+yourself|famous\s+for|known\s+for|what\s+did\s+you\s+(?:do|achieve)|"
-                r"من\s+انت|من\s+انتي|من\s+تكون|مين\s+انت|مين\s+انتي|انت\s+مين|انتي\s+مين|عرفني\s+بنفسك|"
+                r"من\s+(?:هو|هي|كان|كانت)|مين\s+(?:هو|هي)|نبذ[ةه]\s+عن|عرفني\s+(?:ب|على)|من\s+انت|من\s+انتي|من\s+تكون|مين\s+انت|مين\s+انتي|انت\s+مين|انتي\s+مين|عرفني\s+بنفسك|"
                 r"احكي\s+لي\s+عن\s+نفسك|احكيلي\s+عن\s+نفسك|احكيلي\s+عن\s+حياتك|قولي\s+عن\s+حياتك|قوليلي\s+عن\s+(?:نفسك|حياتك)|نبذة\s+عن\s+حياتك|بماذا\s+اشتهرت)\b",
                 q_low,
             )
@@ -1261,9 +1292,9 @@ class SmartMuseumAssistant:
                     prose = m_about.group(1) if m_about else ""
                 elif doc.kind == "wiki" and prose.startswith(f"{p['person_name']}. "):
                     prose = prose[len(p["person_name"]) + 2:].strip()
-                for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z])", prose):
+                for sent in re.split(r"(?<=[.!?؟])\s+(?=[A-Z\u0600-\u06ff])", prose):
                     s_clean = re.sub(r"^(?:Biography|Early life|Reign|Life|Overview|Death and burial)\s+", "", normal_space(sent))
-                    if len(s_clean) < 25 or not s_clean[0].isupper() or not s_clean.endswith((".", "!", "?")):
+                    if len(s_clean) < 25 or not (s_clean[0].isupper() or not s_clean[0].isascii()) or not s_clean.endswith((".", "!", "?", "؟")):
                         continue
                     rel = self.nlp_model.sentence_relevance(
                         question,

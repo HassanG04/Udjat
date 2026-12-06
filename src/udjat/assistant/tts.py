@@ -4,11 +4,12 @@ from __future__ import annotations
 from collections import OrderedDict
 import json
 import os
+import re
 from threading import Lock
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from .museum_chat import language_of, prepare_speech_text
+from .museum_chat import language_of, prepare_speech_text  # noqa: F401  (language_of kept for older imports)
 from .security import check_output_security, contains_profanity
 
 
@@ -27,6 +28,30 @@ EDGE_VOICES = {
     ("ar", "neutral", "guide"): "ar-EG-ShakirNeural",
 }
 
+# Backup voices, tried in order when the matched voice returns no audio.
+FALLBACK_VOICES = {
+    "ar": ("ar-EG-ShakirNeural", "ar-EG-SalmaNeural", "ar-SA-HamedNeural", "ar-SA-ZariyahNeural"),
+    "en": ("en-GB-RyanNeural", "en-GB-SoniaNeural", "en-US-GuyNeural", "en-US-JennyNeural"),
+}
+_ARABIC = re.compile(r"[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]")
+_LATIN = re.compile(r"[A-Za-z]")
+
+
+def speech_language(text: str, requested: str = "auto") -> str:
+    """Pick the voice language from the text itself.
+
+    Arabic script always gets an Arabic voice: an English voice returns no audio for Arabic text, and an
+    Arabic voice still reads the occasional English name in an Arabic answer correctly.
+    """
+    arabic = len(_ARABIC.findall(text or ""))
+    latin = len(_LATIN.findall(text or ""))
+    if arabic and arabic >= latin * 0.25:
+        return "ar"
+    if requested == "ar" and arabic:
+        return "ar"
+    return "en"
+
+
 _AUDIO_CACHE: OrderedDict[tuple[str, str, str, str], tuple[bytes, str, str]] = OrderedDict()
 _CACHE_LOCK = Lock()
 
@@ -42,7 +67,8 @@ def select_voice_id(language: str, gender: str = "neutral", persona: str = "guid
 async def _edge_synthesize(text: str, voice: str) -> bytes:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, voice, rate="-4%")
+    rate = "-8%" if voice.startswith("ar-") else "-4%"   # Arabic sounds clearer a little slower
+    comm = edge_tts.Communicate(text, voice, rate=rate)
     chunks = []
     async for msg in comm.stream():
         if msg.get("type") == "audio":
@@ -89,7 +115,7 @@ async def synthesize_speech(
     if contains_profanity(raw) or check_output_security(raw):
         raise ValueError("Speech blocked by safety filter")
 
-    lang = language_of(raw, language if language in {"auto", "en", "ar"} else "auto")
+    lang = speech_language(raw, language if language in {"auto", "en", "ar"} else "auto")
     clean = prepare_speech_text(raw, lang) or raw
     voice = select_voice_id(lang, gender, persona)
     cache_key = (clean, lang, gender, persona)
@@ -113,7 +139,16 @@ async def synthesize_speech(
         except (OSError, URLError, RuntimeError, ValueError):
             pass
 
-    audio = await _edge_synthesize(clean, voice)
+    audio, last_error = b"", None
+    for candidate in dict.fromkeys((voice, *FALLBACK_VOICES[lang])):
+        try:
+            audio = await _edge_synthesize(clean, candidate)
+            voice = candidate
+            break
+        except Exception as exc:  # network hiccup or a voice that returned nothing: try the next voice
+            last_error = exc
+    if not audio:
+        raise RuntimeError(f"Neural TTS unavailable: {last_error}")
     result = (audio, "audio/mpeg", voice)
     with _CACHE_LOCK:
         _AUDIO_CACHE[cache_key] = result

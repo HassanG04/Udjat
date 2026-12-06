@@ -3568,6 +3568,11 @@ function stopActiveAudio() {
   window.speechSynthesis?.cancel();
 }
 
+function voiceUnavailableText(lang) {
+  if (currentLang === "ar") return lang === "ar" ? "الصوت العربي غير متاح الآن. حاول مرة أخرى بعد لحظات." : "الصوت غير متاح الآن. حاول مرة أخرى بعد لحظات.";
+  return lang === "ar" ? "The Arabic voice is unavailable right now. Please try again in a moment." : "The voice is unavailable right now. Please try again in a moment.";
+}
+
 async function fetchNeuralAudio(text, language = "auto", gender = "neutral", persona = "guide") {
   const resolvedLang = detectScriptLang(text, language);
   const payload = JSON.stringify({
@@ -3583,7 +3588,7 @@ async function fetchNeuralAudio(text, language = "auto", gender = "neutral", per
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: payload,
-        signal: AbortSignal.timeout(18000),
+        signal: AbortSignal.timeout(attempt === 0 ? 20000 : 25000),
       });
       if (res.status === 400 || res.status === 404) {
         const err = new Error(`TTS ${res.status}`);
@@ -4159,8 +4164,8 @@ function makeTalker(el, p) {
       if (current !== token) return;
     }
     if (!hasSpeech() || (resolvedLang === "ar" && !hasArabicVoice())) {   // never pass Arabic to an English-only browser voice that drops Arabic script
-      speaking = true; el.dataset.state = "speaking"; status.textContent = currentLang === "ar" ? `${name} يتحدث الآن` : `${name} is speaking`; animate();
-      setTimeout(() => done(token), Math.min(30000, 600 + cleanText.length * 70));
+      done(token);
+      status.textContent = voiceUnavailableText(resolvedLang);
       return;
     }
     const rate = resolvedLang === "ar" ? 0.96 : 0.95;
@@ -4318,7 +4323,11 @@ function wireGuide(page, context = {}, talker = null) {
             await audio.play();
             return;
           } catch { /* fall back to browser speech */ }
-          if (!hasSpeech() || (replyLang === "ar" && !hasArabicVoice())) return;
+          if (!hasSpeech() || (replyLang === "ar" && !hasArabicVoice())) {
+            const btn = output.querySelector("[data-speak]");
+            if (btn && !output.querySelector("[data-voice-note]")) btn.insertAdjacentHTML("afterend", `<p class="meta" data-voice-note>${esc(voiceUnavailableText(replyLang))}</p>`);
+            return;
+          }
           const pieces = speechPieces(spokenText);
           pieces.forEach((piece) => {
             const utterance = new SpeechSynthesisUtterance(piece);

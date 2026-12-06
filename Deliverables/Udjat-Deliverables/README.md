@@ -1,60 +1,94 @@
+<div align="center">
+
 # Udjat
 
-**Egypt’s museums, one journey** · Digital Egypt Pioneers Initiative, Data Engineering
+**Egypt's museums and temples, one journey**
 
-Udjat helps visitors explore Egyptian collections in Arabic or English, ask questions about a selected object, and estimate the cost of visiting its museum. Behind the website, a Python ingestion pipeline preserves source evidence, Databricks refines it into queryable tables, and FastAPI serves the same records to the catalog, assistant and trip planner.
+DEPI Data Engineering graduation project · Team 19 · ALX5_AIS5_S1
 
-[Visitor website](https://udjatweb.z1.web.core.windows.net) · [API explorer](https://udjat-museum-api-cad3fmd4cdhnb6bd.uaenorth-01.azurewebsites.net/docs) · [Project infographic](Udjat-Infographic.png) · [System architecture](Udjat-System-Design.jpg)
+[Live website](https://udjatweb.z1.web.core.windows.net) · [API explorer](https://udjat-museum-api-cad3fmd4cdhnb6bd.uaenorth-01.azurewebsites.net/docs) · [Project documentation](Udjat-Documentation.docx) · [Presentation](Udjat-Project-Discussion.pptx)
 
-## What a visitor can do
+</div>
 
-| Experience | How it works |
+![Udjat project infographic](../Architecture-Diagrams/Udjat-Infographic.png)
+
+## Overview
+
+Udjat is a bilingual (Arabic and English) platform for exploring Egypt's museums and archaeological sites and planning a visit to them. Information about Egyptian heritage and travel is scattered across many websites, so Udjat brings it together in one place, backed by an end-to-end data engineering pipeline:
+
+- **Collection.** Python discovers subjects on Wikipedia, saves the source pages and extracts structured fields with Gemini. Every value keeps its supporting quotation and URL.
+- **Lakehouse.** Databricks refines the data through a Bronze, Silver and Gold medallion architecture on Delta Lake and Unity Catalog.
+- **Serving.** A FastAPI backend reads the Gold tables through a Databricks SQL warehouse. The same records power the catalog, the museum assistant and the trip planner.
+- **Experience.** A static HTML, CSS and JavaScript website on Azure Storage, with the API on Azure App Service.
+
+## Architecture and designs
+
+### Overall architecture
+
+![Udjat overall architecture](../Architecture-Diagrams/Udjat-Overall-Architecture.png)
+
+### 1. System architecture
+
+![System architecture](../Architecture-Diagrams/1-System-Architecture.png)
+
+### 2. Data sources and collection
+
+![Data sources and collection](../Architecture-Diagrams/2-Data-Sources-and-Collection.png)
+
+### 3. Medallion pipeline
+
+![Medallion pipeline](../Architecture-Diagrams/3-Medallion-Pipeline.png)
+
+### 4. Gold data model
+
+![Gold data model](../Architecture-Diagrams/4-Gold-Data-Model.png)
+
+### 5. Modules and features
+
+![Modules and features](../Architecture-Diagrams/5-Modules-and-Features.png)
+
+### 6. Deployment and hosting
+
+![Deployment and hosting](../Architecture-Diagrams/6-Deployment-and-Hosting.png)
+
+### 7. Accounts, learning and reporting
+
+![Accounts, learning and reporting](../Architecture-Diagrams/7-Accounts-Learning-and-Reporting.png)
+
+## Features
+
+| Feature | Description |
 | --- | --- |
-| Explore a collection | Browse museums and archaeological sites, search people and artifacts, and follow the recorded relationship between an object and a person. Museum pages include tickets, a Leaflet map, nearby places and a seven-day Open-Meteo forecast. |
-| Ask an object-specific question | The assistant uses the selected record, lexical retrieval, aliases and optional dense representations to locate evidence. Replies can cite sources or explain a missing attribute. |
-| Hear a historical figure speak | The client can request synthesized audio or use browser speech. MediaPipe landmarks and WebGL animate suitable portraits. Images of human remains are excluded from animation. |
-| Estimate a trip | Saver, balanced and premium strategies rank nearby hotels using location, ratings and available rates. Estimates use two travelers per room, one night per day and foreign-adult admission. Food and transport are separate. |
-| Save and personalize | Signed-in travelers can set preferences, record destination interactions, receive recommendations and save generated itineraries. The interface supports Arabic and English, light and dark themes, and reduced motion. |
+| Explore a collection | Browse museums and archaeological sites, search historical people and artifacts, and follow the recorded relationship between an object and a person. Museum pages include tickets, a Leaflet map, nearby places and a seven-day Open-Meteo forecast. |
+| Museum assistant | Answers questions about a selected object using the stored record, lexical retrieval, aliases and optional dense representations. Replies cite their sources or explain that an attribute is missing. |
+| Talking portraits | Historical figures can speak through synthesized audio or browser speech. MediaPipe landmarks and WebGL animate suitable portraits. Images of human remains are excluded from animation. |
+| Trip planner | Saver, balanced and premium strategies rank nearby hotels by location, rating and available rates, with live flight fares. Estimates assume two travelers per room, one night per day and foreign-adult admission. Food and local transport are separate. |
+| Accounts and personalization | Signed-in travelers can set preferences, receive destination recommendations, and save, edit and replan itineraries. |
+| Bilingual interface | Full Arabic and English content, including museum, artifact and people names, with light and dark themes and reduced motion. |
 
-## Run the website locally
-
-The quickest demonstration uses the checked-in Gold CSVs and a local SQLite account store. From the repository root, use PowerShell with **uv** and the project’s Python 3.14 environment.
-
-~~~powershell
-uv sync
-uv pip install -r Backend/requirements.txt
-$env:UDJAT_DATA_SOURCE = "snapshot"
-uv run --no-sync python Backend/manage_accounts.py migrate
-uv run --no-sync python -m uvicorn Backend.app:app --port 8819
-~~~
-
-Open [the local website](http://127.0.0.1:8819/site/) or [interactive API documentation](http://127.0.0.1:8819/docs). Migration creates the private database under **Backend/instance/** with zero seeded accounts. External weather, map tiles and hosted speech or inference services depend on connectivity. Snapshot mode can recommend hotels even when a usable nightly rate is missing.
-
-**Try a record from end to end.** Open the Grand Egyptian Museum (museum ID **gem**) and find the Statue of Ramesses II (artifact **6**). The bridge connects it to person **24** with the relationship **named_after**. Open the assistant with that artifact selected, then compare a question about a populated field with one about a missing field. The stored relationship explains the association with the king. It supplies no sculptor attribution.
-
-## From source pages to Gold
+## Data pipeline
 
 | Stage | Tools and output | Engineering decision |
 | --- | --- | --- |
-| Discovery and extraction | Python, Wikipedia, Gemini, source pages, audit files and per-museum CSVs | Retain quotations and URLs. Enrich missing attributes and leave unresolved values blank. |
-| Bronze | Unity Catalog museum volumes and Delta tables for raw text, facts and parameters | Load one museum at a time so its source slice can be refreshed independently. |
-| Silver | Spark and Spark SQL normalize subjects and write rejected rows with reasons | Preserve invalid names or types for review. |
-| Gold | Delta merges produce museum, ticket, person and artifact entities plus relationship tables | Match people by normalized person key and artifacts by museum plus object key. Store relationship meaning and distance on the appropriate bridge. |
-| Enrichment | SerpApi for nearby hotels, restaurants and attractions. OpenCV for portrait checks | Keep destination links and media suitability distinct from object descriptions. |
-| Serving | FastAPI on Azure App Service, Databricks SQL warehouse, static JavaScript website on Azure Storage | Catalog reads use a configurable cache. The implementation defaults to 3,600 seconds and can serve the previous result during a background refresh. |
+| Discovery and extraction | Python, uv, Wikipedia, Gemini, saved source pages and per-museum CSVs | Keep quotations and URLs as evidence. Leave unresolved values blank instead of guessing. |
+| Bronze | Unity Catalog museum volumes and Delta tables for raw text, facts and parameters | Load one museum at a time so each source slice can be refreshed independently. |
+| Silver | Spark and Spark SQL normalize subjects and write rejected rows with reasons | Keep invalid names or types for review instead of discarding them. |
+| Gold | Delta merges produce museum, ticket, person and artifact entities plus bridge tables | Match people by normalized person key and artifacts by museum plus object key. Store relationship meaning on the bridge. |
+| Enrichment | SerpApi for nearby hotels, restaurants and attractions; OpenCV for portrait checks | Keep destination links and media suitability separate from object descriptions. |
+| Serving | FastAPI on Azure App Service, Databricks SQL warehouse, static website on Azure Storage | Catalog reads are cached (3,600 seconds by default) and can serve the previous result during a background refresh. |
 
 ### Load or refresh a museum
 
-1. Configure the extraction provider and run **uv run python -m udjat.ingestion --museum "Coptic Museum"**. Inspect the museum’s source pages, evidence, manifest and raw, facts and parameters CSVs. Use **--limit** for a smaller run or **--no-enrich** to skip web enrichment.
-2. Add or update the destination in **museums_prices_locations.csv** and upload the three source CSVs to its **udjat.bronze.&lt;museum_id&gt;_raw_data** volume.
-3. In Databricks, run **udjat_hotels_tables**, **udjat_workflow**, **udjat_hotels_notebook** and **udjat_person_avatars**, in that order. The workflow discovers eligible volumes and invokes the per-museum notebook.
-4. Inspect Silver rejects, duplicate keys, Gold counts and a sample of source-backed fields. Check the museum’s collection and nearby-place endpoints after the service cache refreshes.
+1. Configure the extraction provider and run `uv run python -m udjat.ingestion --museum "Coptic Museum"`. Inspect the museum's source pages, evidence, manifest and raw, facts and parameters CSVs. Use `--limit` for a smaller run or `--no-enrich` to skip web enrichment.
+2. Add or update the destination in `museums_prices_locations.csv` and upload the three source CSVs to its `udjat.bronze.<museum_id>_raw_data` volume.
+3. In Databricks, run `udjat_hotels_tables`, `udjat_workflow`, `udjat_hotels_notebook` and `udjat_person_avatars`, in that order. The workflow discovers eligible volumes and runs the per-museum notebook.
+4. Check Silver rejects, duplicate keys, Gold counts and a sample of source-backed fields, then check the museum's endpoints after the service cache refreshes.
 
 ## Catalog coverage
 
-Counts below refer to the [checked-in Gold exports](../Data/Gold) at revision **7a04a8a**. A destination can be a museum or an archaeological site.
+Counts refer to the [checked-in Gold exports](../../Data/Gold) at revision `7a04a8a`. A destination can be a museum or an archaeological site.
 
-| Entity | Rows | Association or supporting table | Rows |
+| Entity | Rows | Relationship or supporting table | Rows |
 | --- | ---: | --- | ---: |
 | Museums and sites | 17 | Museum ticket records | 14 |
 | Historical people | 95 | Person–artifact relationships | 127 |
@@ -63,68 +97,103 @@ Counts below refer to the [checked-in Gold exports](../Data/Gold) at revision **
 | Attractions | 78 | Museum–attraction links | 147 |
 | Restaurants | 121 | Museum–restaurant links | 170 |
 
-All 133 artifact rows have descriptions. Material is populated for 116, creator for 63 and a photo URL for 32. Fifty of the 127 person–artifact links retain an uncertain relationship type. Luxor Museum, Saqqara and the Valley of the Kings lack ticket rows in this export. Other published prices also need date checks before travel. Catalog coverage varies by institution.
+All 133 artifacts have descriptions. Material is populated for 116, creator for 63 and a photo URL for 32. Fifty of the 127 person–artifact links keep an uncertain relationship type rather than a guessed one. Luxor Museum, Saqqara and the Valley of the Kings have no ticket rows in this export, and published prices should be checked before travel.
 
-## API and account boundaries
+## Run locally
 
-| Caller | Representative endpoints |
+The quickest demonstration uses the checked-in Gold CSVs and a local SQLite account store. From the repository root, in PowerShell with [uv](https://docs.astral.sh/uv/):
+
+```powershell
+uv sync
+uv pip install -r Backend/requirements.txt
+$env:UDJAT_DATA_SOURCE = "snapshot"
+uv run --no-sync python Backend/manage_accounts.py migrate
+uv run --no-sync python -m uvicorn Backend.app:app --port 8819
+```
+
+Then open the [local website](http://127.0.0.1:8819/site/) or the [interactive API documentation](http://127.0.0.1:8819/docs). Migration creates the private database under `Backend/instance/` with no seeded accounts. Weather, map tiles and hosted speech or inference services need an internet connection.
+
+**Try a record end to end.** Open the Grand Egyptian Museum (museum ID `gem`) and find the Statue of Ramesses II (artifact `6`). The bridge links it to person `24` with the relationship `named_after`. Ask the assistant about a populated field, then about a missing one: it explains the link to the king and does not invent a sculptor.
+
+## API
+
+| Caller | Endpoints |
 | --- | --- |
-| Public catalog | GET /museums, /museums/{id}/artifacts, /museums/{id}/people, /people/{id}/photos, /artifacts/{id}/people, /hotels, /attractions and /restaurants |
-| Public assistant and planner | POST /assistant, /speak and /planner |
-| Authentication | POST /auth/register, /auth/login and /auth/logout |
-| Signed-in traveler | GET /me, PUT /me/preferences, POST /me/history, GET /me/recommendations, POST /me/planner, POST /me/trips and GET /me/trips/{id} |
-| Administrator | GET /admin/dashboard, /admin/model and /admin/exports/{dataset}, plus POST /admin/model/train |
+| Public catalog | `GET /museums`, `/museums/{id}/artifacts`, `/museums/{id}/people`, `/people/{id}/photos`, `/artifacts/{id}/people`, `/hotels`, `/attractions`, `/restaurants` |
+| Assistant and planner | `POST /assistant`, `/speak`, `/planner` |
+| Authentication | `POST /auth/register`, `/auth/login`, `/auth/logout` |
+| Signed-in traveler | `GET /me`, `PUT /me/preferences`, `POST /me/history`, `GET /me/recommendations`, `POST /me/planner`, `POST /me/trips`, `GET /me/trips/{id}` |
+| Administrator | `GET /admin/dashboard`, `/admin/model`, `/admin/exports/{dataset}`, `POST /admin/model/train` |
 
-The API derives ownership from the bearer session. History writes use a client-generated event UUID for retries. Registration creates ordinary travelers. Administrative provisioning is a separate trusted operation. See the [OpenAPI schema](../Backend/openapi.json) and [accounts and analytics guide](../Backend/ACCOUNTS_AND_ANALYTICS.md) for request bodies, ownership checks and error responses.
+Ownership is derived from the bearer session, and registration creates ordinary travelers only. See the [OpenAPI schema](../../Backend/openapi.json) and the [accounts and analytics guide](../../Backend/ACCOUNTS_AND_ANALYTICS.md) for request bodies and error responses.
 
-## Recommendations and Power BI
+## Recommendations and admin reporting
 
-The destination-interest model predicts the next distinct positive interaction from earlier behavior. It uses a 180-day lookback and a 30-day decay half-life. Logistic regression requires at least 30 usable examples, five travelers and two target destinations. A chronological 80/20 holdout compares the model with popularity using top-three hit rate and mean reciprocal rank. Rules serve recommendations when history is insufficient or validation rejects the model. An active model contributes 70% of the live score and rules contribute 30%.
+The destination-interest model predicts a traveler's next destination from earlier activity, using a 180-day lookback and a 30-day decay half-life. Logistic regression is trained once there are at least 30 usable examples, five travelers and two target destinations. A chronological 80/20 holdout compares it with a popularity baseline using top-three hit rate and mean reciprocal rank. Rules take over when history is insufficient or the model fails validation; an active model contributes 70% of the live score and the rules 30%.
 
-The three Power BI pages cover activity, destination interest, and model quality with saved trips. Four aggregate views supply them: **daily_activity**, **interest_forecast**, **model_health** and **trip_activity**. A saved itinerary counts as planning activity. Affinity scores describe relative interest. Model metrics stay blank until an evaluation exists.
+Private activity is stored in `udjat.accounts`, separate from the public Gold catalog. Four aggregate views, `daily_activity`, `interest_forecast`, `model_health` and `trip_activity`, feed the administrator dashboard on the website. Administrator exports leave out names, emails, passwords, session hashes and per-user browsing records.
 
-~~~powershell
-# Use the same snapshot environment as the local API.
+```powershell
+# Train the model locally, in the same snapshot environment as the API
 uv run --no-sync python Backend/manage_accounts.py train-model
-uv run --no-sync python Analytics/PowerBI/build_local.py
-~~~
+```
 
-Open **Backend/instance/PowerBI/Udjat.pbip** for the local import report. Rebuild and refresh after new activity. For Databricks, use **Analytics/Databricks/01_initialize_accounts.py** and **02_train_interests.py**, then open **Analytics/PowerBI/Udjat.pbip** with the intended private reporting identity. Live DirectQuery and private publication require workspace verification. [Analytics setup](../Analytics/README.md)
+In Databricks, run `Analytics/Databricks/01_initialize_accounts.py` and then `02_train_interests.py`. See [Analytics](../../Analytics/README.md) for details.
 
 ## Configuration and deployment
 
 | Setting | Purpose |
 | --- | --- |
-| UDJAT_DATA_SOURCE, UDJAT_ACCOUNTS_DB | Select snapshot mode and optionally override the local private database path. |
-| DATABRICKS_SERVER_HOSTNAME, DATABRICKS_HTTP_PATH, DATABRICKS_TOKEN | Connect the backend to its SQL warehouse. Keep credentials server-side. |
-| UDJAT_SCHEMA, UDJAT_CACHE_SECONDS, HOTEL_PRICE_TABLE | Select the Gold schema, table-cache lifetime and hotel rate source. Default rate source is udjat.silver.hotel_price_snapshot. |
-| GEMINI_API_KEY, GEMINI_MODEL, GEMINI_SEARCH_ENABLED | Configure structured extraction and its discovery provider. |
-| ALLOWED_ORIGINS | Configure browser origins permitted to call the API. |
+| `UDJAT_DATA_SOURCE`, `UDJAT_ACCOUNTS_DB` | Select snapshot mode and optionally override the local account database path. |
+| `DATABRICKS_SERVER_HOSTNAME`, `DATABRICKS_HTTP_PATH`, `DATABRICKS_TOKEN` | Connect the backend to the SQL warehouse. Credentials stay server-side. |
+| `UDJAT_SCHEMA`, `UDJAT_CACHE_SECONDS`, `HOTEL_PRICE_TABLE` | Gold schema, cache lifetime and hotel rate source (default `udjat.silver.hotel_price_snapshot`). |
+| `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_SEARCH_ENABLED` | Structured extraction and its discovery provider. |
+| `ALLOWED_ORIGINS` | Browser origins allowed to call the API. |
 
-The [website workflow](../.github/workflows/deploy-website.yml) publishes frontend changes on main to Azure Storage. The [API deployment script](../Backend/deploy_azure.sh) packages the backend for App Service. Warehouse notebook runs, account migrations, model training and private reporting have separate release steps. [Backend configuration and release notes](../Backend/README.md)
+The [website workflow](../../.github/workflows/deploy-website.yml) publishes frontend changes on `main` to Azure Storage. The [deployment script](../../Backend/deploy_azure.sh) packages and deploys the API to Azure App Service with the Azure CLI. Databricks notebook runs, account migrations and model training are released separately. See the [backend notes](../../Backend/README.md).
 
-## Repository guide
+## Repository structure
 
 | Location | Contents |
 | --- | --- |
-| [src/udjat](../src/udjat) | Reusable ingestion, data optimization, retrieval, assistant and speech modules |
-| [Data/notebooks](../Data/notebooks) | Extraction, Gold optimization and museum NLP training notebooks |
-| [Data/files](../Data/files) and [Data/Gold](../Data/Gold) | Museum runs and evidence, plus the versioned serving snapshot |
-| [Medallion Structure](../Medallion%20Structure) | Databricks pipelines and enrichment notebooks |
-| [Backend](../Backend) and [frontend](../frontend) | FastAPI application, accounts, catalog and planner, plus bilingual web client |
-| [Analytics](../Analytics) | Databricks model jobs, reporting views and Power BI project |
-| [tests](../tests) | Ingestion and assistant tests. Backend also contains account, reporting, model and website checks. |
+| [src/udjat](../../src/udjat) | Ingestion, data optimization, retrieval, assistant and speech modules |
+| [Data/notebooks](../../Data/notebooks) | Extraction, Gold optimization and museum NLP notebooks |
+| [Data/files](../../Data/files), [Data/Gold](../../Data/Gold) | Museum runs with evidence, and the versioned serving snapshot |
+| [Medallion Structure](../../Medallion%20Structure) | Databricks Bronze, Silver and Gold pipelines and enrichment notebooks |
+| [Backend](../../Backend) | FastAPI application: catalog, assistant, accounts and trip planner |
+| [frontend](../../frontend) | Bilingual web client |
+| [Analytics](../../Analytics) | Databricks account and model-training jobs |
+| [tests](../../tests) | Ingestion and assistant tests (the Backend folder has its own account, model and website tests) |
+| [Deliverables](..) | Documentation, presentation and architecture diagrams |
 
-~~~powershell
+Run the tests with:
+
+```powershell
 uv run --no-sync python -m unittest discover -s tests -v
 uv run --no-sync python -m unittest discover -s Backend -p "test_*.py" -v
-~~~
+```
 
-## Deliverables and credits
+## Deliverables
 
-[Project report](Udjat-Documentation.docx) · [Discussion slides with speaker notes](Udjat-Project-Discussion.pptx) · [System design](Udjat-System-Design.jpg) · [Project infographic](Udjat-Infographic.png)
+| Deliverable | File |
+| --- | --- |
+| Project documentation | [Udjat-Documentation.docx](Udjat-Documentation.docx) |
+| Presentation with speaker notes | [Udjat-Project-Discussion.pptx](Udjat-Project-Discussion.pptx) |
+| Project infographic | [Udjat-Infographic.png](../Architecture-Diagrams/Udjat-Infographic.png) |
+| Architecture diagrams | [Architecture-Diagrams](../Architecture-Diagrams) |
 
-**Team:** Seif Eldeen Mostafa, Habiba Khaled and Sara Amr. **Instructor:** Mohamed Hamed. Developed for the Digital Egypt Pioneers Initiative data engineering track.
+## Team
 
-Wikipedia and Wikimedia Commons supply text and media under their respective licenses. Retain the recorded attribution for each image. Map credits belong to OpenStreetMap contributors, weather data to Open-Meteo, and face landmark detection to MediaPipe. Optional MMS voices have non-commercial licensing terms.
+| Name | Role |
+| --- | --- |
+| Habiba Khaled | Team leader |
+| Seif Eldeen Mostafa | Team member |
+| Sara Amr | Team member |
 
+**Instructor:** Eng. Mohamed Hamed
+
+Developed for the Digital Egypt Pioneers Initiative (DEPI), Data Engineering track.
+
+## Acknowledgements
+
+Text and media come from Wikipedia and Wikimedia Commons under their respective licenses; keep the recorded attribution for each image. Map data © OpenStreetMap contributors, weather data from Open-Meteo, and face landmark detection by MediaPipe. Optional MMS voices are licensed for non-commercial use only.

@@ -113,11 +113,10 @@ Every training sample contains:
     ),
     code(
         """
-SYSTEM_PROMPT = (
-    "You are Udjat, a bilingual Egyptian Museum Guide and historical persona engine. "
-    "Answer ONLY using the supplied evidence. Never invent family relations, battles, dates, or materials. "
-    "When person records lack evidence for a specific question, return status='insufficient' honestly in first person."
-)
+import os, json
+from pathlib import Path
+_private = json.loads(Path(os.environ["UDJAT_PROMPTS_FILE"]).read_text(encoding="utf-8"))
+SYSTEM_PROMPT = _private["SYSTEM_PROMPT"]
 
 def build_sft_examples(people: pd.DataFrame, artifacts: pd.DataFrame, pa: pd.DataFrame, max_people: int = 80):
     examples = []

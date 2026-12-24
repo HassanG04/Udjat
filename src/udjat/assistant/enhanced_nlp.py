@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Enhanced Hybrid RAG + Hugging Face + Persona + Multi-Domain Museum NLP Engine."""
 from __future__ import annotations
 

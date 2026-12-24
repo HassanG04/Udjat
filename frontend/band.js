@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 Udjat contributors. All rights reserved. */
 /* Top bar pattern: a row of gilded hieroglyphs between two gold lines, on a transparent background.
    Drawn on a canvas with the site's hieroglyph font and given to the CSS as --band. */
 (function () {

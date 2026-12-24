@@ -23,9 +23,8 @@ training history.
    infrastructure without creating admins or modifying gold museum data.
 2. Deploy the backend with its Databricks warehouse settings. The existing backend
    deployment script includes the new account and model modules.
-3. Anti-Gravity can integrate the frontend using
-   [the API contract](../Backend/ACCOUNTS_AND_ANALYTICS.md) and
-   [the OpenAPI schema](../Backend/openapi.json).
+3. The [release guide](../RELEASE.md) distinguishes the
+   visitor service from the separate internal analytics routes.
 4. Record actual signed-in interactions through `/me/history`. Users can set their
    interests and save generated trip playlists through the authenticated endpoints.
 5. Run `Databricks/02_train_interests.py` to fit/evaluate the interest model. A new

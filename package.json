@@ -1,0 +1,6 @@
+{
+  "name": "udjat-visitor-site",
+  "private": true,
+  "scripts": { "build": "node build-site.mjs" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

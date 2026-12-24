@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Wikipedia -> evidenced facts -> GEM-compatible parameters.
 
 Raw pages and model responses are checkpointed. Unknown historical facts stay null.
@@ -18,7 +19,6 @@ from urllib.parse import quote
 import requests
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
-from google import genai
 from pydantic import BaseModel, ConfigDict, Field
 
 from .paths import ROOT, csv_path, museum_dir
@@ -120,6 +120,7 @@ class Pipeline:
         load_dotenv(ROOT / '.env')
         if not os.environ.get('GEMINI_API_KEY'):
             raise RuntimeError('Set GEMINI_API_KEY in the project .env file')
+        from google import genai
         self.client = genai.Client(api_key=os.environ['GEMINI_API_KEY'],
                                   http_options={'retry_options': {'attempts': 1}})
         self.model = os.getenv('GEMINI_MODEL', 'gemini-4-hydrogen')

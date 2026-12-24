@@ -4,10 +4,15 @@
 !.env.example
 /.private/
 **/prompts.local.*
+**/prompts.json
+**/train_sft.jsonl
+**/val_sft.jsonl
 **/*.prompt
 **/*.prompt.*
 **/*.map
 /dist/
+/node_modules/
+/udjat-*.zip
 /Backend/openapi.json
 /.agents/
 /.claude/

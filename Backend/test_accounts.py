@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Exercise the real route handlers, account statements and forecast views locally."""
 
 import json
@@ -13,6 +14,7 @@ from fastapi.testclient import TestClient
 
 import app
 import accounts
+import internal_analytics
 from account_store import SnapshotStore
 from catalog import Catalog
 
@@ -28,7 +30,7 @@ class AccountsTests(unittest.TestCase):
         self.enterContext(patch.object(accounts, "store", self.store))
         self.enterContext(patch.dict(os.environ, UDJAT_SKIP_WARMUP="1", UDJAT_DATA_SOURCE="snapshot"))
         self.enterContext(patch.object(app, "catalog", Catalog(ROOT)))
-        self.client = self.enterContext(TestClient(app.app))
+        self.client = self.enterContext(TestClient(app.create_app(extra_routes=internal_analytics.router)))
         self.data = dict(username="Traveler", fname="Test", lname="Visitor", email="T@Example.test",
                          password="private example for tests")
 
@@ -54,7 +56,7 @@ class AccountsTests(unittest.TestCase):
         profile = self.client.get("/me", headers=session)
         self.assertEqual(set(profile.json()), set(accounts.PUBLIC))
         self.assertEqual(profile.json()["role"], "user")
-        self.assertEqual(profile.headers["cache-control"], "no-store")
+        self.assertIn("no-store", profile.headers["cache-control"])
         self.assertEqual(self.client.get("/admin/analytics", headers=session).status_code, 403)
         user, = self.store.rows("SELECT password_hash FROM udjat.accounts.users")
         self.assertNotEqual(user["password_hash"], self.data["password"])
@@ -120,7 +122,8 @@ class AccountsTests(unittest.TestCase):
         self.create()
         self.create(username="another", email="another@example.test")
         session, other = self.session(), self.session("another")
-        options = self.client.get("/preferences/options").json()
+        self.assertEqual(self.client.get("/preferences/options").status_code, 401)
+        options = self.client.get("/preferences/options", headers=session).json()
         preference = {"cities": [options["cities"][0]], "interests": []}
         self.assertEqual(self.client.put("/me/preferences", headers=session, json=preference).status_code, 200)
         rank = self.client.get("/me/recommendations", headers=session).json()
@@ -169,7 +172,7 @@ class AccountsTests(unittest.TestCase):
         first = report["interest_forecast"][0]
         self.assertEqual((first["museum_id"], first["modeled_travelers"]), ("gem", 1))
         self.assertIsNone(first["snapshot_at"])
-        for dataset in accounts.EXPORTS:
+        for dataset in internal_analytics.EXPORTS:
             export = self.client.get("/admin/exports/" + dataset, headers=administrator)
             self.assertEqual(export.status_code, 200, export.text)
             self.assertIn("no-store", export.headers["cache-control"])

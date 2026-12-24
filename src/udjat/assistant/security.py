@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Input and output security guardrails for profanity, jailbreaks, and prompt injection."""
 from __future__ import annotations
 

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Create the private Udjat workspace and publish the checked-in Power BI project."""
 
 import argparse

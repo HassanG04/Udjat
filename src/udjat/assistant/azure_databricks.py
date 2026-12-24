@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Bounded, read-only Databricks SQL adapter for the demo's Azure workspace."""
 from base64 import b64encode
 from http.client import HTTPSConnection, HTTPException

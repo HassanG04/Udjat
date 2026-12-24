@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 # Databricks notebook source
 """Import the Udjat gold export into an existing Azure Unity Catalog schema."""
 import csv

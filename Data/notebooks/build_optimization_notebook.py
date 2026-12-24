@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Build an importable Azure Databricks notebook for Gold data optimization and regression checks."""
 import json
 from pathlib import Path

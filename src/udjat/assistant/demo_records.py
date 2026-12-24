@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Strict, extractive answers for the lightweight demo."""
 from dataclasses import dataclass
 import re

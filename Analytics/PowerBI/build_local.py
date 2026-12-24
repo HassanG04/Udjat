@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Build a local import-mode Udjat report from the four aggregate reporting views."""
 
 from contextlib import closing

@@ -1,9 +1,8 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Databricks-backed accounts, traveler activity and admin analytics."""
 
 import hashlib
 import hmac
-import csv
-import io
 import json
 import re
 import secrets
@@ -11,12 +10,12 @@ import time
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi.security import HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, StringConstraints
 
 from account_store import configured_store
-from interests import latest_model, load_preferences, rank_user, run_training
+from interests import load_preferences, rank_user
 
 
 PUBLIC = ("user_id", "username", "fname", "lname", "email", "role")
@@ -140,8 +139,14 @@ def login(req: Login):
             "user": public_user(user)}
 
 
-def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
-    token = credentials.credentials if credentials else ""
+def current_user(request: Request):
+    user = getattr(request.state, "user", None)
+    if user is None:
+        raise unauthorized()
+    return user
+
+
+def lookup_session(token):
     if not re.fullmatch(r"[a-zA-Z0-9_-]{43}", token):
         raise unauthorized()
     fields = ", ".join("u." + key for key in PUBLIC)
@@ -152,12 +157,6 @@ def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bear
     if not rows:
         raise unauthorized()
     return public_user(rows[0])
-
-
-def admin(user=Depends(current_user)):
-    if user["role"] != "admin":
-        raise HTTPException(403, "Administrator access required.")
-    return user
 
 
 @router.get("/me")
@@ -190,7 +189,7 @@ def record_activity(event: Activity, user=Depends(current_user)):
 
 
 @router.get("/me/history")
-def history(limit: int = Query(50, ge=1, le=200), user=Depends(current_user)):
+def history(limit: int = Query(50, ge=1, le=100), user=Depends(current_user)):
     return store.rows("""SELECT event_id, museum_id, action, occurred_at FROM udjat.accounts.history
                       WHERE user_id = :uid ORDER BY occurred_at DESC, event_id DESC LIMIT :n""",
                       uid=user["user_id"], n=limit)
@@ -203,17 +202,6 @@ def ranking(uid):
 @router.get("/me/recommendations")
 def recommendations(user=Depends(current_user)):
     return ranking(user["user_id"])
-
-
-@router.get("/admin/analytics")
-def analytics(days: int = Query(30, ge=1, le=365), user=Depends(admin)):
-    first_day = int(time.time()) // 86400 - days + 1
-    return {
-        "daily_activity": store.rows("""SELECT * FROM udjat.analytics.daily_activity
-            WHERE activity_date >= DATE_FROM_UNIX_DATE(CAST(:day AS INT)) ORDER BY activity_date""", day=first_day),
-        "destination_forecast": store.rows("""SELECT * FROM udjat.analytics.destination_forecast
-            ORDER BY forecast_share DESC, museum_name"""),
-    }
 
 
 class Preferences(BaseModel):
@@ -255,7 +243,7 @@ def save_trip(user, title, request, plan):
 
 
 @router.get("/me/trips")
-def saved_trips(limit: int = Query(50, ge=1, le=200), user=Depends(current_user)):
+def saved_trips(limit: int = Query(50, ge=1, le=100), user=Depends(current_user)):
     return store.rows("""SELECT trip_id,title,created_at FROM udjat.accounts.trips
         WHERE user_id=:uid ORDER BY created_at DESC,trip_id DESC LIMIT :n""", uid=user["user_id"], n=limit)
 
@@ -276,65 +264,3 @@ def delete_trip(trip_id: UUID, user=Depends(current_user)):
     saved_trip(trip_id, user)
     store.write("DELETE FROM udjat.accounts.trips WHERE trip_id=:id AND user_id=:uid", id=str(trip_id), uid=user["user_id"])
     return Response(status_code=204)
-
-
-@router.get("/admin/model")
-def model_status(user=Depends(admin)):
-    result = latest_model(store)
-    result.pop("artifact", None)
-    return result
-
-
-@router.post("/admin/model/train")
-def train_interest_model(user=Depends(admin)):
-    return run_training(store)
-
-
-@router.get("/admin/dashboard")
-def dashboard(days: int = Query(30, ge=1, le=365), user=Depends(admin)):
-    now = int(time.time())
-    first_day = now // 86400 - days + 1
-    since = first_day * 86400
-    summary, = store.rows("""SELECT COUNT(*) AS total_travelers,
-        COALESCE(SUM(CASE WHEN created_at BETWEEN :since AND :now THEN 1 ELSE 0 END),0) AS registrations
-        FROM udjat.accounts.users WHERE role='user'""", since=since, now=now)
-    activity, = store.rows("""SELECT COUNT(*) AS events, COUNT(DISTINCT h.user_id) AS active_travelers
-        FROM udjat.accounts.history h JOIN udjat.accounts.users u ON u.user_id=h.user_id
-        WHERE u.role='user' AND h.occurred_at BETWEEN :since AND :now""", since=since, now=now)
-    trips, = store.rows("""SELECT COUNT(*) AS saved_trips, COUNT(DISTINCT t.user_id) AS trip_planners
-        FROM udjat.accounts.trips t JOIN udjat.accounts.users u ON u.user_id=t.user_id
-        WHERE u.role='user' AND t.created_at BETWEEN :since AND :now""", since=since, now=now)
-    result = analytics(days, user)
-    result.update(period={"days": days, "since": since, "until": now, "timezone": "UTC"},
-                  summary={**summary, **activity, **trips}, model=model_status(user),
-                  interest_forecast=store.rows("SELECT * FROM udjat.analytics.interest_forecast ORDER BY forecast_share DESC,museum_id"))
-    return result
-
-
-EXPORTS = {
-    "daily_activity": ("activity_date", "signups", "active_users", "events", "wishlists", "likes", "visits"),
-    "interest_forecast": ("museum_id", "museum_name", "city", "interest", "modeled_travelers", "forecast_share",
-                          "liking_travelers", "wishing_travelers", "visiting_travelers", "model_status", "snapshot_at"),
-    "model_health": ("model_id", "status", "trained_at", "training_rows", "validation_rows", "hit_rate_at_3", "baseline_hit_rate_at_3", "mrr", "modeled_travelers"),
-    "trip_activity": ("activity_date", "saved_trips", "trip_planners"),
-}
-
-
-@router.get("/admin/exports/{dataset}")
-def export_analytics(dataset: str, user=Depends(admin)):
-    if dataset not in EXPORTS:
-        raise HTTPException(404, "Unknown analytics dataset.")
-    fields = EXPORTS[dataset]
-    # Explicit allowlist: credentials, contact information and individual history
-    # can never be selected by passing a different dataset or field name.
-    rows = store.rows(f"SELECT {','.join(fields)} FROM udjat.analytics.{dataset} LIMIT 50001")
-    if len(rows) > 50000:
-        raise HTTPException(413, "Use the warehouse connector for this larger export.")
-    stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=fields)
-    writer.writeheader()
-    for row in rows:
-        writer.writerow({key: ("'" + str(value) if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")) else value)
-                         for key, value in row.items()})
-    return Response(content="\ufeff" + stream.getvalue(), media_type="text/csv",
-                    headers={"Content-Disposition": f'attachment; filename="{dataset}.csv"'})

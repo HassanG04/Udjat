@@ -52,49 +52,9 @@ multiple API replicas or public launch; use an operational database with enforce
 uniqueness if stronger transactional guarantees are needed. No such guarantee has
 been inferred from SQLite tests.
 
-## Frontend contract for Anti-Gravity
+## Access
 
-The frontend is owned by Anti-Gravity. All routes below are implemented server-side.
-`Backend/openapi.json` is a generated schema snapshot; the running backend also
-serves `/openapi.json` and `/docs` for integration.
-Use `Authorization: Bearer <access_token>` for authenticated requests over HTTPS.
-Tokens expire in seven days; logout revokes the current session. No user ID is
-accepted from the browser for selecting someone else's history or trips.
-
-| Method and path | Auth | Request / result |
-| --- | --- | --- |
-| `POST /auth/register` | Public | `username,fname,lname,email,password`; returns public profile with role=user |
-| `POST /auth/login` | Public | `identifier` (username or email), `password`; returns bearer token, expiry, user |
-| `POST /auth/logout` | User | Revokes current token; 204 |
-| `GET /me` | User | Current public profile |
-| `GET /preferences/options` | Public | Available cities and interest categories from the catalog |
-| `GET /me/preferences` | User | Own selected cities/interests |
-| `PUT /me/preferences` | User | `{"cities":["Luxor"],"interests":["Temples"]}` |
-| `POST /me/history` | User | `event_id` UUID, `museum_id`, action=`view/like/wishlist/visit` |
-| `GET /me/history?limit=50` | User | Own recent events |
-| `GET /me/recommendations` | User | Ranked destinations, explanations, affinity shares, source and model status |
-| `POST /me/planner` | User | Existing budget/days/travelers/currency/city/museum planner request; personalized preview |
-| `POST /me/trips` | User | Same planner request plus `title`; generates and saves a trip, returns ID and plan |
-| `GET /me/trips` | User | Own saved trip titles, IDs and creation times |
-| `GET /me/trips/{id}` | Owner | Saved request and itinerary |
-| `DELETE /me/trips/{id}` | Owner | Deletes own saved trip; 204 |
-| `GET /admin/dashboard?days=30` | Admin | Overview, daily activity, destination affinity and model status |
-| `GET /admin/analytics?days=30` | Admin | Existing daily-activity and rules-score compatibility endpoint |
-| `GET /admin/model` | Admin | Latest training/evaluation status; excludes model weights and PII |
-| `POST /admin/model/train` | Admin | Run bounded retraining; prefer the job/CLI for larger history |
-| `GET /admin/exports/{dataset}` | Admin | CSV: `daily_activity`, `interest_forecast`, `model_health`, `trip_activity` |
-
-Send a view event after a deliberate destination open; do not send an event on every
-render. Reuse an event UUID when retrying the same request. Reusing it for a different
-destination/action returns 409. Events are additive signals, not a wishlist-toggle
-state or proof of an independently confirmed real-world visit. Do not infer bookings
-from trip creation. A generated trip is not automatically recorded as a visit.
-
-Responses under `/auth`, `/me`, and `/admin` are `Cache-Control: no-store`. Unauthenticated
-requests return 401; ordinary users receive 403 for admin resources. Other users'
-saved trip IDs return 404. Never send Databricks credentials to the frontend. Choose
-the frontend's secure session-storage strategy before production integration.
-Render user names and saved-trip titles as text, rather than interpolating them as HTML.
+See [release safeguards](../RELEASE.md) for visitor sign-in, access limits and the local operator preview.
 
 ## Interest model
 

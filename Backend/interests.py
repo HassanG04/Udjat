@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Next-destination interest model and reproducible, time-ordered evaluation.
 
 Only real view/like/wishlist/visit events are training input. Cold-start scores are

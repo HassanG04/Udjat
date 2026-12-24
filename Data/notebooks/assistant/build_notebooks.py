@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Build standalone, importable Databricks notebooks from the tested Python core."""
 import json
 from pathlib import Path
@@ -276,7 +277,11 @@ if RUN_VOICE_TEST:
 save("01_Museum_Assistant.ipynb", [
     intro, install, restart_note, restart, configuration, preflight,
     md("## Application core\nThis cell embeds the same code as `museum_chat.py`, so this notebook needs no workspace Python imports."),
-    code(CORE.read_text(encoding="utf-8")),
+    code(CORE.read_text(encoding="utf-8").replace(
+        "from udjat.private_prompts import instruction",
+        'import os\n_private = json.loads(Path(os.environ["UDJAT_PROMPTS_FILE"]).read_text(encoding="utf-8"))\n'
+        'def instruction(name, **kwargs):\n    return _private[name]'
+    )),
     md("## Prepare the gold-data retrieval view\nLow-confidence links are counted and excluded from relationship evidence. Missing facts stay missing."),
     load_data,
     md("## Multilingual retrieval\nThis step downloads the embedding model on first use. At this dataset size an exact vector scan avoids a separate search service."),

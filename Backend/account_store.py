@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Persistence for account, recommendation and reporting queries."""
 
 from contextlib import closing

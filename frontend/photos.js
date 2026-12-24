@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 Udjat contributors. All rights reserved. */
 window.UDJAT_PHOTOS = {
   "Abu Simbel Temples": {
     "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Abu_Simbel_Great_Temple.jpg/960px-Abu_Simbel_Great_Temple.jpg",

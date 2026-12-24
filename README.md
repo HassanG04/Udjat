@@ -7,9 +7,11 @@ Built as part of the **Digital Egypt Pioneers Initiative (DEPI)** data engineeri
 | | |
 | --- | --- |
 | 🌐 **Website** | https://udjatweb.z1.web.core.windows.net |
-| ⚙️ **API** | https://udjat-museum-api-cad3fmd4cdhnb6bd.uaenorth-01.azurewebsites.net — interactive docs at [`/docs`](https://udjat-museum-api-cad3fmd4cdhnb6bd.uaenorth-01.azurewebsites.net/docs) |
+| ⚙️ **API** | https://udjat-museum-api-cad3fmd4cdhnb6bd.uaenorth-01.azurewebsites.net |
 
 ---
+
+Copyright © 2026 Udjat contributors. [Terms of use and copyright](NOTICE.md) · [Release safeguards](RELEASE.md)
 
 ## Highlights
 
@@ -93,6 +95,8 @@ copy .env.example .env   # then fill in your own keys
 
 ### 2. Run the ingestion pipeline
 
+Ingestion requires private templates. See [release safeguards](RELEASE.md) for setup or use the local snapshot without retraining or re-ingesting.
+
 ```powershell
 uv run python -m udjat.ingestion                              # all configured museums
 uv run python -m udjat.ingestion --museum "Coptic Museum"     # a single museum
@@ -101,25 +105,18 @@ uv run python -m unittest discover -s tests -v                # tests
 
 Useful options: `--limit` (subjects per museum), `--workers` (parallel museums), `--no-enrich` (skip web research). Reruns reuse cached results and retry only failed steps.
 
-### 3. Run the API locally
+### 3. Build the website and start the API
 
 Create `Backend/.env` with your Databricks settings (see [Configuration](#configuration)), then:
 
 ```powershell
 pip install -r Backend/requirements.txt
+npm ci --ignore-scripts
+npm run build
 python -m uvicorn Backend.app:app --reload
 ```
 
-### 4. Run the website locally
-
-```powershell
-cd frontend
-python -m http.server 5500
-```
-
-Open `http://localhost:5500`. To point the site at a local API, add `?api=http://127.0.0.1:8000` to the address.
-
----
+Open [the local preview](http://127.0.0.1:8000/site/) and sign in. See [release safeguards](RELEASE.md) for local setup, credentials, access limits and publication.
 
 ## Data pipeline
 
@@ -155,19 +152,9 @@ All notebooks are in `Medallion Structure/` and run in Databricks with **Run all
 
 ## API
 
+Sign in before calling any data route. Catalog lists return 50 rows by default and up to 100 per request. Follow the next offset in the response headers.
+
 The backend reads the Gold tables through the Databricks SQL warehouse and caches each table for five minutes, so data changes reach the website without a redeploy.
-
-| Endpoint | Returns |
-| --- | --- |
-| `GET /museums`, `/museums/{id}` | Museums and sites |
-| `GET /museums/{id}/artifacts` · `/people` · `/hotels` · `/attractions` · `/restaurants` | Everything linked to one museum |
-| `GET /artifacts`, `/artifacts/{id}` | Artifacts |
-| `GET /people`, `/people/{id}`, `/people/{id}/photos` | People, with their photos and speaking status |
-| `GET /hotels`, `/attractions`, `/restaurants` | Places near every museum |
-| `POST /assistant` | Answers from the museum assistant, grounded in the museum records |
-| `POST /planner` | Budget trip plans |
-
----
 
 ## Website features
 
@@ -198,7 +185,7 @@ Secrets are never committed. Set them as Azure App Service environment variables
 | Part | How it is deployed |
 | --- | --- |
 | **API** | `bash Backend/deploy_azure.sh` (Git Bash, after `az login`) packages and deploys to Azure App Service, then checks the live API. |
-| **Website** | Every push to `main` that changes `frontend/` is uploaded to Azure Storage by GitHub Actions (secret `AZURE_STORAGE_CONNECTION_STRING`). |
+| **Website** | GitHub Actions builds the visitor assets and uploads only dist/site to Azure Storage (secret `AZURE_STORAGE_CONNECTION_STRING`). |
 
 After a website deploy, press **Ctrl+F5** to bypass the browser cache.
 

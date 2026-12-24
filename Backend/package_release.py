@@ -1,6 +1,9 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Package the Museum API for Azure App Service ZIP deployment."""
 
 import argparse
+from io import BytesIO
+import tokenize
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -11,25 +14,38 @@ ROOT = Path(__file__).resolve().parents[1]
 def release_files():
     files = {"requirements.txt": ROOT / "Backend/requirements.txt"}
     for folder, names in (
-        ("Backend", "app.py catalog.py trip_planner.py accounts.py account_store.py manage_accounts.py interests.py account_schema.sql"),
-        ("src/udjat", "__init__.py paths.py data_optimization.py"),
-        ("src/udjat/assistant", "__init__.py demo_records.py enhanced_nlp.py museum_chat.py nlp_trainer.py security.py tts.py"),
+        ("Backend", "app.py catalog.py trip_planner.py accounts.py account_store.py protection.py interests.py"),
+        ("src/udjat", "__init__.py paths.py data_optimization.py private_prompts.py"),
+        ("src/udjat/assistant", "__init__.py enhanced_nlp.py museum_chat.py nlp_trainer.py security.py tts.py"),
         ("src/udjat/assistant/data", "udjat_gold_export.csv"),
     ):
         for name in names.split():
             key = f"{folder}/{name}"
             files[key] = ROOT / key
-    for folder in ("Data/Gold", "Data/Hotels"):
-        for path in (ROOT / folder).glob("*.csv"):
-            files[path.relative_to(ROOT).as_posix()] = path
+    for folder, tables in (
+        ("Data/Gold", "artifact attraction hotel museum museum_attraction museum_hotel museum_restaurant museum_ticket person person_artifact restaurant"),
+        ("Data/Hotels", "hotel museum_hotel"),
+    ):
+        for table in tables.split():
+            key = f"{folder}/gold_{table}.csv"
+            files[key] = ROOT / key
     return files
+
+
+def source_bytes(path):
+    data = path.read_bytes()
+    if path.suffix == ".py":
+        tokens = tokenize.tokenize(BytesIO(data).readline)
+        data = tokenize.untokenize(t for t in tokens if t.type != tokenize.COMMENT)
+        compile(data, str(path), "exec")
+    return data
 
 
 def build(output, revision=None):
     digest = sha256()
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
         for name, path in sorted(release_files().items()):
-            data = path.read_bytes()
+            data = source_bytes(path)
             digest.update(name.encode() + b"\0" + sha256(data).digest())
             archive.writestr(name, data)
         release = revision or digest.hexdigest()
@@ -45,7 +61,7 @@ def build_cloud_shell(output):
     ))
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
         for path in sorted(paths):
-            data = path.read_bytes()
+            data = source_bytes(path)
             if path.suffix == ".sh":
                 data = data.replace(b"\r\n", b"\n")
             archive.writestr(path.relative_to(ROOT).as_posix(), data)

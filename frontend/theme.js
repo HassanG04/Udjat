@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 Udjat contributors. All rights reserved. */
 (() => {
   const preference = window.matchMedia("(prefers-color-scheme: dark)");
   const key = "udjat-theme";

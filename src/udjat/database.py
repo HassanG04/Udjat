@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """SQL Server connection and bronze namespace; no tables created implicitly."""
 import os
 import hashlib

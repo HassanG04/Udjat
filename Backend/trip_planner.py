@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Rank local hotel stays and assemble a budget-aware museum itinerary."""
 
 from collections import defaultdict

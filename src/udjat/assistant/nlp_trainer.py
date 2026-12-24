@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Supervised scikit-learn NLP intent classifier & grounded sentence-relevance scorer."""
 from __future__ import annotations
 

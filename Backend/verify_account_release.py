@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Probe the deployed account routes from the static website's origin."""
 
 import argparse
@@ -11,20 +12,13 @@ def verify(client, api, origin):
         if not condition:
             raise RuntimeError(message)
 
-    routes = client.get(f"{api}/openapi.json", timeout=30)
-    routes.raise_for_status()
-    paths = routes.json()["paths"]
-    for path, method in (
-        ("/auth/register", "post"), ("/auth/login", "post"), ("/me/history", "post"),
-        ("/me/planner", "post"), ("/me/trips", "post"), ("/me/preferences", "put"),
-        ("/me/recommendations", "get"), ("/admin/dashboard", "get"), ("/admin/model/train", "post"),
-    ):
-        check(method in paths.get(path, {}), f"Missing {method.upper()} {path}")
-    response = client.get(f"{api}/preferences/options", headers={"Origin": origin}, timeout=60)
-    response.raise_for_status()
-    check(response.headers.get("Access-Control-Allow-Origin") == origin, "Catalog response blocked by CORS")
-    options = response.json()
-    check(options.get("cities") and options.get("interests"), "The account catalog returned no options")
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        check(client.get(api + path, timeout=30).status_code == 404, f"Unexpected public documentation at {path}")
+    for method, path in (("GET", "/"), ("GET", "/museums"), ("GET", "/preferences/options"),
+                         ("POST", "/assistant"), ("POST", "/planner"), ("POST", "/speak")):
+        response = client.request(method, api + path, headers={"Origin": origin}, timeout=30)
+        check(response.status_code == 401, f"Missing authentication on {path}")
+        check(response.headers.get("Access-Control-Allow-Origin") == origin, f"CORS blocked on {path}")
     for method, path in (("POST", "/me/history"), ("PUT", "/me/preferences"), ("DELETE", "/me/trips/example")):
         preflight = client.options(f"{api}{path}", headers={
             "Origin": origin, "Access-Control-Request-Method": method,
@@ -53,4 +47,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with requests.Session() as session:
         verify(session, args.api.rstrip("/"), args.origin.rstrip("/"))
-    print("Verified account routes, destination options, frontend CORS, the admin challenge and the database session lookup.")
+    print("Verified API access controls, documentation restrictions, CORS and session lookup.")

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Udjat API for the Databricks catalog, trip planner and museum assistant."""
 
 from contextlib import asynccontextmanager
@@ -10,13 +11,12 @@ from pathlib import Path
 import sys
 from threading import Thread
 import time
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.request import urlopen
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
@@ -30,9 +30,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 load_dotenv()
 
 from catalog import Catalog, DatabaseUnavailable
+from protection import ApiProtection, Page
 from accounts import current_user, ranking, save_trip, router as account_routes
 from trip_planner import HotelRegressor, build_trip, number
 from udjat.assistant.enhanced_nlp import HFRouterGenerator, SmartMuseumAssistant
+from udjat.assistant.museum_chat import ANSWER_PROMPT
 from udjat.assistant.museum_chat import FILES, build_knowledge
 from udjat.assistant.security import HFPromptGuard
 from udjat.assistant.tts import synthesize_speech
@@ -63,29 +65,18 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Udjat Museum API", lifespan=lifespan)
-app.include_router(account_routes)
-app.add_middleware(GZipMiddleware, minimum_size=500)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
-    allow_methods=["GET", "POST", "PUT", "DELETE"],
-    allow_headers=["Content-Type", "Authorization"],
-)
+routes = APIRouter()
+Pagination = Annotated[Page, Depends()]
 
 
-@app.exception_handler(RequestValidationError)
 async def validation_error(request: Request, exc: RequestValidationError):
-    if request.url.path.startswith("/auth/"):
-        # Default validation details can contain the raw password or entire request body.
-        errors = [{"loc": err["loc"], "msg": err["msg"]} for err in exc.errors()]
-        return JSONResponse(status_code=422, content={"detail": errors})
-    return await request_validation_exception_handler(request, exc)
+    # Never echo submitted passwords, prompts or entire bodies in validation errors.
+    errors = [{"loc": err["loc"], "msg": err["msg"]} for err in exc.errors()[:8]]
+    return JSONResponse(status_code=422, content={"detail": errors})
 
 
-@app.exception_handler(DatabaseUnavailable)
 async def unavailable(request: Request, exc: DatabaseUnavailable):
-    return JSONResponse(status_code=503, content={"detail": str(exc)})
+    return JSONResponse(status_code=503, content={"detail": "Service temporarily unavailable."})
 
 
 def find(rows, field, value, message):
@@ -95,70 +86,81 @@ def find(rows, field, value, message):
     return record
 
 
-@app.get("/")
+@routes.get("/")
 def home():
     version_file = ROOT / "release.txt"
     return {
         "status": "API is running",
         "planner": "hotel-regression",
         "assistant": "hybrid-museum-rag",
-        "hf_llm": bool(os.getenv("HF_TOKEN", "").strip()),
+        "hf_llm": bool(ANSWER_PROMPT and os.getenv("HF_TOKEN", "").strip()),
         "data_source": "snapshot" if catalog.snapshot else "databricks",
         "release": version_file.read_text(encoding="ascii").strip() if version_file.exists() else "development",
     }
 
 
-@app.get("/museums")
-def museums():
-    return sorted(catalog.read("museum"), key=lambda row: row["museum_name"])
+@routes.get("/museums")
+def museums(page: Pagination = None):
+    rows = sorted(catalog.read("museum"), key=lambda row: row["museum_name"])
+    tickets = {row["museum_id"]: row for row in catalog.read("museum_ticket")}
+    return [{**row, "ticket": tickets.get(row["museum_id"])}
+            for row in (page.select(rows) if page else rows)]
 
 
-@app.get("/museums/{museum_id}")
+@routes.get("/museums/{museum_id}")
 def museum(museum_id: str):
     return find(museums(), "museum_id", museum_id, "Museum not found")
 
 
-@app.get("/museums/{museum_id}/artifacts")
-def museum_artifacts(museum_id: str):
-    return [row for row in artifacts() if row["museum_id"] == museum_id]
+@routes.get("/museums/{museum_id}/artifacts")
+def museum_artifacts(museum_id: str, page: Pagination = None):
+    rows = [row for row in artifacts() if row["museum_id"] == museum_id]
+    return page.select(rows) if page else rows
 
 
-@app.get("/museums/{museum_id}/people")
-def museum_people(museum_id: str):
-    return [row for row in people() if museum_id in row["museum_ids"]]
+@routes.get("/museums/{museum_id}/people")
+def museum_people(museum_id: str, page: Pagination = None):
+    rows = [row for row in people() if museum_id in row["museum_ids"]]
+    return page.select(rows) if page else rows
 
 
-@app.get("/museums/{museum_id}/hotels")
-def museum_hotels(museum_id: str):
-    return sorted(catalog.hotels(museum_id), key=lambda row: number(row.get("distance_km")) or 0)
+@routes.get("/museums/{museum_id}/hotels")
+def museum_hotels(museum_id: str, page: Pagination = None):
+    rows = sorted(catalog.hotels(museum_id), key=lambda row: number(row.get("distance_km")) or 0)
+    return page.select(rows) if page else rows
 
 
-@app.get("/museums/{museum_id}/attractions")
-def museum_attractions(museum_id: str):
-    return catalog.places("attraction", museum_id)
+@routes.get("/museums/{museum_id}/attractions")
+def museum_attractions(museum_id: str, page: Pagination = None):
+    rows = catalog.places("attraction", museum_id)
+    return page.select(rows) if page else rows
 
 
-@app.get("/museums/{museum_id}/restaurants")
-def museum_restaurants(museum_id: str):
-    return catalog.places("restaurant", museum_id)
+@routes.get("/museums/{museum_id}/restaurants")
+def museum_restaurants(museum_id: str, page: Pagination = None):
+    rows = catalog.places("restaurant", museum_id)
+    return page.select(rows) if page else rows
 
 
-@app.get("/attractions")
-def attractions():
-    return catalog.places("attraction")
+@routes.get("/attractions")
+def attractions(page: Pagination = None):
+    rows = catalog.places("attraction")
+    return page.select(rows) if page else rows
 
 
-@app.get("/restaurants")
-def restaurants():
-    return catalog.places("restaurant")
+@routes.get("/restaurants")
+def restaurants(page: Pagination = None):
+    rows = catalog.places("restaurant")
+    return page.select(rows) if page else rows
 
 
-@app.get("/artifacts")
-def artifacts():
-    return sorted(catalog.read("artifact"), key=lambda row: row["artifact_name"])
+@routes.get("/artifacts")
+def artifacts(page: Pagination = None):
+    rows = sorted(catalog.read("artifact"), key=lambda row: row["artifact_name"])
+    return page.select(rows) if page else rows
 
 
-@app.get("/artifacts/{artifact_id}")
+@routes.get("/artifacts/{artifact_id}")
 def artifact(artifact_id: int):
     return find(artifacts(), "artifact_id", artifact_id, "Artifact not found")
 
@@ -169,39 +171,45 @@ def related(id_field, row_id, rows, other_field):
     return [row for row in rows if str(row[other_field]) in related_ids]
 
 
-@app.get("/artifacts/{artifact_id}/people")
-def artifact_people(artifact_id: int):
-    return related("artifact_id", artifact_id, people(), "person_id")
+@routes.get("/artifacts/{artifact_id}/people")
+def artifact_people(artifact_id: int, page: Pagination = None):
+    rows = related("artifact_id", artifact_id, people(), "person_id")
+    return page.select(rows) if page else rows
 
 
-@app.get("/people")
-def people():
-    return sorted(catalog.people(), key=lambda row: row["person_name"])
+@routes.get("/people")
+def people(page: Pagination = None):
+    rows = sorted(catalog.people(), key=lambda row: row["person_name"])
+    return page.select(rows) if page else rows
 
 
-@app.get("/people/{person_id}")
+@routes.get("/people/{person_id}")
 def person(person_id: int):
     return find(people(), "person_id", person_id, "Person not found")
 
 
-@app.get("/people/{person_id}/photos")
-def person_photos(person_id: int):
-    return catalog.photos(person_id)
+@routes.get("/people/{person_id}/photos")
+def person_photos(person_id: int, page: Pagination = None):
+    rows = catalog.photos(person_id)
+    return page.select(rows) if page else rows
 
 
-@app.get("/photos")
-def photos():
-    return catalog.photos()
+@routes.get("/photos")
+def photos(page: Pagination = None):
+    rows = catalog.photos()
+    return page.select(rows) if page else rows
 
 
-@app.get("/people/{person_id}/artifacts")
-def person_artifacts(person_id: int):
-    return related("person_id", person_id, artifacts(), "artifact_id")
+@routes.get("/people/{person_id}/artifacts")
+def person_artifacts(person_id: int, page: Pagination = None):
+    rows = related("person_id", person_id, artifacts(), "artifact_id")
+    return page.select(rows) if page else rows
 
 
-@app.get("/hotels")
-def hotels():
-    return catalog.hotels()
+@routes.get("/hotels")
+def hotels(page: Pagination = None):
+    rows = catalog.hotels()
+    return page.select(rows) if page else rows
 
 
 class PlanRequest(BaseModel):
@@ -234,7 +242,7 @@ def currency_rates(day):
         return {}
 
 
-@app.post("/planner")
+@routes.post("/planner")
 def planner(req: PlanRequest):
     return plan_for(req, museums())
 
@@ -256,7 +264,7 @@ def plan_for(req, candidates, *, strict_radius=False):
     )
 
 
-@app.post("/me/planner")
+@routes.post("/me/planner")
 def personal_planner(req: PlanRequest, user=Depends(current_user)):
     forecast = ranking(user["user_id"])
     by_id = {m["museum_id"]: m for m in museums()}
@@ -289,7 +297,7 @@ class SavedPlanRequest(PlanRequest):
     title: str = Field(default="My museum trip", min_length=1, max_length=120)
 
 
-@app.post("/me/trips", status_code=201)
+@routes.post("/me/trips", status_code=201)
 def create_personal_trip(req: SavedPlanRequest, user=Depends(current_user)):
     title = req.title.strip()
     if not title:
@@ -323,12 +331,12 @@ def assistant_engine(bucket):
         except Exception:
             tables[link_tbl] = []
     hf_token = os.getenv("HF_TOKEN", "").strip()
-    generator = HFRouterGenerator(token=hf_token) if hf_token else None
+    generator = HFRouterGenerator(token=hf_token) if hf_token and ANSWER_PROMPT else None
     guard = HFPromptGuard(token=hf_token) if (hf_token and os.getenv("HF_PROMPT_GUARD_ENABLED") == "1") else None
     return SmartMuseumAssistant(build_knowledge(tables), tables, generator=generator, hf_guard=guard)
 
 
-@app.post("/assistant")
+@routes.post("/assistant")
 def assistant(req: AssistantRequest):
     question = req.question.strip()
     if not question:
@@ -364,31 +372,39 @@ class SpeakRequest(BaseModel):
     persona: Literal["person", "guide"] = "guide"
 
 
-@app.post("/speak")
+@routes.post("/speak")
 async def speak(req: SpeakRequest):
     try:
         audio, mime, voice = await synthesize_speech(req.text, req.language, req.gender, req.persona)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     except Exception as exc:
-        LOG.warning("Neural TTS unavailable: %s", exc)
+        LOG.warning("Neural TTS unavailable")
         raise HTTPException(503, "Neural speech synthesis is unavailable.") from exc
     return Response(content=audio, media_type=mime, headers={"X-Voice-Id": voice, "Cache-Control": "no-store"})
 
 
-_CACHEABLE_PREFIXES = ("/museums", "/artifacts", "/people", "/hotels", "/restaurants", "/attractions", "/photos")
+def create_app(*, extra_routes=None, site=ROOT / "dist" / "site"):
+    service = FastAPI(title="Udjat Museum API", lifespan=lifespan, openapi_url=None,
+                      docs_url=None, redoc_url=None)
+    service.add_exception_handler(RequestValidationError, validation_error)
+    service.add_exception_handler(DatabaseUnavailable, unavailable)
+    service.include_router(account_routes)
+    service.include_router(routes)
+    if extra_routes is not None:
+        service.include_router(extra_routes)
+    if site.is_dir():
+        service.mount("/site", StaticFiles(directory=site, html=True), name="site")
+    service.add_middleware(ApiProtection)
+    service.add_middleware(GZipMiddleware, minimum_size=500)
+    service.add_middleware(
+        CORSMiddleware,
+        allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["Content-Type", "Authorization"],
+        expose_headers=["X-Next-Offset", "Retry-After"],
+    )
+    return service
 
 
-@app.middleware("http")
-async def cache_policy(request: Request, call_next):
-    response = await call_next(request)
-    path = request.url.path
-    if path.startswith(("/site", "/me", "/auth/", "/admin/")):
-        response.headers["Cache-Control"] = "no-store"
-    elif request.method == "GET" and response.status_code == 200 and path.startswith(_CACHEABLE_PREFIXES):
-        response.headers.setdefault("Cache-Control", "public, max-age=300, stale-while-revalidate=600")
-    return response
-
-
-if (ROOT / "frontend").is_dir():
-    app.mount("/site", StaticFiles(directory=ROOT / "frontend", html=True), name="site")
+app = create_app()

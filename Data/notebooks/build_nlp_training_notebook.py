@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Build `03_Train_Museum_NLP.ipynb` for Azure Databricks + Hugging Face NLP training & evaluation."""
 from __future__ import annotations
 

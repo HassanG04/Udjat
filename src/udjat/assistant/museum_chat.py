@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Museum RAG core. Hugging Face weights execute on the attached cloud compute.
 
 Imports of ML libraries are lazy so data preparation and policy tests need no GPU

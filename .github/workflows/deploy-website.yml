@@ -2,17 +2,25 @@ name: Deploy website
 on:
   push:
     branches: [main]
-    paths: ["frontend/**"]
+    paths: ["frontend/**", "package.json", "package-lock.json", "build-site.mjs", ".github/workflows/deploy-website.yml"]
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Upload frontend to Azure Storage
-        run: >
-          az storage blob upload-batch
-          --connection-string "${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}"
-          --destination '$web'
-          --source frontend
-          --overwrite
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Publish only visitor assets and remove stale public maps
+        env:
+          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
+        run: |
+          az storage blob upload-batch --destination '$web' --source dist/site --overwrite
+          az storage blob delete-batch --source '$web' --pattern '*.map'

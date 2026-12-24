@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Read optional model instructions from an operator-owned file outside release inputs."""
 
 from functools import lru_cache

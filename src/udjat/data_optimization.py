@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Clean, deduplicate, and engineer ML/NLP features for Udjat Gold datasets.
 
 Works identically on local CSV/JSON exports and inside Azure Databricks notebooks.

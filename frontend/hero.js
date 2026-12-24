@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 Udjat contributors. All rights reserved. */
 /* Udjat video hero
    The Egypt film plays full screen. At each place, golden sand drifts in, forms the place's name,
    holds, then blows away. Everything is drawn from video.currentTime, so pausing, seeking and

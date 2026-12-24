@@ -60,23 +60,29 @@ class SecurityAndSpeechTests(unittest.TestCase):
 class BackendFrontendIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        from fastapi.testclient import TestClient
         with patch.dict(os.environ, {"UDJAT_DATA_SOURCE": "snapshot", "HF_TOKEN": ""}):
             import app as backend_app
             backend_app.catalog = backend_app.Catalog(ROOT)
             backend_app.assistant_engine.cache_clear()
             backend_app.hotel_model.cache_clear()
             cls.app = backend_app
-            cls.client = TestClient(backend_app.app)
+
+    def setUp(self):
+        from fastapi.testclient import TestClient
+        self.enterContext(patch("accounts.lookup_session", return_value={"user_id": "test-visitor"}))
+        self.client = TestClient(self.app.create_app(), headers={"Authorization": "Bearer fixture"})
 
     def test_frontend_static_and_catalog_endpoints_connected(self):
         home = self.client.get("/").json()
         self.assertEqual(home["status"], "API is running")
         self.assertEqual(home["assistant"], "hybrid-museum-rag")
 
-        self.assertEqual(self.client.get("/site/").status_code, 200)
-        self.assertIn("API_BASE", self.client.get("/site/config.js").text)
-        self.assertIn("configureUtterance", self.client.get("/site/app.js").text)
+        if (ROOT / "dist/site").is_dir():
+            self.assertEqual(self.client.get("/site/").status_code, 200)
+            self.assertIn("API_BASE", self.client.get("/site/config.js").text)
+            self.assertIn("configureUtterance", self.client.get("/site/app.js").text)
+        else:
+            self.assertEqual(self.client.get("/site/app.js").status_code, 404)
 
         museums = self.client.get("/museums").json()
         self.assertEqual(len(museums), 17)
@@ -167,8 +173,7 @@ class BackendFrontendIntegrationTests(unittest.TestCase):
         self.assertEqual(select_voice_id("ar", "male", "guide"), "ar-EG-ShakirNeural")
         bad_tts = self.client.post("/speak", json={"text": "f.u.c.k", "language": "en"})
         self.assertEqual(bad_tts.status_code, 400)
-        site_res = self.client.get("/site/app.js")
-        self.assertEqual(site_res.headers.get("cache-control"), "no-store")
+        self.assertIn("no-store", bad_tts.headers["cache-control"])
 
     def test_planner_returns_nearby_dining_and_activities(self):
         plan = self.client.post("/planner", json={

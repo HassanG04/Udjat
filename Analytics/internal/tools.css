@@ -1,0 +1,53 @@
+/* Copyright (c) 2026 Udjat contributors. All rights reserved. */
+/* ---------------------------------------------------------------- admin dashboard, forecast & 3-page Power BI */
+.admin-train-note { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1.25rem; }
+.status-pill { padding: .22rem .68rem; border-radius: 999px; font-size: .78rem; font-weight: 700; text-transform: uppercase; }
+.status-pill.st-trained { background: var(--emerald); color: #fff; }
+.status-pill.st-insufficient_data, .status-pill.st-not_trained { background: rgba(201,162,39,.22); color: var(--ink); border: 1px solid rgba(201,162,39,.55); }
+.status-pill.st-baseline_preferred { background: var(--faience-soft); color: #5E4529; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .kpi-grid { grid-template-columns: 1fr; } }
+.kpi-card { display: grid; gap: .3rem; padding: 1rem 1.15rem; }
+.kpi-card small { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.kpi-card strong { font-family: var(--display); font-size: 1.85rem; line-height: 1.15; color: var(--ink); }
+.kpi-card strong.kpi-place { font-size: 1.2rem; }
+.kpi-card span { font-size: .84rem; color: var(--muted); }
+.days-switch { display: flex; gap: .35rem; }
+
+.pbi-workspace { padding: 1.25rem; }
+.pbi-chrome { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 1.1rem; }
+.pbi-title-wrap { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.pbi-title-wrap h2 { margin: 0; font-size: 1.35rem; }
+.pbi-badge { padding: .24rem .62rem; border-radius: 6px; font-size: .75rem; font-weight: 700; background: #F2C811; color: #1D1A16; }
+.pbi-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.pbi-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 860px) { .pbi-grid-2 { grid-template-columns: 1fr; } }
+.pbi-visual { padding: 1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--stone); }
+.pbi-visual h3 { margin: 0 0 .8rem; font-size: 1.05rem; }
+.pbi-svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.pbi-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .5rem; font-size: .82rem; color: var(--muted); }
+.pbi-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.pbi-legend i { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+.pbi-empty { padding: 2.2rem 1rem; text-align: center; border-radius: 12px; border: 1px dashed var(--line); color: var(--muted); font-size: .92rem; }
+.pbi-bars { display: grid; gap: .6rem; }
+.pbi-bar-head { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; margin-bottom: .22rem; }
+.pbi-bar-track { height: 8px; border-radius: 999px; background: rgba(128,96,60,.18); overflow: hidden; }
+.pbi-bar-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--gold)); }
+.pbi-health-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+@media (max-width: 800px) { .pbi-health-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pbi-mini { padding: .75rem .9rem; border-radius: 12px; border: 1px solid var(--line); background: var(--stone); display: grid; gap: .2rem; }
+.pbi-mini small { font-size: .75rem; color: var(--muted); text-transform: uppercase; }
+.pbi-mini b { font-size: 1rem; color: var(--ink); }
+.pbi-footer-bar { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line); display: grid; gap: .75rem; }
+.pbi-exports, .pbi-connect, .pbi-url-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.pbi-url-form input { flex: 1 1 280px; min-height: 38px; padding: .4rem .75rem; }
+
+.table-scroll { overflow-x: auto; }
+.forecast-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+.forecast-table th, .forecast-table td { text-align: start; padding: .7rem .65rem; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: .9rem; }
+.forecast-table th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.forecast-table td a { color: var(--ink); text-decoration: none; }
+.forecast-table td a:hover { text-decoration: underline; }
+.fc-share-cell { min-width: 135px; display: grid; gap: .25rem; }
+.forecast-filters select { min-height: 40px; padding: .4rem .75rem; }

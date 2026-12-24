@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Neural multi-voice TTS service (Microsoft Azure/Edge Neural Voices + optional Hugging Face TTS)."""
 from __future__ import annotations
 

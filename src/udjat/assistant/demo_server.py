@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Loopback web demo for Udjat history, speech, and regressor integration."""
 from collections import OrderedDict
 import argparse

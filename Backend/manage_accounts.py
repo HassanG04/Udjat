@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Apply the account schema or provision a named admin from a trusted terminal."""
 
 import argparse

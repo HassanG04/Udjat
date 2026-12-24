@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Project paths independent of the notebook's working directory."""
 import os
 import re

@@ -14,6 +14,9 @@ from udjat.ingestion import (Evidence, Fact, FactBatch, Pipeline, VERSION, param
 
 
 class ExtractionTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch("udjat.ingestion.instruction", return_value="fixture"))
+
     def test_reviewed_corrections_survive_export(self):
         pipeline = object.__new__(Pipeline)
         pipeline.search_enabled = False

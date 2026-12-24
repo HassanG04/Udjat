@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Add saved-trip and model-quality reporting to the existing Udjat PBIP project."""
 import copy
 import json

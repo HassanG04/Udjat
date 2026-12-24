@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Udjat contributors. All rights reserved.
 """Read the museum catalog from Databricks or the checked-in development export."""
 
 import csv

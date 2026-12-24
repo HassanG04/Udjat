@@ -1,10 +1,9 @@
 # Udjat website
 
-Account, personalized-trip, recommendation-model, admin dashboard and Power BI
-setup: [ACCOUNTS_AND_ANALYTICS.md](ACCOUNTS_AND_ANALYTICS.md). The frontend integration
-contract is there for Anti-Gravity. Admin accounts are intentionally not seeded.
+See [accounts and analytics](ACCOUNTS_AND_ANALYTICS.md) for setup. Admin
+tools run separately from the visitor service. No accounts are seeded.
 
-For a local run, set `UDJAT_DATA_SOURCE=snapshot` and run
+Build the [visitor site](../RELEASE.md) before starting the server. For a local run, set `UDJAT_DATA_SOURCE=snapshot` and run
 `python Backend/manage_accounts.py migrate` once before starting the API.
 This creates the persistent account database in `Backend/instance/accounts.sqlite3`.
 Build the local Power BI report with `python Analytics/PowerBI/build_local.py`.
@@ -49,13 +48,6 @@ release_dir=$(mktemp -d) &&
   bash "$release_dir/Backend/deploy_azure.sh" --backend-only
 ```
 
-The script prints `Verified Azure API release` after it matches the release
-identifier, checks the account catalog, performs a session lookup against the
-database, and checks the allowed frontend origin and protected admin route.
-
-To publish both Azure resources, check out the intended commit on `main`, sign in
-to the Azure subscription that owns the app and storage account, and run
-`bash Backend/deploy_azure.sh`. The account needs permission to deploy App Service
-and upload to the storage account's static website container. The script checks
-the new API, Databricks-backed tabs, assistant and planner before uploading the
-frontend. It verifies the same release identifier at both Azure endpoints.
+The script verifies access restrictions and a session lookup. Set a temporary
+visitor session in UDJAT_SMOKE_TOKEN to check the exact release, catalog,
+assistant and planner. See [release safeguards](../RELEASE.md).

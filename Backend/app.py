@@ -295,6 +295,8 @@ def personal_planner(req: PlanRequest, user=Depends(current_user)):
 
 class SavedPlanRequest(PlanRequest):
     title: str = Field(default="My museum trip", min_length=1, max_length=120)
+    package_id: Literal["saver", "balanced", "premium"] | None = None
+    personalized: bool = True
 
 
 @routes.post("/me/trips", status_code=201)
@@ -302,7 +304,13 @@ def create_personal_trip(req: SavedPlanRequest, user=Depends(current_user)):
     title = req.title.strip()
     if not title:
         raise HTTPException(422, "Trip title cannot be blank.")
-    plan = personal_planner(req, user)
+    plan = personal_planner(req, user) if req.personalized else planner(req)
+    if req.package_id:
+        # Only persist a package computed by the server, never client-supplied links.
+        selected = next((p for p in plan["packages"] if p["id"] == req.package_id), None)
+        if not selected:
+            raise HTTPException(422, "That package is unavailable. Please plan again.")
+        plan = selected
     return save_trip(user, title, req.model_dump(exclude={"title"}), plan)
 
 

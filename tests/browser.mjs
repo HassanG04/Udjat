@@ -90,6 +90,10 @@ async function run(origin, mobile) {
         await click("#login-submit");
       }
       await el("#budget").fill("800");
+      for (const code of ["EGP", "EUR", "USD"]) {
+        await el("#currency").selectOption(code);
+        assert.equal(await el("#currency").inputValue(), code);
+      }
       await click("#wz-next");
       await click('[data-for="days"] [data-d="1"]');
       assert.equal(await el("#days").inputValue(), "5");
@@ -167,6 +171,22 @@ async function run(origin, mobile) {
       await click('.chip[data-city]:not([data-city=""])');
       assert.ok(await el('.chip.on[data-city]:not([data-city=""])').isVisible());
       await click('.chip[data-city=""]');
+      if (!mobile) {
+        await click('#list a[href^="#/museum/"]');
+        for (const action of ["like", "wishlist", "visit"]) {
+          await click(`[data-sig="${action}"]`);
+          await el(`.on[data-sig="${action}"]`).waitFor();
+        }
+        await click('[data-nav="artifacts"]');
+        await el("#dyn").selectOption({ index: 1 });
+        assert.equal(await page.locator("#list .cat-group").count(), 1);
+        await click('#list a[href^="#/artifact/"]');
+        await el(".artifact-info").waitFor();
+        await click('[data-nav="people"]');
+        await click("#talk");
+        await click('#list a[href^="#/person/"]');
+        await el(".person-info").waitFor();
+      }
       if (mobile) await click(".menu-btn");
       await click('[data-nav="hotels"]');
       await el("#sort").selectOption("rating");

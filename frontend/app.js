@@ -1685,7 +1685,7 @@ async function pageArtifacts(page) {
     <div class="toolbar">
       <input id="q" type="search" class="search" placeholder="${esc(t("artifacts_search"))}" aria-label="${esc(t("artifacts_search"))}">
       <select id="mus" aria-label="${esc(t("nav_museums"))}"><option value="">${esc(t("all_museums"))}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      <select id="dyn" aria-label="${isAr ? "الأسرة" : "Dynasty"}"><option value="">${esc(t("all_dynasties"))}</option>${dynasties.map((d) => `<option>${esc(d)}</option>`).join("")}</select>
+      <select id="dyn" aria-label="${isAr ? "الأسرة" : "Dynasty"}"><option value="">${esc(t("all_dynasties"))}</option>${dynasties.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("")}</select>
     </div>
     <div id="list"></div>`;
   const render = () => {
@@ -2067,7 +2067,7 @@ async function pagePlanner(page, params) {
         <label for="budget">${isAr ? "إجمالي الميزانية" : "Total budget"}</label>
         <div class="budget-row">
           <input id="budget" type="number" min="1" step="1" required placeholder="800" value="${esc(params.get("budget") || 800)}">
-          <select id="currency" aria-label="${isAr ? "العملة" : "Currency"}">${["USD", "EGP", "EUR"].map((c) => `<option ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
+          <select id="currency" aria-label="${isAr ? "العملة" : "Currency"}">${["USD", "EGP", "EUR"].map((c) => `<option value="${c}" ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
         </div>
         <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="${isAr ? "شريط الميزانية" : "Budget slider"}">
         <p class="hint" id="hint"></p>

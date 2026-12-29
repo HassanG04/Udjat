@@ -3,6 +3,7 @@
 from contextlib import closing
 import csv
 from datetime import date, timedelta
+import logging
 import math
 import os
 from pathlib import Path
@@ -10,7 +11,7 @@ import re
 import sqlite3
 import time
 
-from catalog import Catalog, DatabaseUnavailable, identifier
+from catalog import Catalog, DatabaseUnavailable, database_error_code, identifier
 from db_pool import ConnectionPool
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +71,7 @@ class DatabricksStore(Queries):
                 )):
                     time.sleep(0.1 * (attempt + 1))
                     continue
+                logging.getLogger(__name__).warning("Account database error (%s)", database_error_code(exc))
                 raise DatabaseUnavailable("The account database is unavailable.") from exc
 
 

@@ -1,6 +1,7 @@
-"""Read the museum catalog from Databricks or the checked-in development export."""
+"""Serve public museum data while periodically refreshing it from Databricks."""
 
 import csv
+from contextlib import closing
 from functools import lru_cache
 import json
 import logging
@@ -27,7 +28,7 @@ from udjat.data_optimization import (
 
 LOG = logging.getLogger(__name__)
 CACHE_SECONDS = max(60, int(os.getenv("UDJAT_CACHE_SECONDS", "3600")))
-# Newer tables: the site still works (without these sections) if one is missing or empty.
+# Live installations may predate these tables.
 OPTIONAL_TABLES = ("attraction", "restaurant", "museum_attraction", "museum_restaurant", "person_media",
                    "person_avatar_candidate", "museum_airport")
 PLACE_KINDS = ("attraction", "restaurant")
@@ -46,7 +47,19 @@ class DatabaseUnavailable(RuntimeError):
     pass
 
 
-_POOL = None   # set after Catalog is defined (see the end of this file)
+RETRY_SECONDS = 120
+
+
+def database_error_code(exc):
+    """Classify connector failures for private logs without logging SQL, tokens or user data."""
+    message = str(exc).upper()
+    for code in ("INSUFFICIENT_PERMISSIONS", "INVALID_ACCESS_TOKEN", "UNAUTHENTICATED",
+                 "PERMISSION_DENIED", "TABLE_OR_VIEW_NOT_FOUND", "SCHEMA_NOT_FOUND",
+                 "WAREHOUSE_NOT_FOUND", "RESOURCE_DOES_NOT_EXIST", "42501", "401", "403",
+                 "429", "TIMED OUT", "TIMEOUT"):
+        if code in message:
+            return code
+    return type(exc).__name__
 
 
 def identifier(value):
@@ -68,9 +81,11 @@ class Catalog:
         self.tables["museum_hotel"] = identifier(os.getenv("MUSEUM_HOTEL_TABLE", f"{schema}.museum_hotel"))
         self.price_table = identifier(os.getenv("HOTEL_PRICE_TABLE", f"{schema.split('.')[0]}.silver.hotel_price_snapshot"))
         self._lock = Lock()
-        self._table_cache: dict[str, tuple[float, list]] = {}
-        self._prices_cache: tuple[float, list] | None = None
-        self._refreshing: set[str] = set()
+        self._refresh_lock = Lock()
+        self._next_refresh = 0.0
+        self._tables = {}
+        self._prices = []
+        self.source = "snapshot" if self.snapshot else "bundled"
         self._derived_cache: dict[tuple, list] = {}
         self.version = 0
 
@@ -88,18 +103,6 @@ class Catalog:
             http_path=http_path,
             access_token=os.environ["DATABRICKS_TOKEN"],
         )
-
-    @classmethod
-    def query(cls, statement):
-        def work(conn):
-            with conn.cursor() as cursor:
-                cursor.execute(statement)
-                return [row.asDict() for row in cursor.fetchall()]
-        try:
-            return _POOL.run(work)
-        except Exception as exc:
-            LOG.exception("Databricks read failed")
-            raise DatabaseUnavailable("The museum database is temporarily unavailable. Please try again.") from exc
 
     def _query_conn(self, conn, statement):
         with conn.cursor() as cursor:
@@ -141,18 +144,10 @@ class Catalog:
                 out["museum_ids"] = re.findall(r"[\w]+", raw_ids)
         return out
 
-    def _fetch_table(self, table, conn=None):
-        if not self.snapshot:
-            sql_stmt = f"SELECT * FROM {self.tables[table]}"
-            try:
-                return self._query_conn(conn, sql_stmt) if conn is not None else self.query(sql_stmt)
-            except Exception as exc:
-                if table in OPTIONAL_TABLES:
-                    LOG.warning("Optional table %s is unavailable; that section stays empty", table)
-                    return []
-                if isinstance(exc, DatabaseUnavailable):
-                    raise
-                raise DatabaseUnavailable("The museum database is temporarily unavailable. Please try again.") from exc
+    def _bundled_table(self, table):
+        # Only public catalog tables are eligible, never account data.
+        if table not in self.tables:
+            raise KeyError(table)
         gold_csv = self.root / "Data" / "Gold" / f"gold_{table}.csv"
         if gold_csv.is_file():
             with gold_csv.open(encoding="utf-8-sig", newline="") as file:
@@ -163,41 +158,23 @@ class Catalog:
         export = self._export()
         return export[table] if table in export else []
 
-    def _refresh_table_bg(self, table):
-        try:
-            rows = self._fetch_table(table)
-            with self._lock:
-                self._table_cache[table] = (time.monotonic(), rows)
-                self._derived_cache.clear()
-                self.version += 1
-        except Exception:
-            LOG.warning("Background refresh failed for table %s; keeping stale cache", table)
-        finally:
-            with self._lock:
-                self._refreshing.discard(table)
+    def _ensure_public_data(self):
+        with self._lock:
+            if not self._tables:
+                self._tables = {name: self._bundled_table(name) for name in self.tables}
+            if not self.snapshot and time.monotonic() >= self._next_refresh:
+                self._next_refresh = time.monotonic() + RETRY_SECONDS
+                Thread(target=self.preload_all, daemon=True).start()
 
     def read(self, table):
-        now = time.monotonic()
-        with self._lock:
-            entry = self._table_cache.get(table)
-            if entry is not None:
-                fetched_at, rows = entry
-                if now - fetched_at < self.cache_seconds:
-                    return rows
-                # Stale-while-revalidate: serve instantly and refresh off the request path
-                if table not in self._refreshing:
-                    self._refreshing.add(table)
-                    Thread(target=self._refresh_table_bg, args=(table,), daemon=True).start()
-                return rows
-        rows = self._fetch_table(table)
-        with self._lock:
-            self._table_cache[table] = (time.monotonic(), rows)
-            self._derived_cache.clear()
-        return rows
+        self._ensure_public_data()
+        return self._tables[table]
 
-    def _fetch_prices(self, conn=None):
-        if self.snapshot:
-            return []
+    def prices(self):
+        self._ensure_public_data()
+        return self._prices
+
+    def _fetch_prices(self, conn):
         stmt = f"""
             SELECT h.hotel_id, UPPER(p.currency) AS currency, p.rate_per_night
             FROM {self.price_table} p
@@ -209,72 +186,61 @@ class Catalog:
             ) = 1
         """
         try:
-            return self._query_conn(conn, stmt) if conn is not None else self.query(stmt)
+            return self._query_conn(conn, stmt)
         except Exception:
             return []
 
-    def _refresh_prices_bg(self):
-        try:
-            rows = self._fetch_prices()
-            with self._lock:
-                self._prices_cache = (time.monotonic(), rows)
-                self._derived_cache.clear()
-                self.version += 1
-        except Exception:
-            LOG.warning("Background refresh failed for prices; keeping stale cache")
-        finally:
-            with self._lock:
-                self._refreshing.discard("__prices__")
-
-    def prices(self):
-        now = time.monotonic()
-        with self._lock:
-            if self._prices_cache is not None:
-                fetched_at, rows = self._prices_cache
-                if now - fetched_at < self.cache_seconds:
-                    return rows
-                if "__prices__" not in self._refreshing:
-                    self._refreshing.add("__prices__")
-                    Thread(target=self._refresh_prices_bg, daemon=True).start()
-                return rows
-        rows = self._fetch_prices()
-        with self._lock:
-            self._prices_cache = (time.monotonic(), rows)
-            self._derived_cache.clear()
-        return rows
-
     def preload_all(self):
-        """Warm all catalog tables on startup using a single Databricks connection when active."""
-        conn = None
+        """Stage public tables together. Keep serving the last catalog while Databricks retries."""
+        if self.snapshot:
+            self._ensure_public_data()
+            return
+        if not self._refresh_lock.acquire(blocking=False):
+            return
+        delay = RETRY_SECONDS
         try:
-            if not self.snapshot:
-                conn = self._connect()
-            for table in self.tables:
-                with self._lock:
-                    existing = self._table_cache.get(table)
-                    if existing and (time.monotonic() - existing[0] < self.cache_seconds):
-                        continue
-                try:
-                    rows = self._fetch_table(table, conn=conn)
-                    with self._lock:
-                        self._table_cache[table] = (time.monotonic(), rows)
-                except Exception:
-                    LOG.warning("Startup preload failed for table %s", table)
-            prices_rows = self._fetch_prices(conn=conn)
             with self._lock:
-                self._prices_cache = (time.monotonic(), prices_rows)
+                self._next_refresh = time.monotonic() + delay
+            tables = {}
+            with closing(self._connect()) as conn:
+                for name, identifier in self.tables.items():
+                    try:
+                        rows = self._query_conn(conn, f"SELECT * FROM {identifier}")
+                    except Exception:
+                        if name not in OPTIONAL_TABLES:
+                            raise
+                        rows = []
+                    if not rows and name not in OPTIONAL_TABLES:
+                        raise DatabaseUnavailable(f"Empty catalog table: {name}")
+                    tables[name] = rows
+                prices = self._fetch_prices(conn)
+            # The place and its museum links must use IDs from the same dataset.
+            source = "databricks"
+            for kind in PLACE_KINDS:
+                link = f"museum_{kind}"
+                if not tables[kind] or not tables[link]:
+                    tables[kind] = self._bundled_table(kind)
+                    tables[link] = self._bundled_table(link)
+                    source = "mixed"
+            with self._lock:
+                self._tables = tables
+                self._prices = prices
+                self.source = source
                 self._derived_cache.clear()
                 self.version += 1
-        except Exception:
-            LOG.warning("Catalog startup preload skipped or failed")
+            delay = self.cache_seconds
+        except Exception as exc:
+            LOG.warning("Catalog refresh failed (%s). Keeping the last catalog.", database_error_code(exc))
+            with self._lock:
+                if self.source in ("databricks", "mixed"):
+                    self.source = "cached"
         finally:
-            if conn is not None:
-                try:
-                    conn.close()
-                except Exception:
-                    pass
+            with self._lock:
+                self._next_refresh = time.monotonic() + delay
+            self._refresh_lock.release()
 
     def people(self):
+        self._ensure_public_data()
         ver = self.version
         with self._lock:
             cached = self._derived_cache.get(("people", ver))
@@ -303,7 +269,7 @@ class Catalog:
                 row.update({field: chosen.get(field) for field in MEDIA_FIELDS})
             people.append(row)
         with self._lock:
-            self._derived_cache[("people", self.version)] = people
+            self._derived_cache[("people", ver)] = people
         return people
 
     PHOTO_FIELDS = ("person_id", "person_name", "candidate_no", "image_url", "photo_page", "photo_credit",
@@ -316,6 +282,7 @@ class Catalog:
         return sorted(rows, key=lambda row: (str(row["person_id"]), not row.get("chosen"), _rank(row.get("candidate_no"))))
 
     def places(self, kind, museum_id=None):
+        self._ensure_public_data()
         """Attractions or restaurants near each museum, cleaned and ranked most popular first."""
         if kind not in PLACE_KINDS:
             raise ValueError(f"Unknown place kind: {kind}")
@@ -371,10 +338,11 @@ class Catalog:
             result.append(merged)
         sorted_result = sorted(result, key=lambda row: (str(row["museum_id"]), _rank(row.get("popularity_rank"))))
         with self._lock:
-            self._derived_cache[("places", kind, museum_id, self.version)] = sorted_result
+            self._derived_cache[("places", kind, museum_id, ver)] = sorted_result
         return sorted_result
 
     def hotels(self, museum_id=None):
+        self._ensure_public_data()
         ver = self.version
         with self._lock:
             cached = self._derived_cache.get(("hotels", museum_id, ver))
@@ -402,9 +370,5 @@ class Catalog:
             elif museum_id is None:
                 result.append(row)
         with self._lock:
-            self._derived_cache[("hotels", museum_id, self.version)] = result
+            self._derived_cache[("hotels", museum_id, ver)] = result
         return result
-
-
-from db_pool import ConnectionPool  # noqa: E402  (catalog reads reuse open connections)
-_POOL = ConnectionPool(Catalog._connect)

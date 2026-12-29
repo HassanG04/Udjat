@@ -273,13 +273,6 @@ def update_preferences(req: Preferences, user=Depends(current_user)):
     return values
 
 
-@router.get("/preferences/options")
-def preference_options():
-    destinations = store.rows("SELECT city, interest FROM udjat.accounts.destinations")
-    return {"cities": sorted({r["city"] for r in destinations}),
-            "interests": sorted({r["interest"] for r in destinations})}
-
-
 def save_trip(user, title, request, plan):
     trip_id, now = str(uuid4()), int(time.time())
     store.write("""INSERT INTO udjat.accounts.trips

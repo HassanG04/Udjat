@@ -77,6 +77,7 @@ app.add_middleware(
     allow_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type", "Authorization"],
+    expose_headers=["X-Udjat-Catalog"],
 )
 
 
@@ -110,8 +111,28 @@ def home():
         "assistant": "hybrid-museum-rag",
         "hf_llm": bool(os.getenv("HF_TOKEN", "").strip()),
         "data_source": "snapshot" if catalog.snapshot else "databricks",
+        "catalog_source": catalog.source,
         "release": version_file.read_text(encoding="ascii").strip() if version_file.exists() else "development",
     }
+
+
+@app.get("/preferences/options")
+def preference_options():
+    # Match udjat.accounts.destinations without requiring an account query to browse.
+    cities, interests = set(), set()
+    for row in catalog.read("museum"):
+        if row.get("city"):
+            cities.add(row["city"])
+        name, mid = row["museum_name"].lower(), row["museum_id"]
+        if "temple" in name:
+            interests.add("Temples")
+        elif "pyramid" in name or mid in ("saqqara", "valley_of_the_kings"):
+            interests.add("Pyramids and tombs")
+        elif mid in ("islamic_art", "coptic"):
+            interests.add("Art and religious heritage")
+        else:
+            interests.add("Museum collections")
+    return {"cities": sorted(cities), "interests": sorted(interests)}
 
 
 @app.get("/museums")
@@ -248,7 +269,7 @@ def planner(req: PlanRequest):
 def plan_for(req, candidates, *, strict_radius=False):
     tickets = {row["museum_id"]: row for row in catalog.read("museum_ticket")}
     rate = 1 if req.currency == "EGP" else None
-    if rate is None and not catalog.snapshot:
+    if rate is None and catalog.source in ("databricks", "mixed"):
         rate = number(currency_rates(int(time.time() // 86400)).get(req.currency))
     if rate is None:
         # Offline/snapshot fallback keeps USD and EUR trip comparisons working when live FX is offline.
@@ -448,17 +469,20 @@ async def speak(req: SpeakRequest):
     return Response(content=audio, media_type=mime, headers={"X-Voice-Id": voice, "Cache-Control": "no-store"})
 
 
-_CACHEABLE_PREFIXES = ("/museums", "/artifacts", "/people", "/hotels", "/restaurants", "/attractions", "/photos")
+_CACHEABLE_PREFIXES = ("/museums", "/artifacts", "/people", "/hotels", "/restaurants", "/attractions", "/photos", "/preferences/options")
 
 
 @app.middleware("http")
 async def cache_policy(request: Request, call_next):
     response = await call_next(request)
     path = request.url.path
+    if path.startswith(_CACHEABLE_PREFIXES) or path in ("/planner", "/me/planner", "/assistant"):
+        response.headers["X-Udjat-Catalog"] = catalog.source
     if path.startswith(("/site", "/me", "/auth/", "/admin/")):
         response.headers["Cache-Control"] = "no-store"
     elif request.method == "GET" and response.status_code == 200 and path.startswith(_CACHEABLE_PREFIXES):
-        response.headers.setdefault("Cache-Control", "public, max-age=300, stale-while-revalidate=600")
+        ttl = 60 if catalog.source in ("bundled", "cached", "mixed") else 300
+        response.headers.setdefault("Cache-Control", f"public, max-age={ttl}, stale-while-revalidate=60")
     return response
 
 

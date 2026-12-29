@@ -130,6 +130,21 @@ class AccountsTests(unittest.TestCase):
         self.assertEqual(self.client.put("/me/preferences", headers=session, json={"cities": ["invented"]}).status_code, 422)
         self.assertEqual(self.client.put("/me/preferences", json=preference).status_code, 401)
 
+    def test_save_uses_selected_package_and_planning_mode(self):
+        self.create()
+        session = self.session()
+        request = {"budget": 800, "days": 4, "travelers": 2}
+        for route, tier in (("/planner", "premium"), ("/me/planner", "saver")):
+            packages = self.client.post(route, headers=session, json=request).json()["packages"]
+            expected = next(p for p in packages if p["id"] == tier)
+            saved = self.client.post("/me/trips", headers=session, json={
+                **request, "package_id": tier, "personalized": route == "/me/planner",
+            })
+            self.assertEqual(saved.status_code, 201, saved.text)
+            self.assertEqual(saved.json()["plan"], expected)
+        invalid = self.client.post("/me/trips", headers=session, json={**request, "package_id": "other"})
+        self.assertEqual(invalid.status_code, 422)
+
     def test_saved_trip_cannot_be_read_or_deleted_by_another_user(self):
         self.create()
         self.create(username="another", email="another@example.test")

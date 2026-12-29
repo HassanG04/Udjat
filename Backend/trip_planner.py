@@ -380,15 +380,16 @@ def _collect_booking_links(days):
                         "maps_url": item.get("maps_url"),
                     })
         for kind, key in (("restaurant", "restaurants"), ("attraction", "attractions")):
-            for place in (day.get(key) or [])[:2]:
+            for place in day.get(key) or []:
                 pname = place.get("name")
-                pkey = (kind, pname)
+                url = place.get("menu_url") or place.get("website") or place.get("maps_url")
+                pkey = (kind, place.get("id") or pname, url)
                 if pname and pkey not in seen_places:
                     seen_places.add(pkey)
                     places.append({
                         "id": place.get("id"),
                         "kind": kind,
-                        "museum_id": day.get("items", [{}])[0].get("id"),
+                        "museum_id": (day.get("items") or [{}])[0].get("id"),
                         "day": day["day"],
                         "city": day.get("city"),
                         "name": pname,
@@ -396,7 +397,7 @@ def _collect_booking_links(days):
                         "rating": place.get("rating"),
                         "website": place.get("website"),
                         "menu_url": place.get("menu_url"),
-                        "booking_url": place.get("menu_url") or place.get("website") or place.get("maps_url"),
+                        "booking_url": url,
                         "has_direct_website": bool(place.get("website")),
                         "maps_url": place.get("maps_url"),
                         "photo_url": place.get("photo_url"),

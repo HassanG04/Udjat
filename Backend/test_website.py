@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import app
 from catalog import Catalog
-from trip_planner import MAX_DISTANCE_KM, HotelRegressor, build_trip, coordinates, distance_km
+from trip_planner import MAX_DISTANCE_KM, HotelRegressor, _collect_booking_links, build_trip, coordinates, distance_km
 
 
 class WebsiteTests(unittest.TestCase):
@@ -65,6 +65,14 @@ class WebsiteTests(unittest.TestCase):
         high_budget = build_trip(req.model_copy(update={"budget": 4000}), [museum], self.tickets, model, prices, 1)
         self.assertEqual(high_budget["days"][0]["hotel"]["id"], "close")
         self.assertEqual(high_budget["remaining_budget"], 1200)
+
+    def test_booking_links_keep_all_branches_and_skip_repeated_stops(self):
+        venues = [{"name": "Cafe", "menu_url": f"https://example.org/menu/{i}"} for i in range(4)]
+        day = {"day": 1, "items": [], "restaurants": venues,
+               "attractions": [{"name": "Park", "maps_url": "https://example.org/park"}]}
+        links = _collect_booking_links([day, {**day, "day": 2}])
+        self.assertEqual([p["booking_url"] for p in links["places"]],
+                         [v["menu_url"] for v in venues] + ["https://example.org/park"])
 
     def test_planner_returns_three_packages_with_booking_links(self):
         req = app.PlanRequest(budget=800, currency="USD", days=3, travelers=2)

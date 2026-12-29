@@ -1940,7 +1940,7 @@ async function pageArtifacts(page) {
     <div class="toolbar">
       <input id="q" type="search" class="search" placeholder="${esc(t("artifacts_search"))}" aria-label="${esc(t("artifacts_search"))}">
       <select id="mus" aria-label="${esc(t("nav_museums"))}"><option value="">${esc(t("all_museums"))}</option>${Object.values(byId).map((m) => `<option value="${esc(m.museum_id)}">${esc(m.museum_name)}</option>`).join("")}</select>
-      <select id="dyn" aria-label="${isAr ? "الأسرة" : "Dynasty"}"><option value="">${esc(t("all_dynasties"))}</option>${dynasties.map((d) => `<option>${esc(d)}</option>`).join("")}</select>
+      <select id="dyn" aria-label="${isAr ? "الأسرة" : "Dynasty"}"><option value="">${esc(t("all_dynasties"))}</option>${dynasties.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("")}</select>
     </div>
     <div id="list"></div>`;
   const render = () => {
@@ -2355,7 +2355,7 @@ async function pagePlanner(page, params) {
             <input id="budget" type="number" min="1" step="1" required placeholder="800" inputmode="numeric" value="${esc(params.get("budget") || 800)}">
             <button type="button" class="bs-btn" id="budget-up" aria-label="${isAr ? "رفع الميزانية" : "Raise the budget"}">+</button>
           </div>
-          <select id="currency" aria-label="${isAr ? "العملة" : "Currency"}">${["USD", "EGP", "EUR"].map((c) => `<option ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
+          <select id="currency" aria-label="${isAr ? "العملة" : "Currency"}">${["USD", "EGP", "EUR"].map((c) => `<option value="${c}" ${c === (params.get("currency") || "USD") ? "selected" : ""}>${c}</option>`).join("")}</select>
         </div>
         <input id="budget-range" type="range" min="50" max="5000" step="50" value="${esc(Math.min(5000, params.get("budget") || 800))}" aria-label="${isAr ? "شريط الميزانية" : "Budget slider"}">
         <div class="budget-scale"><span id="budget-min"></span><span id="budget-max"></span></div>
@@ -2600,7 +2600,7 @@ async function pagePlanner(page, params) {
       if (page !== activePage) return;
       const [allHotels, allRestaurants, allAttractions] = extras;
       const byMuseum = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
-      const packages = await ensureThreePackages(plan, body, museums, allHotels, allRestaurants, allAttractions);
+      const packages = ensureThreePackages(plan, body, byMuseum, allHotels, allRestaurants, allAttractions);
       if (page !== activePage) return;
 
       const srcLabel = plan.personalization ? (({
@@ -2651,7 +2651,7 @@ async function pagePlanner(page, params) {
         map?.remove();
         map = null;
         detailEl.innerHTML = `<div class="pkg-detail">${renderPlan(chosen, body)}</div>`;
-        map = wirePlan(detailEl, chosen, body, museums);
+        map = wirePlan(detailEl, chosen, { ...body, personalized: Boolean(plan.personalization) }, museums);
         if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
       };
 
@@ -2793,9 +2793,10 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}, restByName = {
     const restaurants = (d.restaurants || []).map((r) => normalizePlace(r, "restaurant", restByName));
     const attractions = (d.attractions || []).map((a) => normalizePlace(a, "attraction", attrByName));
     [["restaurant", restaurants], ["attraction", attractions]].forEach(([kind, list]) => {
-      list.slice(0, 2).forEach((pl) => {
-        if (!pl?.name || seenP.has(`${kind}:${pl.name}`)) return;
-        seenP.add(`${kind}:${pl.name}`);
+      list.forEach((pl) => {
+        const key = JSON.stringify([kind, pl.id || pl.name, pl.menu_url || pl.website || pl.maps_url]);
+        if (!pl.name || seenP.has(key)) return;
+        seenP.add(key);
         places.push({
           id: pl.id, kind, museum_id: dayMid, day: d.day, city: d.city || "", name: pl.name,
           category: pl.category, rating: pl.rating ?? null, website: pl.website,
@@ -2816,21 +2817,19 @@ function enrichPackageLinks(pkg, byMuseum, hotelCatalogById = {}, restByName = {
   };
 }
 
-async function ensureThreePackages(plan, req, museums, preloadedHotels = [], preloadedRests = [], preloadedAttrs = []) {
-  const byMuseum = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
-  const allHotels = preloadedHotels?.length ? preloadedHotels : await api("/hotels").catch(() => []);
-  const uniqHotels = [...new Map(allHotels.map((h) => [String(h.hotel_id), h])).values()];
-  const hotelById = Object.fromEntries(uniqHotels.map((h) => [String(h.hotel_id), h]));
+function ensureThreePackages(plan, req, byMuseum, allHotels, preloadedRests, preloadedAttrs) {
+  const hotelById = Object.fromEntries(allHotels.map((h) => [String(h.hotel_id), h]));
   const restByName = Object.fromEntries((preloadedRests || []).filter((r) => r.name).map((r) => [String(r.name).toLowerCase(), r]));
   const attrByName = Object.fromEntries((preloadedAttrs || []).filter((a) => a.name).map((a) => [String(a.name).toLowerCase(), a]));
 
-  if (Array.isArray(plan.packages) && plan.packages.length >= 3) {
+  if (plan.packages?.length) {
     return plan.packages.map((pkg) => enrichPackageLinks(pkg, byMuseum, hotelById, restByName, attrByName));
   }
 
   const rooms = Math.ceil((Number(req.travelers) || 2) / 2);
   const promptedMulti = Boolean(req.allow_multi_hotel) || /multiple\s*hotels?|multi[- ]hotel|different\s*hotels?|change\s*hotels?/i.test(req.notes || "");
 
+  const uniqHotels = Object.values(hotelById);
   const pickSingleHotelForRoute = (route, mode, avoidIds) => {
     const coords = route.filter((m) => m.latitude != null && m.longitude != null).map((m) => [Number(m.latitude), Number(m.longitude)]);
     if (!coords.length) return null;
@@ -2882,7 +2881,7 @@ async function ensureThreePackages(plan, req, museums, preloadedHotels = [], pre
     const rawRoute = requested
       ? (req.museum_ids || []).map((id) => byMuseum[id]).filter(Boolean).slice(0, Number(req.days || 3))
       : CLUSTERS[mode].map((id) => byMuseum[id]).filter(Boolean);
-    const route = rawRoute.length ? rawRoute : museums.slice(0, Number(req.days || 3));
+    const route = rawRoute.length ? rawRoute : Object.values(byMuseum).slice(0, Number(req.days || 3));
     const singleHotel = !promptedMulti ? pickSingleHotelForRoute(route, mode, avoidIds) : null;
     const days = Array.from({ length: Number(req.days || route.length || 1) }, (_, idx) => {
       const m = route[Math.min(idx, route.length - 1)] || {};
@@ -3083,8 +3082,8 @@ function renderPackagePicker(packages, req, byMuseum = {}, allHotels = []) {
     </div>
     <div id="pkg-detail">
       <div class="pkg-prompt">
-        <b>${isAr ? "اختر إحدى الباقات الثلاث أعلاه للبدء" : "Pick one of the 3 packages above to view links & book"}</b>
-        <span>${isAr ? "ستظهر لك جميع روابط حجز الفندق، تذاكر المتاحف، وقوائم المطاعم مع صفحة تفاصيل كل عنصر." : "Selecting a package reveals both the one-click booking opener (Hotel + Tickets + Menus) and individual element & booking buttons."}</span>
+        <b>${isAr ? "اختر إحدى الباقات أعلاه للبدء" : "Pick a package above to view links & book"}</b>
+        <span>${isAr ? "افتح روابط الفنادق والتذاكر والمطاعم والأنشطة معًا أو كل رابط على حدة." : "Open hotel, ticket, dining and activity links together or individually."}</span>
       </div>
     </div>`;
 }
@@ -3100,14 +3099,67 @@ async function copyText(text) {
   } catch { return false; }
 }
 
-function collectPackageBookingUrls(plan) {
-  const links = plan.booking_links || {};
-  const urls = [];
-  (links.hotels || []).forEach((h) => { const u = safeUrl(h.booking_url); if (u) urls.push(u); });
-  (links.tickets || []).forEach((t) => { const u = safeUrl(t.booking_url); if (u) urls.push(u); });
-  (links.places || []).filter((p) => p.kind === "restaurant").slice(0, 3)
-    .forEach((r) => { const u = safeUrl(r.menu_url) || safeUrl(r.booking_url); if (u) urls.push(u); });
-  return uniq(urls);
+function bookingUrl(...values) {
+  for (const value of values) {
+    if (!safeUrl(value)) continue;
+    try {
+      const url = new URL(value);
+      if (!url.username && !url.password) return url.href;
+    } catch { /* Try the next available destination. */ }
+  }
+  return null;
+}
+
+function openBookingTab(url) {
+  // Opening with noopener returns null even on success. Isolate a blank tab
+  // before navigating so the provider never has access to this window.
+  let tab;
+  try {
+    tab = window.open("about:blank", "_blank");
+    if (!tab || tab.closed) return false;
+    tab.opener = null;
+    const link = tab.document.createElement("a");
+    link.href = url;
+    link.rel = "noreferrer noopener";
+    link.click();
+    return true;
+  } catch {
+    tab?.close();
+    return false;
+  }
+}
+
+function wireBookingLinks(out) {
+  const button = out.querySelector("[data-book-all]");
+  if (!button) return;
+  const links = new Map();
+  for (const a of out.querySelectorAll("[data-booking-link]")) {
+    if (!links.has(a.href)) links.set(a.href, a.closest(".booking-item").querySelector("strong").textContent);
+  }
+  const total = links.size;
+  if (!total) return;
+  const isAr = currentLang === "ar";
+  const status = out.querySelector("#book-all-status");
+  const label = button.textContent;
+  button.closest(".book-all-bar").hidden = false;
+  const targets = [...links];
+  let next = 0;
+  button.textContent = `${label} (${total})`;
+  button.onclick = () => {
+    while (next < total && openBookingTab(targets[next][0])) next++;
+    status.hidden = false;
+    if (next < total) {
+      const name = targets[next][1];
+      button.textContent = isAr ? `فتح المتبقي (${total - next}) ↗` : `Open remaining (${total - next}) ↗`;
+      status.textContent = isAr
+        ? `تم فتح ${next} من ${total}. التالي ${name}. اضغط مجددًا أو اسمح بالنوافذ المنبثقة أو استخدم الروابط أدناه.`
+        : `Opened ${next} of ${total}. Next up is ${name}. Press again, allow pop-ups, or use the links below.`;
+      return;
+    }
+    status.textContent = isAr ? `تم فتح جميع الصفحات (${total}).` : `Opened all ${total} booking pages.`;
+    button.textContent = isAr ? "فتح الكل مجددًا ↗" : "Open all again ↗";
+    next = 0;
+  };
 }
 
 function renderBookingHub(plan, cur) {
@@ -3117,10 +3169,9 @@ function renderBookingHub(plan, cur) {
   const tickets = links.tickets || [];
   const places = links.places || [];
   if (!hotels.length && !tickets.length && !places.length) return "";
-  const allUrls = collectPackageBookingUrls(plan);
 
   const hotelRows = hotels.map((h) => {
-    const bUrl = safeUrl(h.booking_url);
+    const bUrl = bookingUrl(h.booking_url, h.link);
     const mUrl = safeUrl(h.maps_url);
     const rateTxt = h.price_per_night != null
       ? `${fmt(h.price_per_night)} ${cur}/${isAr ? "غرفة" : "night"}`
@@ -3134,14 +3185,14 @@ function renderBookingHub(plan, cur) {
         </div>
         <div class="booking-links">
           <a class="btn small ghost" href="#/hotel/${encodeURIComponent(h.id)}">${isAr ? "صفحة الفندق" : "Hotel page"}</a>
-          ${bUrl ? `<a class="btn small" href="${esc(bUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز الفندق ↗" : "Book hotel ↗"}</a>` : ""}
+          ${bUrl ? `<a class="btn small" data-booking-link href="${esc(bUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز الفندق ↗" : "Book hotel ↗"}</a>` : ""}
           ${mUrl ? `<a class="btn small ghost" href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الخريطة ↗" : "Map ↗"}</a>` : ""}
         </div>
       </div>`;
   }).join("");
 
   const ticketRows = tickets.map((tk) => {
-    const tUrl = safeUrl(tk.booking_url);
+    const tUrl = bookingUrl(tk.booking_url);
     const infoUrl = safeUrl(tk.official_info_url);
     const priceTxt = tk.ticket_cost != null ? `${fmt(tk.ticket_cost)} ${cur}` : (isAr ? "انظر بوابة التذاكر" : "Check portal tariff");
     return `
@@ -3152,16 +3203,16 @@ function renderBookingHub(plan, cur) {
         </div>
         <div class="booking-links">
           <a class="btn small ghost" href="#/museum/${encodeURIComponent(tk.museum_id)}">${isAr ? "صفحة المتحف" : "Museum page"}</a>
-          ${tUrl ? `<a class="btn small" href="${esc(tUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز التذكرة ↗" : "Book ticket ↗"}</a>` : ""}
+          ${tUrl ? `<a class="btn small" data-booking-link href="${esc(tUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز التذكرة ↗" : "Book ticket ↗"}</a>` : ""}
           ${infoUrl && infoUrl !== tUrl ? `<a class="btn small ghost" href="${esc(infoUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "مصدر الأسعار ↗" : "Official prices ↗"}</a>` : ""}
         </div>
       </div>`;
   }).join("");
 
-  const placeRows = places.slice(0, 6).map((pl) => {
+  const placeRows = places.map((pl) => {
     const isRest = pl.kind === "restaurant";
-    const extUrl = safeUrl(pl.menu_url) || safeUrl(pl.booking_url);
-    const mUrl = safeUrl(pl.maps_url);
+    const mUrl = bookingUrl(pl.maps_url);
+    const extUrl = bookingUrl(pl.menu_url, pl.booking_url, pl.website) || mUrl;
     const elemHref = pl.id
       ? `#/${isRest ? "restaurant" : "attraction"}/${encodeURIComponent(pl.id)}`
       : (pl.museum_id ? `#/museum/${encodeURIComponent(pl.museum_id)}` : "#/museums");
@@ -3174,24 +3225,23 @@ function renderBookingHub(plan, cur) {
         </div>
         <div class="booking-links">
           <a class="btn small ghost" href="${elemHref}">${isRest ? (isAr ? "صفحة المطعم" : "Restaurant page") : (isAr ? "صفحة النشاط" : "Activity page")}</a>
-          ${extUrl ? `<a class="btn small" href="${esc(extUrl)}" target="_blank" rel="noopener noreferrer">${isRest ? (isAr ? "قائمة الطعام ↗" : "Menu & Book ↗") : (isAr ? "الموقع / الحجز ↗" : "Book / Directions ↗")}</a>` : ""}
+          ${extUrl ? `<a class="btn small" data-booking-link href="${esc(extUrl)}" target="_blank" rel="noopener noreferrer">${extUrl === mUrl ? (isAr ? "الاتجاهات ↗" : "Directions ↗") : isRest ? (isAr ? "قائمة الطعام ↗" : "Menu & Book ↗") : (isAr ? "الموقع / الحجز ↗" : "Website / Book ↗")}</a>` : ""}
           ${mUrl && extUrl !== mUrl ? `<a class="btn small ghost" href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">${isAr ? "الاتجاهات ↗" : "Map ↗"}</a>` : ""}
         </div>
       </div>`;
   }).join("");
 
   return `
-    ${allUrls.length ? `
-    <div class="book-all-bar">
+    <div class="book-all-bar" hidden>
       <div>
-        <h3>${isAr ? "احجز رحلتك كاملة بضغطة واحدة" : "Open all booking links for this trip"}</h3>
-        <p>${isAr ? `يفتح صفحة حجز الفندق + تذاكر المتاحف + قائمة المطاعم (${allUrls.length} روابط).` : `Opens hotel booking, official museum ticket pages, and restaurant menu links together (${allUrls.length} links).`}</p>
-        <div class="book-all-status" id="book-all-status" hidden></div>
+        <h3>${isAr ? "روابط حجز رحلتك" : "Booking links for this trip"}</h3>
+        <p>${isAr ? "الفنادق والتذاكر والمطاعم والأنشطة. تفتح كل صفحة مرة واحدة فقط." : "Hotels, tickets, dining and activities. Shared pages open only once."}</p>
+        <div class="book-all-status" id="book-all-status" role="status" hidden></div>
       </div>
       <div class="book-all-actions">
         <button type="button" class="btn" data-book-all>${isAr ? "فتح جميع روابط الحجز ↗" : "Open all booking pages ↗"}</button>
       </div>
-    </div>` : ""}
+    </div>
     <section class="booking-hub" aria-label="${isAr ? "روابط الحجز" : "Booking links"}">
       <div>
         <h3>${isAr ? "تفاصيل وروابط كل عنصر في خطتك" : "Individual booking links & element pages"}</h3>
@@ -3253,12 +3303,12 @@ function renderPlan(plan, req, opts = {}) {
             ${mItem?.type === "museum" ? `<a class="btn small ghost" href="#/museum/${encodeURIComponent(mItem.id)}">${isAr ? "صفحة المتحف" : "Museum page"}</a>` : ""}
             ${tLink ? `<a class="btn small" href="${esc(tLink)}" target="_blank" rel="noopener noreferrer">${isAr ? "حجز التذكرة ↗" : "Book ticket ↗"}</a>` : ""}
           </div>
-          ${d.restaurants?.length ? `<div class="day-sublist">${d.restaurants.slice(0, 2).map((r) => {
+          ${d.restaurants?.length ? `<div class="day-sublist">${d.restaurants.map((r) => {
             const rPage = r.id ? `#/restaurant/${encodeURIComponent(r.id)}` : (mItem?.id ? `#/museum/${encodeURIComponent(mItem.id)}` : "#/museums");
             const rMenu = safeUrl(r.menu_url) || safeUrl(r.website) || safeUrl(r.maps_url);
             return `<div class="day-subrow"><span>🍽️ <strong>${esc(r.name)}</strong>${r.rating ? ` <span class="meta">★ ${esc(r.rating)}</span>` : ""}</span><span class="booking-links"><a class="btn small ghost" href="${rPage}">${isAr ? "صفحة المطعم" : "Page"}</a>${rMenu ? `<a class="btn small ghost" href="${esc(rMenu)}" target="_blank" rel="noopener noreferrer">${isAr ? "القائمة ↗" : "Menu ↗"}</a>` : ""}</span></div>`;
           }).join("")}</div>` : ""}
-          ${d.attractions?.length ? `<div class="day-sublist">${d.attractions.slice(0, 2).map((a) => {
+          ${d.attractions?.length ? `<div class="day-sublist">${d.attractions.map((a) => {
             const aPage = a.id ? `#/attraction/${encodeURIComponent(a.id)}` : (mItem?.id ? `#/museum/${encodeURIComponent(mItem.id)}` : "#/museums");
             const aUrl = safeUrl(a.website) || safeUrl(a.maps_url);
             return `<div class="day-subrow"><span>🧭 <strong>${esc(a.name)}</strong>${a.rating ? ` <span class="meta">★ ${esc(a.rating)}</span>` : ""}</span><span class="booking-links"><a class="btn small ghost" href="${aPage}">${isAr ? "صفحة النشاط" : "Page"}</a>${aUrl ? `<a class="btn small ghost" href="${esc(aUrl)}" target="_blank" rel="noopener noreferrer">${a.website ? (isAr ? "الموقع ↗" : "Website ↗") : (isAr ? "الاتجاهات ↗" : "Map ↗")}</a>` : ""}</span></div>`;
@@ -3287,6 +3337,7 @@ function wirePlan(out, plan, req, museums) {
   }
   const query = new URLSearchParams({ budget: req.budget, currency: req.currency, days: req.days, travelers: req.travelers, go: 1 });
   if (req.museum_ids?.length) query.set("museums", req.museum_ids.join(","));
+  if (req.personalized === false) query.set("personal", "0");
   if (plan.id) query.set("pkg", plan.id);
   const link = `${location.origin}${location.pathname}#/planner?${query}`;
   const saveTrigger = out.querySelector("[data-act=save-trip]");
@@ -3312,20 +3363,7 @@ function wirePlan(out, plan, req, museums) {
       try {
         await api("/me/trips", {
           method: "POST", auth: true, headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            budget: Number(req.budget) || 800,
-            currency: req.currency || "USD",
-            days: Math.max(1, (plan.days || []).length || Number(req.days) || 1),
-            travelers: Number(req.travelers) || 2,
-            museum_ids: uniq((plan.days || []).flatMap((d) => (d.items || []).filter((it) => it.type === "museum").map((it) => it.id))) || req.museum_ids || [],
-            cities: req.cities || [],
-            notes: req.notes || "",
-            allow_multi_hotel: Boolean(req.allow_multi_hotel),
-            restaurant_ids: req.restaurant_ids || [],
-            dining_styles: req.dining_styles || [],
-            attraction_ids: req.attraction_ids || [],
-            title,
-          }),
+          body: JSON.stringify({ ...req, package_id: plan.id, title }),
         });
         saveTrigger.textContent = currentLang === "ar" ? "تم الحفظ ✓" : "Saved ✓";
         msg.innerHTML = currentLang === "ar"
@@ -3350,47 +3388,7 @@ function wirePlan(out, plan, req, museums) {
       catch (err) { if (err?.name !== "AbortError") await copied(); }      // share sheet refused (not just closed): copy instead
     } else await copied();
   };
-  /* "Open all booking pages": the old version asked for every tab with "noopener", which always reports
-     "blocked" even when the tab opened, and many browsers (all iPhones, most phones, any strict pop-up
-     blocker) only allow one new tab per tap. Now it opens as many as the browser allows, and if some are held
-     back the button turns into "Open next booking page (2 of 5)": every press is a fresh tap, so it works
-     on every device and every pop-up setting. */
-  const bookAllBtn = out.querySelector("[data-book-all]");
-  if (bookAllBtn) {
-    const isAr = currentLang === "ar";
-    const label = bookAllBtn.textContent;
-    const status = out.querySelector("#book-all-status");
-    const openTab = (u) => {
-      let w = null;
-      try { w = window.open(u, "_blank"); } catch { w = null; }
-      if (w) { try { w.opener = null; } catch { /* cross-origin already */ } }
-      return w;
-    };
-    const say = (txt) => { if (status) { status.hidden = false; status.textContent = txt; } };
-    bookAllBtn.onclick = () => {
-      const urls = collectPackageBookingUrls(plan), n = urls.length;
-      if (!n) return;
-      let i = Number(bookAllBtn.dataset.next || 0);
-      if (i === 0) {                                     // first press: open as many as the browser allows
-        while (i < n && openTab(urls[i])) i++;
-      } else if (openTab(urls[i])) i++;                  // later presses: the next page
-      if (i === 0) {
-        say(isAr ? "منع المتصفح فتح الصفحات. استخدم أزرار الحجز بالأسفل، أو اسمح بالنوافذ المنبثقة لهذا الموقع."
-                 : "Your browser didn't open the page. Use the booking buttons below, or allow pop-ups for this site.");
-        return;
-      }
-      if (i >= n) {
-        delete bookAllBtn.dataset.next;
-        bookAllBtn.textContent = label;
-        say(isAr ? `تم فتح جميع صفحات الحجز (${n}).` : `All ${n} booking pages are open.`);
-      } else {
-        bookAllBtn.dataset.next = String(i);
-        bookAllBtn.textContent = isAr ? `افتح صفحة الحجز التالية (${i + 1} من ${n}) ↗` : `Open next booking page (${i + 1} of ${n}) ↗`;
-        say(isAr ? `تم فتح ${i} من ${n}. متصفحك يفتح صفحة واحدة في كل ضغطة، اضغط الزر مرة أخرى للصفحة التالية.`
-                 : `Opened ${i} of ${n}. Your browser opens one page per tap, so press the button again for the next one.`);
-      }
-    };
-  }
+  wireBookingLinks(out);
   if (!window.L) return null;
   const byId = Object.fromEntries(museums.map((m) => [m.museum_id, m]));
   const stops = plan.days.flatMap((d) => d.items.flatMap((it) => {
@@ -4944,17 +4942,18 @@ async function pageAccount(page, refreshed = false) {
     const openBtn = e.target.closest("[data-open-trip]");
     if (openBtn) {
       const id = openBtn.dataset.openTrip;
+      previewEl.dataset.tripId = id;
       previewEl.hidden = false;
       previewEl.innerHTML = loading();
       try {
         const saved = await fetchApi(`/me/trips/${encodeURIComponent(id)}`, { auth: true });
-        if (page !== activePage) return;
+        if (page !== activePage || previewEl.dataset.tripId !== id) return;
         previewMap?.remove();
         previewEl.innerHTML = `<div class="pkg-detail">${renderPlan({ ...saved.plan, title: saved.title }, saved.request || {}, { readonlySaved: true })}</div>`;
         previewMap = wirePlan(previewEl, { ...saved.plan, title: saved.title }, saved.request || { museum_ids: [] }, museums);
         previewEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } catch (err) {
-        previewEl.innerHTML = errorBox(err);
+        if (previewEl.dataset.tripId === id) previewEl.innerHTML = errorBox(err);
       }
       return;
     }
@@ -4966,6 +4965,13 @@ async function pageAccount(page, refreshed = false) {
         await fetchApi(`/me/trips/${encodeURIComponent(id)}`, { method: "DELETE", auth: true });
         if (page !== activePage) return;
         delBtn.closest("[data-trip-row]")?.remove();
+        if (previewEl.dataset.tripId === id) {
+          previewMap?.remove();
+          previewMap = null;
+          delete previewEl.dataset.tripId;
+          previewEl.hidden = true;
+          previewEl.replaceChildren();
+        }
         if (!tripsBox.querySelector("[data-trip-row]")) {
           tripsBox.innerHTML = `<p class="meta">${isAr ? "لا توجد رحلات محفوظة." : "No saved trips left."}</p>`;
         }

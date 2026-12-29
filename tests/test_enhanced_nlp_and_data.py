@@ -122,6 +122,13 @@ class BackendFrontendIntegrationTests(unittest.TestCase):
         self.assertEqual(typo["status"], "answer")
         self.assertIn("Tutankhamun", typo["text"])
 
+        for prefix in ("Who is", "Who's", "whos", "WHO’S"):
+            with self.subTest(prefix=prefix):
+                reply = self.client.post("/assistant", json={"question": f"{prefix} Tutankhamun?"}).json()
+                self.assertEqual(reply["status"], "answer")
+                self.assertIn("Tutankhamun", reply["text"])
+                self.assertTrue(reply["citations"])
+
         # 5. Multi-domain (restaurants, hotels, activities) & Arabic support
         rest = self.client.post("/assistant", json={"question": "Where can I eat near Egyptian Museum?", "museum_id": "egyptian_museum"}).json()
         self.assertEqual(rest["status"], "answer")

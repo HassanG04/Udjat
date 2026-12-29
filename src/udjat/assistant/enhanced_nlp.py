@@ -571,6 +571,10 @@ class SmartMuseumAssistant:
         if sec:
             return Reply(sec, MESSAGES[lang][sec], lang, persona=persona, persona_name=persona_name, persona_gender=persona_gender)
 
+        # Normalize question words before the intent model, cache and retrieval share the query.
+        question = re.sub(r"\b(who|what|where|when|how|why)['’]?s\b(?=\s+\w)",
+                          lambda m: m[1] + " is", question, flags=re.IGNORECASE)
+
         # Strip optional "(Entity Name)" suffix when checking smalltalk/greetings/intents
         raw_clean_q = strip_parenthetical_entity(question)
         clean_q = security_normalize(raw_clean_q)

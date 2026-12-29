@@ -72,7 +72,7 @@ body.scrolled .topbar { border-bottom-color: rgba(212,175,55,.35); background: r
 .nav a.nav-cta { color: var(--night); background: var(--ochre); font-weight: 600; margin-left: .5rem; box-shadow: 0 2px 12px -4px rgba(212,175,55,.5); }
 .nav a.nav-cta:hover, .nav a.nav-cta.active { background: #E6C35C; color: var(--night); box-shadow: 0 4px 20px -6px rgba(212,175,55,.7); }
 .menu-btn { display: none; background: none; border: 0; color: var(--paper); font-size: 1.5rem; cursor: pointer; }
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
   .menu-btn { display: block; }
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--night); padding: .5rem 1rem 1rem; }
   .nav a.nav-cta { margin: .4rem 0 0; text-align: center; }
@@ -673,9 +673,6 @@ body { transition: background-color .28s var(--ease), color .28s var(--ease); }
 .theme-moon { color: var(--moon); }
 :root[data-theme="light"] .theme-sun,
 :root[data-theme="dark"] .theme-moon { display: none; }
-@media (min-width: 801px) and (max-width: 940px) {
-  .nav a { padding-inline: .45rem; }
-}
 input:not([type="range"]):not([type="checkbox"]), select, textarea,
 .tag, .budget-bar, .stepper, .checklist, .btn.ghost:hover { background: var(--field); color: var(--ink); }
 .stepper button { background: var(--stone); color: var(--ink); }
@@ -848,7 +845,7 @@ a.card:hover .media.person-thumb { transform: scale(1.06); box-shadow: inset 0 0
 body[data-page="home"] .topbar { position: fixed; left: 0; right: 0; background: linear-gradient(rgba(8,8,8,.55), rgba(8,8,8,0)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 body[data-page="home"].scrolled .topbar { background: rgba(13,13,13, .92); -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px); }
 /* the sections live in the Explore menu on the landing page */
-@media (min-width: 801px) { body[data-page="home"] .topbar .nav { display: none; } }
+@media (min-width: 1025px) { body[data-page="home"] .topbar .nav { display: none; } }
 
 .vhero { position: relative; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; background: var(--night) url("egypt_poster.jpg") center / cover no-repeat; color: var(--paper); isolation: isolate; }
 .vhero-film { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
@@ -989,7 +986,7 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
 .nav a:nth-child(4)::before { animation-delay: .35s; } .nav a:nth-child(5)::before { animation-delay: .45s; }
 @keyframes divider-in { to { transform: rotate(45deg) scale(1); } }
 .nav a:not(.nav-cta):hover::before, .nav a:not(.nav-cta):hover + a:not(.nav-cta)::before { animation: none; transform: rotate(225deg) scale(1.15); background: var(--ochre); }
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
   .nav a:not(.nav-cta)::before { display: none; }
   .nav a:not(.nav-cta)::after { left: .85rem; right: auto; width: 8rem; transform-origin: left; }
 }
@@ -1010,13 +1007,13 @@ html[dir="rtl"] .wz-back svg { transform: scaleX(-1); }
 .pylon::before { background: linear-gradient(180deg, var(--emerald-bright), var(--emerald) 55%, rgba(11,110,79,.25)); filter: drop-shadow(0 0 18px rgba(18,147,106,.35)); }
 
 /* ---------------------------------------------------------------- navigation links in the middle of the top bar */
-@media (min-width: 801px) {
+@media (min-width: 1025px) {
   .nav { gap: 1rem; margin-inline: auto; }
   .nav a.nav-cta { margin-left: 0; }
 }
 
 /* the gold diamonds between the tabs sit in the middle of the wider gaps */
-@media (min-width: 801px) { .nav a:not(.nav-cta) + a:not(.nav-cta)::before { left: calc(-.5rem - 4px); } }
+@media (min-width: 1025px) { .nav a:not(.nav-cta) + a:not(.nav-cta)::before { left: calc(-.5rem - 4px); } }
 
 /* ---------------------------------------------------------------- top bar: gold hieroglyph pattern over the bar's own colour (band.js) */
 .topbar { background: var(--band, none) 0 0 / auto 100% repeat-x, rgba(13,13,13,.78); border-bottom: 0; }
@@ -1026,7 +1023,7 @@ body[data-page="home"] .topbar { background: var(--band, none) 0 0 / auto 100% r
 
 /* ---------------------------------------------------------------- top bar: "Ask Udjat" and "Plan a trip" beside the AR button */
 .top-link, .top-cta { display: none; }
-@media (min-width: 801px) {
+@media (min-width: 1025px) {
   .nav .nav-cta, .nav .nav-small-only { display: none; }
   .top-cta, .top-link {
     display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; border-radius: 999px;
@@ -1038,7 +1035,7 @@ body[data-page="home"] .topbar { background: var(--band, none) 0 0 / auto 100% r
   .top-link { color: #fff; font-weight: 500; border: 1px solid rgba(212,175,55,.65); background: rgba(13,13,13,.5); }
   .top-link:hover, .top-link.active { border-color: var(--ochre); color: var(--ochre); }
 }
-@media (min-width: 801px) and (max-width: 1099px) { .top-link { display: none; } .nav { gap: .5rem; } }
+@media (min-width: 1025px) and (max-width: 1099px) { .top-link { display: none; } .nav { gap: .5rem; } }
 /* links centred in the bar without a transform, so the text stays sharp */
 @media (min-width: 1300px) {
   .topbar .nav { position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto; width: max-content; height: max-content; }
@@ -1200,7 +1197,7 @@ body::before { opacity: .7; }
 
 /* ---------------------------------------------------------------- top bar: cloud icon for the Weather page, beside "Plan a trip" */
 .top-icon { display: none; }
-@media (min-width: 801px) {
+@media (min-width: 1025px) {
   .top-icon {
     display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-inline-end: .6rem; border-radius: 50%;
     color: var(--ochre); border: 1px solid rgba(212,175,55,.6); background: rgba(13,13,13,.5); transition: background .2s, color .2s, transform .25s var(--ease);
@@ -1498,7 +1495,7 @@ body::before { opacity: .7; }
   background: var(--gold);
   color: #0D0D0D;
 }
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
   :root:not([data-theme="dark"]) body:not([data-page="home"]) .nav,
   :root:not([data-theme="dark"]) body[data-page="home"].scrolled .nav {
     background: rgba(255, 252, 245, .98);
@@ -1636,11 +1633,11 @@ body::before { opacity: .7; }
 .auth-btn.signed-in:hover { border-color: var(--emerald-bright); background: var(--emerald); color: #fff; }
 .admin-chip { border: 1px solid var(--emerald); background: rgba(11,110,79,.25); color: #D9F7EC; }
 .admin-chip:hover, .admin-chip.active { background: var(--emerald); color: #fff; }
-@media (min-width: 801px) and (max-width: 1180px) {
+@media (min-width: 1025px) and (max-width: 1180px) {
   .topbar .nav a { padding-inline: .45rem; font-size: .88rem; }
   .top-cta, .auth-btn, .admin-chip { padding-inline: .75rem; font-size: .84rem; height: 40px; }
 }
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
   .admin-chip { display: none; }
 }
 @media (max-width: 480px) {

@@ -410,6 +410,11 @@ function authHeaders(path, baseHeaders = {}, forceAuth = false) {
 
 function parseErrorDetail(data, status) {
   const detail = data?.detail;
+  if (status === 503 && detail === "The account database is unavailable.") {
+    return currentLang === "ar"
+      ? "خدمات الحساب غير متاحة مؤقتًا. يمكنك التصفح والتخطيط كضيف، ثم المحاولة لاحقًا."
+      : "Account services are temporarily unavailable. You can browse and plan as a guest. Please try again later.";
+  }
   if (typeof detail === "string") return detail;
   if (Array.isArray(detail) && detail.length) {
     const firstErr = detail[0];

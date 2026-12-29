@@ -28,15 +28,13 @@ upload() {   # upload <pattern> <content-type> <cache-control> [gzip]
 }
 AUTH=("$@")
 
-# Pages and the release marker: always ask for the newest version.
-upload '*.html' 'text/html; charset=utf-8'              'no-cache' gzip
-upload '*.txt'  'text/plain; charset=utf-8'             'no-cache'
 # Scripts and styles are loaded as file.js?v=N, so bump ?v= in index.html when you change them.
 upload '*.js'   'application/javascript; charset=utf-8' 'public, max-age=86400' gzip
 upload '*.css'  'text/css; charset=utf-8'               'public, max-age=86400' gzip
 upload '*.json' 'application/json; charset=utf-8'       'public, max-age=3600' gzip
 upload '*.svg'  'image/svg+xml'                         'public, max-age=2592000' gzip
 # Photos, video and fonts rarely change: keep them for 30 days.
+upload '*.mp3'   'audio/mpeg'   'public, max-age=2592000'
 upload '*.mp4'   'video/mp4'    'public, max-age=2592000'
 upload '*.webm'  'video/webm'   'public, max-age=2592000'
 upload '*.jpg'   'image/jpeg'   'public, max-age=2592000'
@@ -46,4 +44,7 @@ upload '*.webp'  'image/webp'   'public, max-age=2592000'
 upload '*.gif'   'image/gif'    'public, max-age=2592000'
 upload '*.ico'   'image/x-icon' 'public, max-age=2592000'
 upload '*.woff2' 'font/woff2'   'public, max-age=2592000'
+# Publish the entry point after its versioned assets are available.
+upload '*.html' 'text/html; charset=utf-8'              'no-cache' gzip
+upload '*.txt'  'text/plain; charset=utf-8'             'no-cache'
 echo "Website uploaded (compressed, with cache rules)."

@@ -46,7 +46,7 @@ async function run(origin, mobile) {
     await ctx.route("**/*", route => {
       const req = route.request(), url = new URL(req.url());
       if (url.origin === origin) {
-        if (url.pathname.endsWith(".mp3")) return route.abort();
+        if (mobile && url.pathname.endsWith(".mp3")) return route.abort();
         if (url.pathname.startsWith("/flights/")) return route.fulfill({json: []});
         if (["/museums", "/hotels", "/restaurants", "/attractions"].includes(url.pathname)) catalog.push(url.pathname);
         return route.continue();
@@ -74,8 +74,21 @@ async function run(origin, mobile) {
       const before = await theme();
       await click(".theme-toggle");
       assert.notEqual(await theme(), before);
+      const sound = () => page.evaluate(() => window.UdjatSound.stats());
+      await page.waitForFunction(() => window.UdjatSound?.stats().bgPlaying);
+      assert.equal((await sound()).musicSource, mobile ? "synth" : "recording");
+      const initialVolume = (await sound()).bgGain;
+      await page.evaluate(() => window.UdjatSound.setDucked(true));
+      assert.ok((await sound()).bgGain < initialVolume);
+      await page.evaluate(() => window.UdjatSound.setDucked(false));
+      await click("#sound-toggle");
+      assert.equal((await sound()).bgPlaying, false);
+      assert.equal(await el("#sound-toggle").getAttribute("aria-pressed"), "false");
+      await click("#sound-toggle");
+      await page.waitForFunction(() => window.UdjatSound.stats().bgPlaying);
       if (mobile) await click("#lang-toggle");
       assert.equal(await el("html").getAttribute("lang"), mobile ? "ar" : "en");
+      if (mobile) await page.getByRole("heading", { name: "حسابي في أوجات" }).waitFor();
       const password = "Only for local tests 42";
       if (!mobile) {
         await click('[data-auth-tab="register"]');

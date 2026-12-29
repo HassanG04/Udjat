@@ -108,7 +108,8 @@ input[type=text], input[type=number], input[type=search], input[type=email], inp
 }
 ::placeholder { color: var(--muted); opacity: .85; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--ochre); outline-offset: 0; border-color: transparent; }
-input[type=range] { accent-color: var(--faience); width: 100%; }
+input[type=range] { accent-color: var(--faience); width: 100%; cursor: grab; touch-action: pan-y; }
+input[type=range]:active { cursor: grabbing; }
 
 /* ---------------------------------------------------------------- images */
 .media {
@@ -1479,8 +1480,8 @@ body::before { opacity: .7; }
   color: #8C6A12;
   background: rgba(212, 175, 55, .16);
 }
-:root:not([data-theme="dark"]) body:not([data-page="home"]) .topbar :is(.lang-toggle, .theme-toggle, .top-icon),
-:root:not([data-theme="dark"]) body[data-page="home"].scrolled .topbar :is(.lang-toggle, .theme-toggle, .top-icon) {
+:root:not([data-theme="dark"]) body:not([data-page="home"]) .topbar :is(.lang-toggle, .sound-toggle, .theme-toggle, .top-icon),
+:root:not([data-theme="dark"]) body[data-page="home"].scrolled .topbar :is(.lang-toggle, .sound-toggle, .theme-toggle, .top-icon) {
   border-color: rgba(140, 106, 18, .42);
   color: #5C4514;
   background: rgba(255, 255, 255, .75);
@@ -1489,8 +1490,8 @@ body::before { opacity: .7; }
 :root:not([data-theme="dark"]) body[data-page="home"].scrolled .topbar .theme-moon {
   color: currentColor;
 }
-:root:not([data-theme="dark"]) body:not([data-page="home"]) .topbar :is(.lang-toggle, .theme-toggle, .top-icon):hover,
-:root:not([data-theme="dark"]) body[data-page="home"].scrolled .topbar :is(.lang-toggle, .theme-toggle, .top-icon):hover,
+:root:not([data-theme="dark"]) body:not([data-page="home"]) .topbar :is(.lang-toggle, .sound-toggle, .theme-toggle, .top-icon):hover,
+:root:not([data-theme="dark"]) body[data-page="home"].scrolled .topbar :is(.lang-toggle, .sound-toggle, .theme-toggle, .top-icon):hover,
 :root:not([data-theme="dark"]) body:not([data-page="home"]) .topbar .top-icon.active,
 :root:not([data-theme="dark"]) body[data-page="home"].scrolled .topbar .top-icon.active {
   border-color: var(--gold);
@@ -1649,12 +1650,12 @@ body::before { opacity: .7; }
 body[data-page="home"]:not(.scrolled) .topbar {
   background: var(--band, none) 0 0 / auto 100% repeat-x, linear-gradient(180deg, rgba(8,8,8,.72) 0%, rgba(8,8,8,.28) 72%, rgba(8,8,8,0) 100%);
 }
-body[data-page="home"]:not(.scrolled) .topbar :is(.top-icon, .auth-btn, .lang-toggle, .theme-toggle) {
+body[data-page="home"]:not(.scrolled) .topbar :is(.top-icon, .auth-btn, .lang-toggle, .sound-toggle, .theme-toggle) {
   background: rgba(13, 13, 13, .62);
   border-color: rgba(212, 175, 55, .65);
   color: #F7EFE0;
 }
-body[data-page="home"]:not(.scrolled) .topbar :is(.top-icon, .auth-btn, .lang-toggle, .theme-toggle):hover {
+body[data-page="home"]:not(.scrolled) .topbar :is(.top-icon, .auth-btn, .lang-toggle, .sound-toggle, .theme-toggle):hover {
   background: rgba(13, 13, 13, .88);
   border-color: var(--ochre);
   color: var(--ochre);
@@ -1857,10 +1858,18 @@ body[data-page="home"] .top-cta { display: none; }
 }
 .sound-toggle:hover { border-color: var(--ochre); color: var(--ochre); background: rgba(212,175,55,.08); transform: translateY(-1px); }
 .sound-toggle svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.sound-toggle .mute { display: none; }
-.sound-toggle.off .waves { display: none; }
-.sound-toggle.off .mute { display: inline; }
+.sound-toggle:active { transform: scale(.93); }
+.sound-toggle.on { border-color: rgba(212,175,55,.55); color: var(--ochre); }
 .sound-toggle.off { color: var(--dim, #A8977C); }
+.sound-toggle.off .sound-on-ico, .sound-toggle.on .sound-off-ico { display: none; }
+@media (max-width: 600px) {
+  .topbar { gap: .42rem; padding-inline: .75rem; }
+  .topbar .brand { font-size: 1.42rem; }
+  .topbar :is(.auth-btn, .sound-toggle, .lang-toggle, .theme-toggle) {
+    width: 38px; height: 38px; padding: 0; margin-inline: 0;
+  }
+}
+#catalog-notice { text-align: center; padding: .8rem 1rem; font-size: .9rem; color: var(--ink); background: var(--stone); }
 
 /* ---------------------------------------------------------------- weather animations always on: every day tile shows its own animated sky */
 .wx-days .wx-fx { opacity: 1; }

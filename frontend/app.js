@@ -224,6 +224,8 @@ function applyLanguage() {
     if (k) a.textContent = t(k);
   });
   if (typeof syncAuthUI === "function") syncAuthUI();
+  window.UdjatSound?.syncToggleUI();
+  updateCatalogNotice();
   const fNav = document.querySelector("[data-footer-nav]");
   if (fNav) {
     const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_flights", "nav_planner", "nav_privacy"];
@@ -264,7 +266,7 @@ const placeId = (row, kind) => row?.id || row?.[`${kind}_id`] || row?.place_id |
 
 /* Catalog data (museums, artifacts, people, hotels...) is kept in the browser after the first visit.
    Pages open instantly from that copy, and a fresh copy is fetched in the background for next time. */
-const STORE = "udjat-cache-v1:";
+const STORE = "udjat-cache-v2:";
 const STORE_MAX_AGE = 7 * 24 * 3600 * 1000;
 const fromStore = (path) => {
   try {
@@ -426,10 +428,21 @@ const wrapNetworkError = (err) => {
     : "Cannot reach the Udjat API right now. Please try again in a moment.");
 };
 
+function updateCatalogNotice(source) {
+  const note = document.getElementById("catalog-notice");
+  if (!note) return;
+  if (source) note.hidden = !["bundled", "mixed", "cached"].includes(source);
+  note.textContent = currentLang === "ar"
+    ? "نعرض بعض البيانات من نسخة محفوظة. تأكد من الأسعار ومواعيد الزيارة قبل الحجز."
+    : "Some details come from a saved catalog. Check prices and opening hours before booking.";
+}
+
 function fetchApi(path, opts = {}) {
   const { auth, ...fetchOpts } = opts || {};
   const headers = authHeaders(path, fetchOpts.headers || {}, Boolean(auth));
   return fetch(API + path, { ...fetchOpts, headers }).catch(wrapNetworkError).then(async (res) => {
+    const source = res.headers.get("X-Udjat-Catalog");
+    if (source) updateCatalogNotice(source);
     if (res.status === 204) return null;
     const data = await res.json().catch(() => null);
     if (!res.ok || data == null) {
@@ -2574,6 +2587,7 @@ async function pagePlanner(page, params) {
     out.innerHTML = loading(isAr ? "جاري تجهيز ٣ باقات مريحة" : "Building your 3 comfortable packages", 3);
     const usePersonal = Boolean(getSession()?.access_token && $("use-personal")?.checked);
     try {
+      let accountUnavailable = false;
       const plannerCall = async () => {
         if (usePersonal) {
           try {
@@ -2582,7 +2596,8 @@ async function pagePlanner(page, params) {
               body: JSON.stringify(body), signal: page.controller.signal,
             });
           } catch (err) {
-            if (err.status === 422 && body.museum_ids?.length) {
+            accountUnavailable = err.status === 503;
+            if (accountUnavailable || (err.status === 422 && body.museum_ids?.length)) {
               return api("/planner", {
                 method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(body), signal: page.controller.signal,
@@ -2603,7 +2618,9 @@ async function pagePlanner(page, params) {
       const packages = ensureThreePackages(plan, body, byMuseum, allHotels, allRestaurants, allAttractions);
       if (page !== activePage) return;
 
-      const srcLabel = plan.personalization ? (({
+      const srcLabel = accountUnavailable
+        ? (isAr ? "الحساب غير متاح مؤقتًا. أعددنا خطة عامة دون حفظها." : "Account service unavailable. This guest plan hasn’t been saved.")
+        : plan.personalization ? (({
         learned_history: isAr ? "مخصص بتوقع الذكاء الاصطناعي وسجل تفاعلاتك" : "Personalized by interest forecasting model + history",
         history: isAr ? "مخصص من سجل زياراتك وتفاعلاتك" : "Personalized from your interaction history",
         preferences: isAr ? "مخصص من المدن والاهتمامات المحفوظة" : "Personalized from your saved interests",
@@ -3541,10 +3558,13 @@ function configureUtterance(utterance, text, language = "en", gender = "neutral"
 let activeAudio = null;
 let sharedAudioCtx = null;
 function unlockAudio() {
+  const fromEngine = window.UdjatSound?.unlock?.();
+  if (fromEngine) return fromEngine;
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
   try {
-    sharedAudioCtx ||= new Ctx();
+    sharedAudioCtx ||= window.__udjatAudioCtx || new Ctx();
+    window.__udjatAudioCtx = sharedAudioCtx;
     if (sharedAudioCtx.state === "suspended") {
       sharedAudioCtx.resume().catch(() => {});
     }
@@ -3564,6 +3584,7 @@ function stopActiveAudio() {
     activeAudio = null;
   }
   window.speechSynthesis?.cancel();
+  window.UdjatSound?.setDucked(false);
 }
 
 function voiceUnavailableText(lang) {
@@ -4114,6 +4135,7 @@ function makeTalker(el, p) {
   const done = (token) => {
     if (current !== token) return;
     current = null; speaking = false; word = null; audioAnalyser = null; audioBins = null; el.dataset.state = "idle"; status.textContent = "";
+    window.UdjatSound?.setDucked(false);
     smileUntil = performance.now() / 1000 + 2.2; animate();
   };
 
@@ -4152,6 +4174,7 @@ function makeTalker(el, p) {
       }
       audio.onplay = () => {
         if (current !== token) return;
+        window.UdjatSound?.setDucked(true);
         speaking = true; el.dataset.state = "speaking"; status.textContent = currentLang === "ar" ? `${name} يتحدث الآن` : `${name} is speaking`; animate();
       };
       audio.onended = () => { stopActiveAudio(); done(token); };
@@ -4173,6 +4196,7 @@ function makeTalker(el, p) {
       configureUtterance(u, piece, resolvedLang, gender);
       u.onstart = () => {
         if (current !== token) return;
+        window.UdjatSound?.setDucked(true);
         speaking = true; el.dataset.state = "speaking"; status.textContent = currentLang === "ar" ? `${name} يتحدث الآن` : `${name} is speaking`; animate();
       };
       u.onboundary = (e) => {
@@ -4317,7 +4341,8 @@ function wireGuide(page, context = {}, talker = null) {
             const audio = await fetchNeuralAudio(spokenText, replyLang, voiceGender, voicePersona);
             if (page !== activePage) { URL.revokeObjectURL(audio._blobUrl); return; }
             activeAudio = audio;
-            audio.onended = stopActiveAudio;
+            audio.onplay = () => window.UdjatSound?.setDucked(true);
+            audio.onerror = audio.onended = stopActiveAudio;
             await audio.play();
             return;
           } catch { /* fall back to browser speech */ }
@@ -4327,9 +4352,12 @@ function wireGuide(page, context = {}, talker = null) {
             return;
           }
           const pieces = speechPieces(spokenText);
-          pieces.forEach((piece) => {
+          pieces.forEach((piece, index) => {
             const utterance = new SpeechSynthesisUtterance(piece);
             configureUtterance(utterance, piece, replyLang, voiceGender);
+            utterance.onstart = () => window.UdjatSound?.setDucked(true);
+            utterance.onerror = () => window.UdjatSound?.setDucked(false);
+            if (index === pieces.length - 1) utterance.onend = utterance.onerror;
             window.speechSynthesis.speak(utterance);
           });
         };
@@ -5382,7 +5410,7 @@ async function router() {
     document.body.dataset.page = section;
     window.scrollTo(0, 0);
     $app.className = section === "home" ? "" : "container";
-    await ensureArabicData();
+    if (section !== "login" && section !== "register") await ensureArabicData();
     if (page !== activePage) return;
     if (section === "home") await pageLanding(page);
     else if (section === "museums") await pageMuseums(page, params);

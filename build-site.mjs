@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const out = "dist/site/";
-const scripts = ["theme.js", "band.js", "config.js", "photos.js", "hero.js", "tickets.js", "app.js"];
+const scripts = ["theme.js", "band.js", "config.js", "photos.js", "hero.js", "tickets.js", "sound.js", "app.js"];
 const media = ["egypt_hero_mobile.mp4", "egypt_hero.mp4", "egypt_poster.jpg"];
 const assets = [...scripts, "styles.css"];
 const allowed = new Set([...assets, ...media, "index.html"]);

@@ -125,6 +125,7 @@ function applyLanguage() {
     if (k) a.textContent = t(k);
   });
   if (typeof syncAuthUI === "function") syncAuthUI();
+  window.UdjatSound?.syncToggleUI();
   const fNav = document.querySelector("[data-footer-nav]");
   if (fNav) {
     const fMap = ["nav_museums", "nav_artifacts", "nav_people", "nav_hotels", "nav_planner", "nav_privacy"];
@@ -3148,10 +3149,16 @@ function configureUtterance(utterance, text, language = "en", gender = "neutral"
 let activeAudio = null;
 let sharedAudioCtx = null;
 function unlockAudio() {
+  const fromEngine = window.UdjatSound?.unlock?.();
+  if (fromEngine) {
+    sharedAudioCtx = fromEngine;
+    return fromEngine;
+  }
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
   try {
-    sharedAudioCtx ||= new Ctx();
+    sharedAudioCtx ||= window.__udjatAudioCtx || new Ctx();
+    window.__udjatAudioCtx = sharedAudioCtx;
     if (sharedAudioCtx.state === "suspended") {
       sharedAudioCtx.resume().catch(() => {});
     }
@@ -3171,6 +3178,7 @@ function stopActiveAudio() {
     activeAudio = null;
   }
   window.speechSynthesis?.cancel();
+  window.UdjatSound?.setDucked?.(false);
 }
 
 async function fetchNeuralAudio(text, language = "auto", gender = "neutral", persona = "guide") {
@@ -3721,6 +3729,7 @@ function makeTalker(el, p) {
   const done = (token) => {
     if (current !== token) return;
     current = null; speaking = false; word = null; audioAnalyser = null; audioBins = null; el.dataset.state = "idle"; status.textContent = "";
+    window.UdjatSound?.setDucked?.(false);
     smileUntil = performance.now() / 1000 + 2.2; animate();
   };
 
@@ -3759,6 +3768,7 @@ function makeTalker(el, p) {
       }
       audio.onplay = () => {
         if (current !== token) return;
+        window.UdjatSound?.setDucked?.(true);
         speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
       };
       audio.onended = () => { stopActiveAudio(); done(token); };
@@ -3780,6 +3790,7 @@ function makeTalker(el, p) {
       configureUtterance(u, piece, resolvedLang, gender);
       u.onstart = () => {
         if (current !== token) return;
+        window.UdjatSound?.setDucked?.(true);
         speaking = true; el.dataset.state = "speaking"; status.textContent = `${name} is speaking`; animate();
       };
       u.onboundary = (e) => {
@@ -3915,15 +3926,19 @@ function wireGuide(page, context = {}, talker = null) {
             const audio = await fetchNeuralAudio(spokenText, replyLang, voiceGender, voicePersona);
             if (page !== activePage) { URL.revokeObjectURL(audio._blobUrl); return; }
             activeAudio = audio;
+            audio.onplay = () => window.UdjatSound?.setDucked?.(true);
             audio.onended = stopActiveAudio;
             await audio.play();
             return;
           } catch { /* fall back to browser speech */ }
           if (!hasSpeech() || (replyLang === "ar" && !hasArabicVoice())) return;
+          window.UdjatSound?.setDucked?.(true);
           const pieces = speechPieces(spokenText);
-          pieces.forEach((piece) => {
+          pieces.forEach((piece, idx) => {
             const utterance = new SpeechSynthesisUtterance(piece);
             configureUtterance(utterance, piece, replyLang, voiceGender);
+            if (idx === pieces.length - 1) utterance.onend = () => window.UdjatSound?.setDucked?.(false);
+            utterance.onerror = () => window.UdjatSound?.setDucked?.(false);
             window.speechSynthesis.speak(utterance);
           });
         };
